@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalogue_copies_count">Также доступно в (%1$d)</string>
+    <string name="catalogue_copy_chapters">%1$d гл.</string>
+    <string name="catalogue_copy_unavailable">Источник недоступен</string>
+    <string name="catalogue_copy_open">Открыть на %1$s</string>
+    <string name="catalogue_find">Найти в других источниках</string>
+    <string name="catalogue_find_again">Искать снова</string>
+    <string name="catalogue_finding">Поиск в других источниках</string>
+    <string name="catalogue_find_none">В других источниках не найдено</string>
+    <string name="catalogue_scope_this">Этот источник</string>
+    <string name="catalogue_scope_all">Все источники</string>
+    <plurals name="catalogue_extra_chapters">
+        <item quantity="one">Ещё %1$d глава из других источников</item>
+        <item quantity="few">Ещё %1$d главы из других источников</item>
+        <item quantity="many">Ещё %1$d глав из других источников</item>
+        <item quantity="other">Ещё %1$d главы из других источников</item>
+    </plurals>
+    <string name="catalogue_lists_loading">Загрузка списков глав из других источников</string>
+    <plurals name="catalogue_lists_failed">
+        <item quantity="one">Не удалось прочитать %1$d источник</item>
+        <item quantity="few">Не удалось прочитать %1$d источника</item>
+        <item quantity="many">Не удалось прочитать %1$d источников</item>
+        <item quantity="other">Не удалось прочитать %1$d источника</item>
+    </plurals>
+    <string name="catalogue_row_also_on">также: %1$s</string>
+    <string name="catalogue_rows_empty">Ни в одном источнике нет глав</string>
+</resources>

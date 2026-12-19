@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_library_cards">Cartões da biblioteca</string>
+    <string name="appearance_library_cards_summary">Grade compacta, lista detalhada, tamanho da grade e progresso de leitura.</string>
+    <string name="appearance_series_page">Página da série</string>
+    <string name="appearance_series_page_summary">Banner da capa, sinopse e em qual página uma série abre.</string>
+    <string name="appearance_card_badges">Selos do cartão</string>
+    <string name="appearance_card_badges_summary">Quais selos as capas levam e em qual canto cada um fica.</string>
+</resources>

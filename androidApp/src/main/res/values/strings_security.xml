@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The lock screen -->
+    <string name="lock_biometric_name">Biometrics</string>
+
+    <!-- The App Lock page -->
+    <string name="applock_title">App Lock</string>
+    <string name="applock_back">Back</string>
+    <string name="applock_main_note">Ask for %1$s or a PIN when Reader opens. Separate from Parental Controls, which filters content.</string>
+    <string name="applock_use_biometric">Use %1$s</string>
+    <string name="applock_change_pin">Change PIN</string>
+    <string name="applock_lock_after">Lock After</string>
+    <string name="applock_grace_never">Never</string>
+    <string name="applock_grace_always">Always</string>
+    <string name="applock_grace_minutes">%1$dm</string>
+    <string name="applock_grace_note_always">Every return from the background asks again, however brief.</string>
+    <string name="applock_grace_note_never">Once unlocked, stays unlocked until Reader fully closes or restarts.</string>
+    <string name="applock_grace_note_minutes">A quick trip to another app within %1$d minutes of leaving skips the lock screen, longer than that asks again.</string>
+    <string name="applock_grace_note_one_minute">A quick trip to another app within 1 minute of leaving skips the lock screen, longer than that asks again.</string>
+    <string name="applock_hide_switcher">Hide in App Switcher</string>
+    <string name="applock_hide_switcher_note">Covers Reader with a plain screen when you switch away. Works without App Lock.</string>
+    <string name="applock_create_title">Create App Lock PIN</string>
+    <string name="applock_change_title">Change PIN</string>
+    <string name="applock_confirm_title">Confirm your PIN</string>
+    <string name="applock_cancel">Cancel</string>
+    <string name="applock_screenshots">Screenshots</string>
+    <string name="applock_screenshots_allow">Allow</string>
+    <string name="applock_screenshots_safety">Mature and Incognito</string>
+    <string name="applock_screenshots_always">Block Always</string>
+    <string name="applock_screenshots_note_allow">Screenshots and screen recording work everywhere.</string>
+    <string name="applock_screenshots_note_safety">Blocks screenshots and screen recording while incognito is on or a Mature or Unrestricted title is open.</string>
+    <string name="applock_screenshots_note_always">Blocks screenshots and screen recording everywhere in Reader.</string>
+    <!-- The Parental Controls page -->
+    <string name="parental_title">Parental Controls</string>
+    <string name="parental_back">Back</string>
+    <string name="parental_setup_note">Limit Browse, Search and reading to set hours, and block titles by genre keyword. Library and History stay open. App Lock is separate.</string>
+    <string name="parental_setup_action">Set Up Parental Controls</string>
+    <string name="parental_enter_pin">Enter Parental PIN</string>
+    <string name="parental_reset">Reset Parental Controls</string>
+    <string name="parental_create_title">Create Parental PIN</string>
+    <string name="parental_change_title">Change Parental PIN</string>
+    <string name="parental_pin_hint">Enter a 4-digit PIN</string>
+    <string name="parental_pin_confirm">Confirm your PIN</string>
+    <string name="parental_cancel">Cancel</string>
+    <string name="parental_hours">Reading Hours</string>
+    <string name="parental_starts">Starts</string>
+    <string name="parental_ends">Ends</string>
+    <string name="parental_hours_note">Outside this window Browse and Search are blocked and no chapter opens. Library and History stay browsable.</string>
+    <string name="parental_keyword_hint">New keyword</string>
+    <string name="parental_keyword_add">Add</string>
+    <string name="parental_keyword_note">Matches genre tags of each title as a substring, so it catches the obvious cases but not every tagging habit.</string>
+    <string name="parental_blocked_genres">Blocked Genres</string>
+    <string name="parental_keyword_remove">Remove %1$s</string>
+    <string name="parental_change_pin">Change PIN</string>
+    <string name="parental_disable">Disable Parental Controls</string>
+    <string name="parental_disable_note">This turns off reading hours and the genre blocklist entirely.</string>
+    <string name="parental_disable_title">Disable Parental Controls?</string>
+    <string name="parental_reset_title">Reset Parental Controls?</string>
+    <string name="parental_reset_body">This clears the PIN, reading hours and genre blocklist. Your device passcode is asked first.</string>
+    <string name="parental_confirm_disable">Disable</string>
+    <string name="parental_confirm_reset">Reset</string>
+    <string name="parental_time_ok">OK</string>
+    <string name="parental_hours_closed_title">Outside Reading Hours</string>
+    <string name="parental_hours_closed_body">Browse and Search are only available during the reading-hours window set in Parental Controls. Ask a parent to adjust it in Settings.</string>
+    <!-- The Source Safety page -->
+    <string name="safety_title">Source Safety</string>
+    <string name="safety_back">Back</string>
+    <string name="safety_intro_title">Keep titles to yourself</string>
+    <string name="safety_intro_body">Choose where %1$s titles are hidden: beyond the app, and in your Library. Source, rating and Parental Controls keywords decide what counts.</string>
+    <string name="safety_intro_note">This only hides things from view. It never lifts a Parental Controls block or changes a Content setting, and nothing is deleted.</string>
+    <string name="safety_categories_unlocked">Mature or Unrestricted</string>
+    <string name="safety_categories_locked">Mature</string>
+    <string name="safety_hide_on">Hide on</string>
+    <string name="safety_surface_notifications">Update Notifications</string>
+    <string name="safety_surface_history">History and Continue</string>
+    <string name="safety_surface_updates">Updates Feed</string>
+    <string name="safety_note_notifications">A hidden title gets generic text, and its notification stays off the Android lock screen. Nothing is hidden at Off.</string>
+    <string name="safety_note_history">A hidden title is left out of History and Continue Reading, but still recorded, so you pick up where you left off.</string>
+    <string name="safety_note_updates">A hidden title is left out of Recent Updates. Update checks still find its new chapters.</string>
+    <string name="safety_level_off">Off</string>
+    <string name="safety_level_unrestricted">Unrestricted</string>
+    <string name="safety_level_mature_up">Mature and up</string>
+    <string name="safety_level_mature">Mature</string>
+    <string name="safety_library">Hide from Library</string>
+    <string name="safety_hide_mature">Hide Mature Titles</string>
+    <string name="safety_hide_mature_unlocked">Also hides Unrestricted titles.</string>
+    <string name="safety_hide_unrestricted">Hide Unrestricted Titles</string>
+    <string name="safety_hide_sources">Hide Sources</string>
+    <string name="safety_sources_none">None chosen</string>
+    <plurals name="safety_sources_chosen">
+        <item quantity="one">%d source chosen</item>
+        <item quantity="other">%d sources chosen</item>
+    </plurals>
+    <string name="safety_library_note">Hidden titles leave the Library grid and counts and send no update notifications. They stay saved, synced and in backups, and open from Browse and History.</string>
+    <string name="safety_sources_note">Every title from a source switched on here is hidden from your Library, whatever its rating.</string>
+    <string name="safety_sources_empty">No sources are installed.</string>
+    <string name="safety_incognito">Incognito</string>
+    <string name="safety_incognito_mode">Incognito Mode</string>
+    <string name="safety_incognito_mode_note">Pauses history for this session. Turns back off the next time you open the app.</string>
+    <string name="safety_incognito_mode_note_kept">Pauses history. Starts on at every launch.</string>
+    <string name="safety_keep_incognito">Keep Incognito On at Launch</string>
+    <string name="safety_keep_incognito_note">Start every launch with incognito on. A badge shows while it is on.</string>
+    <string name="safety_incognito_for">Incognito for %1$s Titles</string>
+    <string name="safety_rule_never">Never</string>
+    <string name="safety_rule_ask">Ask</string>
+    <string name="safety_rule_always">Always</string>
+    <string name="safety_applies_to">Applies to</string>
+    <string name="safety_min_mature">Mature and up</string>
+    <string name="safety_min_unrestricted">Unrestricted</string>
+    <string name="safety_rule_note_never">Incognito stays off unless you switch it on yourself.</string>
+    <string name="safety_rule_note_ask">You are asked once per title each session. Incognito titles are not added to History, so they have no Continue position.</string>
+    <string name="safety_rule_note_always">These titles open in incognito: no History entry, so no Continue position. Turn it off per title in the reader settings.</string>
+    <string name="safety_pause_trackers">Pause Tracker and Cloud Progress</string>
+    <string name="safety_pause_trackers_note">While incognito is on</string>
+    <string name="safety_pause_trackers_footer">Off by default: incognito only pauses History. When on, chapters finished in incognito are never sent to your trackers or cloud progress. They still show as read here.</string>
+
+    <!-- The Read in Incognito question -->
+    <string name="incognito_ask_title">Read in Incognito?</string>
+    <string name="incognito_ask_body">This title is rated %1$s. In incognito it is not added to History, so it has no Continue position afterwards.</string>
+    <string name="incognito_ask_read">Read in Incognito</string>
+    <string name="incognito_ask_not_now">Not This Time</string>
+    <string name="incognito_ask_always">Always</string>
+    <string name="incognito_ask_never">Never</string>
+</resources>

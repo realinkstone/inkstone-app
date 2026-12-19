@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seriespage_title">Page de la série</string>
+    <string name="seriespage_banner_section">Bannière de couverture</string>
+    <string name="seriespage_banner">Bannière de couverture</string>
+    <string name="seriespage_banner_note">Affiche la couverture en bannière douce derrière la page de la série.</string>
+    <string name="seriespage_range">Plage</string>
+    <string name="seriespage_range_note">Jusqu’où la bannière descend dans la page.</string>
+    <string name="seriespage_range_half">Moitié</string>
+    <string name="seriespage_range_full">Complet</string>
+    <string name="seriespage_effect">Effet</string>
+    <string name="seriespage_effect_note">Personnalisé apparaît quand vous ajustez les curseurs ci-dessous.</string>
+    <string name="seriespage_effect_clear">Effacer</string>
+    <string name="seriespage_effect_soft">Doux</string>
+    <string name="seriespage_effect_custom">Personnalisé</string>
+    <string name="seriespage_effect_balanced">Équilibré</string>
+    <string name="seriespage_scroll">Faire défiler la bannière avec le contenu</string>
+    <string name="seriespage_scroll_linked">La bannière monte avec la page.</string>
+    <string name="seriespage_scroll_pinned">La bannière reste en place et s’estompe au défilement.</string>
+    <string name="seriespage_advanced">Avancé</string>
+    <string name="seriespage_advanced_note">Flou, opacité du haut et plage de transition.</string>
+    <string name="seriespage_restore">Rétablir l’équilibre</string>
+    <string name="seriespage_blur">Flou</string>
+    <string name="seriespage_top_opacity">Opacité du haut</string>
+    <string name="seriespage_transition">Plage de transition</string>
+    <string name="seriespage_banner_footer">Les couvertures que les réglages de contenu floutent ou masquent n’apparaissent jamais comme bannière.</string>
+    <string name="seriespage_synopsis_section">Synopsis</string>
+    <string name="seriespage_synopsis">Déplier le synopsis par défaut</string>
+    <string name="seriespage_synopsis_note">Affiche le synopsis en entier à l’ouverture d’une série.</string>
+    <string name="seriespage_cards_section">Cartes d’infos</string>
+    <string name="seriespage_tap_expand">Touchez une carte pour en voir plus</string>
+    <string name="seriespage_tap_expand_note">Touchez n’importe où sur Détails, Aussi connu sous le nom de ou Genres et tags pour l’ouvrir ou le replier, pas seulement son bouton Plus.</string>
+    <string name="seriespage_chapters_section">Liste des chapitres</string>
+    <string name="seriespage_newest_first">Plus récents d’abord</string>
+    <string name="seriespage_newest_first_note">Affiche le numéro de chapitre le plus élevé en haut.</string>
+    <string name="seriespage_hide_read">Masquer les chapitres lus</string>
+    <string name="seriespage_hide_read_note">Exclut les chapitres terminés, en gardant celui où vous reprenez.</string>
+    <string name="seriespage_merge">Fusionner les chapitres en double</string>
+    <string name="seriespage_merge_note">Affiche un seul chapitre par numéro quand une source liste plusieurs fois un numéro.</string>
+    <string name="seriespage_opening_section">Ouverture</string>
+    <string name="seriespage_opening">Ouvrir la série sur</string>
+    <string name="seriespage_opening_note">Dernière utilisation rouvre la page Infos ou Lecture que vous avez quittée. Les dispositions larges affichent Infos à côté des chapitres dans les deux cas.</string>
+    <string name="seriespage_pane_read">Lu</string>
+    <string name="seriespage_pane_last">Dernière utilisation</string>
+    <string name="seriespage_pane_info">Infos</string>
+</resources>

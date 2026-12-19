@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_channel_name">Unduhan</string>
+    <string name="downloads_channel_description">Menampilkan chapter yang sedang diunduh dan progresnya.</string>
+    <string name="downloads_notification_title">Mengunduh chapter</string>
+    <string name="downloads_notification_generic">Mengunduh</string>
+    <string name="downloads_notification_chapter">%1$s, %2$s</string>
+    <string name="downloads_notification_pause">Jeda semua</string>
+    <string name="downloads_notification_more">%1$d lagi menunggu</string>
+    <plurals name="downloads_notification_waiting">
+        <item quantity="other">%d chapter sedang berjalan</item>
+    </plurals>
+    <string name="settings_row_downloads">Unduhan</string>
+    <string name="settings_row_downloads_summary">Chapter offline, antrean, dan penyimpanan</string>
+</resources>

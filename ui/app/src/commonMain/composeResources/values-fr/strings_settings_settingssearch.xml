@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settingssearch_title">Rechercher dans les réglages</string>
+    <string name="settingssearch_hint">Rechercher dans les réglages</string>
+    <string name="settingssearch_clear">Effacer</string>
+    <string name="settingssearch_prompt_title">Rechercher dans tous les réglages</string>
+    <string name="settingssearch_prompt_body">Saisissez un nom comme « niveaux de gris » ou « heures de lecture » pour y aller directement.</string>
+    <string name="settingssearch_none_title">Aucun réglage correspondant</string>
+    <string name="settingssearch_none_body">Aucun résultat pour « %1$s ».</string>
+    <string name="settingssearch_count">%1$d réglages</string>
+</resources>

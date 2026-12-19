@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">Блокировка приложения</string>
+    <string name="applock_main_note">Запрашивать %1$s или PIN при открытии Reader. Работает отдельно от родительского контроля, который фильтрует контент.</string>
+    <string name="applock_use_biometric">Использовать %1$s</string>
+    <string name="applock_change_pin">Сменить PIN-код</string>
+    <string name="applock_lock_after">Блокировать через</string>
+    <string name="applock_grace_never">Никогда</string>
+    <string name="applock_grace_always">Всегда</string>
+    <string name="applock_grace_minutes">%1$dмин</string>
+    <string name="applock_grace_note_always">Каждое возвращение из фона запрашивает снова, как бы коротко оно ни было.</string>
+    <string name="applock_grace_note_never">После разблокировки остаётся открытым, пока Reader полностью не закроется или не перезапустится.</string>
+    <string name="applock_grace_note_one">Если вернуться из другого приложения в течение 1 минуты, экран блокировки пропускается, а если позже, запрашивается снова.</string>
+    <string name="applock_grace_note_many">Если вернуться из другого приложения в течение %1$d мин, экран блокировки пропускается, а если позже, запрашивается снова.</string>
+    <string name="applock_screenshots">Скриншоты</string>
+    <string name="applock_screenshots_allow">Разрешить</string>
+    <string name="applock_screenshots_safety">Для взрослых и инкогнито</string>
+    <string name="applock_screenshots_always">Всегда блокировать</string>
+    <string name="applock_screenshots_note_allow">Скриншоты и запись экрана работают везде.</string>
+    <string name="applock_screenshots_note_safety">Блокирует скриншоты и запись экрана, пока включён режим инкогнито или открыт тайтл для взрослых либо без ограничений.</string>
+    <string name="applock_screenshots_note_always">Блокирует скриншоты и запись экрана везде в Reader.</string>
+    <string name="applock_hide_switcher">Скрывать в переключателе приложений</string>
+    <string name="applock_hide_switcher_note">Закрывает Reader пустым экраном при переключении на другое приложение. Работает и без блокировки приложения. Не может заблокировать скриншоты и запись экрана: в iOS для этого нет настройки.</string>
+    <string name="applock_create_title">Создать PIN-код блокировки приложения</string>
+    <string name="applock_change_title">Сменить PIN-код</string>
+    <string name="applock_confirm_title">Подтвердите PIN-код</string>
+    <string name="applock_cancel">Отмена</string>
+    <string name="applock_delete">Удалить</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_background">Arka plan</string>
+    <string name="appearance_background_summary">Camın arkasında daha net bir kapak.</string>
+</resources>

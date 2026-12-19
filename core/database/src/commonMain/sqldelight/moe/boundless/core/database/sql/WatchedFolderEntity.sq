@@ -1,0 +1,36 @@
+-- The library folders kept in step with the imported titles.
+selectAll:
+SELECT *
+FROM watchedFolderEntity
+ORDER BY addedAtEpochMillis ASC, id ASC;
+
+selectOne:
+SELECT *
+FROM watchedFolderEntity
+WHERE id = ?;
+
+selectByIdentity:
+SELECT *
+FROM watchedFolderEntity
+WHERE identityKey = ?;
+
+insertFolder:
+INSERT OR REPLACE INTO watchedFolderEntity (id, name, kind, uri, bookmark, identityKey, displayPath, addedAtEpochMillis, lastScanAtEpochMillis, lastScanStatus, state, lastError, autoScan, ignoredSeriesIds, skipped, lastReport)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteFolder:
+DELETE FROM watchedFolderEntity
+WHERE id = ?;
+
+selectRemovedId:
+SELECT folderId
+FROM watchedFolderRemovedEntity
+WHERE identityKey = ?;
+
+insertRemoved:
+INSERT OR REPLACE INTO watchedFolderRemovedEntity (identityKey, folderId)
+VALUES (?, ?);
+
+deleteRemoved:
+DELETE FROM watchedFolderRemovedEntity
+WHERE identityKey = ?;

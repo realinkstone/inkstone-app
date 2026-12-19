@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">Local de download</string>
+    <string name="downloadsfolder_in_use">Em uso</string>
+    <string name="downloadsfolder_app_storage">Armazenamento do app</string>
+    <string name="downloadsfolder_your_folder">Sua pasta</string>
+    <string name="downloadsfolder_fell_back">Não foi possível abrir a pasta escolhida, então a pasta do próprio app está em uso.</string>
+    <string name="downloadsfolder_move">Mover capítulos salvos</string>
+    <string name="downloadsfolder_choose">Escolher uma pasta</string>
+    <string name="downloadsfolder_moving">Movendo %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Escolha qualquer pasta, neste dispositivo, em um disco externo ou no iCloud Drive.</string>
+    <string name="downloadsfolder_use_app">Usar armazenamento do app</string>
+    <string name="downloadsfolder_use_app_note">Move os capítulos salvos de volta para a pasta do próprio app.</string>
+    <string name="downloadsfolder_move_note">Os capítulos salvos vão para a pasta escolhida, e os novos downloads também. Mover pode levar um tempo em uma biblioteca grande, e a fila espera terminar.</string>
+</resources>

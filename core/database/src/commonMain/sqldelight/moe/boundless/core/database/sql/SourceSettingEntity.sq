@@ -1,0 +1,17 @@
+selectForSource:
+SELECT key, value, secret
+FROM sourceSettingEntity
+WHERE sourceId = ?
+ORDER BY key ASC;
+
+selectOne:
+SELECT value, secret
+FROM sourceSettingEntity
+WHERE sourceId = ? AND key = ?;
+
+upsert:
+INSERT OR REPLACE INTO sourceSettingEntity (sourceId, key, value, secret)
+VALUES (?, ?, ?, ?);
+
+deleteForSource:
+DELETE FROM sourceSettingEntity WHERE sourceId = ?;

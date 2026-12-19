@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_continue">Продолжить</string>
+    <string name="onboarding_start">Начать чтение</string>
+    <string name="onboarding_step_of">Шаг %1$d из %2$d</string>
+    <string name="onboarding_welcome_eyebrow">Добро пожаловать</string>
+    <string name="onboarding_welcome_title">Boundless</string>
+    <string name="onboarding_welcome_product">Читалка</string>
+    <string name="onboarding_welcome_body">Читалка для манги, манхвы и романов, которые вы приносите сами. Она не хранит контент, а для чтения не нужен аккаунт.</string>
+    <string name="onboarding_accent_eyebrow">Акцент</string>
+    <string name="onboarding_accent_title">Ваш акцент</string>
+    <string name="onboarding_accent_body">Окрашивает кнопки, выделения и метки по всему приложению. Измените в любой момент в разделе «Оформление».</string>
+    <string name="onboarding_icon_eyebrow">Значок</string>
+    <string name="onboarding_icon_title">Ваш значок</string>
+    <string name="onboarding_icon_body">Подбирается под любой выбранный вами акцент. Изменить можно в любой момент в разделе «Оформление».</string>
+    <string name="onboarding_sidebar_eyebrow">Боковая панель</string>
+    <string name="onboarding_sidebar_title">Ваша боковая панель</string>
+    <string name="onboarding_sidebar_body">Выберите вид боковой панели. Измените в любой момент в разделе «Навигация».</string>
+    <string name="onboarding_finish_eyebrow">Готово</string>
+    <string name="onboarding_finish_title">Всё готово</string>
+    <string name="onboarding_finish_body">Добавьте источник в разделе «Обзор», когда будете готовы.</string>
+    <string name="lock_eyebrow">Читалка</string>
+    <string name="lock_title">Закрыто</string>
+    <string name="lock_pin_dots">%1$d из %2$d</string>
+    <string name="lock_delete">Удалить</string>
+    <string name="lock_choose_new">Выберите новый PIN-код.</string>
+    <string name="lock_choose_again">Введите новый PIN-код ещё раз.</string>
+    <string name="lock_needs_new">Ваш PIN не перенёсся из предыдущей версии. Подтвердите, что это вы, чтобы задать новый.</string>
+    <string name="lock_set_new_pin">Задать новый PIN-код</string>
+    <string name="lock_no_record_note">Сохранённый PIN-код отсутствует на этом устройстве. Сброс выключает блокировку приложения; задайте новый PIN-код в настройках.</string>
+    <string name="lock_reset">Сбросить блокировку приложения</string>
+    <string name="lock_cancel">Отмена</string>
+    <string name="lock_use_biometric">Использовать %1$s</string>
+    <string name="lock_forgot">Забыли PIN-код?</string>
+</resources>

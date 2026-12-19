@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Latar Belakang</string>
+    <string name="background_section">Latar belakang aplikasi</string>
+    <string name="background_note">Sampul yang lebih jelas di balik kaca</string>
+    <string name="background_standard">Standar</string>
+    <string name="background_blurred">Karya seni yang diburamkan</string>
+    <string name="background_gallery">Galeri karya seni</string>
+    <string name="background_standard_note">Halaman polos, tanpa apa pun di belakang kaca.</string>
+    <string name="background_artwork">Karya Seni</string>
+    <string name="background_source">Sumber gambar</string>
+    <string name="background_source_read">Terakhir dibaca</string>
+    <string name="background_source_added">Terakhir ditambahkan</string>
+    <string name="background_source_updated">Terakhir diperbarui</string>
+    <string name="background_source_note">Hanya judul yang tidak diburamkan atau disembunyikan aturan konten mana pun, dan bukan yang Dewasa atau Terbatas.</string>
+    <string name="background_no_artwork">Simpan atau baca judul dan sampulnya muncul di sini.</string>
+    <string name="background_look">Tampilan</string>
+    <string name="background_opacity">Opasitas gambar</string>
+    <string name="background_overlay">Kekuatan lapisan</string>
+    <string name="background_blur">Blur gambar</string>
+    <string name="background_restore">Pulihkan default</string>
+</resources>

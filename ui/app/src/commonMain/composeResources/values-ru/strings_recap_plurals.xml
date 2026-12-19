@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="recap_hours">
+        <item quantity="one">час чтения</item>
+        <item quantity="few">часа чтения</item>
+        <item quantity="many">часов чтения</item>
+        <item quantity="other">часа чтения</item>
+    </plurals>
+    <plurals name="recap_days_read">
+        <item quantity="one">Дней с главой: %1$d</item>
+        <item quantity="few">Дней с главой: %1$d</item>
+        <item quantity="many">Дней с главой: %1$d</item>
+        <item quantity="other">Дней с главой: %1$d</item>
+    </plurals>
+</resources>

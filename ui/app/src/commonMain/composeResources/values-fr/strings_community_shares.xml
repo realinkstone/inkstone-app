@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Partagé avec vous</string>
+    <string name="cs_received">Reçus</string>
+    <string name="cs_sent">Envoyés</string>
+    <string name="cs_new">Nouveau</string>
+    <string name="cs_from">De %1$s</string>
+    <string name="cs_to">Pour %1$s</string>
+    <string name="cs_menu">Options de ce partage</string>
+    <string name="cs_remove">Retirer</string>
+    <string name="cs_take_back">Reprendre</string>
+    <string name="cs_empty_in_title">Rien de partagé avec vous pour l’instant</string>
+    <string name="cs_empty_in_body">Quand un ami t’envoie un titre, il apparaît ici pendant 7 jours.</string>
+    <string name="cs_empty_out_title">Vous n’avez partagé aucun titre</string>
+    <string name="cs_empty_out_body">Ouvrez un titre et choisissez Partager avec un ami.</string>
+    <string name="cs_card_title">Un titre pour vous</string>
+    <string name="cs_card_title_sent">Votre partage</string>
+    <string name="cs_card_from">%1$s vous a envoyé</string>
+    <string name="cs_card_to">Vous avez envoyé ceci à %1$s</string>
+    <string name="cs_card_on">sur %1$s</string>
+    <string name="cs_card_start">Commencer à lire</string>
+    <string name="cs_card_add">Ajouter à la bibliothèque</string>
+    <string name="cs_card_in_library">Dans la bibliothèque</string>
+    <string name="cs_card_open">Ouvrir le titre</string>
+    <string name="cs_card_find">Chercher dans mes sources</string>
+    <string name="cs_card_missing">%1$s n’est pas l’une de vos sources. Cherchez plutôt ce titre dans les sources que vous avez.</string>
+    <string name="cs_card_reveal">Touchez pour afficher</string>
+    <string name="cs_card_hidden">Vos règles de contenu masquent ce titre.</string>
+    <string name="cs_card_more">Lire la suite</string>
+    <string name="cs_card_less">Afficher moins</string>
+    <string name="cs_card_no_synopsis">Pas de synopsis.</string>
+    <string name="cs_card_covered">La couverture et le synopsis restent masqués jusqu’à ce que vous les affichiez.</string>
+    <string name="cs_remove_title">Retirer ce partage ?</string>
+    <string name="cs_remove_body">Il quitte votre liste Partagé avec vous.</string>
+    <string name="cs_take_back_title">Reprendre ce partage ?</string>
+    <string name="cs_take_back_body">Il quitte votre liste Envoyés et votre ami ne le voit plus.</string>
+    <string name="cs_card_save_failed">Impossible de l’ajouter à votre bibliothèque. Réessayez.</string>
+    <string name="cs_kind_comic">Bande dessinée</string>
+    <string name="cs_kind_novel">Roman</string>
+    <string name="cs_cancel">Annuler</string>
+    <plurals name="cs_chapters">
+        <item quantity="one">%1$d chapitre</item>
+        <item quantity="many">%1$d chapitres</item>
+        <item quantity="other">%1$d chapitres</item>
+    </plurals>
+    <plurals name="cs_days_left">
+        <item quantity="one">%1$d jour restant</item>
+        <item quantity="many">%1$d jours restants</item>
+        <item quantity="other">%1$d jours restants</item>
+    </plurals>
+</resources>

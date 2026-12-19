@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_captcha_title">Подтвердите, что вы человек</string>
+    <string name="settings_group_account">Синхронизация</string>
+    <string name="settings_row_account_sync">Синхронизация аккаунта</string>
+    <string name="settings_row_account_sync_summary">Войдите в аккаунт boundless.moe</string>
+</resources>

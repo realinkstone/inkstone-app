@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_extensions">Eklentiler</string>
+    <string name="settings_group_privacy">Gizlilik</string>
+    <string name="settings_row_parental">Ebeveyn denetimleri</string>
+    <string name="settings_row_parental_summary">PIN arkasında okuma saatleri ve tür engel listesi.</string>
+    <string name="settings_row_source_safety">Kaynak güvenliği</string>
+    <string name="settings_row_source_safety_summary">Yetişkin başlıkları dış yüzeylerden ve Kitaplıktan gizleyin, gizli modu ayarlayın.</string>
+    <string name="settings_row_app_lock">Uygulama kilidi</string>
+    <string name="settings_row_app_lock_summary">Reader açılmadan önce biyometri veya PIN ister.</string>
+    <string name="settings_group_content_family">İçerik ve aile</string>
+    <string name="settings_page_back">Geri</string>
+    <string name="settings_group_appearance">Görünüm</string>
+    <string name="settings_group_library">Kitaplık</string>
+    <string name="settings_row_appearance">Görünüm</string>
+    <string name="settings_row_appearance_summary">Vurgu rengi, ekran, tema ve yazı tipi</string>
+    <string name="settings_row_library_updates">Kitaplık güncellemeleri</string>
+    <string name="settings_row_library_updates_summary">Yeni bölümleri denetle ve nasıl haber alacağını seç</string>
+    <string name="settings_row_recent_updates">Son güncellemeler</string>
+    <string name="settings_row_recent_updates_summary">Yeni bölüm alan başlıklar, en yeniler önce</string>
+    <string name="settings_row_upcoming">Yaklaşan yayınlar</string>
+    <string name="settings_row_upcoming_summary">Sonraki bölümlerin ne zaman çıkacağı ve nelerin dışarıda bırakılacağı</string>
+    <string name="settings_row_statistics">İstatistikler</string>
+    <string name="settings_row_statistics_summary">Okuma süresi, seriler ve alışkanlıklar</string>
+    <string name="settings_row_backup">Yedekleme ve geri yükleme</string>
+    <string name="settings_row_backup_summary">Dışa aktarma, içe aktarma ve otomatik yedekler</string>
+    <string name="settings_row_navigation">Gezinme</string>
+    <string name="settings_row_navigation_summary">Sekmeler, kenar çubuğu ve Okumaya devam et düğmesi</string>
+    <string name="settings_row_sources">Kaynaklar</string>
+    <string name="settings_row_sources_summary">Kurulu kaynaklar ve depolar</string>
+    <string name="settings_rating_unknown">Bilinmiyor</string>
+    <string name="settings_rating_mature">Yetişkin</string>
+    <string name="settings_rating_restricted">Kısıtlı</string>
+    <string name="settings_action_show">Göster</string>
+    <string name="settings_action_blur">Bulanıklık</string>
+    <string name="settings_action_hide">Gizle</string>
+    <string name="settings_mature_locked">Değiştirmek için giriş yap</string>
+    <string name="settings_restricted_locked">Kısıtlı içerik kilitli</string>
+    <string name="settings_group_support">Destek</string>
+</resources>

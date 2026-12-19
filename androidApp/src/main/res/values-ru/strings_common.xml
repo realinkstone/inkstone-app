@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_retry">Повторить</string>
+    <string name="common_verify_check">Проверить в браузере</string>
+    <string name="common_loading">Загрузка</string>
+    <string name="common_rating_mature">Для взрослых</string>
+    <string name="common_rating_restricted">Ограничено</string>
+    <string name="common_status_ongoing">Выходит</string>
+    <string name="common_status_completed">Завершено</string>
+    <string name="common_status_hiatus">Перерыв</string>
+    <string name="common_status_cancelled">Отменено</string>
+</resources>

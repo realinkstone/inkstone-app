@@ -1,0 +1,32 @@
+-- The alternate titles of the merged catalogue (migration 20).
+
+allAliases:
+SELECT compact, novel, canonical FROM catalogAliasEntity;
+
+aliasOf:
+SELECT canonical, record FROM catalogAliasEntity WHERE compact = ? AND novel = ?;
+
+insertAlias:
+INSERT OR IGNORE INTO catalogAliasEntity (compact, novel, canonical, record, learnedAtEpochMillis) VALUES (?, ?, ?, ?, ?);
+
+-- Names that were renamed to :from follow it to :to when :from is itself renamed.
+retarget:
+UPDATE catalogAliasEntity SET canonical = :to WHERE canonical = :from AND novel = :novel;
+
+askedOf:
+SELECT found, askedAtEpochMillis FROM catalogAskedEntity WHERE compact = ? AND novel = ?;
+
+insertAsked:
+INSERT OR IGNORE INTO catalogAskedEntity (compact, novel, found, askedAtEpochMillis) VALUES (?, ?, ?, ?);
+
+refreshAsked:
+UPDATE catalogAskedEntity SET found = :found, askedAtEpochMillis = :askedAt WHERE compact = :compact AND novel = :novel;
+
+aliasCount:
+SELECT COUNT(*) FROM catalogAliasEntity;
+
+deleteAllAliases:
+DELETE FROM catalogAliasEntity;
+
+deleteAllAsked:
+DELETE FROM catalogAskedEntity;

@@ -1,0 +1,5 @@
+# Seed profile: every class and method of the app's own code, its modules included, so a build ships with something until
+# the first generated profile replaces it (scripts/update-baseline-profile.sh, docs/performance/benchmarks.md). The
+# generated profile names what the journeys really ran, libraries included.
+HSPLmoe/boundless/**;->**(**)**
+Lmoe/boundless/**;

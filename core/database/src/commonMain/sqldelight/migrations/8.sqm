@@ -1,0 +1,40 @@
+-- Version 8: what the download queue keeps (design docs/design/downloads.md).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- One row per chapter the device has downloaded or is going to. `queuePosition` is the place in the queue and is NULL for a
+-- chapter that is not in it (completed or failed). `trigger` is a reserved word, so the column is `triggerKind`. The files of a
+-- chapter are not here: they live below the downloads folder, named by the ids.
+CREATE TABLE downloadEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    chapterId TEXT NOT NULL,
+    mangaTitle TEXT NOT NULL,
+    chapterLabel TEXT NOT NULL,
+    coverUrl TEXT,
+    triggerKind TEXT NOT NULL,
+    status TEXT NOT NULL,
+    pageCount INTEGER,
+    downloadedPageCount INTEGER NOT NULL DEFAULT 0,
+    byteSize INTEGER NOT NULL DEFAULT 0,
+    errorMessage TEXT,
+    queuedAtEpochMillis INTEGER NOT NULL,
+    completedAtEpochMillis INTEGER,
+    scrambled INTEGER NOT NULL DEFAULT 0,
+    queuePosition INTEGER,
+    PRIMARY KEY (sourceId, mangaId, chapterId)
+) WITHOUT ROWID;
+
+CREATE INDEX downloadQueueIndex ON downloadEntity (queuePosition) WHERE queuePosition IS NOT NULL;
+
+-- A title the reader has ever downloaded from, kept after its chapters are deleted, which Auto-Download Scope reads.
+CREATE TABLE downloadEverEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    PRIMARY KEY (sourceId, mangaId)
+) WITHOUT ROWID;
+
+-- The one row of queue state: whether Pause All is on. A fresh database has no row, which reads as off.
+CREATE TABLE downloadQueueStateEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    paused INTEGER NOT NULL DEFAULT 0
+);

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Atla</string>
+    <string name="onboarding_continue">Devam</string>
+    <string name="onboarding_start">Okumaya başla</string>
+    <string name="onboarding_step_of">Adım %1$d / %2$d</string>
+    <string name="onboarding_welcome_eyebrow">Hoş geldin</string>
+    <string name="onboarding_welcome_title">Boundless</string>
+    <string name="onboarding_welcome_product">Okuyucu</string>
+    <string name="onboarding_welcome_body">Kendi getirdiğiniz manga, manhwa ve romanlar için bir okuyucu. İçerik barındırmaz ve okumak için hesap gerekmez.</string>
+    <string name="onboarding_accent_eyebrow">Vurgu</string>
+    <string name="onboarding_accent_title">Vurgun</string>
+    <string name="onboarding_accent_body">Düğmeleri, vurguları ve işaretleri uygulama genelinde renklendirir. İstediğin zaman Görünüm’den değiştir.</string>
+    <string name="onboarding_icon_eyebrow">Simge</string>
+    <string name="onboarding_icon_title">Simgen</string>
+    <string name="onboarding_icon_body">Hangi vurgu rengini isterseniz ona uyar. Bunu istediğiniz zaman Görünüm’den değiştirin.</string>
+    <string name="onboarding_sidebar_eyebrow">Kenar çubuğu</string>
+    <string name="onboarding_sidebar_title">Kenar çubuğun</string>
+    <string name="onboarding_sidebar_body">Kenar çubuğunun nasıl görüneceğini seç. İstediğin zaman Gezinme’den değiştir.</string>
+    <string name="onboarding_finish_eyebrow">Hazır</string>
+    <string name="onboarding_finish_title">Hazırsın</string>
+    <string name="onboarding_finish_body">Hazır olduğunda Göz at bölümünden bir kaynak ekle.</string>
+    <string name="lock_eyebrow">Okuyucu</string>
+    <string name="lock_title">Kilitli</string>
+    <string name="lock_pin_dots">%1$d / %2$d</string>
+    <string name="lock_delete">Sil</string>
+    <string name="lock_choose_new">Yeni bir PIN seçin.</string>
+    <string name="lock_choose_again">Yeni PIN’i yeniden girin.</string>
+    <string name="lock_needs_new">PIN’in önceki sürümden aktarılmadı. Yeni bir tane belirlemek için kimliğini doğrula.</string>
+    <string name="lock_set_new_pin">Yeni PIN ayarla</string>
+    <string name="lock_no_record_note">Kayıtlı PIN bu cihazda yok. Sıfırlamak Uygulama Kilidi’ni kapatır; Ayarlar’dan yeni bir PIN belirleyin.</string>
+    <string name="lock_reset">Uygulama Kilidi’ni sıfırla</string>
+    <string name="lock_cancel">İptal</string>
+    <string name="lock_use_biometric">%1$s kullan</string>
+    <string name="lock_forgot">PIN’i mi unuttunuz?</string>
+</resources>

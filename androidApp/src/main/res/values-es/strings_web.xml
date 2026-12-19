@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Cerrar</string>
+    <string name="web_done">Listo</string>
+    <string name="web_check_title">Verificación de seguridad de %1$s</string>
+    <string name="web_check_instruction">Termina la comprobación de abajo. Esto se cierra solo cuando acabes.</string>
+    <string name="web_login_title">Iniciar sesión en %1$s</string>
+    <string name="web_login_instruction">Inicia sesión en la página de abajo y luego toca Listo.</string>
+    <string name="web_login_missing">Aún no se encontró ninguna sesión. Inicia sesión en la página de abajo y vuelve a tocar Listo.</string>
+</resources>

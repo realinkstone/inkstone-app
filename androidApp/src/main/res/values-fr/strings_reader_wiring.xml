@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_wiring_group">Lecture</string>
+    <string name="reader_wiring_row">Réglages de lecture</string>
+    <string name="reader_wiring_row_summary">Comics et romans : modes, commandes et gestes</string>
+</resources>

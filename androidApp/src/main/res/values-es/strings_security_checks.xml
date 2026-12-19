@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checks_title">Verificaciones de seguridad</string>
+    <string name="checks_intro">Algunos sitios piden confirmar que eres humano. Nos encargamos de lo que podemos en segundo plano.</string>
+    <string name="checks_empty">Nada te necesita ahora mismo.</string>
+    <string name="checks_section_needs">Te necesita</string>
+    <string name="checks_section_checking">Comprobando</string>
+    <string name="checks_section_failed">No se pudo verificar</string>
+    <string name="checks_section_verified">Verificado</string>
+    <string name="checks_needs_reason">Este sitio quiere que hagas una comprobación rápida.</string>
+    <string name="checks_checking_reason">Comprobando ahora</string>
+    <string name="checks_failed_reason">No se pudo verificar. Lo intentaremos de nuevo después de %1$s.</string>
+    <string name="checks_verified_until">Válido hasta %1$s</string>
+    <string name="checks_verify">Verificar en el navegador</string>
+    <string name="checks_try_now">Intentar ahora</string>
+    <string name="checks_forget">Olvidar</string>
+    <string name="checks_outcome_verified">Verificado.</string>
+    <string name="checks_outcome_not_cleared">La comprobación no se completó. Inténtalo de nuevo cuando quieras.</string>
+    <string name="checks_outcome_forgotten">Se olvidó la verificación guardada. Puede que el sitio vuelva a pedirla.</string>
+    <string name="checks_outcome_forget_failed">No se pudo olvidar. Inténtalo de nuevo.</string>
+    <string name="checks_footer">El navegador solo se abre cuando tú lo eliges. Termina la comprobación allí y nosotros seguimos desde ahí.</string>
+</resources>

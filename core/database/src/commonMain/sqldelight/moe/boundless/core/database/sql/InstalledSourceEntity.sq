@@ -1,0 +1,53 @@
+selectAll:
+SELECT *
+FROM installedSourceEntity
+ORDER BY pinned DESC, sortOrder ASC, id ASC;
+
+selectById:
+SELECT *
+FROM installedSourceEntity
+WHERE id = ?;
+
+nextSortOrder:
+SELECT COALESCE(MAX(sortOrder), -1) + 1
+FROM installedSourceEntity;
+
+-- Install is insertListing then updateListing in one transaction. SQLite 3.18 on Android 8 has no UPSERT, so a first
+-- install is the insert and a reinstall is the update. The update touches only what the repository listed, so every
+-- switch the reader set and the source's place in the list survive.
+insertListing:
+INSERT OR IGNORE INTO installedSourceEntity (
+    id, name, version, repoUrl, medium, description, website, iconUrl, rating, language, sha256,
+    hostsJson, settingsSchemaJson, sortOrder, installedAtEpochMillis, updatedAtEpochMillis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateListing:
+UPDATE installedSourceEntity
+SET name = ?, version = ?, repoUrl = ?, medium = ?, description = ?, website = ?, iconUrl = ?, rating = ?,
+    language = ?, sha256 = ?, hostsJson = ?, settingsSchemaJson = ?, updatedAtEpochMillis = ?
+WHERE id = ?;
+
+setEnabled:
+UPDATE installedSourceEntity SET enabled = ? WHERE id = ?;
+
+setPinned:
+UPDATE installedSourceEntity SET pinned = ? WHERE id = ?;
+
+setAlwaysIncognito:
+UPDATE installedSourceEntity SET alwaysIncognito = ? WHERE id = ?;
+
+setAllowAllHosts:
+UPDATE installedSourceEntity SET allowAllHosts = ? WHERE id = ?;
+
+setRatingOverride:
+UPDATE installedSourceEntity SET ratingOverride = ? WHERE id = ?;
+
+setPinnedFeedIds:
+UPDATE installedSourceEntity SET pinnedFeedIdsJson = ? WHERE id = ?;
+
+setSortOrder:
+UPDATE installedSourceEntity SET sortOrder = ? WHERE id = ?;
+
+deleteById:
+DELETE FROM installedSourceEntity WHERE id = ?;

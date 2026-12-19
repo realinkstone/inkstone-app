@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Paged (Left to Right)</string>
+    <string name="reader_mode_paged_rtl">Paged (Right to Left)</string>
+    <string name="reader_mode_paged_vertical">Paged (Vertical)</string>
+    <string name="reader_mode_long_strip">Long Strip</string>
+    <string name="reader_mode_long_strip_gaps">Long Strip with Gaps</string>
+
+    <string name="reader_novel_mode_scroll">Scroll</string>
+    <string name="reader_novel_mode_paged_ltr">Paged (Left to Right)</string>
+    <string name="reader_novel_mode_paged_rtl">Paged (Right to Left)</string>
+
+    <string name="reader_rotation_automatic">Automatic</string>
+    <string name="reader_rotation_portrait">Portrait</string>
+    <string name="reader_rotation_landscape">Landscape</string>
+    <string name="reader_rotation_portrait_up">Portrait Up</string>
+
+    <string name="reader_navigation_buttons">Buttons</string>
+    <string name="reader_navigation_pull">Pull</string>
+    <string name="reader_navigation_auto_advance">Auto Advance</string>
+    <string name="reader_navigation_infinite_scroll">Infinite Scroll</string>
+
+    <string name="reader_pull_sensitivity_light">Light</string>
+    <string name="reader_pull_sensitivity_normal">Normal</string>
+    <string name="reader_pull_sensitivity_firm">Firm</string>
+
+    <string name="reader_network_always">Always</string>
+    <string name="reader_network_wifi_only">Wi-Fi Only</string>
+    <string name="reader_network_never">Never</string>
+
+    <string name="reader_cache_ahead_minimal">Minimal (3 pages)</string>
+    <string name="reader_cache_ahead_standard">Standard (8 pages)</string>
+    <string name="reader_cache_ahead_generous">Generous (20 pages)</string>
+    <string name="reader_cache_ahead_whole_chapter">Whole Chapter</string>
+
+    <string name="reader_floating_rotate_screen">Rotate Screen</string>
+    <string name="reader_floating_auto_scroll">Auto Scroll</string>
+    <string name="reader_floating_share_page">Share Page</string>
+    <string name="reader_floating_download_chapter">Download Chapter</string>
+    <string name="reader_floating_jump_to_page">Jump to Page</string>
+    <string name="reader_floating_reader_settings">Reader Settings</string>
+</resources>

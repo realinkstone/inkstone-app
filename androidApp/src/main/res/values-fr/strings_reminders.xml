@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_title">Ne perdez pas votre série</string>
+    <string name="reminder_streak_body">Vous n’avez encore rien lu aujourd’hui. Ouvrez un chapitre pour la garder.</string>
+    <string name="reminder_weekly_title">En retard sur votre objectif de lecture</string>
+    <plurals name="reminder_weekly_body">
+        <item quantity="one">Vous avez lu %1$d chapitre sur %2$d cette semaine. Il est encore temps.</item>
+        <item quantity="many">Vous avez lu %1$d chapitres sur %2$d cette semaine. Il est encore temps.</item>
+        <item quantity="other">Vous avez lu %1$d chapitres sur %2$d cette semaine. Il est encore temps.</item>
+    </plurals>
+</resources>

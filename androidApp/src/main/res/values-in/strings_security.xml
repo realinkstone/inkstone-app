@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_biometric_name">Biometrik</string>
+    <string name="parental_hours_closed_title">Di Luar Jam Membaca</string>
+    <string name="parental_hours_closed_body">Jelajah dan Cari hanya tersedia selama jam membaca yang diatur di Kontrol Orang Tua. Minta orang tua untuk mengubahnya di Pengaturan.</string>
+    <string name="safety_title">Keamanan Sumber</string>
+    <string name="safety_back">Kembali</string>
+    <string name="safety_intro_title">Simpan judul untuk diri sendiri</string>
+    <string name="safety_intro_body">Pilih tempat judul %1$s disembunyikan: di luar app, dan di Pustaka Anda. Sumber, peringkat, dan kata kunci Kontrol Orang Tua menentukan apa yang dihitung.</string>
+    <string name="safety_intro_note">Ini hanya menyembunyikan dari tampilan. Tidak pernah mencabut blokir Kontrol Orang Tua atau mengubah pengaturan Konten, dan tidak ada yang dihapus.</string>
+    <string name="safety_categories_unlocked">Dewasa atau Tanpa Batasan</string>
+    <string name="safety_categories_locked">Dewasa</string>
+    <string name="safety_hide_on">Sembunyikan pada</string>
+    <string name="safety_surface_notifications">Notifikasi Pembaruan</string>
+    <string name="safety_surface_history">Riwayat dan Lanjutkan</string>
+    <string name="safety_surface_updates">Feed Pembaruan</string>
+    <string name="safety_note_notifications">Judul tersembunyi mendapat teks umum, dan notifikasinya tidak muncul di layar kunci Android. Tidak ada yang disembunyikan saat Mati.</string>
+    <string name="safety_note_history">Judul yang disembunyikan tidak dimasukkan ke Riwayat dan Lanjutkan Membaca, tetapi tetap dicatat, sehingga Anda melanjutkan dari tempat terakhir.</string>
+    <string name="safety_note_updates">Judul yang disembunyikan tidak dimasukkan ke Pembaruan Terbaru. Pengecekan pembaruan tetap menemukan chapter barunya.</string>
+    <string name="safety_level_off">Nonaktif</string>
+    <string name="safety_level_unrestricted">Tanpa Batasan</string>
+    <string name="safety_level_mature_up">Dewasa ke atas</string>
+    <string name="safety_level_mature">Dewasa</string>
+    <string name="safety_library">Sembunyikan dari Pustaka</string>
+    <string name="safety_hide_mature">Sembunyikan Judul Dewasa</string>
+    <string name="safety_hide_mature_unlocked">Juga menyembunyikan judul Tanpa Batasan.</string>
+    <string name="safety_hide_unrestricted">Sembunyikan Judul Tanpa Batasan</string>
+    <string name="safety_hide_sources">Sembunyikan Sumber</string>
+    <string name="safety_sources_none">Belum dipilih</string>
+    <plurals name="safety_sources_chosen">
+        <item quantity="other">%d sumber dipilih</item>
+    </plurals>
+    <string name="safety_library_note">Judul tersembunyi keluar dari grid dan hitungan Pustaka serta tidak mengirim notifikasi pembaruan. Judul tetap tersimpan, tersinkron, dan ada di cadangan, dan dapat dibuka dari Jelajah dan Riwayat.</string>
+    <string name="safety_sources_note">Semua judul dari sumber yang diaktifkan di sini disembunyikan dari Pustaka Anda, apa pun peringkatnya.</string>
+    <string name="safety_sources_empty">Tidak ada sumber yang terpasang.</string>
+    <string name="safety_incognito">Penyamaran</string>
+    <string name="safety_incognito_mode">Mode Penyamaran</string>
+    <string name="safety_incognito_mode_note">Menjeda riwayat untuk sesi ini. Kembali nonaktif saat Anda membuka app lagi.</string>
+    <string name="safety_incognito_mode_note_kept">Menjeda riwayat. Aktif pada setiap peluncuran.</string>
+    <string name="safety_keep_incognito">Biarkan Penyamaran Aktif saat Dibuka</string>
+    <string name="safety_keep_incognito_note">Mulai setiap peluncuran dengan penyamaran aktif. Lencana tampil selama aktif.</string>
+    <string name="safety_incognito_for">Penyamaran untuk Judul %1$s</string>
+    <string name="safety_rule_never">Tidak Pernah</string>
+    <string name="safety_rule_ask">Tanya</string>
+    <string name="safety_rule_always">Selalu</string>
+    <string name="safety_applies_to">Berlaku untuk</string>
+    <string name="safety_min_mature">Dewasa ke atas</string>
+    <string name="safety_min_unrestricted">Tanpa Batasan</string>
+    <string name="safety_rule_note_never">Penyamaran tetap nonaktif kecuali Anda mengaktifkannya sendiri.</string>
+    <string name="safety_rule_note_ask">Anda ditanya sekali per judul setiap sesi. Judul penyamaran tidak ditambahkan ke Riwayat, jadi tidak ada posisi Lanjutkan.</string>
+    <string name="safety_rule_note_always">Judul ini terbuka dalam penyamaran: tanpa entri Riwayat, jadi tanpa posisi Lanjutkan. Nonaktifkan per judul di pengaturan reader.</string>
+    <string name="safety_pause_trackers">Jeda Progres Pelacak dan Cloud</string>
+    <string name="safety_pause_trackers_note">Selama penyamaran aktif</string>
+    <string name="safety_pause_trackers_footer">Nonaktif secara default: penyamaran hanya menjeda Riwayat. Jika aktif, chapter yang selesai dibaca saat penyamaran tidak pernah dikirim ke pelacak atau progres cloud Anda. Chapter itu tetap tampil sebagai sudah dibaca di sini.</string>
+</resources>

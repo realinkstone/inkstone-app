@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_channel">Recordatorio de racha</string>
+    <string name="reminder_streak_channel_description">Un recordatorio por la tarde si aún no has leído ese día.</string>
+    <string name="reminder_weekly_channel">Recordatorio de la meta semanal</string>
+    <string name="reminder_weekly_channel_description">Un recordatorio por la tarde si la lectura de esta semana va por debajo de tu meta.</string>
+    <string name="settings_row_notifications">Notificaciones push</string>
+    <string name="settings_row_notifications_summary">Recordatorios de lectura y notificaciones push.</string>
+    <string name="settings_group_notifications">Notificaciones</string>
+</resources>

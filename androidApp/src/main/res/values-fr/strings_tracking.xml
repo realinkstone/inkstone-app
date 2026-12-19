@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_tracking">Suivi</string>
+    <string name="settings_row_tracking_summary">Synchronisez progression et notes avec AniList, MyAnimeList et plus</string>
+    <string name="tracking_no_browser">Aucun navigateur n’a pu ouvrir la page de connexion. Installez-en un et réessayez.</string>
+</resources>

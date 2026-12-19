@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_read_aloud">Leer en voz alta</string>
+    <string name="read_aloud_channel">Leer en voz alta</string>
+    <string name="read_aloud_previous">Párrafo anterior</string>
+    <string name="read_aloud_next">Párrafo siguiente</string>
+    <string name="read_aloud_play">Reproducir</string>
+    <string name="read_aloud_pause">Pausa</string>
+    <string name="read_aloud_stop">Detener</string>
+</resources>

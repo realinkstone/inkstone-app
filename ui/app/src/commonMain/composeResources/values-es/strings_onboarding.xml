@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Omitir</string>
+    <string name="onboarding_continue">Continuar</string>
+    <string name="onboarding_start">Empezar a leer</string>
+    <string name="onboarding_step_of">Paso %1$d de %2$d</string>
+    <string name="onboarding_welcome_eyebrow">Bienvenido</string>
+    <string name="onboarding_welcome_title">Boundless</string>
+    <string name="onboarding_welcome_product">Lector</string>
+    <string name="onboarding_welcome_body">Un lector de manga, manhwa y novelas que traes tú. No aloja contenido y leer no requiere cuenta.</string>
+    <string name="onboarding_accent_eyebrow">Acento</string>
+    <string name="onboarding_accent_title">Tu acento</string>
+    <string name="onboarding_accent_body">Colorea botones, resaltados y marcas en toda la app. Cámbialo cuando quieras en Apariencia.</string>
+    <string name="onboarding_icon_eyebrow">Icono</string>
+    <string name="onboarding_icon_title">Tu icono</string>
+    <string name="onboarding_icon_body">Se ajusta al acento que prefieras. Cámbialo cuando quieras en Apariencia.</string>
+    <string name="onboarding_sidebar_eyebrow">Barra lateral</string>
+    <string name="onboarding_sidebar_title">Tu barra lateral</string>
+    <string name="onboarding_sidebar_body">Elige el aspecto de la barra lateral. Cámbialo cuando quieras en Navegación.</string>
+    <string name="onboarding_finish_eyebrow">Listo</string>
+    <string name="onboarding_finish_title">Todo listo</string>
+    <string name="onboarding_finish_body">Añade una fuente desde Explorar cuando quieras.</string>
+    <string name="lock_eyebrow">Lector</string>
+    <string name="lock_title">Bloqueado</string>
+    <string name="lock_pin_dots">%1$d de %2$d</string>
+    <string name="lock_delete">Eliminar</string>
+    <string name="lock_choose_new">Elige un PIN nuevo.</string>
+    <string name="lock_choose_again">Introduce de nuevo el PIN nuevo.</string>
+    <string name="lock_needs_new">Tu PIN no se trasladó desde la versión anterior. Confirma que eres tú para definir uno nuevo.</string>
+    <string name="lock_set_new_pin">Definir PIN nuevo</string>
+    <string name="lock_no_record_note">Falta el PIN guardado en este dispositivo. Al restablecer se desactiva el bloqueo de la app; define un PIN nuevo en Ajustes.</string>
+    <string name="lock_reset">Restablecer bloqueo de la app</string>
+    <string name="lock_cancel">Cancelar</string>
+    <string name="lock_use_biometric">Usar %1$s</string>
+    <string name="lock_forgot">¿Olvidaste el PIN?</string>
+</resources>

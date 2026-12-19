@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Панорама обложек</string>
+    <string name="panorama_background">Фон из обложек</string>
+    <string name="panorama_standard">Стандартный</string>
+    <string name="panorama_panorama">Панорама</string>
+    <string name="panorama_note_on">Крупная мягко размытая обложка за верхней частью страниц серий, которая может медленно дрейфовать сама.</string>
+    <string name="panorama_note_off">Страницы серий сохраняют привычный вид обложки.</string>
+    <string name="panorama_turn_on">Включите «Панорама», чтобы выбрать вид и движение.</string>
+    <string name="panorama_look">Вид</string>
+    <string name="panorama_look_crisp">Чёткий</string>
+    <string name="panorama_look_smooth">Мягкий</string>
+    <string name="panorama_look_hazy">Туманный</string>
+    <string name="panorama_look_crisp_note">Сохраняет больше всего деталей. Обложка легко узнаётся.</string>
+    <string name="panorama_look_smooth_note">Смягчённый, формы всё ещё видны.</string>
+    <string name="panorama_look_hazy_note">Сильное размытие, похожее на разлив цветов обложки.</string>
+    <string name="panorama_motion">Движение</string>
+    <string name="panorama_moving">Движущаяся обложка</string>
+    <string name="panorama_moving_note">Обложка медленно увеличивается и дрейфует. Если выключено, она неподвижна.</string>
+    <string name="panorama_moving_reduced">Приостановлено, потому что включено уменьшение движения. Ваш выбор сохранён.</string>
+    <string name="panorama_speed">Скорость</string>
+    <string name="panorama_speed_note">Как быстро обложка увеличивается и дрейфует.</string>
+    <string name="panorama_speed_slow">Медленно</string>
+    <string name="panorama_speed_normal">Обычная</string>
+    <string name="panorama_speed_fast">Быстро</string>
+    <string name="panorama_footer">Тайтлы, которые ваши правила контента размывают или скрывают, никогда не показывают панораму. Обложка приостанавливается, когда её не видно, она закрыта или не используется.</string>
+</resources>

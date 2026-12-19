@@ -1,0 +1,27 @@
+selectForSeries:
+SELECT *
+FROM releaseEstimateEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+selectAll:
+SELECT *
+FROM releaseEstimateEntity;
+
+upsert:
+INSERT OR REPLACE INTO releaseEstimateEntity (
+    sourceId, mangaId, intervalMs, nextExpectedAtEpochMillis, sampleSize, confidence, deviationMs, habitualWeekday
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+delete:
+DELETE FROM releaseEstimateEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Every title with an estimate, with what the Upcoming tab shows of it and the columns its rules read. One join on the primary key.
+selectUpcoming:
+SELECT e.sourceId, e.mangaId, e.sourceLabel, e.title, e.coverUrl, e.imageHeadersJson, e.contentRating, e.status, e.medium,
+       e.readCount, e.unreadCount, e.lastReadAtEpochMillis, e.latestChapterAtEpochMillis, e.pinned,
+       r.intervalMs, r.nextExpectedAtEpochMillis, r.sampleSize, r.confidence, r.deviationMs, r.habitualWeekday,
+       e.trackerStatus, e.trackerStatusAtEpochMillis
+FROM releaseEstimateEntity r
+JOIN libraryEntryEntity e ON e.sourceId = r.sourceId AND e.mangaId = r.mangaId;

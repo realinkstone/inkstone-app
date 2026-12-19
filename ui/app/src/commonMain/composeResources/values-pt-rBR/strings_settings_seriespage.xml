@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seriespage_title">Página da série</string>
+    <string name="seriespage_banner_section">Banner da capa</string>
+    <string name="seriespage_banner">Banner da capa</string>
+    <string name="seriespage_banner_note">Mostra a capa como um banner suave atrás da página da série.</string>
+    <string name="seriespage_range">Intervalo</string>
+    <string name="seriespage_range_note">Até onde da página o banner chega.</string>
+    <string name="seriespage_range_half">Metade</string>
+    <string name="seriespage_range_full">Completo</string>
+    <string name="seriespage_effect">Efeito</string>
+    <string name="seriespage_effect_note">Personalizado aparece quando você ajusta os controles abaixo.</string>
+    <string name="seriespage_effect_clear">Limpar</string>
+    <string name="seriespage_effect_soft">Suave</string>
+    <string name="seriespage_effect_custom">Personalizado</string>
+    <string name="seriespage_effect_balanced">Equilibrado</string>
+    <string name="seriespage_scroll">Rolar o banner com o conteúdo</string>
+    <string name="seriespage_scroll_linked">O banner sobe junto com a página.</string>
+    <string name="seriespage_scroll_pinned">O banner fica parado e some ao rolar.</string>
+    <string name="seriespage_advanced">Avançado</string>
+    <string name="seriespage_advanced_note">Desfoque, opacidade do topo e alcance da transição.</string>
+    <string name="seriespage_restore">Restaurar equilibrado</string>
+    <string name="seriespage_blur">Desfoque</string>
+    <string name="seriespage_top_opacity">Opacidade do topo</string>
+    <string name="seriespage_transition">Alcance da transição</string>
+    <string name="seriespage_banner_footer">Capas que os ajustes de Conteúdo desfocam ou ocultam nunca aparecem como banner.</string>
+    <string name="seriespage_synopsis_section">Sinopse</string>
+    <string name="seriespage_synopsis">Expandir sinopse por padrão</string>
+    <string name="seriespage_synopsis_note">Mostra a sinopse inteira quando uma série abre.</string>
+    <string name="seriespage_cards_section">Cards de informações</string>
+    <string name="seriespage_tap_expand">Toque em um card para ver mais</string>
+    <string name="seriespage_tap_expand_note">Toque em qualquer ponto de Detalhes, Também conhecido como ou Gêneros e tags para abrir ou recolher, não só no botão Mais.</string>
+    <string name="seriespage_chapters_section">Lista de capítulos</string>
+    <string name="seriespage_newest_first">Mais recentes primeiro</string>
+    <string name="seriespage_newest_first_note">Mostra o maior número de capítulo no topo.</string>
+    <string name="seriespage_hide_read">Ocultar capítulos lidos</string>
+    <string name="seriespage_hide_read_note">Deixe de fora os capítulos que você terminou, mantendo aquele em que você retoma.</string>
+    <string name="seriespage_merge">Mesclar capítulos duplicados</string>
+    <string name="seriespage_merge_note">Mostra um capítulo por número quando uma fonte lista um número mais de uma vez.</string>
+    <string name="seriespage_opening_section">Abrindo</string>
+    <string name="seriespage_opening">Abrir série em</string>
+    <string name="seriespage_opening_note">Último usado reabre a página de Info ou de Leitura em que você parou. Layouts largos mostram Info ao lado dos capítulos de qualquer forma.</string>
+    <string name="seriespage_pane_read">Lido</string>
+    <string name="seriespage_pane_last">Último usado</string>
+    <string name="seriespage_pane_info">Info</string>
+</resources>

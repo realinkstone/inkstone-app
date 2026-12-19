@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_background">Fondo</string>
+    <string name="appearance_background_summary">Una portada más nítida detrás del cristal.</string>
+</resources>

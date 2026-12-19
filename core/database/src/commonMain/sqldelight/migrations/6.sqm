@@ -1,0 +1,11 @@
+-- Version 6: what account sync needs to carry a removal (design docs/design/accounts.md).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- A title the reader removes leaves a row here, so the next push can tell the cloud it is gone and another device does not
+-- bring it back. A title saved again is simply present again: sync ignores a tombstone for a title that is in the library.
+CREATE TABLE libraryTombstoneEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    deletedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId)
+) WITHOUT ROWID;

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metadata_loading">Procurando este título…</string>
+    <string name="metadata_retry">Não foi possível ler os bancos de dados. Toque para tentar de novo.</string>
+    <string name="metadata_find_hint">Toque em um título para procurá-lo nas suas fontes</string>
+    <string name="metadata_shared_readers">%1$d leitores</string>
+    <string name="metadata_show_spoilers">Mostrar tags de spoiler</string>
+    <string name="metadata_hide_spoilers">Ocultar tags de spoiler</string>
+    <string name="metadata_scores">Notas</string>
+    <string name="metadata_breakdown">Detalhamento</string>
+    <plurals name="metadata_more_sites">
+        <item quantity="one">Mais %1$d site</item>
+        <item quantity="many">Mais %1$d sites</item>
+        <item quantity="other">Mais %1$d sites</item>
+    </plurals>
+    <string name="metadata_more_scores">Mais notas</string>
+    <string name="metadata_score_histogram">Como os leitores avaliaram</string>
+    <string name="metadata_score_histogram_of">Notas de %1$s</string>
+    <string name="metadata_list_shares">O que os leitores fazem com ele</string>
+    <string name="metadata_list_shares_of">Listas de %1$s</string>
+    <string name="metadata_see_all_characters">Ver tudo (%1$d)</string>
+    <string name="metadata_staff_title">Equipe</string>
+    <string name="metadata_related">Relacionados</string>
+    <string name="metadata_also_like">Os leitores também gostam</string>
+    <string name="metadata_links">Encontre em outro lugar</string>
+    <string name="metadata_open_page">Abrir em %1$s</string>
+    <string name="metadata_details">Detalhes</string>
+    <string name="metadata_alt_titles">Também conhecido como</string>
+    <string name="metadata_genres_tags">Gêneros e tags</string>
+    <string name="metadata_credits">Detalhes de %1$s</string>
+    <string name="metadata_more">Mais (%1$d)</string>
+    <string name="metadata_less">Menos</string>
+    <string name="metadata_show_more">Mostrar mais</string>
+    <string name="metadata_show_less">Mostrar menos</string>
+</resources>

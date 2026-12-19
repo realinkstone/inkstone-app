@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settingssearch_title">Ayarlarda ara</string>
+    <string name="settingssearch_hint">Ayarlarda ara</string>
+    <string name="settingssearch_clear">Temizle</string>
+    <string name="settingssearch_prompt_title">Tüm ayarlarda ara</string>
+    <string name="settingssearch_prompt_body">Doğrudan gitmek için “gri tonlama” veya “okuma saatleri” gibi bir ad yaz.</string>
+    <string name="settingssearch_none_title">Eşleşen ayar yok</string>
+    <string name="settingssearch_none_body">“%1$s” için bir şey bulunamadı.</string>
+    <string name="settingssearch_count">%1$d ayar</string>
+</resources>

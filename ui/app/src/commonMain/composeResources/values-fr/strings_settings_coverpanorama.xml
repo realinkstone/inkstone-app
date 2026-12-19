@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Panorama des couvertures</string>
+    <string name="panorama_background">Arrière-plan de couverture</string>
+    <string name="panorama_standard">Standard</string>
+    <string name="panorama_panorama">Panorama</string>
+    <string name="panorama_note_on">Une grande couverture légèrement floutée derrière le haut des pages de série, qui peut dériver lentement seule.</string>
+    <string name="panorama_note_off">Les pages de série gardent leur apparence de couverture habituelle.</string>
+    <string name="panorama_turn_on">Activez Panorama pour choisir un style et un mouvement.</string>
+    <string name="panorama_look">Apparence</string>
+    <string name="panorama_look_crisp">Net</string>
+    <string name="panorama_look_smooth">Doux</string>
+    <string name="panorama_look_hazy">Flou</string>
+    <string name="panorama_look_crisp_note">Garde le plus de détails. La couverture reste facile à reconnaître.</string>
+    <string name="panorama_look_smooth_note">Adouci, avec des formes encore visibles.</string>
+    <string name="panorama_look_hazy_note">Un flou prononcé qui se lit comme un lavis des couleurs de la couverture.</string>
+    <string name="panorama_motion">Animations</string>
+    <string name="panorama_moving">Couverture animée</string>
+    <string name="panorama_moving_note">La couverture zoome et dérive lentement. Désactivé, elle reste immobile.</string>
+    <string name="panorama_moving_reduced">En pause car la réduction des animations est activée. Votre choix est conservé.</string>
+    <string name="panorama_speed">Vitesse</string>
+    <string name="panorama_speed_note">La vitesse à laquelle la couverture zoome et dérive.</string>
+    <string name="panorama_speed_slow">Lent</string>
+    <string name="panorama_speed_normal">Normale</string>
+    <string name="panorama_speed_fast">Rapide</string>
+    <string name="panorama_footer">Les titres que vos règles de contenu floutent ou masquent n’affichent jamais de panorama. La couverture se met en pause quand elle est hors de vue, recouverte ou inactive.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Gestionar categorías</string>
+    <string name="categories_section_new">Categoría nueva</string>
+    <string name="categories_add_hint">Nombre de la categoría nueva</string>
+    <string name="categories_create">Crear</string>
+    <string name="categories_create_description">Crear categoría</string>
+    <string name="categories_section_shelves">Categorías</string>
+    <string name="categories_empty">Aún no hay categorías</string>
+    <string name="categories_all_tab">Mostrar la pestaña Todo</string>
+    <string name="categories_all_tab_note">Se muestra cuando no hay ninguna categoría visible.</string>
+    <plurals name="categories_title_count">
+        <item quantity="one">%d título</item>
+        <item quantity="many">%d títulos</item>
+        <item quantity="other">%d títulos</item>
+    </plurals>
+    <string name="categories_hidden">Oculta</string>
+    <string name="categories_not_checked">Sin comprobar</string>
+    <string name="categories_uncategorized_note">Todos los títulos que no están en ninguna categoría.</string>
+    <string name="categories_rename">Renombrar</string>
+    <string name="categories_move_up">Subir</string>
+    <string name="categories_move_down">Bajar</string>
+    <string name="categories_delete">Eliminar</string>
+    <string name="categories_expand">Mostrar las opciones de esta categoría</string>
+    <string name="categories_collapse">Ocultar las opciones de esta categoría</string>
+    <string name="categories_track">Buscar actualizaciones</string>
+    <string name="categories_show">Mostrar en la biblioteca</string>
+    <string name="categories_sort">Ordenar</string>
+    <string name="categories_sort_value">%1$s, %2$s</string>
+    <string name="categories_sort_default">Predeterminado de la biblioteca</string>
+    <string name="categories_sort_custom">Orden personalizado</string>
+    <string name="categories_sort_title">Ordenar %1$s por</string>
+    <string name="categories_ascending">ascendente</string>
+    <string name="categories_descending">descendente</string>
+    <string name="categories_rename_title">Renombrar categoría</string>
+    <string name="categories_name_label">Nombre de la categoría</string>
+    <string name="categories_cancel">Cancelar</string>
+    <string name="categories_done">Listo</string>
+    <string name="categories_delete_title">¿Eliminar categoría?</string>
+    <string name="categories_delete_message">Los títulos de “%1$s” no se quitarán de tu biblioteca.</string>
+</resources>

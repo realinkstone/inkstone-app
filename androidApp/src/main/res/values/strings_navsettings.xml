@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navsettings_title">Navigation</string>
+    <string name="navsettings_back">Back</string>
+
+    <string name="navsettings_section_tabs">Tabs</string>
+    <string name="navsettings_tabs_note">Hold the handle and drag a tab to move it. Library and More stay. Updates, Upcoming and Stats are off until you switch them on.</string>
+    <string name="navsettings_tabs_note_bar">Hold the handle and drag a tab to move it. Library and More stay. The bar holds %1$d tabs, so switching a tab on replaces one that is shown. Updates, Upcoming and Stats are off until you do.</string>
+    <string name="navsettings_left_out">The bar is full, so this tab is not shown</string>
+    <string name="navsettings_replace_title">Replace a tab with %1$s</string>
+    <string name="navsettings_replace_message">The tab bar holds %1$d tabs. %2$s takes the place of the one you choose, and that tab switches off.</string>
+    <string name="navsettings_replace_choice">Replace %1$s</string>
+    <string name="navsettings_replace_cancel">Cancel</string>
+    <string name="navsettings_always_shown">Always shown</string>
+    <string name="navsettings_drag">Move %1$s</string>
+    <string name="navsettings_menu">More actions for %1$s</string>
+    <string name="navsettings_move_up">Move up</string>
+    <string name="navsettings_move_down">Move down</string>
+    <string name="navsettings_show_tab">Show %1$s</string>
+    <string name="navsettings_restore">Restore Default Tabs</string>
+
+    <string name="navsettings_section_bar">Tab Bar</string>
+    <string name="navsettings_hide_bar">Hide Tab Bar While Scrolling</string>
+    <string name="navsettings_hide_bar_on">The bar slides away as you scroll down</string>
+    <string name="navsettings_hide_bar_off">The bar stays in place</string>
+
+    <string name="navsettings_section_library">Library</string>
+    <string name="navsettings_continue_button">Continue Reading Button</string>
+    <string name="navsettings_continue_button_on">A button on the Library opens your last title</string>
+    <string name="navsettings_continue_button_off">No button on the Library</string>
+
+    <string name="navsettings_section_exit">Exit</string>
+    <string name="navsettings_confirm_exit">Confirm Before Exiting</string>
+    <string name="navsettings_confirm_exit_hint">Press back twice within two seconds to leave the app.</string>
+
+    <string name="navsettings_section_sidebar">Sidebar</string>
+    <string name="navsettings_section_sidebar_style">Sidebar style</string>
+    <string name="navsettings_sidebar_style_standard">Standard</string>
+    <string name="navsettings_sidebar_style_cinematic">Cinematic</string>
+    <string name="navsettings_sidebar_style_note">Cinematic folds the docked sidebar to a slim rail of icons, which gives the page the whole width.</string>
+    <string name="navsettings_sidebar_note">Wide windows can dock the sidebar beside the page. Otherwise it slides over from the edge.</string>
+    <string name="navsettings_sidebar_auto">Automatic</string>
+    <string name="navsettings_sidebar_shown">Always</string>
+    <string name="navsettings_sidebar_hidden">Never</string>
+</resources>

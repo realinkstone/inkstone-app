@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="series_tab_info">Информация</string>
+    <string name="series_tab_read">Прочитано</string>
+    <string name="series_tab_comments">Комментарии</string>
+    <string name="series_tabs_description">Разделы этого тайтла</string>
+</resources>

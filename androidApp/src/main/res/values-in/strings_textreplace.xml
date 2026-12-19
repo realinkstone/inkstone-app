@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="textreplace_title">Penggantian Teks</string>
+    <string name="textreplace_share_subject">Aturan Penggantian Teks Reader</string>
+    <string name="textreplace_share_title">Ekspor Aturan</string>
+    <string name="textreplace_row_empty">Cari dan ganti teks di novel saat Anda membaca.</string>
+    <plurals name="textreplace_row_summary">
+        <item quantity="other">%1$d dari %2$d aturan aktif.</item>
+    </plurals>
+    <string name="textreplace_sheet_apply">Terapkan Aturan Penggantian</string>
+    <string name="textreplace_sheet_apply_summary">Nonaktifkan untuk membaca judul ini seperti yang ditulis sumbernya.</string>
+    <string name="textreplace_sheet_none">Belum ada aturan yang berlaku untuk sumber ini.</string>
+    <string name="textreplace_sheet_manage">Kelola Aturan</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_find">Rechercher</string>
+    <string name="reader_chrome_auto">Auto</string>
+    <string name="reader_chrome_settings">Réglages</string>
+    <string name="reader_chrome_chapters">Chapitres</string>
+    <string name="reader_chrome_mode">Mode</string>
+    <string name="reader_chrome_direction">Sens</string>
+    <string name="reader_chrome_back">Retour</string>
+    <string name="reader_chrome_incognito">Privé</string>
+    <string name="reader_chrome_translating">Traduction %1$s</string>
+    <string name="reader_chrome_bookmark_remove">Retirer le signet</string>
+    <string name="reader_chrome_bookmark_add">Marquer cette page</string>
+    <string name="reader_chrome_more">Plus</string>
+    <string name="reader_chrome_jump">Aller à la page</string>
+    <string name="reader_chrome_slower">Plus lent</string>
+    <string name="reader_chrome_faster">Plus rapide</string>
+    <string name="reader_chrome_previous_chapter">Chapitre précédent</string>
+    <string name="reader_chrome_next_chapter">Chapitre suivant</string>
+    <string name="reader_chrome_progress">Progression de lecture</string>
+    <string name="reader_chrome_strip">Bande</string>
+    <string name="reader_chrome_vertical">Vertical</string>
+    <string name="reader_chrome_paged">Pages</string>
+    <string name="reader_chrome_translate">Traduire</string>
+    <string name="reader_chrome_comments">Commentaires</string>
+    <string name="reader_chrome_listen">Écouter</string>
+    <string name="reader_chrome_pages">Pages</string>
+    <string name="reader_chrome_scroll">Défilement</string>
+    <string name="reader_chrome_mark">Marquer</string>
+    <string name="reader_chrome_marks">Signets</string>
+    <plurals name="reader_chrome_pages_left">
+        <item quantity="one">%1$d page restante</item>
+        <item quantity="many">%1$d pages restantes</item>
+        <item quantity="other">%1$d pages restantes</item>
+    </plurals>
+</resources>

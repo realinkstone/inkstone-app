@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_find">Cari</string>
+    <string name="reader_chrome_auto">Otomatis</string>
+    <string name="reader_chrome_settings">Pengaturan</string>
+    <string name="reader_chrome_chapters">Bab</string>
+    <string name="reader_chrome_mode">Mode</string>
+    <string name="reader_chrome_direction">Arah</string>
+    <string name="reader_chrome_back">Kembali</string>
+    <string name="reader_chrome_incognito">Penyamaran</string>
+    <string name="reader_chrome_translating">Menerjemahkan %1$s</string>
+    <string name="reader_chrome_bookmark_remove">Hapus penanda</string>
+    <string name="reader_chrome_bookmark_add">Tandai halaman ini</string>
+    <string name="reader_chrome_more">Lainnya</string>
+    <string name="reader_chrome_jump">Buka halaman</string>
+    <string name="reader_chrome_slower">Lebih lambat</string>
+    <string name="reader_chrome_faster">Lebih cepat</string>
+    <string name="reader_chrome_previous_chapter">Bab sebelumnya</string>
+    <string name="reader_chrome_next_chapter">Bab berikutnya</string>
+    <string name="reader_chrome_progress">Kemajuan membaca</string>
+    <string name="reader_chrome_strip">Strip</string>
+    <string name="reader_chrome_vertical">Vertikal</string>
+    <string name="reader_chrome_paged">Halaman</string>
+    <string name="reader_chrome_translate">Terjemah</string>
+    <string name="reader_chrome_comments">Komentar</string>
+    <string name="reader_chrome_listen">Dengar</string>
+    <string name="reader_chrome_pages">Halaman</string>
+    <string name="reader_chrome_scroll">Gulir</string>
+    <string name="reader_chrome_mark">Tandai</string>
+    <string name="reader_chrome_marks">Penanda</string>
+    <plurals name="reader_chrome_pages_left">
+        <item quantity="other">Sisa %1$d halaman</item>
+    </plurals>
+</resources>

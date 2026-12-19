@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Fechar</string>
+    <string name="web_done">Concluído</string>
+    <string name="web_check_title">Verificação de segurança para %1$s</string>
+    <string name="web_check_instruction">Conclua a verificação abaixo. Isto fecha sozinho quando você terminar.</string>
+    <string name="web_login_title">Entrar em %1$s</string>
+    <string name="web_login_instruction">Entre na página abaixo e depois toque em Concluído.</string>
+    <string name="web_login_missing">Nenhum login encontrado ainda. Entre na página abaixo e toque em Concluído de novo.</string>
+</resources>

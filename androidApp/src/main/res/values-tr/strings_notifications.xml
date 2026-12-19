@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_channel">Seri hatırlatıcısı</string>
+    <string name="reminder_streak_channel_description">O gün henüz okumadıysan akşam bir hatırlatma.</string>
+    <string name="reminder_weekly_channel">Haftalık hedef hatırlatıcısı</string>
+    <string name="reminder_weekly_channel_description">Bu haftaki okuman hedefinin gerisindeyse akşam bir hatırlatma.</string>
+    <string name="settings_row_notifications">Anlık bildirimler</string>
+    <string name="settings_row_notifications_summary">Okuma hatırlatıcıları ve anlık bildirimler.</string>
+    <string name="settings_group_notifications">Bildirimler</string>
+</resources>

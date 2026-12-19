@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_title">Kitaplığı taşı</string>
+    <string name="migration_to">%1$s konumuna</string>
+    <string name="migration_stop">Durdur</string>
+    <string name="migration_nothing">Taşınacak bir şey yok.</string>
+    <string name="migration_checking">Denetleniyor: %1$d / %2$d…</string>
+    <plurals name="migration_checked_all">
+        <item quantity="one">%1$d başlığın tümü denetlendi.</item>
+        <item quantity="other">%1$d başlığın tümü denetlendi.</item>
+    </plurals>
+    <string name="migration_stopped">%1$d / %2$d sonrasında durduruldu.</string>
+    <string name="migration_tab_found">Bulundu (%1$d)</string>
+    <string name="migration_tab_review">İncele (%1$d)</string>
+    <string name="migration_tab_not_found">Bulunamadı (%1$d)</string>
+    <string name="migration_empty_checking">Hâlâ denetleniyor…</string>
+    <string name="migration_empty_found">Güvenilir eşleşme yok</string>
+    <string name="migration_empty_found_body">%1$s kaynağında açıkça bulunan başlıklar bulundukça burada görünür.</string>
+    <string name="migration_empty_review">İncelenecek bir şey yok</string>
+    <string name="migration_empty_review_body">İkinci kez bakmaya değer belirsiz eşleşmeler burada görünür.</string>
+    <string name="migration_empty_not_found">Eksik bir şey yok</string>
+    <string name="migration_empty_not_found_body">%1$s kaynağında olmadığı anlaşılan başlıklar burada görünür.</string>
+    <string name="migration_no_match">Eşleşme bulunamadı</string>
+    <string name="migration_could_not_search">Bu kaynakta arama yapılamadı</string>
+    <string name="migration_percent">yüzde %1$d eşleşme</string>
+    <plurals name="migration_chapters">
+        <item quantity="one">%1$d bölüm</item>
+        <item quantity="other">%1$d bölüm</item>
+    </plurals>
+    <string name="migration_found_as">“%1$s” olarak bulundu</string>
+    <string name="migration_included">Dahil</string>
+    <string name="migration_excluded">Hariç tutuldu</string>
+    <string name="migration_dismiss">Bu listeden kaldır</string>
+    <string name="migration_move_none">Başlıkları taşı</string>
+    <plurals name="migration_move">
+        <item quantity="one">%1$d başlığı taşı</item>
+        <item quantity="other">%1$d başlığı taşı</item>
+    </plurals>
+    <string name="migration_moving">Taşınıyor: %1$d / %2$d…</string>
+    <plurals name="migration_confirm_title">
+        <item quantity="one">%1$d başlık taşınsın mı?</item>
+        <item quantity="other">%1$d başlık taşınsın mı?</item>
+    </plurals>
+    <string name="migration_confirm_move">Taşı</string>
+    <string name="migration_confirm_message">Her başlık %1$s kaynağına taşınır ve eski kitaplık girişi kaldırılır; bu diğer cihazlarınıza da yansır. Okunan bölümler, geçmiş ve takipçi bağlantıları korunur.</string>
+    <string name="migration_confirm_carry">%1$s aktarılıyor.</string>
+    <string name="migration_confirm_needs_connection">İlerlemeyi aktarmak için her yeni bölüm listesini almak üzere bağlantı gerekir.</string>
+    <string name="migration_carry_item_progress">okuma ilerlemesi</string>
+    <string name="migration_carry_item_history">en son geçmiş girişi</string>
+    <string name="migration_carry_item_trackers">takipçi bağlantıları</string>
+    <string name="migration_carry_item_cover">kendi kapağınız</string>
+    <string name="migration_leave_title">Taşıma durdurulsun mu?</string>
+    <string name="migration_leave_message">Bu arama hâlâ sürüyor. Şimdi ayrılırsanız durur. Bulunan başlıklar, taşımayı yeniden çalıştırana kadar mevcut kaynaklarında kalır.</string>
+    <string name="migration_leave_confirm">Durdur ve ayrıl</string>
+    <string name="migration_cancel">İptal</string>
+    <string name="migration_done_ok">Tamam</string>
+    <string name="migration_failed">Kaynak açılamadı.</string>
+</resources>

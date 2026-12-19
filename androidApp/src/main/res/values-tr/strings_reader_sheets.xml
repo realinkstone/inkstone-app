@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_sheets_order_oldest">Önce en eski</string>
+    <string name="reader_sheets_order_newest">Önce en yeni</string>
+    <string name="reader_sheets_row_current">Geçerli bölüm</string>
+    <string name="reader_sheets_row_read">Okundu</string>
+    <string name="reader_sheets_row_unread">Okunmadı</string>
+    <string name="reader_sheets_row_locked">Kilitli, %1$s sonra açılır</string>
+    <string name="reader_sheets_size_small">Küçük</string>
+    <string name="reader_sheets_size_medium">Orta</string>
+    <string name="reader_sheets_size_large">Büyük</string>
+    <string name="reader_sheets_shape_tall">Uzun</string>
+    <string name="reader_sheets_shape_portrait">Dikey</string>
+    <string name="reader_sheets_shape_square">Kare</string>
+    <string name="reader_sheets_actions_saved">Resimler’e kaydedildi</string>
+    <string name="reader_sheets_actions_save_failed">Bu sayfa kaydedilemedi.</string>
+    <string name="reader_sheets_marks_sort_chapter">Bölüme göre</string>
+    <string name="reader_sheets_marks_sort_time">Önce en yeni</string>
+    <string name="reader_sheets_marks_tab_all">Tümü</string>
+    <string name="reader_sheets_marks_tab_highlights">Vurgular</string>
+    <string name="reader_sheets_marks_tab_notes">Notlar</string>
+    <string name="reader_sheets_marks_tab_bookmarks">Yer imleri</string>
+</resources>

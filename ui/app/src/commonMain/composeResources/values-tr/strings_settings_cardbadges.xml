@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Kart rozetleri</string>
+    <string name="cardbadges_show">Kapaklarda göster</string>
+    <string name="cardbadges_corners">Köşeler</string>
+    <string name="cardbadges_corners_note">Aynı köşeyi paylaşan rozetler kenardan başlayarak üst üste dizilir. Bir başlığın yeni bölümleri varken Yeni bölümler, Okunmamış sayısından önce gelir.</string>
+    <string name="cardbadges_reset">Köşeleri sıfırla</string>
+    <string name="cardbadges_text">Kart metni</string>
+    <string name="cardbadges_extra">Kartlarda ek bilgi göster</string>
+    <string name="cardbadges_extra_note">Her Kitaplık başlığının altında durumu, bölüm sayısı ve takipçi puanı olan bir satır. Kompakt kapaklarda gösterilmez.</string>
+    <string name="cardbadges_kind_content_rating">İçerik derecelendirmesi</string>
+    <string name="cardbadges_kind_reading_status">Okuma durumu</string>
+    <string name="cardbadges_kind_new_chapters">Yeni bölümler</string>
+    <string name="cardbadges_kind_unread_count">Okunmamış sayısı</string>
+    <string name="cardbadges_kind_downloaded_count">İndirilen sayısı</string>
+    <string name="cardbadges_kind_pinned">Sabitlendi</string>
+    <string name="cardbadges_kind_tracker_score">Takipçi puanı</string>
+    <string name="cardbadges_kind_source">Kaynak adı</string>
+    <string name="cardbadges_kind_in_library">Kitaplıkta</string>
+    <string name="cardbadges_switch_in_library">Gözat ve Ara’da Kitaplıkta</string>
+    <string name="cardbadges_note_tracker_score">Bir başlığın takipçi puanı varsa o puan.</string>
+    <string name="cardbadges_note_source">Bir Kitaplık başlığının geldiği kaynağın adı.</string>
+    <string name="cardbadges_note_in_library">Gözat ve Ara’da zaten kaydettiğiniz kapakları işaretler.</string>
+    <string name="cardbadges_corner_top_left">Sol üst</string>
+    <string name="cardbadges_corner_top_right">Sağ üst</string>
+    <string name="cardbadges_corner_bottom_left">Sol alt</string>
+    <string name="cardbadges_corner_bottom_right">Sağ alt</string>
+</resources>

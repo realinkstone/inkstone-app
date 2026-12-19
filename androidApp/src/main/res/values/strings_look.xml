@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_sheet_dismiss">Close sheet</string>
+    <string name="look_info_button">More information</string>
+    <string name="look_rating_safe">Safe</string>
+    <string name="look_badge_pinned">Pinned</string>
+    <string name="look_badge_in_library">In Library</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_local_files">Archivos locales</string>
+    <string name="settings_row_local_files_summary">Lee cómics y libros que traes como archivos.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="recap_hours">
+        <item quantity="other">jam membaca</item>
+    </plurals>
+    <plurals name="recap_days_read">
+        <item quantity="other">%1$d hari dengan satu chapter</item>
+    </plurals>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checks_title">Pemeriksaan keamanan</string>
+    <string name="checks_intro">Beberapa situs meminta Anda mengonfirmasi bahwa Anda manusia. Kami menangani yang bisa kami tangani di latar belakang.</string>
+    <string name="checks_empty">Tidak ada yang memerlukan Anda saat ini.</string>
+    <string name="checks_section_needs">Perlu Anda</string>
+    <string name="checks_section_checking">Mengecek</string>
+    <string name="checks_section_failed">Tidak dapat memverifikasi</string>
+    <string name="checks_section_verified">Terverifikasi</string>
+    <string name="checks_needs_reason">Situs ini meminta pengecekan singkat dari Anda.</string>
+    <string name="checks_checking_reason">Sedang mengecek</string>
+    <string name="checks_failed_reason">Tidak dapat memverifikasi. Kami akan mencoba lagi setelah %1$s.</string>
+    <string name="checks_verified_until">Berlaku hingga %1$s</string>
+    <string name="checks_verify">Verifikasi di Browser</string>
+    <string name="checks_try_now">Coba sekarang</string>
+    <string name="checks_forget">Lupakan</string>
+    <string name="checks_outcome_verified">Terverifikasi.</string>
+    <string name="checks_outcome_not_cleared">Pengecekan belum lolos. Coba lagi saat Anda siap.</string>
+    <string name="checks_outcome_forgotten">Pemeriksaan tersimpan dilupakan. Situs mungkin meminta lagi.</string>
+    <string name="checks_outcome_forget_failed">Tidak dapat melupakannya. Coba lagi.</string>
+    <string name="checks_footer">Browser hanya terbuka saat Anda memilihnya. Selesaikan pengecekan di sana dan kami lanjutkan dari situ.</string>
+</resources>

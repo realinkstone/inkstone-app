@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_channel">Lembrete de sequência</string>
+    <string name="reminder_streak_channel_description">Um lembrete à noite se você ainda não leu naquele dia.</string>
+    <string name="reminder_weekly_channel">Lembrete da meta semanal</string>
+    <string name="reminder_weekly_channel_description">Um lembrete à noite se a leitura desta semana estiver abaixo da sua meta.</string>
+    <string name="settings_row_notifications">Notificações push</string>
+    <string name="settings_row_notifications_summary">Lembretes de leitura e notificações push.</string>
+    <string name="settings_group_notifications">Notificações</string>
+</resources>

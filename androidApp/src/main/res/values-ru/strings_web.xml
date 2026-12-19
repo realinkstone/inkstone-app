@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Закрыть</string>
+    <string name="web_done">Готово</string>
+    <string name="web_check_title">Проверка безопасности для %1$s</string>
+    <string name="web_check_instruction">Завершите проверку ниже. Окно закроется само, когда вы закончите.</string>
+    <string name="web_login_title">Войти в %1$s</string>
+    <string name="web_login_instruction">Войдите на странице ниже, затем нажмите «Готово».</string>
+    <string name="web_login_missing">Вход пока не найден. Войдите на странице ниже и снова нажмите «Готово».</string>
+</resources>

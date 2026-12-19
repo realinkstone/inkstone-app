@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_title">Browse</string>
+    <string name="browse_back">Back</string>
+
+    <string name="browse_empty_title">No sources installed</string>
+    <string name="browse_empty_action">Install a source in Sources</string>
+
+    <plurals name="browse_letter_titles">
+        <item quantity="one">%1$d title starting with %2$s</item>
+        <item quantity="other">%1$d titles starting with %2$s</item>
+    </plurals>
+    <string name="browse_see_all">See all</string>
+    <string name="browse_ledger_chapters">CH.</string>
+    <string name="browse_see_all_description">See all of %1$s</string>
+    <string name="browse_see_all_back">Back to all feeds</string>
+    <string name="browse_section_empty">Nothing in this feed right now.</string>
+    <string name="browse_section_failed">This feed could not load.</string>
+    <string name="browse_section_retry">Retry</string>
+
+    <string name="browse_pill_boundless">Boundless</string>
+    <string name="browse_pills_description">Sources</string>
+    <string name="browse_info_tagline">Your reading, on your terms.</string>
+    <string name="browse_info_about_title">What Reader is</string>
+    <string name="browse_info_about_body">A reader for content you bring yourself. It hosts nothing.</string>
+    <string name="browse_info_about_more">Reader is for content you bring yourself. It hosts nothing, and gives your comics, manga and novels one place to read.</string>
+    <string name="browse_info_how_title">How it works</string>
+    <string name="browse_info_how_step_one">Add a source or open a file you own</string>
+    <string name="browse_info_how_step_two">Everything you bring in shows up here, organized for you</string>
+    <string name="browse_info_how_step_three">Browse, download and read it all with the same reader</string>
+    <string name="browse_info_source_title">Add a source</string>
+    <string name="browse_info_source_body">Sources are installed from a repository you choose. None ship with the app.</string>
+    <string name="browse_info_notes_title">Good to know</string>
+    <string name="browse_info_notes_body">Reader hosts no content. Your library stays on this device unless you turn on sync.</string>
+    <string name="browse_info_notes_more">Your library stays on this device unless you turn on sync. What you host or open from your own files is your decision.</string>
+    <string name="browse_info_more_description">More about this</string>
+
+    <string name="browse_medium_comics">Comics</string>
+    <string name="browse_medium_novels">Novels</string>
+    <string name="browse_medium_both">Both</string>
+    <string name="browse_medium_description">Kind: %1$s</string>
+
+    <string name="browse_rating_safe">Safe</string>
+    <string name="browse_rating_mature">Mature</string>
+    <string name="browse_rating_restricted">Restricted</string>
+    <string name="browse_rating_description">Rating: %1$s</string>
+
+    <string name="browse_source_pinned">Pinned</string>
+    <string name="browse_source_locked">Locked</string>
+    <string name="browse_source_locked_state">Locked. Restricted content is locked.</string>
+
+    <string name="browse_unavailable_not_installed">This source is not installed.</string>
+    <string name="browse_unavailable_disabled">This source is turned off.</string>
+    <string name="browse_unavailable_locked">Restricted content is locked, so this source cannot be opened.</string>
+    <string name="browse_unavailable_action">Go back</string>
+
+    <string name="browse_search_open">Search this source</string>
+    <string name="browse_search_close">Close search</string>
+    <string name="browse_search_clear">Clear search</string>
+    <string name="browse_search_hint">Search %1$s</string>
+    <string name="browse_search_hint_plain">Search</string>
+
+    <string name="browse_filter_open">Filter by genre</string>
+    <string name="browse_filter_active">Filter by genre, a filter is on</string>
+    <string name="browse_filter_title">Genres</string>
+    <string name="browse_filter_clear">Clear</string>
+    <string name="browse_filter_first_only">This source may use only the first one.</string>
+    <string name="browse_filter_cycle_hint">Tap a tag to include it, again to leave it out, a third time to clear it.</string>
+    <string name="browse_filter_left_out">Left out</string>
+    <string name="browse_filter_none">This source has no filters.</string>
+    <string name="browse_filter_failed">Could not load the filters.</string>
+    <string name="browse_filter_loading">Loading the filters</string>
+
+    <string name="browse_pin_feed">Pin feed to the front</string>
+    <string name="browse_unpin_feed">Unpin feed</string>
+
+    <string name="browse_no_results_title">No results</string>
+    <string name="browse_no_results_body">Try a different search or filter.</string>
+    <string name="browse_all_hidden_title">Nothing to show yet</string>
+    <string name="browse_all_hidden_body">Titles loaded so far are hidden by your content settings.</string>
+    <string name="browse_load_more">Load more</string>
+
+    <string name="browse_load_failed">Could not load this source.</string>
+
+    <string name="browse_spotlight_rank">NO. %1$d</string>
+    <plurals name="browse_chapter_count">
+        <item quantity="one">%d chapter</item>
+        <item quantity="other">%d chapters</item>
+    </plurals>
+    <string name="browse_cover_hidden">Cover hidden</string>
+    <string name="browse_reveal_cover">Show cover</string>
+    <string name="browse_open_title">Open title</string>
+</resources>

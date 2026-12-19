@@ -1,0 +1,59 @@
+-- The titles imported from files. SQLite on Android 8 has no UPSERT, so a whole row is written with INSERT OR REPLACE.
+selectAll:
+SELECT *
+FROM importedSeriesEntity
+ORDER BY createdAtEpochMillis DESC, id ASC;
+
+selectOne:
+SELECT *
+FROM importedSeriesEntity
+WHERE id = ?;
+
+countAll:
+SELECT COUNT(*)
+FROM importedSeriesEntity;
+
+insertSeries:
+INSERT OR REPLACE INTO importedSeriesEntity (id, title, author, summary, coverFile, medium, coverCheckVersion, sourceFolderId, sourceDirKey, createdAtEpochMillis)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateDetails:
+UPDATE importedSeriesEntity
+SET title = ?, author = ?, summary = ?
+WHERE id = ?;
+
+updateCover:
+UPDATE importedSeriesEntity
+SET coverFile = ?, coverCheckVersion = ?
+WHERE id = ?;
+
+deleteSeries:
+DELETE FROM importedSeriesEntity
+WHERE id = ?;
+
+selectForFolder:
+SELECT *
+FROM importedSeriesEntity
+WHERE sourceFolderId = ?
+ORDER BY createdAtEpochMillis DESC, id ASC;
+
+folderSeriesCounts:
+SELECT sourceFolderId, COUNT(*) AS titles
+FROM importedSeriesEntity
+WHERE sourceFolderId IS NOT NULL
+GROUP BY sourceFolderId;
+
+updateFolder:
+UPDATE importedSeriesEntity
+SET sourceFolderId = ?, sourceDirKey = ?
+WHERE id = ?;
+
+detachFolder:
+UPDATE importedSeriesEntity
+SET sourceFolderId = NULL
+WHERE sourceFolderId = ?;
+
+adoptOrphans:
+UPDATE importedSeriesEntity
+SET sourceFolderId = :folderId
+WHERE sourceFolderId IS NULL AND instr(id, :prefix) = 1;

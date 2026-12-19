@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_channel">Rappel de série</string>
+    <string name="reminder_streak_channel_description">Un rappel en soirée si vous n’avez pas encore lu ce jour-là.</string>
+    <string name="reminder_weekly_channel">Rappel de l’objectif hebdomadaire</string>
+    <string name="reminder_weekly_channel_description">Un rappel en soirée si votre lecture de la semaine est en retard sur votre objectif.</string>
+    <string name="settings_row_notifications">Notifications push</string>
+    <string name="settings_row_notifications_summary">Rappels de lecture et notifications push.</string>
+    <string name="settings_group_notifications">Notifications</string>
+</resources>

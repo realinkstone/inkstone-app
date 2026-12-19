@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_title">Pelacakan</string>
+    <string name="tracking_intro">Hubungkan layanan dan Reader menjaga progres membaca dan skormu tetap selaras dengannya.</string>
+    <string name="tracking_account_title">Masuk untuk melacak</string>
+    <string name="tracking_account_body">Koneksi pelacak terikat ke akun Boundless Anda, jadi setiap perangkat tempat Anda masuk sudah memilikinya.</string>
+    <string name="tracking_account_action">Ke Sinkronisasi Akun</string>
+    <string name="tracking_load_failed">Koneksi pelacak Anda tidak dapat dimuat.</string>
+    <string name="tracking_retry">Coba lagi</string>
+    <string name="tracking_services">Layanan</string>
+    <string name="tracking_detail">Lacak progres membaca dan sinkronkan daftar Anda dengan %1$s.</string>
+    <string name="tracking_connected">Terhubung</string>
+    <string name="tracking_connected_as">Terhubung sebagai %1$s</string>
+    <string name="tracking_connecting">Menghubungkan...</string>
+    <string name="tracking_reconnect_needed">Perlu hubungkan ulang</string>
+    <string name="tracking_sign_in">Masuk</string>
+    <string name="tracking_reconnect">Hubungkan Ulang</string>
+    <string name="tracking_sign_out">Keluar</string>
+    <string name="tracking_cancel">Batal</string>
+    <string name="tracking_credentials_title">Masuk ke %1$s</string>
+    <string name="tracking_identifier">Email atau nama pengguna</string>
+    <string name="tracking_password">Kata sandi</string>
+    <string name="tracking_disconnect_title">Keluar dari %1$s?</string>
+    <string name="tracking_disconnect_body">Tautannya ke judul Anda dihapus dari semua perangkat. Entri di %1$s sendiri tetap seperti semula.</string>
+    <string name="tracking_auto_link">Tautkan otomatis</string>
+    <string name="tracking_auto_link_note">Menautkan judul jika tepat satu entri di daftar Anda memiliki namanya.</string>
+    <string name="tracking_auto_status">Perbarui status otomatis</string>
+    <string name="tracking_auto_status_note">Selesai saat semua chapter dibaca dan judul sudah tamat, Sedang Dibaca selama masih berjalan, Dihentikan saat chapter tersisa dan Anda berhenti membaca, dihitung sejak hari Anda mengaktifkannya.</string>
+    <string name="tracking_library_row">Pustaka pelacak</string>
+    <string name="tracking_library_row_note">Lihat daftar Anda, tautkan judul, dan temukan di sumber Anda</string>
+    <string name="tracking_automation_title">Otomasi</string>
+    <string name="tracking_automation_note">Hanya judul di Pustakamu yang disentuh, dan progres pelacak tidak pernah diturunkan.</string>
+    <string name="tracking_drop_after">Hentikan setelah</string>
+    <string name="tracking_drop_never">Tidak Pernah</string>
+    <string name="tracking_drop_days">%1$d hari</string>
+    <string name="tracking_check_now">Cek sekarang</string>
+    <string name="tracking_checking">Mengecek...</string>
+    <string name="tracking_check_now_note">Menautkan dan memperbarui semua judul di Pustaka Anda sekarang</string>
+    <string name="tracking_last_check">Pengecekan terakhir: %1$d tertaut, %2$d status diperbarui, %3$d tanpa kecocokan sempurna.</string>
+</resources>

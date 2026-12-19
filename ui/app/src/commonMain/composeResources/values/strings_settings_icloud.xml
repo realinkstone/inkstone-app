@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_title">iCloud sync</string>
+    <string name="icloud_status">Status</string>
+    <string name="icloud_drive">iCloud Drive</string>
+    <string name="icloud_checking">Checking</string>
+    <string name="icloud_available">Available</string>
+    <string name="icloud_unavailable">Not available</string>
+    <string name="icloud_sign_in">Sign in to iCloud in the Settings app to use this.</string>
+    <string name="icloud_sync_section">Sync</string>
+    <string name="icloud_sync">iCloud sync</string>
+    <string name="icloud_sync_note">Keeps your library, categories and reading history in your own iCloud Drive. No account needed. Separate from Account Sync.</string>
+    <string name="icloud_auto">Automatic sync</string>
+    <string name="icloud_auto_note">Updates in the background and as you read, usually within seconds.</string>
+    <string name="icloud_wifi_only">Sync only on Wi-Fi</string>
+    <string name="icloud_wifi_only_note">Sync now waits for Wi-Fi instead of using mobile data. A VPN or Personal Hotspot can hide it.</string>
+    <string name="icloud_last_synced">Last synced</string>
+    <string name="icloud_never">Never</string>
+    <string name="icloud_sync_now">Sync now</string>
+    <string name="icloud_syncing">Syncing</string>
+    <string name="icloud_handoff_section">Handoff</string>
+    <string name="icloud_handoff">Handoff</string>
+    <string name="icloud_handoff_note">Continue the chapter you are reading on another Apple device.</string>
+    <string name="icloud_devices">Devices</string>
+    <string name="icloud_this_device">%1$s (this device)</string>
+    <string name="icloud_devices_empty">Open Reader on another device with the same Apple ID and iCloud Sync on, and it shows up here. Tap it to continue reading.</string>
+    <string name="icloud_nothing_read">Nothing read yet</string>
+    <string name="icloud_device_name">Device name</string>
+    <string name="icloud_device_name_note">Shown on your other devices.</string>
+    <string name="icloud_not_named">Not named</string>
+    <string name="icloud_data">iCloud data</string>
+    <string name="icloud_snapshot">In your snapshot</string>
+    <string name="icloud_no_snapshot">No snapshot yet</string>
+    <string name="icloud_no_snapshot_note">Nothing has been synced to iCloud from any of your devices yet.</string>
+    <string name="icloud_retry">Tap to retry.</string>
+    <string name="icloud_titles">%1$d titles</string>
+    <string name="icloud_categories">%1$d categories</string>
+    <string name="icloud_history">%1$d history rows</string>
+    <string name="icloud_updated">Snapshot updated</string>
+    <string name="icloud_delete">Delete iCloud snapshot</string>
+    <string name="icloud_deleting">Deleting</string>
+    <string name="icloud_delete_title">Delete iCloud snapshot?</string>
+    <string name="icloud_delete_body">This removes the library, categories, and history Reader has stored in your iCloud Drive. Your library on this device stays.</string>
+    <string name="icloud_data_note">Deleting the snapshot only removes Reader’s synced copy in iCloud. It does not touch anything on this device.</string>
+</resources>

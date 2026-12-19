@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_captcha_title">Verifikasi bahwa Anda manusia</string>
+    <string name="settings_group_account">Sinkronisasi</string>
+    <string name="settings_row_account_sync">Sinkronisasi Akun</string>
+    <string name="settings_row_account_sync_summary">Masuk ke akun boundless.moe-mu</string>
+</resources>

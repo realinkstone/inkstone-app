@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">Yang baru</string>
+    <string name="whatsnew_failed">Catatan rilis tidak dapat dimuat.</string>
+    <string name="whatsnew_retry">Coba Lagi</string>
+    <string name="whatsnew_new">Baru</string>
+    <string name="whatsnew_improved">Ditingkatkan</string>
+    <string name="whatsnew_removed">Dihapus</string>
+</resources>

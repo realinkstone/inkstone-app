@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="languages_title">Языки</string>
+    <string name="languages_section">Язык</string>
+    <string name="languages_note">Названия тайтлов, глав и всё, что пишет источник, остаются такими, как их написал источник.</string>
+    <string name="languages_device">Язык устройства</string>
+</resources>

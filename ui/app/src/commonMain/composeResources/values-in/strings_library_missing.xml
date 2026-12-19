@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="missing_title">Sumber hilang</string>
+    <string name="missing_intro">Sumber ini punya judul di pustakamu dan belum terpasang di perangkat ini. Reader mencari tiap sumber di repositori yang kamu tambahkan.</string>
+    <string name="missing_failed">Pustaka Anda tidak dapat dibaca.</string>
+    <string name="missing_empty_title">Tidak ada yang hilang</string>
+    <string name="missing_empty_body">Semua sumber yang dipakai pustaka Anda sudah terpasang.</string>
+    <string name="missing_no_repos">Anda belum menambahkan repositori di perangkat ini, jadi tidak ada tempat untuk mencari. Tambahkan satu lalu cari lagi.</string>
+    <string name="missing_add_repo">Tambah repositori</string>
+    <string name="missing_rescan">Cari lagi</string>
+    <plurals name="missing_unreachable">
+        <item quantity="other">%d repositori tidak merespons.</item>
+    </plurals>
+    <plurals name="missing_titles">
+        <item quantity="other">%d judul</item>
+    </plurals>
+    <string name="missing_found_in">Ditemukan di %1$s</string>
+    <string name="missing_replacement">%1$s di %2$s adalah pengganti. Pasang, lalu pindahkan judul Anda ke sana.</string>
+    <string name="missing_replacement_installed">%1$s terpasang. Pindahkan judul Anda ke sana.</string>
+    <string name="missing_not_found">Tidak ditemukan di repositori Anda</string>
+    <string name="missing_install">Pasang</string>
+    <string name="missing_installing">Memasang</string>
+    <string name="missing_migrate">Migrasi</string>
+    <plurals name="missing_install_all">
+        <item quantity="other">Pasang %d sumber</item>
+    </plurals>
+    <string name="missing_install_none">Tidak ada yang dipasang</string>
+</resources>

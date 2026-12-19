@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="export_share_title">Share the artifact</string>
+    <string name="downloads_title_export">Create an artifact from %1$s</string>
+    <string name="downloads_export_novel">Artifact from a Novel</string>
+    <string name="downloads_export_novel_note">Save a library novel as an EPUB, a web page or a text file.</string>
+    <string name="downloads_export_novel_pick">Choose a novel</string>
+</resources>

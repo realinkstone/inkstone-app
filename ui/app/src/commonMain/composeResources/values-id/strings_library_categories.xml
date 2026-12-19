@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Kelola kategori</string>
+    <string name="categories_section_new">Kategori baru</string>
+    <string name="categories_add_hint">Nama kategori baru</string>
+    <string name="categories_create">Buat</string>
+    <string name="categories_create_description">Buat kategori</string>
+    <string name="categories_section_shelves">Kategori</string>
+    <string name="categories_empty">Belum ada kategori</string>
+    <string name="categories_all_tab">Tampilkan tab Semua</string>
+    <string name="categories_all_tab_note">Tampil saat tidak ada kategori yang tampil.</string>
+    <plurals name="categories_title_count">
+        <item quantity="other">%d judul</item>
+    </plurals>
+    <string name="categories_hidden">Tersembunyi</string>
+    <string name="categories_not_checked">Tidak dicek</string>
+    <string name="categories_uncategorized_note">Semua judul yang tidak ada di kategori mana pun.</string>
+    <string name="categories_rename">Ganti Nama</string>
+    <string name="categories_move_up">Naikkan</string>
+    <string name="categories_move_down">Turunkan</string>
+    <string name="categories_delete">Hapus</string>
+    <string name="categories_expand">Tampilkan opsi kategori ini</string>
+    <string name="categories_collapse">Sembunyikan opsi kategori ini</string>
+    <string name="categories_track">Cek pembaruan</string>
+    <string name="categories_show">Tampilkan di Pustaka</string>
+    <string name="categories_sort">Urutkan</string>
+    <string name="categories_sort_value">%1$s, %2$s</string>
+    <string name="categories_sort_default">Default Pustaka</string>
+    <string name="categories_sort_custom">Urutan kustom</string>
+    <string name="categories_sort_title">Urutkan %1$s menurut</string>
+    <string name="categories_ascending">naik</string>
+    <string name="categories_descending">turun</string>
+    <string name="categories_rename_title">Ganti nama kategori</string>
+    <string name="categories_name_label">Nama kategori</string>
+    <string name="categories_cancel">Batal</string>
+    <string name="categories_done">Selesai</string>
+    <string name="categories_delete_title">Hapus kategori?</string>
+    <string name="categories_delete_message">Judul di “%1$s” tidak akan dihapus dari pustakamu.</string>
+</resources>

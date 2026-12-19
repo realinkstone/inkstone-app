@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Journal des erreurs</string>
+    <string name="errorlog_share">Partager</string>
+    <string name="errorlog_copy">Copier</string>
+    <string name="errorlog_copy_message">Copier ce message</string>
+    <string name="errorlog_message_copied">Message copié.</string>
+    <string name="errorlog_clear">Effacer</string>
+    <string name="errorlog_empty_title">Aucune erreur consignée.</string>
+    <string name="errorlog_empty_body">Les vraies erreurs et alertes apparaîtront ici au fur et à mesure, et resteront d’un lancement à l’autre.</string>
+    <string name="errorlog_confirm_title">Effacer le journal des erreurs ?</string>
+    <string name="errorlog_confirm_body">Ceci retire tout ce qui a été capturé jusqu’ici. Cette action est irréversible.</string>
+    <string name="errorlog_cancel">Annuler</string>
+    <string name="errorlog_source_tag">Source %1$s</string>
+    <string name="errorlog_source_note">Cela vient de la source, pas de Reader. Signalez-le à l’auteur de la source ou essayez une autre source.</string>
+    <string name="errorlog_entry_one">1 entrée · conservée %1$d jours</string>
+    <string name="errorlog_entry_many">%1$d entrées · conservées %2$d jours</string>
+    <string name="errorlog_level_warning">Avertissement</string>
+    <string name="errorlog_level_crash">Plantage</string>
+    <string name="errorlog_level_info">Infos</string>
+    <string name="errorlog_level_error">Erreur</string>
+    <string name="errorlog_expand">Tout afficher</string>
+    <string name="errorlog_collapse">Afficher moins</string>
+</resources>

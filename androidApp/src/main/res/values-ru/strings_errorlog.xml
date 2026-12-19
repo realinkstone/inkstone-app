@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_share_title">Поделиться журналом ошибок</string>
+    <string name="errorlog_share_subject">Журнал ошибок Reader</string>
+    <string name="settings_row_error_log">Журнал ошибок</string>
+    <string name="settings_row_error_log_summary">Проблемы, с которыми столкнулось приложение, чтобы отправить в поддержку.</string>
+</resources>

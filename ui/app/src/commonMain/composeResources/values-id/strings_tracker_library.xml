@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_title">Pustaka %1$s</string>
+    <string name="tl_refresh">Segarkan</string>
+    <string name="tl_search">Cari di daftar ini</string>
+    <string name="tl_chip">%1$s %2$d</string>
+    <string name="tl_all">Semua</string>
+    <string name="tl_summary">%1$d judul, %2$d di Pustaka Anda</string>
+    <string name="tl_link">Tautkan Judul Pustaka</string>
+    <string name="tl_linking">Menautkan…</string>
+    <string name="tl_empty">Belum ada apa pun di daftar ini.</string>
+    <string name="tl_no_match">Tidak ada judul yang cocok.</string>
+    <string name="tl_retry">Coba Lagi</string>
+    <string name="tl_in_library">Ada di Pustaka</string>
+    <string name="tl_find">Cari di Sumber</string>
+    <string name="tl_progress">Bab %1$d</string>
+    <string name="tl_progress_of">Chapter %1$d dari %2$d</string>
+</resources>

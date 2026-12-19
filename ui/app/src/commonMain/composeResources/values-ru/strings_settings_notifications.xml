@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Уведомления</string>
+    <string name="notifications_status">Статус</string>
+    <string name="notifications_status_available">Доступно</string>
+    <string name="notifications_status_unavailable">Пока не настроено</string>
+    <string name="notifications_status_unavailable_body">В этой сборке push-уведомления пока не настроены.</string>
+    <string name="notifications_device">Устройство</string>
+    <string name="notifications_open">Открыть</string>
+    <string name="notifications_guide">Фоновые проверки не приходят</string>
+    <string name="notifications_guide_summary">Некоторые телефоны останавливают фоновую работу. Смотрите решение.</string>
+    <string name="notifications_device_settings">Настройки уведомлений</string>
+    <string name="notifications_permission_allowed">Разрешено</string>
+    <string name="notifications_permission_denied">Выключено в системных настройках</string>
+    <string name="notifications_permission_unknown">Ещё не запрашивалось</string>
+    <string name="notifications_push">Push-уведомления</string>
+    <string name="notifications_push_note">Позволяет Reader уведомлять вас о событиях в аккаунте, например об ответе на комментарий, даже когда приложение закрыто.</string>
+    <string name="notifications_streak">Напоминание о серии</string>
+    <string name="notifications_streak_label">Не потеряйте серию</string>
+    <string name="notifications_streak_note">Вечернее напоминание, только если за день вы ещё ничего не прочитали. Полностью локально, аккаунт и сервер не нужны.</string>
+    <string name="notifications_weekly">Цель недели</string>
+    <string name="notifications_weekly_label">Напомнить, если отстаю</string>
+    <string name="notifications_weekly_note">Вечернее напоминание, только если темп этой недели отстаёт от цели. Полностью локально, аккаунт и сервер не нужны.</string>
+    <string name="notifications_weekly_target">Глав в неделю</string>
+    <string name="notifications_weekly_progress">На этой неделе прочитано глав: %1$d</string>
+</resources>

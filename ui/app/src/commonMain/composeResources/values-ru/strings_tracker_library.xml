@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_title">Библиотека: %1$s</string>
+    <string name="tl_refresh">Обновить</string>
+    <string name="tl_search">Искать в этом списке</string>
+    <string name="tl_chip">%1$s %2$d</string>
+    <string name="tl_all">Все</string>
+    <string name="tl_summary">Тайтлов: %1$d, в вашей библиотеке: %2$d</string>
+    <string name="tl_link">Связать тайтлы библиотеки</string>
+    <string name="tl_linking">Связывание…</string>
+    <string name="tl_empty">В этом списке пока ничего нет.</string>
+    <string name="tl_no_match">Нет подходящих тайтлов.</string>
+    <string name="tl_retry">Повторить</string>
+    <string name="tl_in_library">В библиотеке</string>
+    <string name="tl_find">Найти в источниках</string>
+    <string name="tl_progress">Глава %1$d</string>
+    <string name="tl_progress_of">Глава %1$d из %2$d</string>
+</resources>

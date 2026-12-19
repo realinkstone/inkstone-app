@@ -1,0 +1,69 @@
+-- A title's shelves with its place on each, for a migration that gives them to the title's new copy.
+selectMembershipsFor:
+SELECT categoryId, position
+FROM libraryEntryCategoryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+selectCategoryIdsFor:
+SELECT categoryId
+FROM libraryEntryCategoryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Titles per shelf, for the category tabs: a covering scan of the primary key.
+selectCounts:
+SELECT categoryId, COUNT(*) AS titleCount
+FROM libraryEntryCategoryEntity
+GROUP BY categoryId;
+
+-- Titles on no shelf, for the Uncategorized tab. `NOT EXISTS` probes the title index, one probe per saved title.
+countUncategorized:
+SELECT COUNT(*)
+FROM libraryEntryEntity e
+WHERE NOT EXISTS (
+    SELECT 1 FROM libraryEntryCategoryEntity m WHERE m.sourceId = e.sourceId AND m.mangaId = e.mangaId
+);
+
+-- Every membership at once, so an update check reads the shelves of all titles in one query and groups them itself. The key is
+-- the list key (`sourceId:mangaId`); a source id has no colon, so it names exactly one title.
+selectAllMemberships:
+SELECT sourceId || ':' || mangaId AS libraryKey, categoryId
+FROM libraryEntryCategoryEntity;
+
+-- The titles on one shelf: a range of the primary key's first column.
+selectMembersOf:
+SELECT sourceId, mangaId
+FROM libraryEntryCategoryEntity
+WHERE categoryId = ?;
+
+insertMembership:
+INSERT OR IGNORE INTO libraryEntryCategoryEntity (categoryId, sourceId, mangaId, position)
+VALUES (?, ?, ?, ?);
+
+deleteMembership:
+DELETE FROM libraryEntryCategoryEntity
+WHERE categoryId = ? AND sourceId = ? AND mangaId = ?;
+
+deleteForTitle:
+DELETE FROM libraryEntryCategoryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+deleteForCategory:
+DELETE FROM libraryEntryCategoryEntity
+WHERE categoryId = ?;
+
+setPosition:
+UPDATE libraryEntryCategoryEntity
+SET position = ?
+WHERE categoryId = ? AND sourceId = ? AND mangaId = ?;
+
+clearPositions:
+UPDATE libraryEntryCategoryEntity
+SET position = NULL
+WHERE categoryId = ?;
+
+-- A category's own order: placed titles by position, the rest after them by title (the caller sorts those).
+selectOrderedKeys:
+SELECT sourceId, mangaId, position
+FROM libraryEntryCategoryEntity
+WHERE categoryId = ?
+ORDER BY position IS NULL ASC, position ASC, sourceId ASC, mangaId ASC;

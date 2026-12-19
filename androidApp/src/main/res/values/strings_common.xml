@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_retry">Retry</string>
+    <string name="common_verify_check">Verify in Browser</string>
+    <string name="common_loading">Loading</string>
+
+    <string name="common_rating_mature">Mature</string>
+    <string name="common_rating_restricted">Restricted</string>
+
+    <string name="common_status_ongoing">Ongoing</string>
+    <string name="common_status_completed">Completed</string>
+    <string name="common_status_hiatus">Hiatus</string>
+    <string name="common_status_cancelled">Cancelled</string>
+    <string name="boot_wordmark">Reader</string>
+    <string name="boot_status_starting">Starting Reader</string>
+    <string name="boot_status_ready">Ready</string>
+</resources>

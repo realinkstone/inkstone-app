@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_title">Синхронизация iCloud</string>
+    <string name="icloud_status">Статус</string>
+    <string name="icloud_drive">iCloud Drive</string>
+    <string name="icloud_checking">Проверка</string>
+    <string name="icloud_available">Доступно</string>
+    <string name="icloud_unavailable">Недоступно</string>
+    <string name="icloud_sign_in">Войдите в iCloud в приложении «Настройки», чтобы этим пользоваться.</string>
+    <string name="icloud_sync_section">Синхронизация</string>
+    <string name="icloud_sync">Синхронизация iCloud</string>
+    <string name="icloud_sync_note">Хранит вашу библиотеку, категории и историю чтения в вашем iCloud Drive. Аккаунт не нужен. Не связано с синхронизацией аккаунта.</string>
+    <string name="icloud_auto">Автосинхронизация</string>
+    <string name="icloud_auto_note">Обновляется в фоне и во время чтения, обычно за несколько секунд.</string>
+    <string name="icloud_wifi_only">Синхронизировать только по Wi-Fi</string>
+    <string name="icloud_wifi_only_note">«Синхронизировать сейчас» ждёт Wi-Fi вместо мобильных данных. VPN или режим модема могут это скрыть.</string>
+    <string name="icloud_last_synced">Последняя синхронизация</string>
+    <string name="icloud_never">Никогда</string>
+    <string name="icloud_sync_now">Синхронизировать сейчас</string>
+    <string name="icloud_syncing">Синхронизация</string>
+    <string name="icloud_handoff_section">Handoff</string>
+    <string name="icloud_handoff">Handoff</string>
+    <string name="icloud_handoff_note">Продолжите главу, которую читаете, на другом устройстве Apple.</string>
+    <string name="icloud_devices">Устройства</string>
+    <string name="icloud_this_device">%1$s (это устройство)</string>
+    <string name="icloud_devices_empty">Откройте Reader на другом устройстве с тем же Apple ID и включённой синхронизацией iCloud, и оно появится здесь. Нажмите на него, чтобы продолжить чтение.</string>
+    <string name="icloud_nothing_read">Пока ничего не прочитано</string>
+    <string name="icloud_device_name">Имя устройства</string>
+    <string name="icloud_device_name_note">Показывается на других ваших устройствах.</string>
+    <string name="icloud_not_named">Без названия</string>
+    <string name="icloud_data">Данные iCloud</string>
+    <string name="icloud_snapshot">В вашем снимке</string>
+    <string name="icloud_no_snapshot">Снимка пока нет</string>
+    <string name="icloud_no_snapshot_note">Пока ни с одного из ваших устройств ничего не синхронизировано с iCloud.</string>
+    <string name="icloud_retry">Нажмите, чтобы повторить.</string>
+    <string name="icloud_titles">Тайтлов: %1$d</string>
+    <string name="icloud_categories">Категорий: %1$d</string>
+    <string name="icloud_history">Строк истории: %1$d</string>
+    <string name="icloud_updated">Снимок обновлён</string>
+    <string name="icloud_delete">Удалить снимок iCloud</string>
+    <string name="icloud_deleting">Удаление</string>
+    <string name="icloud_delete_title">Удалить снимок iCloud?</string>
+    <string name="icloud_delete_body">Будут удалены библиотека, категории и история, которые Reader хранит в вашем iCloud Drive. Библиотека на этом устройстве останется.</string>
+    <string name="icloud_data_note">Удаление снимка убирает только синхронизированную копию Reader в iCloud. Ничего на этом устройстве не затрагивается.</string>
+</resources>

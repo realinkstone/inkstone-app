@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_folder_app">Almacenamiento de la app</string>
+    <string name="downloads_folder_app_note">La carpeta propia de la app. Se elimina al desinstalar la app.</string>
+    <string name="downloads_folder_phone">Almacenamiento del teléfono</string>
+    <string name="downloads_folder_card">Tarjeta SD o unidad USB %1$d</string>
+    <string name="downloads_folder_volume_note">Una carpeta de Reader en ese almacenamiento. Se elimina al desinstalar la app.</string>
+    <string name="downloads_folder_footer">Los capítulos guardados se mueven a la carpeta que elijas y las descargas nuevas van allí. Mover puede tardar con una biblioteca grande, y la cola espera a que termine.</string>
+</resources>

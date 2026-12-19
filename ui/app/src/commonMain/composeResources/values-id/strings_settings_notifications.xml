@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notifikasi</string>
+    <string name="notifications_status">Status</string>
+    <string name="notifications_status_available">Tersedia</string>
+    <string name="notifications_status_unavailable">Belum disiapkan</string>
+    <string name="notifications_status_unavailable_body">Build ini belum mengonfigurasi notifikasi push.</string>
+    <string name="notifications_device">Perangkat</string>
+    <string name="notifications_open">Buka</string>
+    <string name="notifications_guide">Pengecekan Latar Belakang Tidak Masuk</string>
+    <string name="notifications_guide_summary">Sebagian ponsel menghentikan tugas latar belakang. Lihat solusinya.</string>
+    <string name="notifications_device_settings">Pengaturan notifikasi</string>
+    <string name="notifications_permission_allowed">Diizinkan</string>
+    <string name="notifications_permission_denied">Dinonaktifkan di pengaturan sistem</string>
+    <string name="notifications_permission_unknown">Belum ditanyakan</string>
+    <string name="notifications_push">Notifikasi push</string>
+    <string name="notifications_push_note">Memungkinkan Reader memberitahumu tentang hal yang terjadi di akunmu, seperti balasan komentar, bahkan saat aplikasi ditutup.</string>
+    <string name="notifications_streak">Pengingat rentetan</string>
+    <string name="notifications_streak_label">Jangan putus rentetanmu</string>
+    <string name="notifications_streak_note">Pengingat tiap malam, hanya bila kamu belum membaca apa pun hari itu. Sepenuhnya lokal, tanpa akun atau server.</string>
+    <string name="notifications_weekly">Target mingguan</string>
+    <string name="notifications_weekly_label">Ingatkan jika tertinggal</string>
+    <string name="notifications_weekly_note">Pengingat di malam hari, hanya bila laju minggu ini tertinggal dari targetmu. Sepenuhnya lokal, tanpa akun atau server.</string>
+    <string name="notifications_weekly_target">Chapter per minggu</string>
+    <string name="notifications_weekly_progress">%1$d chapter dibaca minggu ini</string>
+</resources>

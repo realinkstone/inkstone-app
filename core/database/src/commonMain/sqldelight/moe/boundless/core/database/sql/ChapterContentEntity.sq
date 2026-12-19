@@ -1,0 +1,43 @@
+-- The chapters a reader opened (migration 13). A chapter is read by its key, written whole, and the least recently used leave first.
+
+selectOne:
+SELECT contentJson, storedAtEpochMillis, lastUsedEpochMillis
+FROM chapterContentEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+upsert:
+INSERT OR REPLACE INTO chapterContentEntity (sourceId, mangaId, chapterId, contentJson, bytes, storedAtEpochMillis, lastUsedEpochMillis)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+touch:
+UPDATE chapterContentEntity
+SET lastUsedEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+deleteOne:
+DELETE FROM chapterContentEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+deleteForSource:
+DELETE FROM chapterContentEntity
+WHERE sourceId = ?;
+
+deleteAll:
+DELETE FROM chapterContentEntity;
+
+-- What the cap is held to: how many rows and how many bytes.
+totals:
+SELECT COUNT(*) AS rowCount, COALESCE(SUM(bytes), 0) AS byteCount
+FROM chapterContentEntity;
+
+-- The least recently used first, so a trim walks the index and stops when it is under the cap.
+selectLeastUsed:
+SELECT sourceId, mangaId, chapterId, bytes
+FROM chapterContentEntity
+ORDER BY lastUsedEpochMillis ASC
+LIMIT ?;
+
+-- A row nobody has opened for a long time is dropped whatever the cap says.
+deleteNotUsedSince:
+DELETE FROM chapterContentEntity
+WHERE lastUsedEpochMillis < ?;

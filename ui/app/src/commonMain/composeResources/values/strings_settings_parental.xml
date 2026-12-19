@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parental_title">Parental controls</string>
+    <string name="parental_setup_note">Limit Browse, Search and reading to set hours, and block titles by genre keyword. Library and History stay open. App Lock is separate.</string>
+    <string name="parental_setup_action">Set up parental controls</string>
+    <string name="parental_enter_pin">Enter parental PIN</string>
+    <string name="parental_reset">Reset parental controls</string>
+    <string name="parental_create_title">Create parental PIN</string>
+    <string name="parental_change_title">Change parental PIN</string>
+    <string name="parental_pin_hint">Enter a 4-digit PIN</string>
+    <string name="parental_pin_confirm">Confirm your PIN</string>
+    <string name="parental_hours">Reading hours</string>
+    <string name="parental_starts">Starts</string>
+    <string name="parental_ends">Ends</string>
+    <string name="parental_hours_note">Outside this window Browse and Search are blocked and no chapter opens. Library and History stay browsable.</string>
+    <string name="parental_keyword_hint">New keyword</string>
+    <string name="parental_keyword_add">Add</string>
+    <string name="parental_keyword_note">Matches genre tags of each title as a substring, so it catches the obvious cases but not every tagging habit.</string>
+    <string name="parental_blocked_genres">Blocked genres</string>
+    <string name="parental_remove">Remove</string>
+    <string name="parental_change_pin">Change PIN</string>
+    <string name="parental_disable">Disable parental controls</string>
+    <string name="parental_disable_note">This turns off reading hours and the genre blocklist entirely.</string>
+    <string name="parental_disable_title">Disable parental controls?</string>
+    <string name="parental_reset_title">Reset parental controls?</string>
+    <string name="parental_reset_body">This clears the PIN, reading hours and genre blocklist. Your device passcode is asked first.</string>
+    <string name="parental_confirm_disable">Disable</string>
+    <string name="parental_confirm_reset">Reset</string>
+    <string name="parental_cancel">Cancel</string>
+    <string name="parental_delete">Delete</string>
+</resources>

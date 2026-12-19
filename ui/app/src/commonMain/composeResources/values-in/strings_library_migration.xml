@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_title">Migrasi Pustaka</string>
+    <string name="migration_to">ke %1$s</string>
+    <string name="migration_stop">Berhenti</string>
+    <string name="migration_nothing">Tidak ada yang dimigrasikan.</string>
+    <string name="migration_checking">Mengecek %1$d dari %2$d…</string>
+    <plurals name="migration_checked_all">
+        <item quantity="other">Semua %1$d judul sudah dicek.</item>
+    </plurals>
+    <string name="migration_stopped">Berhenti setelah %1$d dari %2$d.</string>
+    <string name="migration_tab_found">Ditemukan (%1$d)</string>
+    <string name="migration_tab_review">Tinjau (%1$d)</string>
+    <string name="migration_tab_not_found">Tidak Ditemukan (%1$d)</string>
+    <string name="migration_empty_checking">Masih mengecek…</string>
+    <string name="migration_empty_found">Tidak ada kecocokan yang meyakinkan</string>
+    <string name="migration_empty_found_body">Judul yang jelas dimiliki %1$s akan muncul di sini saat ditemukan.</string>
+    <string name="migration_empty_review">Tidak ada yang perlu ditinjau</string>
+    <string name="migration_empty_review_body">Kecocokan yang tidak pasti dan layak dilihat lagi akan muncul di sini.</string>
+    <string name="migration_empty_not_found">Tidak ada yang hilang</string>
+    <string name="migration_empty_not_found_body">Judul yang tampaknya tidak dimiliki %1$s akan muncul di sini.</string>
+    <string name="migration_no_match">Tidak ada kecocokan</string>
+    <string name="migration_could_not_search">Tidak dapat mencari di sumber ini</string>
+    <string name="migration_percent">Kecocokan %1$d persen</string>
+    <plurals name="migration_chapters">
+        <item quantity="other">%1$d chapter</item>
+    </plurals>
+    <string name="migration_found_as">ditemukan sebagai “%1$s”</string>
+    <string name="migration_included">Disertakan</string>
+    <string name="migration_excluded">Dikecualikan</string>
+    <string name="migration_dismiss">Hapus dari daftar ini</string>
+    <string name="migration_move_none">Pindahkan Judul</string>
+    <plurals name="migration_move">
+        <item quantity="other">Pindahkan %1$d judul</item>
+    </plurals>
+    <string name="migration_moving">Memindahkan %1$d dari %2$d…</string>
+    <plurals name="migration_confirm_title">
+        <item quantity="other">Pindahkan %1$d judul?</item>
+    </plurals>
+    <string name="migration_confirm_move">Pindahkan</string>
+    <string name="migration_confirm_message">Setiap judul dipindahkan ke %1$s dan entri pustaka lamanya dihapus, yang disinkronkan ke perangkat Anda yang lain. Chapter dibaca, riwayat, dan tautan pelacak tetap dipertahankan.</string>
+    <string name="migration_confirm_carry">Membawa serta %1$s.</string>
+    <string name="migration_confirm_needs_connection">Membawa progres memerlukan koneksi untuk mengambil setiap daftar chapter baru.</string>
+    <string name="migration_carry_item_progress">progres membaca</string>
+    <string name="migration_carry_item_history">entri riwayat terbaru</string>
+    <string name="migration_carry_item_trackers">tautan pelacak</string>
+    <string name="migration_carry_item_cover">sampul Anda sendiri</string>
+    <string name="migration_leave_title">Hentikan Migrasi?</string>
+    <string name="migration_leave_message">Pencarian ini masih berjalan. Keluar sekarang menghentikannya. Judul yang sudah ditemukan tetap di sumbernya saat ini sampai Anda menjalankan migrasi lagi.</string>
+    <string name="migration_leave_confirm">Hentikan dan Keluar</string>
+    <string name="migration_cancel">Batal</string>
+    <string name="migration_done_ok">OK</string>
+    <string name="migration_failed">Sumber tidak dapat dibuka.</string>
+</resources>

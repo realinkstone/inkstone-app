@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_title">Search</string>
+
+    <string name="search_hint">Search %1$s</string>
+    <string name="search_sources_none">your sources</string>
+    <string name="search_sources_one">%1$s</string>
+    <string name="search_sources_two">%1$s and %2$s</string>
+    <string name="search_sources_many">%1$s, and %2$s</string>
+    <string name="search_field_clear">Clear search text</string>
+    <string name="search_options_open">Search options</string>
+    <string name="search_options_active">Search options, some are on</string>
+
+    <string name="search_recent_title">Recent</string>
+    <string name="search_recent_clear">Clear</string>
+    <string name="search_recent_clear_description">Clear recent searches</string>
+    <string name="search_recent_use">Search for %1$s</string>
+    <string name="search_recent_remove">Remove %1$s</string>
+
+    <string name="search_suggestions_title">In your library</string>
+    <string name="search_suggestion_open">Open %1$s</string>
+
+    <string name="search_results_none">No results</string>
+    <plurals name="search_result_count">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <plurals name="search_chapter_count">
+        <item quantity="one">%d chapter</item>
+        <item quantity="other">%d chapters</item>
+    </plurals>
+    <string name="search_section_open">Open %1$s</string>
+    <string name="search_card_open">Open title</string>
+    <string name="search_card_reveal">Show cover</string>
+    <string name="search_cover_hidden">Cover hidden</string>
+
+    <string name="search_still_searching">Still searching: %1$s</string>
+    <string name="search_progress">Searching %1$d of %2$d sources</string>
+    <string name="search_still_searching_more">Still searching: %1$s, and %2$d more</string>
+    <string name="search_failed_many_more">%1$s, and %2$d more are unavailable right now, showing what\'s available from the rest.</string>
+    <string name="search_failed_one">%1$s is unavailable right now, showing what\'s available from the rest.</string>
+    <string name="search_failed_many">%1$s are unavailable right now, showing what\'s available from the rest.</string>
+
+    <string name="search_searching">Searching %1$s…</string>
+    <string name="search_searching_more">Searching %1$s, and %2$d more…</string>
+
+    <string name="search_invitation_title">Search across your sources</string>
+    <string name="search_invitation_body">Type a title or author to search %1$s at once.</string>
+    <string name="search_empty_no_sources_title">No sources installed</string>
+    <string name="search_empty_no_sources_body">Install a source under More, Sources to search it here.</string>
+    <string name="search_empty_no_sources_action">Go to Sources</string>
+    <string name="search_empty_nothing_to_search_title">No sources to search</string>
+    <string name="search_empty_nothing_to_search_body">Every source is switched off, or skipped by Type, in Search Options.</string>
+    <string name="search_empty_nothing_to_search_action">Search Options</string>
+    <string name="search_empty_no_results_title">No results</string>
+    <string name="search_empty_no_results_body">Nothing in %1$s matches that search.</string>
+    <string name="search_failed_title_one">Could not reach that source.</string>
+    <string name="search_failed_title_many">Could not reach any source.</string>
+    <string name="search_failed_message">%1$s\n%2$s</string>
+
+    <string name="search_sheet_title">Search Options</string>
+    <string name="search_sheet_done">Done</string>
+    <string name="search_sheet_history">History</string>
+    <string name="search_sheet_save_history">Save Search History</string>
+    <string name="search_sheet_save_history_on">Recent searches stay on this device</string>
+    <string name="search_sheet_save_history_off">Searches are not saved</string>
+    <string name="search_sheet_clear_history">Clear Search History</string>
+    <string name="search_sheet_saved_none">Nothing saved</string>
+    <plurals name="search_sheet_saved_count">
+        <item quantity="one">%d search saved</item>
+        <item quantity="other">%d searches saved</item>
+    </plurals>
+    <string name="search_sheet_match_in">Match In</string>
+    <string name="search_sheet_match_note">Results need the query in their title or author</string>
+    <string name="search_sheet_match_tag_note">Titles with a matching tag come first</string>
+    <string name="search_scope_all">Everything</string>
+    <string name="search_scope_title">Title</string>
+    <string name="search_scope_author">Author</string>
+    <string name="search_scope_tag">Tag</string>
+    <string name="search_sheet_type">Type</string>
+    <string name="search_sheet_type_note">Skips sources of the other kind.</string>
+    <string name="search_kind_all">All</string>
+    <string name="search_kind_comics">Comics</string>
+    <string name="search_kind_novels">Novels</string>
+    <string name="search_sheet_alt_names">Search Alternate Names</string>
+    <string name="search_sheet_alt_names_on">Also asks for the romaji and English names</string>
+    <string name="search_sheet_alt_names_off">Sources are asked for the name you typed only</string>
+    <string name="search_also_searched">Also searched as: %1$s</string>
+    <string name="search_sheet_hide_empty">Hide Sources With No Results</string>
+    <string name="search_sheet_hide_empty_on">Sources with no results are left out</string>
+    <string name="search_sheet_hide_empty_off">A source with no results shows a line</string>
+    <string name="search_sheet_sources">Sources to Search</string>
+    <string name="search_sheet_sources_none">No sources installed. Install one under More, Sources.</string>
+    <string name="search_sheet_sources_note">A source switched off is never asked.</string>
+    <string name="search_sheet_skipped_by_type">Skipped by Type</string>
+</resources>

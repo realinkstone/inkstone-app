@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_sheets_order_oldest">Сначала старые</string>
+    <string name="reader_sheets_order_newest">Сначала новые</string>
+    <string name="reader_sheets_row_current">Текущая глава</string>
+    <string name="reader_sheets_row_read">Прочитано</string>
+    <string name="reader_sheets_row_unread">Не прочитано</string>
+    <string name="reader_sheets_row_locked">Закрыто, откроется через %1$s</string>
+    <string name="reader_sheets_size_small">Мелкий</string>
+    <string name="reader_sheets_size_medium">Средне</string>
+    <string name="reader_sheets_size_large">Крупный</string>
+    <string name="reader_sheets_shape_tall">Высокая</string>
+    <string name="reader_sheets_shape_portrait">Портретная</string>
+    <string name="reader_sheets_shape_square">Квадрат</string>
+    <string name="reader_sheets_actions_saved">Сохранено в «Изображения»</string>
+    <string name="reader_sheets_actions_save_failed">Не удалось сохранить эту страницу.</string>
+    <string name="reader_sheets_marks_sort_chapter">По главам</string>
+    <string name="reader_sheets_marks_sort_time">Сначала новые</string>
+    <string name="reader_sheets_marks_tab_all">Все</string>
+    <string name="reader_sheets_marks_tab_highlights">Выделения</string>
+    <string name="reader_sheets_marks_tab_notes">Заметки</string>
+    <string name="reader_sheets_marks_tab_bookmarks">Закладки</string>
+</resources>

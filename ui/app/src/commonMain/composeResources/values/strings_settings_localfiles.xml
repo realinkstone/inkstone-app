@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="localfiles_title">Local Files</string>
+    <string name="localfiles_import">Import</string>
+    <string name="localfiles_import_note">Read comics and books you bring as files or folders: CBZ, EPUB, MOBI, PDF, text and pictures. They stay on this device.</string>
+    <string name="localfiles_import_files">Import Files</string>
+    <string name="localfiles_import_files_note">Choose one or more files</string>
+    <string name="localfiles_import_folder">Import Folder</string>
+    <string name="localfiles_import_folder_note">Choose a folder of chapters</string>
+    <string name="localfiles_titles">Imported titles</string>
+    <string name="localfiles_titles_empty">Nothing imported yet</string>
+    <string name="localfiles_titles_empty_body">Import a file and it appears here, and in your Library once you add it.</string>
+    <string name="localfiles_kind_comic">Comic</string>
+    <string name="localfiles_kind_novel">Novel</string>
+    <string name="localfiles_detail">%1$s · %2$s</string>
+    <plurals name="localfiles_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <string name="localfiles_rename">Rename</string>
+    <string name="localfiles_rename_title">Rename title</string>
+    <string name="localfiles_storage">Storage</string>
+    <string name="localfiles_storage_used">Imported files</string>
+    <string name="localfiles_storage_none">Nothing imported yet</string>
+    <string name="localfiles_choice_name">Title</string>
+    <string name="localfiles_choice_new">Import as a new title</string>
+    <string name="localfiles_choice_separate">Each book is added as its own title.</string>
+    <string name="localfiles_choice_import">Import</string>
+    <string name="localfiles_choice_existing">Or add to a title you have</string>
+    <string name="localfiles_choice_files">Import %1$d files</string>
+    <string name="localfiles_choice_folder">Import folder, %1$d chapters</string>
+    <string name="localfiles_choice_more">and %1$d more</string>
+    <string name="localfiles_add_to">Add to %1$s</string>
+    <string name="localfiles_running">Importing %1$d of %2$d</string>
+    <string name="localfiles_preparing">Preparing files</string>
+    <string name="localfiles_result_title">Import finished</string>
+    <string name="localfiles_result_failed_title">Nothing was imported</string>
+    <string name="localfiles_result_skipped">Left out</string>
+    <string name="localfiles_result_open">Open title</string>
+    <string name="localfiles_imported">%1$d files imported.</string>
+    <string name="localfiles_titles_added">Added as %1$d titles.</string>
+    <string name="localfiles_delete_title">Delete %1$s?</string>
+    <string name="localfiles_delete_body">The title and its imported files are removed from this device. Your original files are not touched.</string>
+    <string name="localfiles_pick_failed">Those files could not be read.</string>
+    <string name="localfiles_no_space">Not enough free space to copy this folder. Free some space and try again.</string>
+    <string name="localfiles_folder_pick_failed">That folder could not be added.</string>
+
+    <string name="localfiles_folders">Library Folders</string>
+    <string name="localfiles_folders_empty">Add a folder and it stays in step. Each subfolder becomes a title, read as comic pages.</string>
+    <string name="localfiles_folders_add">Add Library Folder</string>
+    <string name="localfiles_folders_add_note">Watch a folder and keep its titles in step.</string>
+    <string name="localfiles_rescan_all">Rescan All</string>
+    <string name="localfiles_scanning_all">Scanning...</string>
+    <string name="localfiles_rescan">Rescan now</string>
+    <string name="localfiles_details">Details</string>
+    <string name="localfiles_remove">Remove</string>
+    <string name="localfiles_banner_reauth">Access to this folder was revoked. Your imported titles are still here.</string>
+    <string name="localfiles_banner_missing">Folder not found. It may have moved, or its drive is disconnected. Your imported titles are still here.</string>
+    <string name="localfiles_banner_unreadable">This folder could not be read.</string>
+    <string name="localfiles_banner_failed">%1$d files could not be imported. Open Details to see why.</string>
+    <string name="localfiles_reconnect">Reconnect</string>
+    <string name="localfiles_retry">Retry</string>
+    <string name="localfiles_locate">Locate</string>
+    <string name="localfiles_opening">Opening...</string>
+    <string name="localfiles_listing">Looking for files...</string>
+    <string name="localfiles_importing">Importing %1$d of %2$d...</string>
+    <string name="localfiles_finishing">Finishing...</string>
+    <plurals name="localfiles_title_count">
+        <item quantity="one">%1$d title</item>
+        <item quantity="other">%1$d titles</item>
+    </plurals>
+    <string name="localfiles_missing">%1$d missing</string>
+    <string name="localfiles_not_scanned">Not scanned yet</string>
+    <string name="localfiles_scanned">Scanned %1$s</string>
+    <string name="localfiles_last_scan">Last scan %1$s</string>
+    <string name="localfiles_just_now">just now</string>
+    <plurals name="localfiles_minutes_ago">
+        <item quantity="one">%1$d minute ago</item>
+        <item quantity="other">%1$d minutes ago</item>
+    </plurals>
+    <plurals name="localfiles_hours_ago">
+        <item quantity="one">%1$d hour ago</item>
+        <item quantity="other">%1$d hours ago</item>
+    </plurals>
+    <plurals name="localfiles_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <string name="localfiles_link_title">Link a different folder?</string>
+    <string name="localfiles_link_body">This looks like a different folder from “%1$s”. Link it anyway? Titles match by file path, so matching paths keep their progress.</string>
+    <string name="localfiles_link_confirm">Link it</string>
+    <string name="localfiles_remove_title">Remove “%1$s”?</string>
+    <string name="localfiles_remove_body">Your original files are never touched. It will stop being scanned. %1$s can stay on this device or be deleted with it.</string>
+    <string name="localfiles_remove_delete">Remove and delete copies</string>
+    <string name="localfiles_remove_keep">Remove, keep titles</string>
+    <string name="localfiles_auto_scan">Scan automatically</string>
+    <string name="localfiles_auto_scan_note">On launch and when the app comes back.</string>
+    <string name="localfiles_report">%1$d added, %2$d updated, %3$d missing, %4$d restored, %5$d failed</string>
+    <string name="localfiles_remove_missing">Remove chapters whose file is gone</string>
+    <string name="localfiles_remove_missing_title">Delete these chapters?</string>
+    <string name="localfiles_remove_missing_body">The original files are gone from the folder, so these app copies may be the only ones left. This cannot be undone.</string>
+    <string name="localfiles_restore_ignored">Restore deleted titles</string>
+</resources>

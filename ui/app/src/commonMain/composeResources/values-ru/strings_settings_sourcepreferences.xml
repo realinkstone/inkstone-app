@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Настройки источников</string>
+    <string name="sourceprefs_update">Обновлять источники при запуске</string>
+    <string name="sourceprefs_note">Если включено, установленные источники проверяются на обновления через несколько секунд после запуска приложения.</string>
+    <string name="sourceprefs_clear">Удалить сохранённые входы и данные браузера</string>
+    <string name="sourceprefs_clearing">Очистка</string>
+    <string name="sourceprefs_confirm_title">Удалить сохранённые входы?</string>
+    <string name="sourceprefs_confirm_message">Забыть все сохранённые входы и очистить данные браузера, которые используют источники? Вам придётся войти снова.</string>
+    <string name="sourceprefs_confirm_clear">Сбросить</string>
+    <string name="sourceprefs_confirm_cancel">Отмена</string>
+</resources>

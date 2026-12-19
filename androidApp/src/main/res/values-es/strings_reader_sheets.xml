@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_sheets_order_oldest">Más antiguos primero</string>
+    <string name="reader_sheets_order_newest">Más recientes primero</string>
+    <string name="reader_sheets_row_current">Capítulo actual</string>
+    <string name="reader_sheets_row_read">Leído</string>
+    <string name="reader_sheets_row_unread">No leído</string>
+    <string name="reader_sheets_row_locked">Bloqueado, se desbloquea en %1$s</string>
+    <string name="reader_sheets_size_small">Pequeña</string>
+    <string name="reader_sheets_size_medium">Medio</string>
+    <string name="reader_sheets_size_large">Grande</string>
+    <string name="reader_sheets_shape_tall">Alta</string>
+    <string name="reader_sheets_shape_portrait">Vertical</string>
+    <string name="reader_sheets_shape_square">Cuadrada</string>
+    <string name="reader_sheets_actions_saved">Guardado en Imágenes</string>
+    <string name="reader_sheets_actions_save_failed">No se pudo guardar esa página.</string>
+    <string name="reader_sheets_marks_sort_chapter">Por capítulo</string>
+    <string name="reader_sheets_marks_sort_time">Más recientes primero</string>
+    <string name="reader_sheets_marks_tab_all">Todo</string>
+    <string name="reader_sheets_marks_tab_highlights">Resaltados</string>
+    <string name="reader_sheets_marks_tab_notes">Notas</string>
+    <string name="reader_sheets_marks_tab_bookmarks">Marcadores</string>
+</resources>

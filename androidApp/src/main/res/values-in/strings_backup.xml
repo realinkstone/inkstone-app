@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_share_title">Simpan atau bagikan cadangan</string>
+    <string name="backup_import_failed">File itu tidak bisa disalin.</string>
+    <string name="backup_share_missing">Tidak ada aplikasi yang bisa menerima file cadangan.</string>
+</resources>

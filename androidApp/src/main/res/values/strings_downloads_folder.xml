@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_folder_row">Download Location</string>
+    <string name="downloads_folder_row_summary">Where saved chapters are kept on this phone.</string>
+    <string name="downloads_folder_title">Download Location</string>
+    <string name="downloads_folder_back">Back</string>
+    <string name="downloads_folder_section_current">In use</string>
+    <string name="downloads_folder_fell_back">The folder you chose could not be opened, so the app\'s own folder is in use.</string>
+    <string name="downloads_folder_section_choose">Move saved chapters to</string>
+    <string name="downloads_folder_app">App storage</string>
+    <string name="downloads_folder_app_note">The app\'s own folder. Removed when the app is uninstalled.</string>
+    <string name="downloads_folder_phone">Phone storage</string>
+    <string name="downloads_folder_card">SD card or USB drive %1$d</string>
+    <string name="downloads_folder_volume_note">A folder for Reader on that storage. Removed when the app is uninstalled.</string>
+    <string name="downloads_folder_footer">Saved chapters move to the folder you pick, and new downloads go there. Moving can take a while for a big library, and the queue waits until it is done.</string>
+    <string name="downloads_folder_moving">Moving %1$d%%</string>
+    <string name="downloads_folder_none">No other storage is available on this phone.</string>
+</resources>

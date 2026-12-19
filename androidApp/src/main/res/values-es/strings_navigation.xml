@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_browse">Explorar</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_more">Más</string>
+    <string name="nav_sidebar">Barra lateral</string>
+    <string name="nav_show_sidebar">Mostrar barra lateral</string>
+    <string name="nav_pin_sidebar">Mantener abierta la barra lateral</string>
+    <string name="nav_collapse_sidebar">Ocultar la barra lateral</string>
+    <string name="nav_press_back_again">Pulsa atrás otra vez para salir</string>
+    <string name="nav_sidebar_hidden">Barra lateral oculta. Desliza desde el borde izquierdo o mantén pulsada la barra de pestañas.</string>
+    <string name="nav_sidebar_hidden_action">Ajustes</string>
+    <string name="nav_continue_reading">Continuar leyendo %1$s, %2$s</string>
+</resources>

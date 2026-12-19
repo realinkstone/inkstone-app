@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_permissions">İzinler</string>
+    <string name="settings_row_permissions_summary">Reader’ın bu cihazda nelere izni olduğunu kontrol et.</string>
+</resources>

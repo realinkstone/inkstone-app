@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_biometric_name">Biométrie</string>
+    <string name="parental_hours_closed_title">En dehors des heures de lecture</string>
+    <string name="parental_hours_closed_body">Parcourir et rechercher ne sont disponibles que pendant les heures de lecture définies dans le contrôle parental. Demandez à un parent de les modifier dans les réglages.</string>
+    <string name="safety_title">Sécurité des sources</string>
+    <string name="safety_back">Retour</string>
+    <string name="safety_intro_title">Gardez vos titres pour vous</string>
+    <string name="safety_intro_body">Choisissez où les titres %1$s sont masqués : au-delà de l’app, et dans votre bibliothèque. La source, le classement et les mots-clés du contrôle parental décident de ce qui compte.</string>
+    <string name="safety_intro_note">Ceci ne fait que masquer. Cela ne lève jamais un blocage du contrôle parental ni ne modifie un réglage de contenu, et rien n’est supprimé.</string>
+    <string name="safety_categories_unlocked">Adulte ou sans restriction</string>
+    <string name="safety_categories_locked">Adulte</string>
+    <string name="safety_hide_on">Masquer sur</string>
+    <string name="safety_surface_notifications">Notifications de mises à jour</string>
+    <string name="safety_surface_history">Historique et reprise</string>
+    <string name="safety_surface_updates">Flux des mises à jour</string>
+    <string name="safety_note_notifications">Un titre masqué reçoit un texte générique et sa notification n’apparaît pas sur l’écran de verrouillage Android. Rien n’est masqué sur Désactivé.</string>
+    <string name="safety_note_history">Un titre masqué est exclu de l’historique et de Reprendre la lecture, mais reste enregistré, pour que vous repreniez là où vous vous étiez arrêté.</string>
+    <string name="safety_note_updates">Un titre masqué est exclu des mises à jour récentes. La recherche de mises à jour trouve toujours ses nouveaux chapitres.</string>
+    <string name="safety_level_off">Désactivé</string>
+    <string name="safety_level_unrestricted">Sans restriction</string>
+    <string name="safety_level_mature_up">Adulte et plus</string>
+    <string name="safety_level_mature">Adulte</string>
+    <string name="safety_library">Masquer de la bibliothèque</string>
+    <string name="safety_hide_mature">Masquer les titres pour adultes</string>
+    <string name="safety_hide_mature_unlocked">Masque aussi les titres sans restriction.</string>
+    <string name="safety_hide_unrestricted">Masquer les titres sans restriction</string>
+    <string name="safety_hide_sources">Masquer les sources</string>
+    <string name="safety_sources_none">Aucun choisi</string>
+    <plurals name="safety_sources_chosen">
+        <item quantity="one">%d source choisie</item>
+        <item quantity="many">%d sources choisies</item>
+        <item quantity="other">%d sources choisies</item>
+    </plurals>
+    <string name="safety_library_note">Les titres masqués quittent la grille et les compteurs de la bibliothèque et n’envoient aucune notification de mise à jour. Ils restent enregistrés, synchronisés et dans les sauvegardes, et s’ouvrent depuis Parcourir et l’historique.</string>
+    <string name="safety_sources_note">Tous les titres d’une source activée ici sont masqués de votre bibliothèque, quel que soit leur classement.</string>
+    <string name="safety_sources_empty">Aucune source n’est installée.</string>
+    <string name="safety_incognito">Navigation privée</string>
+    <string name="safety_incognito_mode">Navigation privée</string>
+    <string name="safety_incognito_mode_note">Met l’historique en pause pour cette session. Se désactive à la prochaine ouverture de l’app.</string>
+    <string name="safety_incognito_mode_note_kept">Met l’historique en pause. Démarre activé à chaque lancement.</string>
+    <string name="safety_keep_incognito">Garder la navigation privée activée au lancement</string>
+    <string name="safety_keep_incognito_note">Démarre chaque lancement avec la navigation privée activée. Un badge s’affiche tant qu’elle est active.</string>
+    <string name="safety_incognito_for">Navigation privée pour les titres %1$s</string>
+    <string name="safety_rule_never">Jamais</string>
+    <string name="safety_rule_ask">Demander</string>
+    <string name="safety_rule_always">Toujours</string>
+    <string name="safety_applies_to">S’applique à</string>
+    <string name="safety_min_mature">Adulte et plus</string>
+    <string name="safety_min_unrestricted">Sans restriction</string>
+    <string name="safety_rule_note_never">La navigation privée reste désactivée sauf si vous l’activez vous-même.</string>
+    <string name="safety_rule_note_ask">Il vous est demandé une fois par titre et par session. Les titres en navigation privée ne sont pas ajoutés à l’historique, donc ils n’ont pas de position de reprise.</string>
+    <string name="safety_rule_note_always">Ces titres s’ouvrent en navigation privée : aucune entrée dans l’historique, donc aucune position de reprise. Désactivez-la par titre dans les réglages du lecteur.</string>
+    <string name="safety_pause_trackers">Mettre en pause le suivi et la progression cloud</string>
+    <string name="safety_pause_trackers_note">Pendant que la navigation privée est activée</string>
+    <string name="safety_pause_trackers_footer">Désactivé par défaut : la navigation privée ne met en pause que l’historique. Activé, les chapitres terminés en navigation privée ne sont jamais envoyés à vos services de suivi ni à la progression cloud. Ils apparaissent toujours comme lus ici.</string>
+</resources>

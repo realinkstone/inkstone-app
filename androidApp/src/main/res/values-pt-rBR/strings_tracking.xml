@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_tracking">Rastreamento</string>
+    <string name="settings_row_tracking_summary">Sincronize progresso e notas com AniList, MyAnimeList e mais</string>
+    <string name="tracking_no_browser">Nenhum navegador conseguiu abrir a página de login. Instale um e tente de novo.</string>
+</resources>

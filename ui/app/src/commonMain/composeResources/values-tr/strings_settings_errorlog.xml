@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Hata günlüğü</string>
+    <string name="errorlog_share">Paylaş</string>
+    <string name="errorlog_copy">Kopyala</string>
+    <string name="errorlog_copy_message">Bu mesajı kopyala</string>
+    <string name="errorlog_message_copied">Mesaj kopyalandı.</string>
+    <string name="errorlog_clear">Temizle</string>
+    <string name="errorlog_empty_title">Kaydedilmiş hata yok.</string>
+    <string name="errorlog_empty_body">Gerçek hatalar ve uyarılar oluştukça burada görünür ve yeniden başlatmalarda da kalır.</string>
+    <string name="errorlog_confirm_title">Hata günlüğü temizlensin mi?</string>
+    <string name="errorlog_confirm_body">Bu, şimdiye kadar yakalanan her şeyi kaldırır. Geri alınamaz.</string>
+    <string name="errorlog_cancel">İptal</string>
+    <string name="errorlog_source_tag">Kaynak %1$s</string>
+    <string name="errorlog_source_note">Bu Reader’dan değil, kaynaktan geldi. Kaynağın yazarına bildir veya başka bir kaynak dene.</string>
+    <string name="errorlog_entry_one">1 giriş · %1$d gün saklanır</string>
+    <string name="errorlog_entry_many">%1$d giriş · %2$d gün saklanır</string>
+    <string name="errorlog_level_warning">Uyarı</string>
+    <string name="errorlog_level_crash">Çökme</string>
+    <string name="errorlog_level_info">Bilgi</string>
+    <string name="errorlog_level_error">Hata</string>
+    <string name="errorlog_expand">Tümünü göster</string>
+    <string name="errorlog_collapse">Daha az göster</string>
+</resources>

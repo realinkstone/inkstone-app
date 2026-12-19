@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Inicia sesión en boundless.moe para usar esto.</string>
+    <string name="cx_err_forbidden">No tienes permiso para hacer eso.</string>
+    <string name="cx_err_not_found">No se encontró.</string>
+    <string name="cx_err_cooldown">Saliste de un gremio hace poco. Pronto podrás unirte a otro.</string>
+    <string name="cx_err_banned">Este gremio no está abierto para ti.</string>
+    <string name="cx_err_bars">Aún no cumples lo que pide este gremio.</string>
+    <string name="cx_err_full">Este gremio está lleno.</string>
+    <string name="cx_err_pending">Tu solicitud ya está en espera.</string>
+    <string name="cx_err_leader">Traspasa el gremio a otra persona antes de salir.</string>
+    <string name="cx_err_limit">Demasiadas ahora mismo. Inténtalo de nuevo en un rato.</string>
+    <string name="cx_err_filtered">Ese texto no está permitido. Cámbialo e inténtalo de nuevo.</string>
+    <string name="cx_err_invalid">Algo de eso no es válido.</string>
+    <string name="cx_err_rank_limit">Este gremio ya tiene todos los rangos posibles.</string>
+    <string name="cx_err_not_accepting">Este lector no acepta solicitudes de amistad.</string>
+    <string name="cx_err_nudge_today">Ya le diste un toque hoy.</string>
+    <string name="cx_err_offline">Sin conexión. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="cx_err_other">Algo salió mal. Inténtalo de nuevo.</string>
+    <string name="cx_err_restricted">Un título Restringido no se puede compartir.</string>
+    <string name="cx_mode_open">Abrir</string>
+    <string name="cx_mode_request">Solicitud</string>
+    <string name="cx_mode_invite">Solo por invitación</string>
+    <string name="cx_mode_closed">Cerrado</string>
+    <string name="cx_season_chip">Temporada n.º %1$d</string>
+    <string name="cx_failed_title">No se pudo cargar esto</string>
+    <string name="cx_retry">Reintentar</string>
+</resources>

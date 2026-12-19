@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dl_title">Unduhan</string>
+    <string name="dl_storage">Total Penyimpanan</string>
+    <string name="dl_storage_none">Belum ada yang diunduh</string>
+    <string name="dl_queue">Antrean Unduhan</string>
+    <string name="dl_queue_summary_idle">Tidak ada yang menunggu</string>
+    <plurals name="dl_queue_summary">
+        <item quantity="other">%d chapter menunggu</item>
+    </plurals>
+    <string name="dl_queue_paused">Dijeda</string>
+    <plurals name="dl_queue_failed">
+        <item quantity="other">, %d gagal</item>
+    </plurals>
+    <string name="dl_section_network">Jaringan dan Antrean</string>
+    <string name="dl_cellular">Unduh Lewat Seluler</string>
+    <string name="dl_cellular_note">Izinkan unduhan lewat data seluler, tanya dulu, atau tunggu Wi-Fi.</string>
+    <string name="dl_cellular_allow">Izinkan</string>
+    <string name="dl_cellular_ask">Tanya</string>
+    <string name="dl_cellular_never">Tidak Pernah</string>
+    <string name="dl_wifi_only">Unduhan Otomatis Hanya Lewat Wi-Fi</string>
+    <string name="dl_wifi_only_on">Unduhan di latar belakang menunggu Wi-Fi.</string>
+    <string name="dl_wifi_only_off">Unduhan di latar belakang memakai koneksi apa pun yang tersedia.</string>
+    <string name="dl_series">Seri Bersamaan</string>
+    <string name="dl_series_note">Judul yang diunduh sekaligus, satu chapter masing-masing. Batas permintaan sumber tetap berlaku.</string>
+    <string name="dl_section_auto">Otomatis</string>
+    <string name="dl_auto_new">Unduh Otomatis Chapter Baru</string>
+    <string name="dl_auto_new_on">Chapter yang ditemukan oleh pembaruan pustaka akan diunduh.</string>
+    <string name="dl_auto_new_off">Pembaruan pustaka hanya menghitung chapter baru.</string>
+    <string name="dl_scope">Cakupan Unduhan Otomatis</string>
+    <string name="dl_scope_all">Seluruh Pustaka</string>
+    <string name="dl_scope_downloaded">Judul yang Diunduh</string>
+    <string name="dl_scope_note_all">Semua judul di pustaka dijangkau.</string>
+    <string name="dl_scope_note_downloaded">Hanya judul yang pernah Anda unduh chapter-nya yang dijangkau.</string>
+    <string name="dl_ahead">Unduh Lebih Awal</string>
+    <string name="dl_ahead_off">Nonaktif</string>
+    <plurals name="dl_ahead_value">
+        <item quantity="other">%d chapter</item>
+    </plurals>
+    <string name="dl_ahead_note">Saat Anda membaca, chapter berikutnya diunduh di latar belakang.</string>
+    <string name="dl_section_speed">Kecepatan dan Keandalan</string>
+    <string name="dl_threads">Thread Unduhan</string>
+    <string name="dl_threads_note">Halaman yang diambil sekaligus dalam satu chapter. Lebih banyak lebih cepat tetapi sumber mungkin menolaknya.</string>
+    <string name="dl_request_delay">Jeda Permintaan</string>
+    <string name="dl_request_delay_note">Jeda minimum antar permintaan halaman ke satu sumber, untuk sumber yang membatasi seberapa cepat Anda meminta.</string>
+    <string name="dl_retries">Jumlah Percobaan Ulang</string>
+    <string name="dl_retries_note">Percobaan tambahan untuk halaman yang gagal karena kesalahan jaringan atau server sibuk.</string>
+    <string name="dl_retry_delay">Jeda Percobaan Ulang</string>
+    <string name="dl_retry_delay_note">Tunggu sebelum percobaan ulang pertama, berlipat ganda setiap kali. Sumber yang meminta Anda menunggu didahulukan.</string>
+    <string name="dl_auto_retry">Coba Lagi Unduhan yang Gagal Secara Otomatis</string>
+    <string name="dl_auto_retry_note">Unduhan yang gagal dicoba lagi setelah 1 menit, lalu lebih lama, selama Anda online.</string>
+    <string name="dl_auto_retry_attempts">Percobaan</string>
+    <string name="dl_auto_retry_attempts_note">Berapa kali unduhan yang gagal dicoba lagi sebelum tetap gagal.</string>
+    <string name="dl_chapter_delay">Jeda Antar Chapter</string>
+    <string name="dl_chapter_delay_note">Jeda setelah setiap chapter selesai sebelum yang berikutnya dimulai.</string>
+    <string name="dl_value_none">Tidak Ada</string>
+    <string name="dl_section_titles">Judul yang Diunduh</string>
+    <string name="dl_titles_empty">Belum ada unduhan</string>
+    <string name="dl_titles_empty_body">Chapter yang Anda unduh untuk dibaca offline akan muncul di sini.</string>
+    <string name="dl_title_detail">%1$s, %2$s</string>
+    <plurals name="dl_chapter_count">
+        <item quantity="other">%d chapter</item>
+    </plurals>
+    <plurals name="dl_title_count">
+        <item quantity="other">%d judul</item>
+    </plurals>
+    <string name="dl_section_manage">Kelola</string>
+    <string name="dl_verify">Verifikasi Unduhan</string>
+    <string name="dl_verify_note">Memeriksa apakah setiap chapter yang diunduh masih memiliki semua halamannya.</string>
+    <string name="dl_cleanup">Bersihkan File Yatim</string>
+    <string name="dl_cleanup_note">Menghapus folder chapter yang tidak dirujuk unduhan mana pun.</string>
+    <string name="dl_all_missing">Unduh Semua yang Hilang</string>
+    <string name="dl_all_missing_note">Mengantrekan setiap chapter dari setiap judul pustaka yang belum diunduh.</string>
+    <string name="dl_delete_all">Hapus Semua Unduhan</string>
+    <string name="dl_working">Bekerja</string>
+    <string name="dl_confirm_cancel">Batal</string>
+    <string name="dl_confirm_delete_all_title">Hapus Semua Unduhan?</string>
+    <string name="dl_confirm_delete_all_body">Ini menghapus semua chapter yang diunduh dari perangkat ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="dl_confirm_delete_all_action">Hapus Semua</string>
+    <string name="dl_confirm_missing_title">Unduh Semua Chapter yang Hilang?</string>
+    <plurals name="dl_confirm_missing_body">
+        <item quantity="other">Ini memeriksa %d judul pustaka dan mengantrekan setiap chapter yang belum diunduh. Bisa memakan banyak ruang dan data.</item>
+    </plurals>
+    <string name="dl_confirm_missing_action">Unduh</string>
+    <string name="dl_confirm_title_title">Hapus Unduhan?</string>
+    <plurals name="dl_confirm_title_body">
+        <item quantity="other">%2$s akan kehilangan %1$d chapter yang diunduh.</item>
+    </plurals>
+    <string name="dl_confirm_title_action">Hapus</string>
+    <string name="dlq_title">Antrean Unduhan</string>
+    <string name="dlq_pause">Jeda Semua</string>
+    <string name="dlq_resume">Lanjutkan Semua</string>
+    <string name="dlq_retry_failed">Coba Lagi yang Gagal</string>
+    <string name="dlq_clear_failed">Hapus yang gagal</string>
+    <string name="dlq_empty">Antrean kosong</string>
+    <string name="dlq_empty_body">Chapter yang Anda unduh menunggu di sini sampai selesai.</string>
+    <string name="dlq_status_queued">Menunggu</string>
+    <string name="dlq_status_downloading">Mengunduh</string>
+    <string name="dlq_status_paused">Dijeda</string>
+    <string name="dlq_status_failed">Gagal</string>
+    <string name="dlq_wait_wifi">Menunggu Wi-Fi</string>
+    <string name="dlq_wait_cellular">Menunggu persetujuan Anda untuk memakai data seluler</string>
+    <string name="dlq_retry_in">Mencoba lagi dalam %1$s, percobaan %2$d dari %3$d</string>
+    <string name="dlq_retry_due">Menunggu percobaan ulang, percobaan %1$d dari %2$d</string>
+    <plurals name="dlq_gave_up">
+        <item quantity="other">Menyerah setelah %d percobaan</item>
+    </plurals>
+    <string name="dlq_pages">%1$d dari %2$d halaman</string>
+    <string name="dlq_cancel">Batal</string>
+    <string name="dlq_retry">Coba Lagi</string>
+    <string name="dlq_allow_cellular">Unduh Lewat Data Seluler Sesi Ini</string>
+    <string name="dlq_held_cellular_ask">Chapter menunggu persetujuan Anda untuk memakai data seluler.</string>
+    <string name="dlq_held_cellular_never">Chapter menunggu Wi-Fi. Data seluler nonaktif untuk unduhan.</string>
+    <string name="dlq_held_wifi">Unduhan di latar belakang menunggu Wi-Fi.</string>
+    <string name="dlq_paused_banner">Antrean dijeda.</string>
+    <string name="dl_folder_row">Lokasi Unduhan</string>
+    <string name="dl_folder_row_summary">Tempat chapter tersimpan di perangkat ini.</string>
+    <string name="dl_show_folder">Tampilkan</string>
+    <string name="dl_title_show_folder">Tampilkan folder %1$s</string>
+    <string name="dl_export">Ekspor</string>
+    <string name="dl_delete">Hapus</string>
+    <string name="dl_title_delete">Hapus unduhan judul ini</string>
+    <string name="dl_title_export">Buat artefak dari %1$s</string>
+    <string name="dl_export_novel">Artefak dari Novel</string>
+    <string name="dl_export_novel_note">Simpan novel pustaka sebagai EPUB, halaman web, atau file teks.</string>
+    <string name="dl_export_novel_pick">Pilih novel</string>
+    <string name="dlq_up">Naik</string>
+    <string name="dlq_down">Turun</string>
+    <string name="dlq_top">Atas</string>
+    <string name="dlq_loading">Memuat</string>
+    <plurals name="dlq_count">
+        <item quantity="other">chapter dalam antrean</item>
+    </plurals>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_read_aloud">Baca Keras</string>
+    <string name="read_aloud_channel">Baca Keras</string>
+    <string name="read_aloud_previous">Paragraf sebelumnya</string>
+    <string name="read_aloud_next">Paragraf berikutnya</string>
+    <string name="read_aloud_play">Putar</string>
+    <string name="read_aloud_pause">Jeda</string>
+    <string name="read_aloud_stop">Berhenti</string>
+</resources>

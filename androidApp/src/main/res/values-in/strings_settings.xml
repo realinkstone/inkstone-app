@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_extensions">Ekstensi</string>
+    <string name="settings_group_privacy">Privasi</string>
+    <string name="settings_row_parental">Kontrol Orang Tua</string>
+    <string name="settings_row_parental_summary">Jam membaca dan daftar blokir genre di balik PIN.</string>
+    <string name="settings_row_source_safety">Keamanan Sumber</string>
+    <string name="settings_row_source_safety_summary">Sembunyikan judul dewasa dari tampilan luar dan Pustaka, dan atur penyamaran.</string>
+    <string name="settings_row_app_lock">Kunci App</string>
+    <string name="settings_row_app_lock_summary">Minta biometrik atau PIN sebelum Reader terbuka.</string>
+    <string name="settings_group_content_family">Konten &amp; Keluarga</string>
+    <string name="settings_page_back">Kembali</string>
+    <string name="settings_group_appearance">Tampilan</string>
+    <string name="settings_group_library">Pustaka</string>
+    <string name="settings_row_appearance">Tampilan</string>
+    <string name="settings_row_appearance_summary">Warna aksen, tampilan, tema, dan font</string>
+    <string name="settings_row_library_updates">Pembaruan Pustaka</string>
+    <string name="settings_row_library_updates_summary">Cek chapter baru dan pilih cara diberi tahu</string>
+    <string name="settings_row_recent_updates">Pembaruan Terbaru</string>
+    <string name="settings_row_recent_updates_summary">Judul yang mendapat chapter baru, terbaru dulu</string>
+    <string name="settings_row_upcoming">Rilis Akan Datang</string>
+    <string name="settings_row_upcoming_summary">Kapan chapter berikutnya rilis, dan apa yang dikecualikan</string>
+    <string name="settings_row_statistics">Statistik</string>
+    <string name="settings_row_statistics_summary">Waktu baca, rentetan, dan kebiasaan</string>
+    <string name="settings_row_backup">Cadangkan dan Pulihkan</string>
+    <string name="settings_row_backup_summary">Ekspor, impor, dan cadangan otomatis</string>
+    <string name="settings_row_navigation">Navigasi</string>
+    <string name="settings_row_navigation_summary">Tab, bilah sisi, dan tombol Lanjutkan membaca</string>
+    <string name="settings_row_sources">Sumber</string>
+    <string name="settings_row_sources_summary">Sumber terpasang dan repositori</string>
+    <string name="settings_rating_unknown">Tidak diketahui</string>
+    <string name="settings_rating_mature">Dewasa</string>
+    <string name="settings_rating_restricted">Dibatasi</string>
+    <string name="settings_action_show">Tampilkan</string>
+    <string name="settings_action_blur">Blur</string>
+    <string name="settings_action_hide">Sembunyikan</string>
+    <string name="settings_mature_locked">Masuk untuk mengubah</string>
+    <string name="settings_restricted_locked">Konten terbatas terkunci</string>
+    <string name="settings_group_support">Dukungan</string>
+</resources>

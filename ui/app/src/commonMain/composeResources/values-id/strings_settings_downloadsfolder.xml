@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">Lokasi unduhan</string>
+    <string name="downloadsfolder_in_use">Dipakai</string>
+    <string name="downloadsfolder_app_storage">Penyimpanan aplikasi</string>
+    <string name="downloadsfolder_your_folder">Folder pilihanmu</string>
+    <string name="downloadsfolder_fell_back">Folder yang kamu pilih tidak dapat dibuka, jadi folder aplikasi sendiri yang dipakai.</string>
+    <string name="downloadsfolder_move">Pindahkan chapter tersimpan</string>
+    <string name="downloadsfolder_choose">Pilih folder</string>
+    <string name="downloadsfolder_moving">Memindahkan %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Pilih folder mana pun, di perangkat ini, drive eksternal, atau iCloud Drive.</string>
+    <string name="downloadsfolder_use_app">Gunakan penyimpanan aplikasi</string>
+    <string name="downloadsfolder_use_app_note">Memindahkan chapter tersimpan kembali ke folder aplikasi.</string>
+    <string name="downloadsfolder_move_note">Chapter tersimpan dipindahkan ke folder yang kamu pilih, dan unduhan baru masuk ke sana. Memindahkan bisa lama untuk pustaka besar, dan antrean menunggu sampai selesai.</string>
+</resources>

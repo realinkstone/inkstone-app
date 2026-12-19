@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_comments">Комментарии</string>
+    <string name="reader_chrome_action_direction">Сменить направление чтения</string>
+    <string name="reader_chrome_action_reading_mode">Переключить режим чтения</string>
+    <string name="reader_chrome_action_quick_settings">Настройки чтения</string>
+    <string name="reader_chrome_action_font_smaller">Уменьшить шрифт</string>
+    <string name="reader_chrome_action_font_larger">Увеличить шрифт</string>
+    <string name="reader_chrome_action_layout">Переключить прокрутку и страницы</string>
+    <string name="reader_chrome_action_find">Найти в главе</string>
+    <string name="reader_chrome_action_bookmark">Добавить эту страницу в закладки</string>
+    <string name="reader_chrome_action_marks">Метки и закладки</string>
+    <string name="reader_chrome_action_translate">Перевести эту главу</string>
+    <string name="reader_chrome_loading">Загрузка главы</string>
+</resources>

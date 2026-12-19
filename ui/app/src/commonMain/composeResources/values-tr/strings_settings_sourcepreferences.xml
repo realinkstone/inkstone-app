@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Kaynak tercihleri</string>
+    <string name="sourceprefs_update">Açılışta kaynakları güncelle</string>
+    <string name="sourceprefs_note">Açıkken, kurulu kaynaklar uygulama başladıktan birkaç saniye sonra güncellemeler için denetlenir.</string>
+    <string name="sourceprefs_clear">Kayıtlı girişleri ve tarayıcı verilerini temizle</string>
+    <string name="sourceprefs_clearing">Temizleniyor</string>
+    <string name="sourceprefs_confirm_title">Kayıtlı girişler temizlensin mi?</string>
+    <string name="sourceprefs_confirm_message">Kayıtlı tüm girişler unutulsun ve kaynakların kullandığı tarayıcı verileri temizlensin mi? Yeniden giriş yapmanız gerekir.</string>
+    <string name="sourceprefs_confirm_clear">Temizle</string>
+    <string name="sourceprefs_confirm_cancel">İptal</string>
+</resources>

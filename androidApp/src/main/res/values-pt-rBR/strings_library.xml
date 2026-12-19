@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_tab_all">Tudo</string>
+    <string name="library_tab_uncategorized">Sem categoria</string>
+    <string name="library_chip_all">Tudo</string>
+    <string name="library_chip_unread">Não lido</string>
+    <string name="library_chip_started">Iniciado</string>
+    <string name="library_chip_completed">Concluído</string>
+    <string name="library_chip_downloaded">Baixado</string>
+    <string name="library_chip_tracked">Rastreado</string>
+    <string name="library_cover_hidden">Capa oculta pelas suas configurações de conteúdo</string>
+    <string name="library_pinned">Fixado</string>
+    <plurals name="library_badge_new">
+        <item quantity="one">%d capítulo novo</item>
+        <item quantity="many">%d capítulos novos</item>
+        <item quantity="other">%d capítulos novos</item>
+    </plurals>
+    <plurals name="library_badge_unread">
+        <item quantity="one">%d capítulo não lido</item>
+        <item quantity="many">%d capítulos não lidos</item>
+        <item quantity="other">%d capítulos não lidos</item>
+    </plurals>
+    <string name="library_badge_score">Nota %1$s</string>
+    <string name="library_card_info_chapters">%1$d cap</string>
+    <plurals name="library_badge_downloaded">
+        <item quantity="one">%d capítulo baixado</item>
+        <item quantity="many">%d capítulos baixados</item>
+        <item quantity="other">%d capítulos baixados</item>
+    </plurals>
+    <string name="library_readout_percent_left">%1$d%% restantes</string>
+    <string name="library_readout_chapters_read">%1$d/%2$d</string>
+    <string name="library_readout_chapters_left">%1$d restantes</string>
+    <string name="library_sort_title">Título</string>
+    <string name="library_sort_date_added">Data de adição</string>
+    <string name="library_sort_last_read">Última leitura</string>
+    <string name="library_sort_chapter_count">Número de capítulos</string>
+    <string name="library_sort_tracker_score">Nota do rastreador</string>
+    <string name="library_sort_latest_updated">Atualizados recentemente</string>
+    <string name="library_sort_new_chapters">Novos capítulos</string>
+    <string name="library_sort_unread_count">Não lidos</string>
+    <string name="library_sort_reading_progress">Progresso de leitura</string>
+    <string name="library_sort_random">Aleatório</string>
+    <string name="library_display_grid">Grade</string>
+    <string name="library_display_compact_grid">Grade compacta</string>
+    <string name="library_display_list">Lista</string>
+    <string name="library_display_detailed_list">Lista detalhada</string>
+    <string name="library_density_compact">Pequeno</string>
+    <string name="library_density_medium">Médio</string>
+    <string name="library_density_large">Grande</string>
+    <string name="library_readout_name_off">Desativado</string>
+    <string name="library_readout_name_percent_read">Porcentagem lida</string>
+    <string name="library_readout_name_percent_left">Porcentagem restante</string>
+    <string name="library_readout_name_chapters_read">Capítulos lidos</string>
+    <string name="library_readout_name_chapters_left">Capítulos restantes</string>
+    <string name="library_status_ongoing">Em andamento</string>
+    <string name="library_status_completed">Concluído</string>
+    <string name="library_status_hiatus">Em hiato</string>
+    <string name="library_status_cancelled">Cancelado</string>
+    <string name="library_status_unknown">Desconhecido</string>
+    <string name="library_type_all">Tudo</string>
+    <string name="library_type_comics">Quadrinhos</string>
+    <string name="library_type_novels">Novels</string>
+    <string name="library_categories_sort_default">Padrão da Biblioteca</string>
+    <string name="library_categories_sort_custom">Ordem personalizada</string>
+    <string name="library_assign_state_on">Nesta categoria</string>
+    <string name="library_assign_state_some">Alguns títulos estão nesta categoria</string>
+    <string name="library_assign_state_off">Fora desta categoria</string>
+</resources>

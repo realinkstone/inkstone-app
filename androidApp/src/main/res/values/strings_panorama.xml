@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Cover Panorama</string>
+    <string name="panorama_back">Back</string>
+    <string name="panorama_section_background">Cover Background</string>
+    <string name="panorama_standard">Standard</string>
+    <string name="panorama_panorama">Panorama</string>
+    <string name="panorama_note_on">A large, softly blurred cover behind the top of series pages that can drift slowly on its own.</string>
+    <string name="panorama_note_off">Series pages keep their usual cover look.</string>
+    <string name="panorama_turn_on">Turn on Panorama to choose a look and motion.</string>
+    <string name="panorama_look">Look</string>
+    <string name="panorama_look_crisp">Crisp</string>
+    <string name="panorama_look_smooth">Smooth</string>
+    <string name="panorama_look_hazy">Hazy</string>
+    <string name="panorama_look_crisp_note">Keeps the most detail. The cover stays easy to recognize.</string>
+    <string name="panorama_look_smooth_note">Softened, with shapes still visible.</string>
+    <string name="panorama_look_hazy_note">A heavy blur that reads as a wash of the cover\'s colors.</string>
+    <string name="panorama_motion_section">Motion</string>
+    <string name="panorama_moving">Moving Cover</string>
+    <string name="panorama_moving_summary">The cover slowly zooms and drifts. Off holds it still.</string>
+    <string name="panorama_moving_reduced">Paused because reduced motion is on. Your choice is kept.</string>
+    <string name="panorama_speed">Speed</string>
+    <string name="panorama_speed_slow">Slow</string>
+    <string name="panorama_speed_normal">Normal</string>
+    <string name="panorama_speed_fast">Fast</string>
+    <string name="panorama_speed_note">How fast the cover zooms and drifts.</string>
+    <string name="panorama_footer">Titles your content rules blur or hide never show a panorama. The cover pauses when out of view, covered or idle.</string>
+</resources>

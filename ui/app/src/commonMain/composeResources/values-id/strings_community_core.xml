@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Masuk ke boundless.moe untuk menggunakan ini.</string>
+    <string name="cx_err_forbidden">Kamu tidak diizinkan melakukan itu.</string>
+    <string name="cx_err_not_found">Itu tidak ditemukan.</string>
+    <string name="cx_err_cooldown">Kamu baru saja keluar dari guild. Kamu bisa bergabung ke guild lain sebentar lagi.</string>
+    <string name="cx_err_banned">Guild ini tidak terbuka untukmu.</string>
+    <string name="cx_err_bars">Kamu belum memenuhi syarat guild ini.</string>
+    <string name="cx_err_full">Guild ini sudah penuh.</string>
+    <string name="cx_err_pending">Permintaanmu sudah menunggu.</string>
+    <string name="cx_err_leader">Serahkan guild ke orang lain sebelum kamu keluar.</string>
+    <string name="cx_err_limit">Terlalu banyak sekarang. Coba lagi sebentar lagi.</string>
+    <string name="cx_err_filtered">Teks itu tidak diizinkan. Ubah lalu coba lagi.</string>
+    <string name="cx_err_invalid">Ada yang tidak valid di situ.</string>
+    <string name="cx_err_rank_limit">Guild ini sudah punya semua peringkat yang bisa ada.</string>
+    <string name="cx_err_not_accepting">Pembaca ini tidak menerima permintaan pertemanan.</string>
+    <string name="cx_err_nudge_today">Kamu sudah mencolek mereka hari ini.</string>
+    <string name="cx_err_offline">Tidak ada koneksi. Periksa jaringanmu dan coba lagi.</string>
+    <string name="cx_err_other">Terjadi kesalahan. Coba lagi.</string>
+    <string name="cx_err_restricted">Judul Terbatas tidak dapat dibagikan.</string>
+    <string name="cx_mode_open">Buka</string>
+    <string name="cx_mode_request">Permintaan</string>
+    <string name="cx_mode_invite">Hanya undangan</string>
+    <string name="cx_mode_closed">Tertutup</string>
+    <string name="cx_season_chip">Musim ke-%1$d</string>
+    <string name="cx_failed_title">Tidak dapat memuat ini</string>
+    <string name="cx_retry">Coba lagi</string>
+</resources>

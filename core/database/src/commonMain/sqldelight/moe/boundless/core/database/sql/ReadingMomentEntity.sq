@@ -1,0 +1,11 @@
+selectAll:
+SELECT hour, readMs FROM readingMomentEntity ORDER BY hour;
+
+openHour:
+INSERT OR IGNORE INTO readingMomentEntity (hour, readMs) VALUES (?, 0);
+
+addTime:
+UPDATE readingMomentEntity SET readMs = readMs + ? WHERE hour = ?;
+
+deleteAll:
+DELETE FROM readingMomentEntity;

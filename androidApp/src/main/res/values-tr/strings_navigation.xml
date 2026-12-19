@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Kitaplık</string>
+    <string name="nav_browse">Gözat</string>
+    <string name="nav_search">Ara</string>
+    <string name="nav_history">Geçmiş</string>
+    <string name="nav_more">Daha fazla</string>
+    <string name="nav_sidebar">Kenar çubuğu</string>
+    <string name="nav_show_sidebar">Kenar çubuğunu göster</string>
+    <string name="nav_pin_sidebar">Kenar çubuğunu açık tut</string>
+    <string name="nav_collapse_sidebar">Kenar çubuğunu gizle</string>
+    <string name="nav_press_back_again">Çıkmak için yeniden geri tuşuna basın</string>
+    <string name="nav_sidebar_hidden">Kenar çubuğu gizli. Sol kenardan kaydır veya sekme çubuğuna basılı tut.</string>
+    <string name="nav_sidebar_hidden_action">Ayarlar</string>
+    <string name="nav_continue_reading">Okumaya devam et: %1$s, %2$s</string>
+</resources>

@@ -1,0 +1,100 @@
+-- The chapters imported from files, one row per picked file.
+selectForSeries:
+SELECT *
+FROM importedChapterEntity
+WHERE seriesId = ?
+ORDER BY number ASC, id ASC;
+
+selectOne:
+SELECT *
+FROM importedChapterEntity
+WHERE seriesId = ? AND id = ?;
+
+selectAll:
+SELECT *
+FROM importedChapterEntity
+ORDER BY seriesId ASC, number ASC, id ASC;
+
+maxNumber:
+SELECT MAX(number)
+FROM importedChapterEntity
+WHERE seriesId = ?;
+
+totalBytes:
+SELECT COALESCE(SUM(byteSize), 0)
+FROM importedChapterEntity;
+
+-- How many chapters each title has, for the list of imported titles.
+countsBySeries:
+SELECT seriesId, COUNT(*) AS chapters
+FROM importedChapterEntity
+GROUP BY seriesId;
+
+countForSeries:
+SELECT COUNT(*)
+FROM importedChapterEntity
+WHERE seriesId = ?;
+
+insertChapter:
+INSERT OR REPLACE INTO importedChapterEntity (id, seriesId, title, number, format, pageCount, isProse, byteSize, sourceFileName, sourceFolderId, sourceKey, sourceFingerprint, sourceMissing, createdAtEpochMillis)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateTitle:
+UPDATE importedChapterEntity
+SET title = ?
+WHERE seriesId = ? AND id = ?;
+
+updatePageCount:
+UPDATE importedChapterEntity
+SET pageCount = ?
+WHERE seriesId = ? AND id = ?;
+
+deleteChapter:
+DELETE FROM importedChapterEntity
+WHERE seriesId = ? AND id = ?;
+
+deleteForSeries:
+DELETE FROM importedChapterEntity
+WHERE seriesId = ?;
+
+-- The chapters a folder scan imported from one watched folder.
+selectForFolder:
+SELECT *
+FROM importedChapterEntity
+WHERE sourceFolderId = ?
+ORDER BY seriesId ASC, number ASC, id ASC;
+
+-- Per folder: how many chapters it brought and how many of those have lost their file.
+folderChapterCounts:
+SELECT sourceFolderId, COUNT(*) AS chapters, SUM(sourceMissing) AS missing
+FROM importedChapterEntity
+WHERE sourceFolderId IS NOT NULL
+GROUP BY sourceFolderId;
+
+updateSourceMissing:
+UPDATE importedChapterEntity
+SET sourceMissing = ?
+WHERE seriesId = ? AND id = ?;
+
+-- A chapter whose file moved inside the folder: the same copy, a new place to match it by.
+updateSource:
+UPDATE importedChapterEntity
+SET sourceKey = ?, sourceFingerprint = ?, sourceFileName = ?, sourceMissing = 0
+WHERE seriesId = ? AND id = ?;
+
+-- A chapter whose file changed: the copy was swapped for a fresh import.
+updateReplaced:
+UPDATE importedChapterEntity
+SET title = ?, format = ?, pageCount = ?, isProse = ?, byteSize = ?, sourceFileName = ?, sourceFingerprint = ?, sourceMissing = 0
+WHERE seriesId = ? AND id = ?;
+
+detachFolder:
+UPDATE importedChapterEntity
+SET sourceFolderId = NULL
+WHERE sourceFolderId = ?;
+
+-- Chapters a removed folder left behind, taken back when the same folder is added again (their title ids start with the prefix).
+adoptOrphans:
+UPDATE importedChapterEntity
+SET sourceFolderId = :folderId
+WHERE sourceFolderId IS NULL AND sourceKey IS NOT NULL AND instr(seriesId, :prefix) = 1;

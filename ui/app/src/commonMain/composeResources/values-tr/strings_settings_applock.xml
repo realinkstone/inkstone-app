@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">Uygulama kilidi</string>
+    <string name="applock_main_note">Reader açıldığında %1$s veya PIN iste. İçeriği filtreleyen Ebeveyn Denetimlerinden ayrıdır.</string>
+    <string name="applock_use_biometric">%1$s kullan</string>
+    <string name="applock_change_pin">PIN’i değiştir</string>
+    <string name="applock_lock_after">Şundan sonra kilitle</string>
+    <string name="applock_grace_never">Hiçbir zaman</string>
+    <string name="applock_grace_always">Her zaman</string>
+    <string name="applock_grace_minutes">%1$ddk</string>
+    <string name="applock_grace_note_always">Arka plandan her dönüş, ne kadar kısa olursa olsun yeniden sorar.</string>
+    <string name="applock_grace_note_never">Kilit bir kez açılınca, Reader tamamen kapanana veya yeniden başlayana kadar açık kalır.</string>
+    <string name="applock_grace_note_one">Ayrıldıktan sonra 1 dakika içinde başka bir uygulamaya kısa bir geçiş kilit ekranını atlar, daha uzunsa yeniden sorar.</string>
+    <string name="applock_grace_note_many">Ayrıldıktan sonra %1$d dakika içinde başka bir uygulamaya kısa bir geçiş kilit ekranını atlar, daha uzunsa yeniden sorar.</string>
+    <string name="applock_screenshots">Ekran görüntüleri</string>
+    <string name="applock_screenshots_allow">İzin ver</string>
+    <string name="applock_screenshots_safety">Yetişkin ve Gizli mod</string>
+    <string name="applock_screenshots_always">Her zaman engelle</string>
+    <string name="applock_screenshots_note_allow">Ekran görüntüsü ve ekran kaydı her yerde çalışır.</string>
+    <string name="applock_screenshots_note_safety">Gizli mod açıkken veya bir Yetişkin ya da Kısıtlanmamış başlık açıkken ekran görüntüsünü ve ekran kaydını engeller.</string>
+    <string name="applock_screenshots_note_always">Reader’ın her yerinde ekran görüntüsünü ve ekran kaydını engeller.</string>
+    <string name="applock_hide_switcher">Uygulama değiştiricide gizle</string>
+    <string name="applock_hide_switcher_note">Başka uygulamaya geçtiğinde Reader’ı düz bir ekranla örter. Uygulama Kilidi olmadan da çalışır. Ekran görüntüsünü veya ekran kaydını engelleyemez; iOS’ta bunun için bir ayar yok.</string>
+    <string name="applock_create_title">Uygulama Kilidi PIN’i oluştur</string>
+    <string name="applock_change_title">PIN’i değiştir</string>
+    <string name="applock_confirm_title">PIN’inizi onaylayın</string>
+    <string name="applock_cancel">İptal</string>
+    <string name="applock_delete">Sil</string>
+</resources>

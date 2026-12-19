@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Paginado (esquerda para direita)</string>
+    <string name="reader_mode_paged_rtl">Paginado (direita para esquerda)</string>
+    <string name="reader_mode_paged_vertical">Paginado (vertical)</string>
+    <string name="reader_mode_long_strip">Tira longa</string>
+    <string name="reader_mode_long_strip_gaps">Tira longa com espaços</string>
+    <string name="reader_novel_mode_scroll">Rolagem</string>
+    <string name="reader_novel_mode_paged_ltr">Paginado (esquerda para direita)</string>
+    <string name="reader_novel_mode_paged_rtl">Paginado (direita para esquerda)</string>
+    <string name="reader_rotation_automatic">Automático</string>
+    <string name="reader_rotation_portrait">Retrato</string>
+    <string name="reader_rotation_landscape">Horizontal</string>
+    <string name="reader_rotation_portrait_up">Retrato para cima</string>
+    <string name="reader_navigation_buttons">Botões</string>
+    <string name="reader_navigation_pull">Puxar</string>
+    <string name="reader_navigation_auto_advance">Avanço automático</string>
+    <string name="reader_navigation_infinite_scroll">Rolagem infinita</string>
+    <string name="reader_pull_sensitivity_light">Leve</string>
+    <string name="reader_pull_sensitivity_normal">Normal</string>
+    <string name="reader_pull_sensitivity_firm">Firme</string>
+    <string name="reader_network_always">Sempre</string>
+    <string name="reader_network_wifi_only">Só no Wi-Fi</string>
+    <string name="reader_network_never">Nunca</string>
+    <string name="reader_cache_ahead_minimal">Mínimo (3 páginas)</string>
+    <string name="reader_cache_ahead_standard">Padrão (8 páginas)</string>
+    <string name="reader_cache_ahead_generous">Generoso (20 páginas)</string>
+    <string name="reader_cache_ahead_whole_chapter">Capítulo inteiro</string>
+    <string name="reader_floating_rotate_screen">Girar tela</string>
+    <string name="reader_floating_auto_scroll">Rolagem automática</string>
+    <string name="reader_floating_share_page">Compartilhar página</string>
+    <string name="reader_floating_download_chapter">Baixar capítulo</string>
+    <string name="reader_floating_jump_to_page">Ir para a página</string>
+    <string name="reader_floating_reader_settings">Ajustes do leitor</string>
+</resources>

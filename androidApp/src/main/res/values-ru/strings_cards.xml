@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_library_cards">Карточки библиотеки</string>
+    <string name="appearance_library_cards_summary">Компактная сетка, подробный список, размер сетки и прогресс чтения.</string>
+    <string name="appearance_series_page">Страница серии</string>
+    <string name="appearance_series_page_summary">Баннер обложки, описание и страница, на которой открывается серия.</string>
+    <string name="appearance_card_badges">Значки на карточках</string>
+    <string name="appearance_card_badges_summary">Какие значки есть на обложках и в каком углу каждый.</string>
+</resources>

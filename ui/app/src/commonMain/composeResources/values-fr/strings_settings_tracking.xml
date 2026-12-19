@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_title">Suivi</string>
+    <string name="tracking_intro">Connectez un service et Reader garde votre progression de lecture et vos notes synchronisées avec lui.</string>
+    <string name="tracking_account_title">Connectez-vous pour suivre</string>
+    <string name="tracking_account_body">Les connexions aux services de suivi sont liées à votre compte Boundless, donc chaque appareil où vous vous connectez les a déjà.</string>
+    <string name="tracking_account_action">Aller à la synchronisation du compte</string>
+    <string name="tracking_load_failed">Vos connexions aux services de suivi n’ont pas pu être chargées.</string>
+    <string name="tracking_retry">Réessayer</string>
+    <string name="tracking_services">Services</string>
+    <string name="tracking_detail">Suivez la progression de lecture et synchronisez votre liste avec %1$s.</string>
+    <string name="tracking_connected">Connecté</string>
+    <string name="tracking_connected_as">Connecté en tant que %1$s</string>
+    <string name="tracking_connecting">Connexion...</string>
+    <string name="tracking_reconnect_needed">Reconnexion nécessaire</string>
+    <string name="tracking_sign_in">Se connecter</string>
+    <string name="tracking_reconnect">Reconnecter</string>
+    <string name="tracking_sign_out">Se déconnecter</string>
+    <string name="tracking_cancel">Annuler</string>
+    <string name="tracking_credentials_title">Se connecter à %1$s</string>
+    <string name="tracking_identifier">E-mail ou nom d’utilisateur</string>
+    <string name="tracking_password">Mot de passe</string>
+    <string name="tracking_disconnect_title">Se déconnecter de %1$s ?</string>
+    <string name="tracking_disconnect_body">Ses liens avec vos titres sont supprimés de tous les appareils. Les entrées sur %1$s lui-même restent telles quelles.</string>
+    <string name="tracking_auto_link">Lier automatiquement</string>
+    <string name="tracking_auto_link_note">Lie un titre quand une seule entrée de votre liste porte son nom.</string>
+    <string name="tracking_auto_status">Mettre à jour le statut automatiquement</string>
+    <string name="tracking_auto_status_note">Terminé quand chaque chapitre est lu et que le titre est fini, En cours de lecture tant qu’il continue, Abandonné quand il reste des chapitres et que vous arrêtez de lire, compté à partir du jour où vous activez ceci.</string>
+    <string name="tracking_library_row">Bibliothèque du tracker</string>
+    <string name="tracking_library_row_note">Voyez votre liste, liez des titres et retrouvez-les dans vos sources</string>
+    <string name="tracking_automation_title">Automatisation</string>
+    <string name="tracking_automation_note">Seuls les titres de votre bibliothèque sont modifiés, et la progression d’un tracker n’est jamais diminuée.</string>
+    <string name="tracking_drop_after">Abandonner après</string>
+    <string name="tracking_drop_never">Jamais</string>
+    <string name="tracking_drop_days">%1$d jours</string>
+    <string name="tracking_check_now">Vérifier maintenant</string>
+    <string name="tracking_checking">Vérification...</string>
+    <string name="tracking_check_now_note">Lie et met à jour tous les titres de votre bibliothèque maintenant</string>
+    <string name="tracking_last_check">Dernière vérification : %1$d liés, %2$d statuts mis à jour, %3$d sans correspondance parfaite.</string>
+</resources>

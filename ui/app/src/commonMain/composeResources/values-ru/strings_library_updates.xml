@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="libupd_title">Обновления библиотеки</string>
+    <string name="libupd_update_all">Обновить всё</string>
+    <string name="libupd_update_all_hint">Проверить все тайтлы сейчас</string>
+    <string name="libupd_checking">Проверка: %1$d из %2$d</string>
+    <string name="libupd_auto">Автопроверка обновлений</string>
+    <string name="libupd_auto_on">Проверка при запуске и в фоне</string>
+    <string name="libupd_auto_off">Выкл. «Обновить всё» по-прежнему проверяет вручную</string>
+    <string name="libupd_interval">Проверять каждые</string>
+    <string name="libupd_interval_hours">%1$d ч</string>
+    <plurals name="libupd_interval_caption">
+        <item quantity="one">Не чаще раза в час</item>
+        <item quantity="few">Не чаще раза в %d часа</item>
+        <item quantity="many">Не чаще раза в %d часов</item>
+        <item quantity="other">Не чаще раза в %d часа</item>
+    </plurals>
+    <plurals name="libupd_interval_choice">
+        <item quantity="one">Каждый час</item>
+        <item quantity="few">Каждые %d часа</item>
+        <item quantity="many">Каждые %d часов</item>
+        <item quantity="other">Каждые %d часа</item>
+    </plurals>
+    <string name="libupd_notify">Уведомлять о новых главах</string>
+    <string name="libupd_per_title">Одно уведомление на тайтл</string>
+    <string name="libupd_per_title_on">Баннер на каждый обновлённый тайтл, не более 5</string>
+    <string name="libupd_per_title_off">Одна сводка на проверку</string>
+    <string name="libupd_notice">Уведомления для приложения выключены, поэтому о новых главах не сообщается. Проверки всё равно выполняются.</string>
+    <string name="libupd_notice_settings">Настройки уведомлений</string>
+    <string name="libupd_skip_completed">Пропускать завершённые тайтлы</string>
+    <string name="libupd_skip_completed_on">Завершённые тайтлы не проверяются</string>
+    <string name="libupd_skip_completed_off">Завершённые тайтлы тоже проверяются</string>
+    <string name="libupd_skip_unread">Пропускать непрочитанные тайтлы</string>
+    <string name="libupd_skip_unread_on">Тайтлы, которые вы ни разу не открывали, не проверяются</string>
+    <string name="libupd_skip_unread_off">Тайтлы, которые вы ни разу не открывали, тоже проверяются</string>
+    <string name="libupd_shelves">Категории для проверки</string>
+    <string name="libupd_shelves_note">Применяется только к фоновым проверкам</string>
+    <string name="libupd_shelves_help">Фоновая проверка пропускает тайтл, только если выключены все его категории. Тайтл без категорий следует за «Без категории».</string>
+    <string name="libupd_shelves_all">Все</string>
+    <string name="libupd_shelves_some">%1$d из %2$d</string>
+    <string name="libupd_wifi_only">Только Wi-Fi</string>
+    <string name="libupd_wifi_only_on">Автоматические проверки ждут Wi-Fi</string>
+    <string name="libupd_wifi_only_off">Автоматические проверки могут использовать мобильные данные</string>
+    <string name="libupd_unmetered_only">Только безлимитная сеть</string>
+    <string name="libupd_unmetered_only_on">Автоматические проверки пропускают сети с ограниченным трафиком</string>
+    <string name="libupd_unmetered_only_off">Сети с ограниченным трафиком разрешены</string>
+    <string name="libupd_smart_skip">Умный пропуск</string>
+    <string name="libupd_smart_skip_on">Тайтлы, у которых глава не ожидается, пропускаются</string>
+    <string name="libupd_smart_skip_off">Каждый тайтл проверяется каждый раз</string>
+    <string name="libupd_hide_content">Скрывать содержимое уведомлений</string>
+    <string name="libupd_hide_content_on">Уведомления показывают обобщённый текст</string>
+    <string name="libupd_hide_content_off">Уведомления показывают названия тайтлов</string>
+    <string name="libupd_last_check">Последняя проверка</string>
+    <string name="libupd_never_checked">На этом устройстве проверка ещё не выполнялась.</string>
+    <string name="libupd_when">Когда</string>
+    <string name="libupd_started_by">Автор темы</string>
+    <string name="libupd_trigger_background">Фон</string>
+    <string name="libupd_trigger_launch">Когда приложение открывалось</string>
+    <string name="libupd_trigger_manual">«Обновить всё» или потяните для обновления</string>
+    <string name="libupd_checked">Проверено</string>
+    <string name="libupd_skipped">Пропущено</string>
+    <string name="libupd_updated">Новые главы в</string>
+    <string name="libupd_failed">Не удалось</string>
+    <string name="libupd_took">Заняло</string>
+    <string name="libupd_duration_ms">%1$d мс</string>
+    <string name="libupd_duration_s">%1$s с</string>
+    <string name="libupd_duration_min">%1$d мин %2$d с</string>
+    <plurals name="libupd_skip_missing">
+        <item quantity="one">%d тайтл из неустановленного источника.</item>
+        <item quantity="few">%d тайтла из неустановленных источников.</item>
+        <item quantity="many">%d тайтлов из неустановленных источников.</item>
+        <item quantity="other">%d тайтла из неустановленных источников.</item>
+    </plurals>
+    <plurals name="libupd_skip_disabled">
+        <item quantity="one">%d тайтл из источника, который вы отключили.</item>
+        <item quantity="few">%d тайтла из источников, которые вы отключили.</item>
+        <item quantity="many">%d тайтлов из источников, которые вы отключили.</item>
+        <item quantity="other">%d тайтла из источников, которые вы отключили.</item>
+    </plurals>
+    <plurals name="libupd_skip_unreachable">
+        <item quantity="one">%d тайтл пропущен: источник перестал отвечать.</item>
+        <item quantity="few">%d тайтла пропущены: источники перестали отвечать.</item>
+        <item quantity="many">%d тайтлов пропущено: источники перестали отвечать.</item>
+        <item quantity="other">%d тайтла пропущены: источники перестали отвечать.</item>
+    </plurals>
+    <string name="libupd_by_source">По источникам</string>
+    <string name="libupd_source_failed">Ошибок: %1$d</string>
+    <string name="libupd_source_stopped">остановлено раньше</string>
+    <string name="libupd_footnote">Интервал минимальный, а не гарантированный. Система может запустить проверку позже, например когда устройство простаивает или экономит заряд.</string>
+    <plurals name="libupd_source_titles">
+        <item quantity="one">%d тайтл</item>
+        <item quantity="few">%d тайтла</item>
+        <item quantity="many">%d тайтлов</item>
+        <item quantity="other">%d тайтла</item>
+    </plurals>
+    <string name="libupd_section_checks">Проверки</string>
+    <string name="libupd_section_skip">Что пропускает проверка</string>
+    <string name="libupd_section_notifications">Уведомления</string>
+    <string name="libupd_cancel">Готово</string>
+</resources>

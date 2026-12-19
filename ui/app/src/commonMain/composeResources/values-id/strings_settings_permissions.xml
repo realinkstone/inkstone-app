@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Izin</string>
+    <string name="permissions_summary_set">Semua sudah siap</string>
+    <string name="permissions_summary_attention">%1$d perlu perhatian</string>
+    <string name="permissions_name_notifications">Notifikasi</string>
+    <string name="permissions_name_liveupdates">Live Activities</string>
+    <string name="permissions_name_background">Penyegaran App di Latar Belakang</string>
+    <string name="permissions_name_installupdates">Pasang pembaruan</string>
+    <string name="permissions_name_mobiledata">Data seluler</string>
+    <string name="permissions_name_downloadfolder">Lokasi unduhan</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID atau Touch ID</string>
+    <string name="permissions_name_photos">Foto</string>
+    <string name="permissions_name_camera">Kamera</string>
+    <string name="permissions_body_notifications">Pemberitahuan chapter baru dan pengingat membaca. Jika nonaktif, tidak ada yang ditampilkan.</string>
+    <string name="permissions_body_liveupdates">Progres unduhan di layar kunci dan Dynamic Island. Jika nonaktif, progres tidak ditampilkan.</string>
+    <string name="permissions_body_background">Pengecekan pembaruan saat app ditutup. Jika nonaktif, pengecekan menunggu hingga app dibuka.</string>
+    <string name="permissions_body_installupdates">Memasang versi baru dari dalam aplikasi.</string>
+    <string name="permissions_body_mobiledata">Unduhan dan pembaruan tanpa Wi-Fi. Jika nonaktif, keduanya menunggu Wi-Fi.</string>
+    <string name="permissions_body_downloadfolder">Folder yang kamu pilih untuk chapter tersimpan. Jika tidak dapat dibuka, folder aplikasi sendiri yang dipakai.</string>
+    <string name="permissions_body_icloud">Sinkronisasi iCloud dan pencadangan menyimpan file di iCloud Drive Anda. Jika belum masuk, keduanya tidak dapat berjalan.</string>
+    <string name="permissions_body_biometrics">Membuka Kunci App tanpa PIN. Sistem mungkin meminta konfirmasi saat pertama kali digunakan.</string>
+    <string name="permissions_body_photos">Simpan Gambar menambahkan halaman ke foto Anda. Jika nonaktif, tidak dapat menyimpan.</string>
+    <string name="permissions_body_camera">Ambil foto untuk dipakai sebagai sampul judul. Jika mati, kamu tetap bisa memilih dari fotomu.</string>
+    <string name="permissions_status_not_asked">Belum ditanyakan</string>
+    <string name="permissions_status_off">Nonaktif</string>
+    <string name="permissions_status_limited">Terbatas</string>
+    <string name="permissions_status_restricted">Dibatasi</string>
+    <string name="permissions_status_on">Aktif</string>
+    <string name="permissions_status_ready">Siap</string>
+    <string name="permissions_status_signed_in">Sudah masuk</string>
+    <string name="permissions_status_allowed">Diizinkan</string>
+    <string name="permissions_status_not_set_up">Belum diatur</string>
+    <string name="permissions_status_cant_open">Tidak dapat dibuka</string>
+    <string name="permissions_status_not_signed_in">Belum masuk</string>
+    <string name="permissions_status_not_ready">Belum siap</string>
+    <string name="permissions_action_allow">Izinkan</string>
+    <string name="permissions_action_open_settings">Buka pengaturan</string>
+    <string name="permissions_action_choose_folder">Pilih folder</string>
+</resources>

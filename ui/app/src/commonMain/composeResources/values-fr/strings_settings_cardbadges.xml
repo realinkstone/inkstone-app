@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Badges des cartes</string>
+    <string name="cardbadges_show">Afficher sur les couvertures</string>
+    <string name="cardbadges_corners">Coins</string>
+    <string name="cardbadges_corners_note">Les badges qui partagent un coin s’empilent depuis le bord. Nouveaux chapitres passe avant Non lus tant qu’un titre a de nouveaux chapitres.</string>
+    <string name="cardbadges_reset">Réinitialiser les coins</string>
+    <string name="cardbadges_text">Texte de la carte</string>
+    <string name="cardbadges_extra">Afficher des infos en plus sur les cartes</string>
+    <string name="cardbadges_extra_note">Une ligne sous chaque titre de la bibliothèque avec son statut, son nombre de chapitres et sa note de suivi. Les couvertures compactes n’en affichent aucune.</string>
+    <string name="cardbadges_kind_content_rating">Classification du contenu</string>
+    <string name="cardbadges_kind_reading_status">Statut de lecture</string>
+    <string name="cardbadges_kind_new_chapters">Nouveaux chapitres</string>
+    <string name="cardbadges_kind_unread_count">Nombre de non lus</string>
+    <string name="cardbadges_kind_downloaded_count">Nombre de téléchargés</string>
+    <string name="cardbadges_kind_pinned">Épinglé</string>
+    <string name="cardbadges_kind_tracker_score">Note du tracker</string>
+    <string name="cardbadges_kind_source">Nom de la source</string>
+    <string name="cardbadges_kind_in_library">Dans la bibliothèque</string>
+    <string name="cardbadges_switch_in_library">Dans la bibliothèque, sur Parcourir et Rechercher</string>
+    <string name="cardbadges_note_tracker_score">La note de votre service de suivi, quand un titre en a une.</string>
+    <string name="cardbadges_note_source">Le nom de la source d’où vient un titre de la bibliothèque.</string>
+    <string name="cardbadges_note_in_library">Repère les couvertures de Parcourir et Rechercher que vous avez déjà enregistrées.</string>
+    <string name="cardbadges_corner_top_left">En haut à gauche</string>
+    <string name="cardbadges_corner_top_right">En haut à droite</string>
+    <string name="cardbadges_corner_bottom_left">En bas à gauche</string>
+    <string name="cardbadges_corner_bottom_right">En bas à droite</string>
+</resources>

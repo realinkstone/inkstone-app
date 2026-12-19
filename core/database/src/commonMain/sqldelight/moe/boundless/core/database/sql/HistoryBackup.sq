@@ -1,0 +1,63 @@
+-- The queries of the history half of a backup (backup design 5 and 6.3). No table lives here: they read and write the history,
+-- bank and read mark tables of 3.sqm and the imported number table of 5.sqm. Pages go by primary key in the portable keyset form
+-- (see LibraryBackup.sq), which every SQLite version turns into one index range.
+
+-- The key and the time of every history row, for the ledger of a merge and a preview. The table holds 3,000 rows at most.
+selectKeys:
+SELECT sourceId, mangaId, chapterId, timestampEpochMillis
+FROM readingHistoryEntity;
+
+-- A present row that the file has a strictly newer version of. The labels, the number, the progress and both times come from
+-- the file; the time read is the larger of the two; the cover, the chapter index and the rating stay as they are here.
+replaceFromFile:
+UPDATE readingHistoryEntity
+SET sourceLabel = :sourceLabel,
+    title = :title,
+    subtitle = :subtitle,
+    chapterNumber = :chapterNumber,
+    progressFraction = :progressFraction,
+    timeReadMs = CASE WHEN timeReadMs >= :timeReadMs THEN timeReadMs ELSE :timeReadMs END,
+    isNovel = :isNovel,
+    timestampEpochMillis = :timestamp,
+    updatedAtEpochMillis = :updatedAt
+WHERE sourceId = :sourceId AND mangaId = :mangaId AND chapterId = :chapterId;
+
+-- Every history row, newest first, as an export writes them: one pass over the recent index.
+selectAllForExport:
+SELECT *
+FROM readingHistoryEntity
+ORDER BY timestampEpochMillis DESC, sourceId ASC, mangaId ASC, chapterId ASC;
+
+countReadMarks:
+SELECT COUNT(*)
+FROM readChapterEntity;
+
+-- The titles of the first page of read marks, in primary key order. A title is never split over two pages.
+firstMarkTitles:
+SELECT sourceId, mangaId
+FROM readChapterEntity
+GROUP BY sourceId, mangaId
+ORDER BY sourceId ASC, mangaId ASC
+LIMIT :limit;
+
+-- The titles of the page after the title (afterSourceId, afterMangaId).
+markTitlesAfter:
+SELECT sourceId, mangaId
+FROM readChapterEntity
+WHERE sourceId >= :afterSourceId AND (sourceId > :afterSourceId OR mangaId > :afterMangaId)
+GROUP BY sourceId, mangaId
+ORDER BY sourceId ASC, mangaId ASC
+LIMIT :limit;
+
+-- The read chapters of one title in a fixed order, so two exports of one library are one file.
+markIdsOf:
+SELECT chapterId
+FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY chapterId ASC;
+
+markTimesOf:
+SELECT chapterId, readAtEpochMillis
+FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY chapterId ASC;

@@ -1,0 +1,18 @@
+-- Where the background crawl of each source's feeds stands (migration 19).
+all:
+SELECT * FROM catalogCrawlEntity;
+
+save:
+INSERT OR REPLACE INTO catalogCrawlEntity (
+    sourceId, feedId, cursor, pages, exhausted, passStartedAtEpochMillis, lastPageAtEpochMillis, failures, retryAtEpochMillis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteOutsideCrawl:
+DELETE FROM catalogCrawlEntity WHERE sourceId NOT IN ?;
+
+deleteAllCrawl:
+DELETE FROM catalogCrawlEntity;
+
+deleteCrawlOfSource:
+DELETE FROM catalogCrawlEntity WHERE sourceId = ?;

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Berhalaman (Kiri ke Kanan)</string>
+    <string name="reader_mode_paged_rtl">Berhalaman (Kanan ke Kiri)</string>
+    <string name="reader_mode_paged_vertical">Berhalaman (Vertikal)</string>
+    <string name="reader_mode_long_strip">Strip Panjang</string>
+    <string name="reader_mode_long_strip_gaps">Strip Panjang dengan Celah</string>
+    <string name="reader_novel_mode_scroll">Gulir</string>
+    <string name="reader_novel_mode_paged_ltr">Berhalaman (Kiri ke Kanan)</string>
+    <string name="reader_novel_mode_paged_rtl">Berhalaman (Kanan ke Kiri)</string>
+    <string name="reader_rotation_automatic">Otomatis</string>
+    <string name="reader_rotation_portrait">Potret</string>
+    <string name="reader_rotation_landscape">Lanskap</string>
+    <string name="reader_rotation_portrait_up">Potret Atas</string>
+    <string name="reader_navigation_buttons">Tombol</string>
+    <string name="reader_navigation_pull">Tarik</string>
+    <string name="reader_navigation_auto_advance">Lanjut Otomatis</string>
+    <string name="reader_navigation_infinite_scroll">Gulir Tanpa Batas</string>
+    <string name="reader_pull_sensitivity_light">Ringan</string>
+    <string name="reader_pull_sensitivity_normal">Normal</string>
+    <string name="reader_pull_sensitivity_firm">Kuat</string>
+    <string name="reader_network_always">Selalu</string>
+    <string name="reader_network_wifi_only">Hanya Wi-Fi</string>
+    <string name="reader_network_never">Tidak Pernah</string>
+    <string name="reader_cache_ahead_minimal">Minimal (3 halaman)</string>
+    <string name="reader_cache_ahead_standard">Standar (8 halaman)</string>
+    <string name="reader_cache_ahead_generous">Banyak (20 halaman)</string>
+    <string name="reader_cache_ahead_whole_chapter">Seluruh Chapter</string>
+    <string name="reader_floating_rotate_screen">Putar Layar</string>
+    <string name="reader_floating_auto_scroll">Gulir Otomatis</string>
+    <string name="reader_floating_share_page">Bagikan Halaman</string>
+    <string name="reader_floating_download_chapter">Unduh Chapter</string>
+    <string name="reader_floating_jump_to_page">Ke Halaman</string>
+    <string name="reader_floating_reader_settings">Pengaturan Reader</string>
+</resources>

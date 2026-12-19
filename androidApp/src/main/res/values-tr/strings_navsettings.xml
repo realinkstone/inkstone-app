@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navsettings_sidebar_style_standard">Standart</string>
+    <string name="navsettings_sidebar_style_cinematic">Sinematik</string>
+</resources>

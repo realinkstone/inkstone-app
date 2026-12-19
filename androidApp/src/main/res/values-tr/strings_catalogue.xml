@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalogue_copies_count">Ayrıca şurada mevcut (%1$d)</string>
+    <string name="catalogue_copy_chapters">%1$d böl</string>
+    <string name="catalogue_copy_unavailable">Kaynak kullanılamıyor</string>
+    <string name="catalogue_copy_open">%1$s üzerinde aç</string>
+    <string name="catalogue_find">Diğer kaynaklarda bul</string>
+    <string name="catalogue_find_again">Tekrar ara</string>
+    <string name="catalogue_finding">Diğer kaynaklar aranıyor</string>
+    <string name="catalogue_find_none">Diğer kaynaklarda bulunamadı</string>
+    <string name="catalogue_scope_this">Bu kaynak</string>
+    <string name="catalogue_scope_all">Tüm kaynaklar</string>
+    <plurals name="catalogue_extra_chapters">
+        <item quantity="one">Diğer kaynaklardan %1$d bölüm daha</item>
+        <item quantity="other">Diğer kaynaklardan %1$d bölüm daha</item>
+    </plurals>
+    <string name="catalogue_lists_loading">Diğer kaynaklardan bölüm listeleri yükleniyor</string>
+    <plurals name="catalogue_lists_failed">
+        <item quantity="one">%1$d kaynak okunamadı</item>
+        <item quantity="other">%1$d kaynak okunamadı</item>
+    </plurals>
+    <string name="catalogue_row_also_on">ayrıca: %1$s</string>
+    <string name="catalogue_rows_empty">Hiçbir kaynakta bölüm bulunamadı</string>
+</resources>

@@ -1,0 +1,52 @@
+selectForTitle:
+SELECT *
+FROM novelMarkEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY createdAtEpochMillis, id;
+
+selectForChapter:
+SELECT *
+FROM novelMarkEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?
+ORDER BY paragraph, createdAtEpochMillis, id;
+
+selectById:
+SELECT *
+FROM novelMarkEntity
+WHERE id = ?
+LIMIT 1;
+
+countForTitle:
+SELECT COUNT(*)
+FROM novelMarkEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+idExists:
+SELECT COUNT(*)
+FROM novelMarkEntity
+WHERE id = ?;
+
+insertMark:
+INSERT INTO novelMarkEntity (
+    sourceId, mangaId, id, chapterId, kind, quote, prefix, occurrence, paragraph, progress, color, style, note,
+    createdAtEpochMillis, updatedAtEpochMillis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateContent:
+UPDATE novelMarkEntity
+SET kind = ?, color = ?, style = ?, note = ?, updatedAtEpochMillis = ?
+WHERE id = ?;
+
+deleteById:
+DELETE FROM novelMarkEntity
+WHERE id = ?;
+
+deleteForTitle:
+DELETE FROM novelMarkEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Every title that has a mark, for a backup export.
+selectTitlesWithMarks:
+SELECT DISTINCT sourceId, mangaId
+FROM novelMarkEntity;

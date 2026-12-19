@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_title">Live translation</string>
+    <string name="translation_intro">Translates comic pages and novel chapters on this device. Tap the translate button in the reader, or turn on Show Actions on Long Tap and long press a page.</string>
+    <string name="translation_unsupported">Live translation is not available on this device.</string>
+    <string name="translation_languages">Languages</string>
+    <string name="translation_translate_into">Translate into</string>
+    <string name="translation_phone_language">Phone language (%1$s)</string>
+    <string name="translation_page_language">Page language</string>
+    <string name="translation_detect">Detect automatically</string>
+    <string name="translation_languages_note">Comic pages in Arabic, Cyrillic, Greek, Hebrew, Thai and Indic scripts cannot be read yet. Novels work in any language.</string>
+    <string name="translation_novels">Novels</string>
+    <string name="translation_novel_language">Novel language</string>
+    <string name="translation_show_as">Show translation as</string>
+    <string name="translation_translated">Translated</string>
+    <string name="translation_bilingual">Bilingual</string>
+    <string name="translation_stop_auto">Stop translating all titles</string>
+    <string name="translation_auto_titles">%1$d titles open translated.</string>
+    <string name="translation_novels_note">Bilingual shows the original above each paragraph. Always Translate This Title is in the reader settings of a novel.</string>
+    <string name="translation_packs">Language packs</string>
+    <string name="translation_wifi_only">Download on Wi-Fi only</string>
+    <string name="translation_wifi_only_note">Each pack is about 30 MB, downloaded once.</string>
+    <string name="translation_checking">Checking this device</string>
+    <string name="translation_built_in">Built in</string>
+    <string name="translation_on_device">On this device</string>
+    <string name="translation_download">Download a language</string>
+    <string name="translation_downloading">Downloading</string>
+    <string name="translation_storage">Storage</string>
+    <string name="translation_clear">Clear saved translations</string>
+    <string name="translation_clear_action">Clear</string>
+    <string name="translation_clear_note">%1$s kept so pages and chapters you have translated open translated again.</string>
+    <string name="translation_credit_apple">Translations are automatic and can be wrong. Translation by Apple runs on this device, and the system keeps its language packs. Your text stays here.</string>
+    <string name="translation_credit_google">Translations are automatic and can be wrong. Google Translate runs on this device; Google may see anonymous usage statistics when packs download. Your text stays here.</string>
+</resources>

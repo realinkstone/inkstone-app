@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_title">Отслеживание</string>
+    <string name="tracking_intro">Подключите сервис, и Reader будет синхронизировать с ним ваш прогресс чтения и оценки.</string>
+    <string name="tracking_account_title">Войдите для отслеживания</string>
+    <string name="tracking_account_body">Подключения трекеров привязаны к вашему аккаунту Boundless, поэтому на каждом устройстве, где вы входите, они уже есть.</string>
+    <string name="tracking_account_action">Перейти к синхронизации аккаунта</string>
+    <string name="tracking_load_failed">Не удалось загрузить подключения ваших трекеров.</string>
+    <string name="tracking_retry">Повторить</string>
+    <string name="tracking_services">Сервисы</string>
+    <string name="tracking_detail">Отслеживайте прогресс чтения и синхронизируйте список с %1$s.</string>
+    <string name="tracking_connected">Подключено</string>
+    <string name="tracking_connected_as">Подключено как %1$s</string>
+    <string name="tracking_connecting">Подключение...</string>
+    <string name="tracking_reconnect_needed">Нужно подключить снова</string>
+    <string name="tracking_sign_in">Войти</string>
+    <string name="tracking_reconnect">Подключить снова</string>
+    <string name="tracking_sign_out">Выйти</string>
+    <string name="tracking_cancel">Отмена</string>
+    <string name="tracking_credentials_title">Войти в %1$s</string>
+    <string name="tracking_identifier">Эл. почта или имя пользователя</string>
+    <string name="tracking_password">Пароль</string>
+    <string name="tracking_disconnect_title">Выйти из %1$s?</string>
+    <string name="tracking_disconnect_body">Его связи с вашими тайтлами удаляются на всех устройствах. Записи на самом %1$s остаются как есть.</string>
+    <string name="tracking_auto_link">Автосвязывание</string>
+    <string name="tracking_auto_link_note">Связывает тайтл, если в вашем списке ровно одна запись с таким названием.</string>
+    <string name="tracking_auto_status">Автообновление статуса</string>
+    <string name="tracking_auto_status_note">«Завершён», когда прочитаны все главы и тайтл закончен; «Читаю», пока он выходит; «Брошен», когда остались главы, а вы перестали читать, считая с дня включения этой функции.</string>
+    <string name="tracking_library_row">Библиотека трекера</string>
+    <string name="tracking_library_row_note">Смотрите свой список, связывайте тайтлы и находите их в источниках</string>
+    <string name="tracking_automation_title">Автоматизация</string>
+    <string name="tracking_automation_note">Затрагиваются только тайтлы из вашей библиотеки, а прогресс в трекере никогда не уменьшается.</string>
+    <string name="tracking_drop_after">Бросить через</string>
+    <string name="tracking_drop_never">Никогда</string>
+    <string name="tracking_drop_days">%1$d дн.</string>
+    <string name="tracking_check_now">Проверить сейчас</string>
+    <string name="tracking_checking">Проверка...</string>
+    <string name="tracking_check_now_note">Связывает и обновляет все тайтлы вашей библиотеки сейчас</string>
+    <string name="tracking_last_check">Последняя проверка: связано %1$d, статусов обновлено %2$d, без точного совпадения %3$d.</string>
+</resources>

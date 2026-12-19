@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_channel_name">Загрузки</string>
+    <string name="downloads_channel_description">Показывает загружаемую главу и ход загрузки.</string>
+    <string name="downloads_notification_title">Загрузка глав</string>
+    <string name="downloads_notification_generic">Скачивание</string>
+    <string name="downloads_notification_chapter">%1$s, %2$s</string>
+    <string name="downloads_notification_pause">Приостановить все</string>
+    <string name="downloads_notification_more">Ещё %1$d в ожидании</string>
+    <plurals name="downloads_notification_waiting">
+        <item quantity="one">%d глава в процессе</item>
+        <item quantity="few">%d главы в процессе</item>
+        <item quantity="many">%d глав в процессе</item>
+        <item quantity="other">%d главы в процессе</item>
+    </plurals>
+    <string name="settings_row_downloads">Загрузки</string>
+    <string name="settings_row_downloads_summary">Офлайн-главы, очередь и хранилище</string>
+</resources>

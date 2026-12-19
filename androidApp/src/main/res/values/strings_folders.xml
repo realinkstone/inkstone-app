@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folders_title">Library Folders</string>
+    <string name="folders_empty">Add a folder and it stays in step. Each subfolder becomes a title. Pick a subfolder, not the storage root, Download or Android.</string>
+    <string name="folders_add">Add Library Folder</string>
+    <string name="folders_add_summary">Watch a folder and keep its titles in step.</string>
+    <string name="folders_rescan_all">Rescan All</string>
+    <string name="folders_scanning_all">Scanning...</string>
+    <string name="folders_actions">Folder actions</string>
+    <string name="folders_rescan">Rescan now</string>
+    <string name="folders_details">Details</string>
+    <string name="folders_remove">Remove</string>
+    <plurals name="folders_titles">
+        <item quantity="one">%1$d title</item>
+        <item quantity="other">%1$d titles</item>
+    </plurals>
+    <plurals name="folders_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <string name="folders_missing_count">%1$d missing</string>
+    <string name="folders_not_scanned">Not scanned yet</string>
+    <string name="folders_scanned">Scanned %1$s</string>
+    <string name="folders_banner_reauth">Access to this folder was revoked. Your imported titles are still here.</string>
+    <string name="folders_banner_missing">Folder not found. It may have moved, or its drive or SD card is disconnected. Your imported titles are still here.</string>
+    <string name="folders_banner_unreadable">This folder could not be read.</string>
+    <plurals name="folders_banner_failed">
+        <item quantity="one">%1$d file could not be imported. Open Details to see why.</item>
+        <item quantity="other">%1$d files could not be imported. Open Details to see why.</item>
+    </plurals>
+    <string name="folders_reconnect">Reconnect</string>
+    <string name="folders_retry">Retry</string>
+    <string name="folders_locate">Locate</string>
+    <string name="folders_progress_opening">Opening...</string>
+    <string name="folders_progress_listing">Looking for files...</string>
+    <string name="folders_progress_importing">Importing %1$d of %2$d...</string>
+    <string name="folders_progress_finishing">Finishing...</string>
+    <string name="folders_link_title">Link a different folder?</string>
+    <string name="folders_link_body">This looks like a different folder from \"%1$s\". Link it anyway? Titles match by file path, so matching paths keep their progress.</string>
+    <string name="folders_link_confirm">Link it</string>
+    <string name="folders_remove_title">Remove \"%1$s\"?</string>
+    <string name="folders_remove_body">Your original files are never touched. It will stop being scanned. %1$s can stay on this device or be deleted with it.</string>
+    <string name="folders_remove_delete">Remove and delete copies</string>
+    <string name="folders_remove_keep">Remove, keep titles</string>
+    <string name="folders_cancel">Cancel</string>
+    <string name="folders_close">Close</string>
+    <string name="folders_auto_scan">Scan automatically</string>
+    <string name="folders_auto_scan_summary">On launch and when the app comes back.</string>
+    <string name="folders_last_scan">Last scan %1$s</string>
+    <string name="folders_report">%1$d added, %2$d updated, %3$d missing, %4$d restored, %5$d failed</string>
+    <string name="folders_remove_missing">Remove chapters whose file is gone</string>
+    <string name="folders_remove_missing_title">Delete these chapters?</string>
+    <string name="folders_remove_missing_body">The original files are gone from the folder, so these app copies may be the only ones left. This cannot be undone.</string>
+    <string name="folders_remove_missing_confirm">Delete</string>
+    <string name="folders_restore_ignored">Restore deleted titles</string>
+    <string name="folders_pick_failed">That folder could not be added.</string>
+</resources>

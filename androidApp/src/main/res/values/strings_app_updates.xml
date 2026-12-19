@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_banner_title">Update available</string>
+    <string name="updates_banner_body">Reader %1$s is out.</string>
+    <string name="updates_banner_view">View</string>
+    <string name="updates_banner_update">Update</string>
+    <string name="updates_banner_retry">Retry</string>
+    <string name="updates_banner_downloading">Downloading %1$d%%</string>
+    <string name="updates_banner_allow">Allow installs from Reader, then tap Update.</string>
+    <string name="updates_banner_installing">Opening the installer.</string>
+    <string name="updates_banner_failed">The update did not finish. Try again.</string>
+    <string name="updates_banner_dismiss">Dismiss</string>
+
+    <string name="updates_row">Check for Updates</string>
+    <string name="updates_row_summary">Looks for a newer release.</string>
+    <string name="updates_row_checking">Checking for updates</string>
+    <string name="updates_row_available">%1$s available</string>
+
+    <string name="updates_dialog_available_title">Update Available</string>
+    <string name="updates_dialog_available_body">Reader %1$s is out.</string>
+    <string name="updates_dialog_view">Update</string>
+    <string name="updates_dialog_later">Later</string>
+    <string name="updates_dialog_up_to_date">You\'re up to date.</string>
+    <string name="updates_dialog_failed">Could not check for updates. Try again in a moment.</string>
+    <string name="updates_dialog_ok">OK</string>
+</resources>

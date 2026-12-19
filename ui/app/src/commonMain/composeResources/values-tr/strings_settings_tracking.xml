@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_title">Takip</string>
+    <string name="tracking_intro">Bir hizmet bağla, Reader okuma ilerlemeni ve puanlarını onunla uyumlu tutsun.</string>
+    <string name="tracking_account_title">Takip için giriş yap</string>
+    <string name="tracking_account_body">Takipçi bağlantıları Boundless hesabınıza bağlıdır, bu yüzden giriş yaptığınız her cihazda zaten vardır.</string>
+    <string name="tracking_account_action">Hesap senkronizasyonuna git</string>
+    <string name="tracking_load_failed">Takipçi bağlantılarınız yüklenemedi.</string>
+    <string name="tracking_retry">Tekrar dene</string>
+    <string name="tracking_services">Hizmetler</string>
+    <string name="tracking_detail">Okuma ilerlemesini takip edin ve listenizi %1$s ile senkronize edin.</string>
+    <string name="tracking_connected">Bağlandı</string>
+    <string name="tracking_connected_as">%1$s olarak bağlandı</string>
+    <string name="tracking_connecting">Bağlanıyor...</string>
+    <string name="tracking_reconnect_needed">Yeniden bağlanmak gerekli</string>
+    <string name="tracking_sign_in">Giriş yap</string>
+    <string name="tracking_reconnect">Yeniden bağlan</string>
+    <string name="tracking_sign_out">Çıkış yap</string>
+    <string name="tracking_cancel">İptal</string>
+    <string name="tracking_credentials_title">%1$s hesabına giriş yap</string>
+    <string name="tracking_identifier">E-posta veya kullanıcı adı</string>
+    <string name="tracking_password">Parola</string>
+    <string name="tracking_disconnect_title">%1$s hesabından çıkış yapılsın mı?</string>
+    <string name="tracking_disconnect_body">Başlıklarınıza olan bağlantıları her cihazdan kaldırılır. %1$s üzerindeki girişler olduğu gibi kalır.</string>
+    <string name="tracking_auto_link">Otomatik bağla</string>
+    <string name="tracking_auto_link_note">Listenizde adı tam olarak eşleşen tek bir giriş varsa başlığı bağlar.</string>
+    <string name="tracking_auto_status">Durumu otomatik güncelle</string>
+    <string name="tracking_auto_status_note">Her bölüm okunmuş ve başlık bitmişse Tamamlandı, devam ederken Okunuyor, bölümler kalmışken okumayı bırakırsanız Bırakıldı; bunu açtığınız günden itibaren sayılır.</string>
+    <string name="tracking_library_row">Takipçi kitaplığı</string>
+    <string name="tracking_library_row_note">Listenizi görün, başlıkları bağlayın ve kaynaklarınızda bulun</string>
+    <string name="tracking_automation_title">Otomasyon</string>
+    <string name="tracking_automation_note">Yalnızca Kitaplığındaki başlıklara dokunulur ve bir takipçideki ilerleme asla düşürülmez.</string>
+    <string name="tracking_drop_after">Şundan sonra bırak</string>
+    <string name="tracking_drop_never">Hiçbir zaman</string>
+    <string name="tracking_drop_days">%1$d gün</string>
+    <string name="tracking_check_now">Şimdi denetle</string>
+    <string name="tracking_checking">Denetleniyor...</string>
+    <string name="tracking_check_now_note">Kitaplığınızdaki her başlığı şimdi bağlar ve günceller</string>
+    <string name="tracking_last_check">Son denetim: %1$d bağlandı, %2$d durum güncellendi, %3$d tam eşleşme yok.</string>
+</resources>

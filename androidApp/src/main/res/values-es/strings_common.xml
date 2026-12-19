@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_retry">Reintentar</string>
+    <string name="common_verify_check">Verificar en el navegador</string>
+    <string name="common_loading">Cargando</string>
+    <string name="common_rating_mature">Adultos</string>
+    <string name="common_rating_restricted">Restringido</string>
+    <string name="common_status_ongoing">En curso</string>
+    <string name="common_status_completed">Completado</string>
+    <string name="common_status_hiatus">En pausa</string>
+    <string name="common_status_cancelled">Cancelado</string>
+</resources>

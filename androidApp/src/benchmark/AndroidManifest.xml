@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Merged into the benchmark and nonMinifiedRelease builds only, never into release. A build that is not debuggable
+        can be measured and profiled from the shell only when it says so, and only on Android 10 or later, the first
+        version that reads the element (a rooted device is the other way).
+
+        The network security config lets the reader benchmarks fetch their generated pages from the loopback server of the
+        benchmark process. It allows cleartext to 127.0.0.1 and to nothing else.
+    -->
+    <application android:networkSecurityConfig="@xml/benchmark_network_security_config">
+        <profileable
+            android:shell="true"
+            tools:targetApi="29" />
+    </application>
+</manifest>

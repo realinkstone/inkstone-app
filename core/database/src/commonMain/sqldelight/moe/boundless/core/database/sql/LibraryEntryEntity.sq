@@ -1,0 +1,158 @@
+-- The queries of the library entry table that are fixed in shape. The Library tab's pages are ordered by a sort the
+-- reader picks, so they are built from closed enums by `LibraryPageSql` in data/library instead of written here: a
+-- `.sq` file cannot choose its ORDER BY (design section 7).
+
+selectByKey:
+SELECT *
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- The source label of a saved title, or no row when it is not saved.
+selectLabel:
+SELECT sourceLabel
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+isSaved:
+SELECT COUNT(*)
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+countAll:
+SELECT COUNT(*)
+FROM libraryEntryEntity;
+
+-- Every saved title's key (`sourceId:mangaId`, the list key) from an index alone, for the History tab, which marks each of up to
+-- 3000 titles as saved or not without a query per title. One covering scan, no table access.
+selectAllKeys:
+SELECT sourceId || ':' || mangaId AS libraryKey
+FROM libraryEntryEntity;
+
+insertEntry:
+INSERT OR IGNORE INTO libraryEntryEntity (
+    sourceId, mangaId, sourceLabel, title, titleKey, subtitle, coverUrl, imageHeadersJson, genresJson, contentRating,
+    status, medium, knownChapterCount, newChapterCount, pinned, trackerScore, latestChapterAtEpochMillis,
+    addedAtEpochMillis, updatedAtEpochMillis, readCount, unreadCount, lastReadAtEpochMillis, progressPermille,
+    lastCheckedAtEpochMillis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteByKey:
+DELETE FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- A change of shelves moves `updatedAtEpochMillis` (the Flutter `setCategoriesForItem` touches the item); pinning stays on this
+-- device and does not, and neither does a passive refresh of counts.
+touch:
+UPDATE libraryEntryEntity
+SET updatedAtEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+setPinned:
+UPDATE libraryEntryEntity
+SET pinned = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+-- The score a tracker gives the title, normalized to 0 to 10, or -1 for none. It is what the Library sorts by.
+selectTrackerScore:
+SELECT trackerScore
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- What a migrated title keeps of the title it replaces: the pin, the score, the latest chapter date, the new chapter count and the
+-- date it was added, so it does not look freshly saved.
+carryOver:
+UPDATE libraryEntryEntity
+SET pinned = :pinned, trackerScore = :trackerScore, latestChapterAtEpochMillis = :latestChapterAtEpochMillis,
+    newChapterCount = :newChapterCount, addedAtEpochMillis = :addedAtEpochMillis, trackerStatus = :trackerStatus,
+    trackerStatusAtEpochMillis = :trackerStatusAtEpochMillis
+WHERE sourceId = :sourceId AND mangaId = :mangaId;
+
+setTrackerScore:
+UPDATE libraryEntryEntity
+SET trackerScore = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+-- What a tracker or database last said about the title's publication (a MangaStatus name) and when it said it. A title that is
+-- not saved has no row, so nothing changes.
+setTrackerStatus:
+UPDATE libraryEntryEntity
+SET trackerStatus = ?, trackerStatusAtEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+-- What the maintained columns are computed from. Two columns, so a title that is not saved (no row) can be told from a saved
+-- title whose total is not known yet (a row with a total of -1).
+selectChapterCounts:
+SELECT knownChapterCount, newChapterCount
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- The pin flag alone, so a bulk pin counts the titles that really change without reading whole rows.
+selectPinned:
+SELECT pinned
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- What applying an observation reads from a saved title: the counts it moves, the date it only moves forward, and the two
+-- facts an arrival names.
+selectObservationState:
+SELECT title, contentRating, knownChapterCount, newChapterCount, latestChapterAtEpochMillis
+FROM libraryEntryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Written by read marks, reading history and the add of a title; never by anything else, so they cannot drift.
+updateReadStats:
+UPDATE libraryEntryEntity
+SET readCount = ?, unreadCount = ?, lastReadAtEpochMillis = ?, progressPermille = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Update checks: the chapter count moved. `updatedAtEpochMillis` is not touched, because a passive refresh must not make
+-- this device look newer than another device's real edits.
+updateChapterCounts:
+UPDATE libraryEntryEntity
+SET knownChapterCount = ?, newChapterCount = ?, unreadCount = ?, progressPermille = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+-- The date of the newest chapter. The caller only ever moves it forward, and `updatedAtEpochMillis` stays, as for the counts.
+setLatestChapterAt:
+UPDATE libraryEntryEntity
+SET latestChapterAtEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+markChecked:
+UPDATE libraryEntryEntity
+SET lastCheckedAtEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+clearNewChapters:
+UPDATE libraryEntryEntity
+SET newChapterCount = 0
+WHERE sourceId = ? AND mangaId = ? AND newChapterCount <> 0;
+
+-- The source filter pills: one covering index scan, no table access.
+selectSourceOptions:
+SELECT sourceId, MIN(sourceLabel) AS sourceLabel, COUNT(*) AS titleCount
+FROM libraryEntryEntity
+GROUP BY sourceId
+ORDER BY titleCount DESC, sourceId ASC;
+
+-- How many titles carry a new chapter count, and the same counts back to zero, for Clear Updates Feed. The unread counts stay.
+countWithNewChapters:
+SELECT COUNT(*)
+FROM libraryEntryEntity
+WHERE newChapterCount > 0;
+
+clearAllNewChapters:
+UPDATE libraryEntryEntity
+SET newChapterCount = 0
+WHERE newChapterCount > 0;
+
+-- Every saved title as the few columns an update check reads, with its release estimate, the one asked longest ago first.
+-- The order is the `libraryByChecked` index, so nothing sorts; the estimate is one primary key probe per title.
+selectUpdateCandidates:
+SELECT e.sourceId, e.mangaId, e.title, e.contentRating, e.status, e.knownChapterCount,
+       (e.lastReadAtEpochMillis > 0 OR e.readCount > 0) AS hasBeenOpened,
+       e.lastCheckedAtEpochMillis, r.nextExpectedAtEpochMillis
+FROM libraryEntryEntity e
+LEFT JOIN releaseEstimateEntity r ON r.sourceId = e.sourceId AND r.mangaId = e.mangaId
+ORDER BY e.lastCheckedAtEpochMillis ASC, e.sourceId ASC, e.mangaId ASC;

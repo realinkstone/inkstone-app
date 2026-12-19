@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_title">Tracking</string>
+    <string name="tracking_intro">Connect a service and Reader keeps your reading progress and scores in step with it.</string>
+    <string name="tracking_account_title">Sign in to track</string>
+    <string name="tracking_account_body">Tracker connections are tied to your Boundless account, so every device you sign in on has them already.</string>
+    <string name="tracking_account_action">Go to Account Sync</string>
+    <string name="tracking_load_failed">Your tracker connections could not be loaded.</string>
+    <string name="tracking_retry">Try again</string>
+    <string name="tracking_services">Services</string>
+    <string name="tracking_detail">Track reading progress and sync your list with %1$s.</string>
+    <string name="tracking_connected">Connected</string>
+    <string name="tracking_connected_as">Connected as %1$s</string>
+    <string name="tracking_connecting">Connecting...</string>
+    <string name="tracking_reconnect_needed">Reconnect needed</string>
+    <string name="tracking_sign_in">Sign in</string>
+    <string name="tracking_reconnect">Reconnect</string>
+    <string name="tracking_sign_out">Sign out</string>
+    <string name="tracking_cancel">Cancel</string>
+    <string name="tracking_credentials_title">Sign in to %1$s</string>
+    <string name="tracking_identifier">Email or username</string>
+    <string name="tracking_password">Password</string>
+    <string name="tracking_disconnect_title">Sign out of %1$s?</string>
+    <string name="tracking_disconnect_body">Its links to your titles are removed from every device. The entries on %1$s itself stay as they are.</string>
+    <string name="tracking_auto_link">Auto link</string>
+    <string name="tracking_auto_link_note">Links a title when exactly one entry on your list has its name.</string>
+    <string name="tracking_auto_status">Auto update status</string>
+    <string name="tracking_auto_status_note">Completed when every chapter is read and the title has finished, Reading while it runs, Dropped when chapters are left and you stop reading, counted from the day you switch this on.</string>
+    <string name="tracking_library_row">Tracker library</string>
+    <string name="tracking_library_row_note">See your list, link titles and find them in your sources</string>
+    <string name="tracking_automation_title">Automation</string>
+    <string name="tracking_automation_note">Only titles in your Library are touched, and a tracker’s progress is never lowered.</string>
+    <string name="tracking_drop_after">Drop after</string>
+    <string name="tracking_drop_never">Never</string>
+    <string name="tracking_drop_days">%1$d days</string>
+    <string name="tracking_check_now">Check now</string>
+    <string name="tracking_checking">Checking...</string>
+    <string name="tracking_check_now_note">Links and updates every title in your Library now</string>
+    <string name="tracking_last_check">Last check: %1$d linked, %2$d statuses updated, %3$d with no perfect match.</string>
+</resources>

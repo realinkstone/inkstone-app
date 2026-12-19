@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Управление категориями</string>
+    <string name="categories_section_new">Новая категория</string>
+    <string name="categories_add_hint">Название новой категории</string>
+    <string name="categories_create">Создать</string>
+    <string name="categories_create_description">Создать категорию</string>
+    <string name="categories_section_shelves">Категории</string>
+    <string name="categories_empty">Категорий пока нет</string>
+    <string name="categories_all_tab">Показывать вкладку «Все»</string>
+    <string name="categories_all_tab_note">Показывается, пока не показана ни одна категория.</string>
+    <plurals name="categories_title_count">
+        <item quantity="one">%d тайтл</item>
+        <item quantity="few">%d тайтла</item>
+        <item quantity="many">%d тайтлов</item>
+        <item quantity="other">%d тайтла</item>
+    </plurals>
+    <string name="categories_hidden">Скрыто</string>
+    <string name="categories_not_checked">Не отмечено</string>
+    <string name="categories_uncategorized_note">Все тайтлы, которых нет ни в одной категории.</string>
+    <string name="categories_rename">Переименовать</string>
+    <string name="categories_move_up">Вверх</string>
+    <string name="categories_move_down">Вниз</string>
+    <string name="categories_delete">Удалить</string>
+    <string name="categories_expand">Показать параметры этой категории</string>
+    <string name="categories_collapse">Скрыть параметры этой категории</string>
+    <string name="categories_track">Проверить обновления</string>
+    <string name="categories_show">Показывать в библиотеке</string>
+    <string name="categories_sort">Сортировка</string>
+    <string name="categories_sort_value">%1$s, %2$s</string>
+    <string name="categories_sort_default">По умолчанию в библиотеке</string>
+    <string name="categories_sort_custom">Свой порядок</string>
+    <string name="categories_sort_title">Сортировка «%1$s»</string>
+    <string name="categories_ascending">по возрастанию</string>
+    <string name="categories_descending">по убыванию</string>
+    <string name="categories_rename_title">Переименовать категорию</string>
+    <string name="categories_name_label">Название категории</string>
+    <string name="categories_cancel">Отмена</string>
+    <string name="categories_done">Готово</string>
+    <string name="categories_delete_title">Удалить категорию?</string>
+    <string name="categories_delete_message">Тайтлы из «%1$s» не будут удалены из библиотеки.</string>
+</resources>

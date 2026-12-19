@@ -1,0 +1,11 @@
+-- Version 15: the User-Agent a source declared for the pictures of one image host, kept so a picture asked for with no headers of its own
+-- (a title saved before the source declared one, a History row, which keeps no headers at all) goes out the way the source wants it
+-- (docs/adr/0011-image-pipeline.md, rule 5). Never edit a shipped migration.
+--
+-- One row per source and image origin. It is learned from what a source returns, never from the reader, and it holds no credential.
+CREATE TABLE sourceImageAgentEntity (
+    sourceId TEXT NOT NULL,
+    origin TEXT NOT NULL,
+    userAgent TEXT NOT NULL,
+    PRIMARY KEY (sourceId, origin)
+);

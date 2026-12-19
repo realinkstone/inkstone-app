@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_updates">Güncellemeler</string>
+    <string name="nav_upcoming">Yaklaşan</string>
+    <string name="nav_stats">İstatistikler</string>
+</resources>

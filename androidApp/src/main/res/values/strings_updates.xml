@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_channel_name">Library Updates</string>
+    <string name="updates_channel_description">New chapters found for a title in your library.</string>
+</resources>

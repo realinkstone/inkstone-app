@@ -1,0 +1,38 @@
+-- Version 9: the titles and chapters the reader imported from files (design docs/design/local-files.md).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- A title is one `importedSeriesEntity` row and its chapters are `importedChapterEntity` rows; the files themselves live below the
+-- local files folder, named by the ids, so no list of pages is stored. `coverFile` is a file name inside the title's folder, not a
+-- path, because the folder moves when the app container does. The `source*` columns say which watched folder a title or chapter came
+-- from, for the folder scan to match what is already imported.
+CREATE TABLE importedSeriesEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    author TEXT,
+    summary TEXT,
+    coverFile TEXT,
+    medium TEXT NOT NULL,
+    coverCheckVersion INTEGER,
+    sourceFolderId TEXT,
+    sourceDirKey TEXT,
+    createdAtEpochMillis INTEGER NOT NULL
+);
+
+CREATE TABLE importedChapterEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    seriesId TEXT NOT NULL,
+    title TEXT NOT NULL,
+    number REAL NOT NULL,
+    format TEXT NOT NULL,
+    pageCount INTEGER,
+    isProse INTEGER NOT NULL,
+    byteSize INTEGER NOT NULL,
+    sourceFileName TEXT,
+    sourceFolderId TEXT,
+    sourceKey TEXT,
+    sourceFingerprint TEXT,
+    sourceMissing INTEGER NOT NULL DEFAULT 0,
+    createdAtEpochMillis INTEGER NOT NULL
+);
+
+CREATE INDEX importedChapterBySeries ON importedChapterEntity (seriesId, number);

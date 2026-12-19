@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="srcs_title">Sources</string>
+    <string name="srcs_back">Back</string>
+    <string name="srcs_section_installed">Installed sources</string>
+    <string name="srcs_section_repositories">Repositories</string>
+
+    <string name="srcs_empty_none_title">No sources installed</string>
+    <string name="srcs_empty_none_body">Add a repository below to browse and install sources.</string>
+    <string name="srcs_empty_none_action">Add a repository</string>
+
+    <plurals name="srcs_launch_updated">
+        <item quantity="one">Updated %1$d source when the app started.</item>
+        <item quantity="other">Updated %1$d sources when the app started.</item>
+    </plurals>
+    <string name="srcs_launch_hosts">%1$s can now reach %2$s.</string>
+    <string name="srcs_launch_dismiss">Dismiss</string>
+
+    <string name="srcs_row_subtitle">v%1$s · %2$s</string>
+    <string name="srcs_language_unknown">Unknown</string>
+    <string name="srcs_pinned">Pinned</string>
+    <string name="srcs_disabled">Disabled</string>
+    <string name="srcs_checking_update">Checking for an update</string>
+    <string name="srcs_more_actions">More actions for %1$s</string>
+    <string name="srcs_menu_pin">Pin</string>
+    <string name="srcs_menu_unpin">Unpin</string>
+    <string name="srcs_menu_move_up">Move up</string>
+    <string name="srcs_menu_move_down">Move down</string>
+    <string name="srcs_menu_check_update">Check for update</string>
+    <string name="srcs_menu_settings">Settings</string>
+    <string name="srcs_menu_remove">Remove</string>
+    <string name="srcs_done">Done</string>
+
+    <string name="srcs_remove_title">Remove source</string>
+    <string name="srcs_remove_message">Remove %1$s? You can reinstall it later from its repository.</string>
+    <string name="srcs_remove_confirm">Remove</string>
+    <string name="srcs_cancel">Cancel</string>
+
+    <string name="srcs_check_updates">Check for updates</string>
+    <string name="srcs_checking_updates">Checking for updates</string>
+
+    <string name="srcs_repo_remove">Remove</string>
+    <string name="srcs_add_repo_label">Repository address</string>
+    <string name="srcs_add_repo_hint">https://boundless.moe/repo</string>
+    <string name="srcs_add_repo_button">Add</string>
+    <string name="srcs_terms_title">Add this repository</string>
+    <string name="srcs_terms_intro">Reader hosts nothing and does not review what a repository offers. Please confirm before you add it.</string>
+    <string name="srcs_terms_progress">%1$d of %2$d confirmed</string>
+
+    <string name="srcs_notice">Reader ships no sources. You choose them, and ratings come from each source.</string>
+    <string name="srcs_notice_info">Sources are JavaScript extensions that run in an on device sandbox with no access to the network except through a request bridge this app controls. Reader ships no source of its own. What you add, and how you use it, is your responsibility. The Safe, Mature and Restricted ratings come from each source itself, not from us, so treat them as a helpful guide rather than a guarantee.</string>
+
+    <string name="srcs_rating_safe">Safe</string>
+    <string name="srcs_rating_mature">Mature</string>
+    <string name="srcs_rating_restricted">Restricted</string>
+    <string name="srcs_override_default">Default</string>
+    <string name="srcs_override_safe">Safe</string>
+    <string name="srcs_override_mature">Mature</string>
+    <string name="srcs_override_unrestricted">Unrestricted</string>
+    <string name="srcs_medium_comic">Comic</string>
+    <string name="srcs_medium_novel">Novel</string>
+    <string name="srcs_medium_both">Comic &amp; Novel</string>
+    <string name="srcs_medium_video">Video</string>
+    <string name="srcs_filter_all">All</string>
+    <string name="srcs_filter_comics">Comics</string>
+    <string name="srcs_filter_novels">Novels</string>
+    <string name="srcs_empty_comics_title">No comics sources installed</string>
+    <string name="srcs_empty_novels_title">No novel sources installed</string>
+    <string name="srcs_empty_filtered_body">Other kinds of sources are installed. Change the filter to see them.</string>
+    <string name="srcs_empty_filtered_action">Show all sources</string>
+
+    <string name="srcs_catalog_refresh">Refresh</string>
+    <string name="srcs_catalog_order">Group</string>
+    <string name="srcs_catalog_order_title">Group by language</string>
+    <string name="srcs_catalog_order_off">Off</string>
+    <string name="srcs_catalog_order_az">English, Multi, then A to Z</string>
+    <string name="srcs_catalog_order_count">English, Multi, then most sources</string>
+    <string name="srcs_catalog_search_hint">Search name, description, capability</string>
+    <string name="srcs_catalog_search_clear">Clear search</string>
+    <string name="srcs_catalog_failed_title">Could not load</string>
+    <string name="srcs_catalog_failed">Could not load this repository.</string>
+    <string name="srcs_catalog_retry">Try again</string>
+    <string name="srcs_catalog_empty_repo">This repository has no published sources.</string>
+    <string name="srcs_catalog_hidden_title">Every source here is restricted</string>
+    <string name="srcs_catalog_hidden_body">Unlock restricted content and turn on Show restricted sources in Settings.</string>
+    <string name="srcs_catalog_no_matches">Nothing matches that search.</string>
+    <string name="srcs_catalog_show_all">Show all sources</string>
+    <string name="srcs_open_settings">Open Settings</string>
+    <string name="srcs_listing_subtitle">%1$s · %2$s · v%3$s</string>
+    <string name="srcs_install">Install</string>
+    <string name="srcs_update">Update</string>
+    <string name="srcs_installing">Installing</string>
+    <string name="srcs_installed_label">Installed</string>
+    <string name="srcs_installed_other_repo">Installed from another repository. Remove it first.</string>
+    <string name="srcs_installed_description">Installed, version %1$s</string>
+    <string name="srcs_update_description">Update %1$s from version %2$s</string>
+    <string name="srcs_install_description">Install %1$s</string>
+
+    <string name="srcs_settings_title">Source settings</string>
+    <string name="srcs_header_meta">v%1$s · %2$s · Installed</string>
+    <string name="srcs_secret_saved">A value is saved</string>
+    <string name="srcs_remove_saved_value">Remove saved value</string>
+    <string name="srcs_section_behavior">Behavior</string>
+    <string name="srcs_enabled">Enabled</string>
+    <string name="srcs_always_incognito">Always incognito</string>
+    <string name="srcs_always_incognito_body">Never add chapters read from this source to history</string>
+    <string name="srcs_section_account">Account</string>
+    <string name="srcs_login">Log in in browser</string>
+    <string name="srcs_login_hint">Log in on the real site to unlock chapters that need it</string>
+    <string name="srcs_logged_in">Logged in</string>
+    <string name="srcs_logging_in">Working on your login</string>
+    <string name="srcs_clear_login">Clear saved login</string>
+    <string name="srcs_clear_login_message">Forget the saved session of this source? You will log in again to read chapters that need it.</string>
+    <string name="srcs_clear_login_confirm">Clear</string>
+    <string name="srcs_section_rating">Content rating</string>
+    <string name="srcs_rating_declared">This source declares itself %1$s.</string>
+    <string name="srcs_rating_overridden">Declared %1$s. You set it to %2$s.</string>
+    <string name="srcs_rating_explain">Raising the rating applies it to every title from this source. Choosing a lower rating only changes the badge.</string>
+    <string name="srcs_section_network">Network</string>
+    <string name="srcs_allow_all_hosts">Allow all network hosts</string>
+    <string name="srcs_hosts_declared">Declared hosts: %1$s</string>
+    <string name="srcs_hosts_none">This source declares no host allowlist</string>
+    <string name="srcs_remove_source">Remove source</string>
+    <string name="srcs_removing">Removing</string>
+</resources>

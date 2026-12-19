@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settingssearch_title">Cari pengaturan</string>
+    <string name="settingssearch_hint">Cari pengaturan</string>
+    <string name="settingssearch_clear">Hapus</string>
+    <string name="settingssearch_prompt_title">Cari di semua pengaturan</string>
+    <string name="settingssearch_prompt_body">Ketik nama seperti “skala abu-abu” atau “jam membaca” untuk langsung menuju ke sana.</string>
+    <string name="settingssearch_none_title">Tidak ada pengaturan yang cocok</string>
+    <string name="settingssearch_none_body">Tidak ditemukan hasil untuk “%1$s”.</string>
+    <string name="settingssearch_count">%1$d pengaturan</string>
+</resources>

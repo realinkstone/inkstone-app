@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Penyimpanan</string>
+    <string name="storage_cache">Cache bacaan</string>
+    <string name="storage_cache_note">Gambar chapter disimpan agar dapat dibuka lagi tanpa jaringan. Saat mencapai batas, yang paling lama dihapus lebih dulu. Batas baru berlaku saat reader dibuka berikutnya.</string>
+    <string name="storage_limit">Batas</string>
+    <string name="storage_cache_used">Di-cache sekarang</string>
+    <string name="storage_cache_empty">Tidak ada yang di-cache</string>
+    <string name="storage_clear">Hapus</string>
+    <string name="storage_clearing">Menghapus</string>
+    <string name="storage_clear_note">Gambar diambil lagi saat Anda membacanya.</string>
+    <string name="storage_catalogue">Katalog gabungan</string>
+    <string name="storage_catalogue_build">Bangun seluruh katalog</string>
+    <string name="storage_catalogue_build_note">Membaca setiap halaman daftar sumbermu saat aplikasi terbuka, sehingga Semua Sumber berisi lebih banyak.</string>
+    <string name="storage_catalogue_held">Judul tersimpan</string>
+    <string name="storage_catalogue_count">%1$d judul. Terisi lagi saat kamu menjelajah.</string>
+    <string name="storage_catalogue_empty">Kosong</string>
+    <string name="storage_breakdown">Di perangkat ini</string>
+    <string name="storage_breakdown_empty">Belum ada yang tersimpan.</string>
+    <string name="storage_total">Total</string>
+    <string name="storage_bucket_downloads">Chapter yang diunduh</string>
+    <string name="storage_bucket_imports">Judul yang diimpor</string>
+    <string name="storage_bucket_images">Gambar halaman dan sampul</string>
+    <string name="storage_bucket_chapters">Teks chapter dan daftar halaman</string>
+    <string name="storage_bucket_other">Lainnya</string>
+</resources>

@@ -1,0 +1,51 @@
+-- The links the library keeps from a title to a tracker entry. SQLite 3.18 on Android 8 has no UPSERT, so a write is
+-- INSERT OR IGNORE: a link that is there is kept, even when the file names another media id.
+selectAll:
+SELECT *
+FROM trackingLinkEntity
+ORDER BY sourceId ASC, mangaId ASC, tracker ASC;
+
+selectForSeries:
+SELECT *
+FROM trackingLinkEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY tracker ASC;
+
+-- One row per linked title, for the Tracked chip: a walk over the primary key, which is already in this order.
+selectLinkedTitles:
+SELECT DISTINCT sourceId, mangaId
+FROM trackingLinkEntity;
+
+countAll:
+SELECT COUNT(*)
+FROM trackingLinkEntity;
+
+isLinked:
+SELECT COUNT(*)
+FROM trackingLinkEntity
+WHERE sourceId = ? AND mangaId = ? AND tracker = ?;
+
+-- The first page of an export, in primary key order.
+firstPage:
+SELECT *
+FROM trackingLinkEntity
+ORDER BY sourceId ASC, mangaId ASC, tracker ASC
+LIMIT :limit;
+
+-- The page after the link (afterSourceId, afterMangaId, afterTracker), in the portable keyset form that is one index range.
+pageAfter:
+SELECT *
+FROM trackingLinkEntity
+WHERE sourceId >= :afterSourceId
+  AND (sourceId > :afterSourceId OR mangaId >= :afterMangaId)
+  AND (sourceId > :afterSourceId OR mangaId > :afterMangaId OR tracker > :afterTracker)
+ORDER BY sourceId ASC, mangaId ASC, tracker ASC
+LIMIT :limit;
+
+insertLink:
+INSERT OR IGNORE INTO trackingLinkEntity (sourceId, mangaId, tracker, trackerMediaId, createdAtEpochMillis)
+VALUES (?, ?, ?, ?, ?);
+
+deleteLink:
+DELETE FROM trackingLinkEntity
+WHERE sourceId = ? AND mangaId = ? AND tracker = ?;

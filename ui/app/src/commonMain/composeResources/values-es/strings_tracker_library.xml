@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_title">Biblioteca de %1$s</string>
+    <string name="tl_refresh">Actualizar</string>
+    <string name="tl_search">Buscar en esta lista</string>
+    <string name="tl_chip">%1$s %2$d</string>
+    <string name="tl_all">Todo</string>
+    <string name="tl_summary">%1$d títulos, %2$d en tu biblioteca</string>
+    <string name="tl_link">Vincular títulos de la biblioteca</string>
+    <string name="tl_linking">Vinculando…</string>
+    <string name="tl_empty">Aún no hay nada en esta lista.</string>
+    <string name="tl_no_match">Ningún título coincide.</string>
+    <string name="tl_retry">Intentar de nuevo</string>
+    <string name="tl_in_library">En la biblioteca</string>
+    <string name="tl_find">Buscar en las fuentes</string>
+    <string name="tl_progress">Capítulo %1$d</string>
+    <string name="tl_progress_of">Capítulo %1$d de %2$d</string>
+</resources>

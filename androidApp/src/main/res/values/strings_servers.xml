@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Servers page -->
+    <string name="settings_row_servers">Servers</string>
+    <string name="settings_row_servers_summary">Read from a server you host: Komga, Kavita or an OPDS catalog.</string>
+    <string name="servers_title">Servers</string>
+    <string name="servers_back">Back</string>
+    <string name="servers_list_title">Your servers</string>
+    <string name="servers_note">Your own servers appear as sources you can browse and read from.</string>
+    <string name="servers_empty">No servers yet</string>
+    <string name="servers_empty_body">Add a server you host to read its libraries here.</string>
+    <string name="servers_add">Add Server</string>
+    <string name="servers_sync_progress">Sync Reading Progress</string>
+    <string name="servers_sync_progress_summary">Keep your place in step with the server.</string>
+    <string name="servers_remove">Remove</string>
+    <string name="servers_remove_title">Remove %1$s?</string>
+    <string name="servers_remove_body">The server is forgotten on this device. Nothing on the server is changed.</string>
+    <string name="servers_cancel">Cancel</string>
+    <string name="servers_dismiss">Dismiss</string>
+    <string name="servers_auth_api_key">API key</string>
+    <string name="servers_auth_password">Username and password</string>
+    <string name="servers_form_title">Add Server</string>
+    <string name="servers_form_address">Address</string>
+    <string name="servers_form_address_hint">https://komga.example.com</string>
+    <string name="servers_form_address_hint_kavita">https://kavita.example.com</string>
+    <string name="servers_form_address_hint_opds">https://calibre.example.com/opds</string>
+    <string name="servers_kind_komga">Komga</string>
+    <string name="servers_kind_kavita">Kavita</string>
+    <string name="servers_kind_opds">OPDS</string>
+    <string name="servers_form_label">Name (optional)</string>
+    <string name="servers_form_sign_in">Sign in with</string>
+    <string name="servers_form_recommended">An API key is recommended: it can be revoked without changing your password.</string>
+    <string name="servers_form_kavita_note">Use an API key from your Kavita user settings (Manage Auth Keys). It can be revoked without changing your password.</string>
+    <string name="servers_form_opds_note">Enter the address of the catalog, such as the /opds address of Calibre-Web. Add a username and password only if the catalog asks for them.</string>
+    <string name="servers_form_username_optional">Username (optional)</string>
+    <string name="servers_form_password_optional">Password (optional)</string>
+    <string name="servers_form_username">Username</string>
+    <string name="servers_form_password">Password</string>
+    <string name="servers_form_api_key">API key</string>
+    <string name="servers_test">Test Connection</string>
+    <string name="servers_testing">Testing</string>
+    <string name="servers_save">Save</string>
+    <string name="servers_saving">Saving</string>
+    <plurals name="servers_result_connected">
+        <item quantity="one">Connected. %1$d library found.</item>
+        <item quantity="other">Connected. %1$d libraries found.</item>
+    </plurals>
+    <plurals name="servers_result_connected_catalog">
+        <item quantity="one">Connected to %1$s. %2$d section found.</item>
+        <item quantity="other">Connected to %1$s. %2$d sections found.</item>
+    </plurals>
+    <string name="servers_result_plain_warning">This address uses plain http outside your network, so your login is sent unencrypted. Use https if you can.</string>
+    <string name="servers_result_untrusted_title">This certificate is not trusted</string>
+    <string name="servers_result_untrusted_body">The server presents a certificate this device does not know. Trust it only if you recognise it.</string>
+    <string name="servers_result_subject">Issued to: %1$s</string>
+    <string name="servers_result_fingerprint">Fingerprint: %1$s</string>
+    <string name="servers_trust">Trust This Certificate</string>
+    <string name="servers_result_failed">Could not connect</string>
+    <string name="servers_result_auth_refused">The server refused this login. Check the fields below.</string>
+</resources>

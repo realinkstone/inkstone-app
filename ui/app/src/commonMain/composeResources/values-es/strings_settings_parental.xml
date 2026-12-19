@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parental_title">Control parental</string>
+    <string name="parental_setup_note">Limita Explorar, Buscar y la lectura a ciertas horas y bloquea títulos por palabra clave de género. La biblioteca y el historial siguen abiertos. El bloqueo de la app es independiente.</string>
+    <string name="parental_setup_action">Configurar el control parental</string>
+    <string name="parental_enter_pin">Introduce el PIN parental</string>
+    <string name="parental_reset">Restablecer el control parental</string>
+    <string name="parental_create_title">Crear PIN parental</string>
+    <string name="parental_change_title">Cambiar PIN parental</string>
+    <string name="parental_pin_hint">Introduce un PIN de 4 dígitos</string>
+    <string name="parental_pin_confirm">Confirma tu PIN</string>
+    <string name="parental_hours">Horario de lectura</string>
+    <string name="parental_starts">Empieza</string>
+    <string name="parental_ends">Termina</string>
+    <string name="parental_hours_note">Fuera de esta franja, Explorar y Buscar están bloqueados y no se abre ningún capítulo. La biblioteca y el historial siguen disponibles.</string>
+    <string name="parental_keyword_hint">Palabra clave nueva</string>
+    <string name="parental_keyword_add">Añadir</string>
+    <string name="parental_keyword_note">Compara las etiquetas de género de cada título como subcadena, así que detecta los casos obvios pero no todas las formas de etiquetar.</string>
+    <string name="parental_blocked_genres">Géneros bloqueados</string>
+    <string name="parental_remove">Quitar</string>
+    <string name="parental_change_pin">Cambiar PIN</string>
+    <string name="parental_disable">Desactivar el control parental</string>
+    <string name="parental_disable_note">Esto desactiva por completo el horario de lectura y la lista de géneros bloqueados.</string>
+    <string name="parental_disable_title">¿Desactivar el control parental?</string>
+    <string name="parental_reset_title">¿Restablecer el control parental?</string>
+    <string name="parental_reset_body">Esto borra el PIN, el horario de lectura y la lista de géneros bloqueados. Primero se pide el código de tu dispositivo.</string>
+    <string name="parental_confirm_disable">Desactivar</string>
+    <string name="parental_confirm_reset">Restablecer</string>
+    <string name="parental_cancel">Cancelar</string>
+    <string name="parental_delete">Eliminar</string>
+</resources>

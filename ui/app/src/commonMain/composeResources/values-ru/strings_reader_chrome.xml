@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_find">Поиск</string>
+    <string name="reader_chrome_auto">Авто</string>
+    <string name="reader_chrome_settings">Настройки</string>
+    <string name="reader_chrome_chapters">Главы</string>
+    <string name="reader_chrome_mode">Режим</string>
+    <string name="reader_chrome_direction">Направление</string>
+    <string name="reader_chrome_back">Назад</string>
+    <string name="reader_chrome_incognito">Инкогнито</string>
+    <string name="reader_chrome_translating">Перевод %1$s</string>
+    <string name="reader_chrome_bookmark_remove">Убрать закладку</string>
+    <string name="reader_chrome_bookmark_add">Добавить закладку</string>
+    <string name="reader_chrome_more">Ещё</string>
+    <string name="reader_chrome_jump">Перейти к странице</string>
+    <string name="reader_chrome_slower">Медленнее</string>
+    <string name="reader_chrome_faster">Быстрее</string>
+    <string name="reader_chrome_previous_chapter">Предыдущая глава</string>
+    <string name="reader_chrome_next_chapter">Следующая глава</string>
+    <string name="reader_chrome_progress">Прогресс чтения</string>
+    <string name="reader_chrome_strip">Лента</string>
+    <string name="reader_chrome_vertical">Вертикаль</string>
+    <string name="reader_chrome_paged">Страницы</string>
+    <string name="reader_chrome_translate">Перевод</string>
+    <string name="reader_chrome_comments">Комментарии</string>
+    <string name="reader_chrome_listen">Слушать</string>
+    <string name="reader_chrome_pages">Страницы</string>
+    <string name="reader_chrome_scroll">Прокрутка</string>
+    <string name="reader_chrome_mark">Закладка</string>
+    <string name="reader_chrome_marks">Закладки</string>
+    <plurals name="reader_chrome_pages_left">
+        <item quantity="one">Осталась %1$d страница</item>
+        <item quantity="few">Осталось %1$d страницы</item>
+        <item quantity="many">Осталось %1$d страниц</item>
+        <item quantity="other">Осталось %1$d страницы</item>
+    </plurals>
+</resources>

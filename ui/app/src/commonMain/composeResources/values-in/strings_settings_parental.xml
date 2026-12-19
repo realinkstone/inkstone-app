@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parental_title">Kontrol orang tua</string>
+    <string name="parental_setup_note">Batasi Jelajah, Cari, dan membaca pada jam tertentu, dan blokir judul menurut kata kunci genre. Pustaka dan Riwayat tetap terbuka. Kunci App terpisah.</string>
+    <string name="parental_setup_action">Siapkan kontrol orang tua</string>
+    <string name="parental_enter_pin">Masukkan PIN orang tua</string>
+    <string name="parental_reset">Setel ulang kontrol orang tua</string>
+    <string name="parental_create_title">Buat PIN orang tua</string>
+    <string name="parental_change_title">Ubah PIN orang tua</string>
+    <string name="parental_pin_hint">Masukkan PIN 4 digit</string>
+    <string name="parental_pin_confirm">Konfirmasi PIN Anda</string>
+    <string name="parental_hours">Jam membaca</string>
+    <string name="parental_starts">Mulai</string>
+    <string name="parental_ends">Berakhir</string>
+    <string name="parental_hours_note">Di luar jendela ini Jelajah dan Cari diblokir dan tidak ada chapter yang terbuka. Pustaka dan Riwayat tetap dapat dijelajahi.</string>
+    <string name="parental_keyword_hint">Kata kunci baru</string>
+    <string name="parental_keyword_add">Tambah</string>
+    <string name="parental_keyword_note">Mencocokkan tag genre setiap judul sebagai substring, jadi menangkap kasus yang jelas tetapi tidak semua kebiasaan pemberian tag.</string>
+    <string name="parental_blocked_genres">Genre yang diblokir</string>
+    <string name="parental_remove">Hapus</string>
+    <string name="parental_change_pin">Ubah PIN</string>
+    <string name="parental_disable">Nonaktifkan kontrol orang tua</string>
+    <string name="parental_disable_note">Ini menonaktifkan sepenuhnya jam membaca dan daftar blokir genre.</string>
+    <string name="parental_disable_title">Nonaktifkan kontrol orang tua?</string>
+    <string name="parental_reset_title">Setel ulang kontrol orang tua?</string>
+    <string name="parental_reset_body">Ini menghapus PIN, jam membaca, dan daftar blokir genre. Kode sandi perangkat Anda diminta lebih dulu.</string>
+    <string name="parental_confirm_disable">Nonaktifkan</string>
+    <string name="parental_confirm_reset">Reset</string>
+    <string name="parental_cancel">Batal</string>
+    <string name="parental_delete">Hapus</string>
+</resources>

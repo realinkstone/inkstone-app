@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Sign in to boundless.moe to use this.</string>
+    <string name="cx_err_forbidden">You are not allowed to do that.</string>
+    <string name="cx_err_not_found">That could not be found.</string>
+    <string name="cx_err_cooldown">You left a guild lately. You can join another soon.</string>
+    <string name="cx_err_banned">This guild is not open to you.</string>
+    <string name="cx_err_bars">You do not meet what this guild asks yet.</string>
+    <string name="cx_err_full">This guild is full.</string>
+    <string name="cx_err_pending">Your request is already waiting.</string>
+    <string name="cx_err_leader">Hand the guild to someone else before you leave.</string>
+    <string name="cx_err_limit">Too many just now. Try again in a little while.</string>
+    <string name="cx_err_filtered">That text is not allowed. Change it and try again.</string>
+    <string name="cx_err_invalid">Something in that is not valid.</string>
+    <string name="cx_err_rank_limit">This guild has all the ranks it can have.</string>
+    <string name="cx_err_not_accepting">This reader takes no friend requests.</string>
+    <string name="cx_err_nudge_today">You already nudged them today.</string>
+    <string name="cx_err_offline">No connection. Check your network and try again.</string>
+    <string name="cx_err_other">Something went wrong. Try again.</string>
+    <string name="cx_err_restricted">A Restricted title cannot be shared.</string>
+    <string name="cx_mode_open">Open</string>
+    <string name="cx_mode_request">Request</string>
+    <string name="cx_mode_invite">Invite only</string>
+    <string name="cx_mode_closed">Closed</string>
+    <string name="cx_season_chip">Season No. %1$d</string>
+    <string name="cx_failed_title">Could not load this</string>
+    <string name="cx_retry">Try again</string>
+</resources>

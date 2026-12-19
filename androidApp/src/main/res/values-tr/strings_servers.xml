@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_servers">Sunucular</string>
+    <string name="settings_row_servers_summary">Kendi barındırdığın bir sunucudan oku: Komga, Kavita veya bir OPDS kataloğu.</string>
+</resources>

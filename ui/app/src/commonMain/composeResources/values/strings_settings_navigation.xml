@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Navigation</string>
+    <string name="navigation_tabs">Tabs</string>
+    <string name="navigation_tabs_footer">Move a tab with the arrows. Library and More are always shown, and Library is still where the app opens.</string>
+    <string name="navigation_tabs_capacity">The tab bar holds %1$d tabs, so showing a tab replaces one that is shown.</string>
+    <string name="navigation_tabs_layers">The tab bar draws %1$d tabs. Any more you show open on a double tap of a bar tab, which you choose below.</string>
+    <string name="navigation_layer">A double tap partner</string>
+    <string name="navigation_always_shown">Always shown</string>
+    <string name="navigation_left_out">Not shown because the bar is full</string>
+    <string name="navigation_restore">Restore default tabs</string>
+    <string name="navigation_replace_title">Replace a tab with %1$s</string>
+    <string name="navigation_replace_message">%1$s takes the place of the tab you choose, and that tab switches off.</string>
+    <string name="navigation_replace_message_capacity">The tab bar holds %2$d tabs. %1$s takes the place of the tab you choose, and that tab switches off.</string>
+    <string name="navigation_replace_choice">Replace %1$s</string>
+    <string name="navigation_cancel">Cancel</string>
+    <string name="navigation_move_up">Move up</string>
+    <string name="navigation_move_down">Move down</string>
+    <string name="navigation_tab_bar">Tab bar</string>
+    <string name="navigation_hide_bar">Hide tab bar while scrolling</string>
+    <string name="navigation_hide_bar_note">The bar slides away as you scroll down.</string>
+    <string name="navigation_compact">Compact tab bar</string>
+    <string name="navigation_compact_note">Round buttons with the icons alone, so the bar takes little of the page. Off, the full bar with names is back.</string>
+    <string name="navigation_pairs">Double tap</string>
+    <string name="navigation_pairs_footer">A tap opens the tab at once. A second tap on the same place within a moment opens its partner, and one tap brings the main tab back.</string>
+    <string name="navigation_pair_note">Double tap opens %1$s</string>
+    <string name="navigation_pair_none">No double tap</string>
+    <string name="navigation_pair_title">Double tap on %1$s</string>
+    <string name="navigation_pair_message">Choose the tab a second tap on %1$s opens.</string>
+    <string name="navigation_pair_choice_none">None</string>
+    <string name="navigation_library">Library</string>
+    <string name="navigation_continue">Continue reading button</string>
+    <string name="navigation_continue_note">A button on the Library opens the title you read last.</string>
+    <string name="navigation_bar_footer_hide">These apply while the window shows a tab bar. A sidebar has no bar to hide.</string>
+    <string name="navigation_bar_footer">This applies while the window shows a tab bar. An iPad window with the sidebar shows the sidebar instead.</string>
+    <string name="navigation_sidebar">Sidebar</string>
+    <string name="navigation_sidebar_auto">Automatic</string>
+    <string name="navigation_sidebar_always">Always</string>
+    <string name="navigation_sidebar_never">Never</string>
+    <string name="navigation_sidebar_footer">Automatic docks the sidebar on a wide window. Always docks it wherever there is room. Never keeps it hidden until you bring it over.</string>
+    <string name="navigation_sidebar_style">Sidebar style</string>
+</resources>

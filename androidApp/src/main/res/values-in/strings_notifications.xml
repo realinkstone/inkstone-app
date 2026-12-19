@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_channel">Pengingat rentetan</string>
+    <string name="reminder_streak_channel_description">Pengingat malam jika kamu belum membaca hari itu.</string>
+    <string name="reminder_weekly_channel">Pengingat target mingguan</string>
+    <string name="reminder_weekly_channel_description">Pengingat malam jika bacaan minggu ini tertinggal dari targetmu.</string>
+    <string name="settings_row_notifications">Notifikasi Push</string>
+    <string name="settings_row_notifications_summary">Pengingat baca dan notifikasi push.</string>
+    <string name="settings_group_notifications">Notifikasi</string>
+</resources>

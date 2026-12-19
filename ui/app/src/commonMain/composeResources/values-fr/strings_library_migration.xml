@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_title">Migrer la bibliothèque</string>
+    <string name="migration_to">vers %1$s</string>
+    <string name="migration_stop">Arrêter</string>
+    <string name="migration_nothing">Rien à migrer.</string>
+    <string name="migration_checking">Vérification de %1$d sur %2$d…</string>
+    <plurals name="migration_checked_all">
+        <item quantity="one">%1$d titre vérifié au total.</item>
+        <item quantity="many">Les %1$d titres ont tous été vérifiés.</item>
+        <item quantity="other">Les %1$d titres ont tous été vérifiés.</item>
+    </plurals>
+    <string name="migration_stopped">Arrêté après %1$d sur %2$d.</string>
+    <string name="migration_tab_found">Trouvés (%1$d)</string>
+    <string name="migration_tab_review">Examiner (%1$d)</string>
+    <string name="migration_tab_not_found">Introuvables (%1$d)</string>
+    <string name="migration_empty_checking">Vérification en cours…</string>
+    <string name="migration_empty_found">Aucune correspondance fiable</string>
+    <string name="migration_empty_found_body">Les titres que %1$s possède clairement apparaîtront ici au fur et à mesure.</string>
+    <string name="migration_empty_review">Rien à examiner</string>
+    <string name="migration_empty_review_body">Les correspondances incertaines qui méritent un second regard apparaîtront ici.</string>
+    <string name="migration_empty_not_found">Rien ne manque</string>
+    <string name="migration_empty_not_found_body">Les titres que %1$s ne semble pas posséder apparaîtront ici.</string>
+    <string name="migration_no_match">Aucune correspondance trouvée</string>
+    <string name="migration_could_not_search">Impossible de rechercher dans cette source</string>
+    <string name="migration_percent">%1$d pour cent de correspondance</string>
+    <plurals name="migration_chapters">
+        <item quantity="one">%1$d chapitre</item>
+        <item quantity="many">%1$d chapitres</item>
+        <item quantity="other">%1$d chapitres</item>
+    </plurals>
+    <string name="migration_found_as">trouvé comme « %1$s »</string>
+    <string name="migration_included">Inclus</string>
+    <string name="migration_excluded">Exclu</string>
+    <string name="migration_dismiss">Retirer de cette liste</string>
+    <string name="migration_move_none">Déplacer des titres</string>
+    <plurals name="migration_move">
+        <item quantity="one">Déplacer %1$d titre</item>
+        <item quantity="many">Déplacer %1$d titres</item>
+        <item quantity="other">Déplacer %1$d titres</item>
+    </plurals>
+    <string name="migration_moving">Déplacement de %1$d sur %2$d…</string>
+    <plurals name="migration_confirm_title">
+        <item quantity="one">Déplacer %1$d titre ?</item>
+        <item quantity="many">Déplacer %1$d titres ?</item>
+        <item quantity="other">Déplacer %1$d titres ?</item>
+    </plurals>
+    <string name="migration_confirm_move">Déplacer</string>
+    <string name="migration_confirm_message">Chaque titre passe dans %1$s et son ancienne entrée de bibliothèque est supprimée, ce qui se synchronise avec vos autres appareils. Les chapitres lus, l’historique et les liens de suivi sont conservés.</string>
+    <string name="migration_confirm_carry">Report de %1$s.</string>
+    <string name="migration_confirm_needs_connection">Reporter la progression nécessite une connexion pour récupérer chaque nouvelle liste de chapitres.</string>
+    <string name="migration_carry_item_progress">progression de lecture</string>
+    <string name="migration_carry_item_history">la dernière entrée de l’historique</string>
+    <string name="migration_carry_item_trackers">liens de suivi</string>
+    <string name="migration_carry_item_cover">votre propre couverture</string>
+    <string name="migration_leave_title">Arrêter la migration ?</string>
+    <string name="migration_leave_message">Cette recherche est toujours en cours. Quitter maintenant l’arrête. Les titres déjà trouvés restent sur leur source actuelle jusqu’à une nouvelle migration.</string>
+    <string name="migration_leave_confirm">Arrêter et quitter</string>
+    <string name="migration_cancel">Annuler</string>
+    <string name="migration_done_ok">OK</string>
+    <string name="migration_failed">Impossible d’ouvrir la source.</string>
+</resources>

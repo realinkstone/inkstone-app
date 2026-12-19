@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_folder_app">Penyimpanan aplikasi</string>
+    <string name="downloads_folder_app_note">Folder milik aplikasi sendiri. Dihapus saat aplikasi dihapus.</string>
+    <string name="downloads_folder_phone">Penyimpanan ponsel</string>
+    <string name="downloads_folder_card">Kartu SD atau drive USB %1$d</string>
+    <string name="downloads_folder_volume_note">Folder Reader di penyimpanan itu. Dihapus saat aplikasi dihapus.</string>
+    <string name="downloads_folder_footer">Chapter tersimpan dipindahkan ke folder yang kamu pilih, dan unduhan baru masuk ke sana. Memindahkan bisa lama untuk pustaka besar, dan antrean menunggu sampai selesai.</string>
+</resources>

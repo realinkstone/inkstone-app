@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_title">Gabungkan duplikat</string>
+    <string name="merge_intro">Setiap judul yang masuk menjadi sumber tertaut dari judul yang dipertahankan. Chapter, riwayat, dan pelacaknya tetap di tempatnya, dan tidak ada yang dihapus.</string>
+    <string name="merge_failed">Pustaka Anda tidak dapat dibandingkan.</string>
+    <string name="merge_retry">Coba lagi</string>
+    <string name="merge_empty_title">Tidak ada duplikat</string>
+    <string name="merge_empty_body">Setiap judul di pustaka Anda adalah buku yang berbeda.</string>
+    <plurals name="merge_found">
+        <item quantity="other">%d judul tersimpan lebih dari sekali</item>
+    </plurals>
+    <string name="merge_select_all">Pilih semua</string>
+    <string name="merge_select_none">Batal pilih semua</string>
+    <string name="merge_kept">Dipertahankan</string>
+    <string name="merge_local">File</string>
+    <plurals name="merge_read">
+        <item quantity="other">%d chapter dibaca</item>
+    </plurals>
+    <string name="merge_merge_none">Tidak ada yang digabung</string>
+    <plurals name="merge_merge">
+        <item quantity="other">Gabungkan %d judul</item>
+    </plurals>
+    <string name="merge_merging">Menggabungkan</string>
+    <string name="merge_group_on">Gabungkan buku ini</string>
+    <string name="merge_group_off">Biarkan buku ini apa adanya</string>
+    <string name="merge_title_on">Gabungkan judul ini</string>
+    <string name="merge_title_off">Pisahkan judul ini</string>
+    <plurals name="merge_confirm_title">
+        <item quantity="other">Gabungkan %d judul?</item>
+    </plurals>
+    <string name="merge_confirm_message">Masing-masing menjadi sumber tertaut dari judul yang dipertahankan, lengkap dengan rak, sematan, dan tanggal ditambahkannya. Urungkan mengembalikannya.</string>
+    <string name="merge_confirm_ok">Gabungkan</string>
+    <string name="merge_cancel">Batal</string>
+    <plurals name="merge_done">
+        <item quantity="other">%d judul digabung.</item>
+    </plurals>
+    <plurals name="merge_restored">
+        <item quantity="other">%d judul dikembalikan.</item>
+    </plurals>
+    <plurals name="merge_undo">
+        <item quantity="other">Urungkan penggabungan terakhir (%d judul)</item>
+    </plurals>
+</resources>

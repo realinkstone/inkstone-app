@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">Download location</string>
+    <string name="downloadsfolder_in_use">In use</string>
+    <string name="downloadsfolder_app_storage">App storage</string>
+    <string name="downloadsfolder_your_folder">Your folder</string>
+    <string name="downloadsfolder_fell_back">The folder you chose could not be opened, so the app’s own folder is in use.</string>
+    <string name="downloadsfolder_move">Move saved chapters</string>
+    <string name="downloadsfolder_choose">Choose a folder</string>
+    <string name="downloadsfolder_moving">Moving %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Pick any folder, on this device, an external drive or iCloud Drive.</string>
+    <string name="downloadsfolder_use_app">Use app storage</string>
+    <string name="downloadsfolder_use_app_note">Move saved chapters back to the app’s own folder.</string>
+    <string name="downloadsfolder_move_note">Saved chapters move to the folder you pick, and new downloads go there. Moving can take a while for a big library, and the queue waits until it is done.</string>
+</resources>

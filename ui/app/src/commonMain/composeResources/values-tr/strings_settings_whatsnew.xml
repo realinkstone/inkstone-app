@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">Yenilikler</string>
+    <string name="whatsnew_failed">Sürüm notları yüklenemedi.</string>
+    <string name="whatsnew_retry">Yeniden dene</string>
+    <string name="whatsnew_new">Yeni</string>
+    <string name="whatsnew_improved">İyileştirildi</string>
+    <string name="whatsnew_removed">Kaldırıldı</string>
+</resources>

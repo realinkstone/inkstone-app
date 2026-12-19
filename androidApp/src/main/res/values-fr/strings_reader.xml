@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Paginé (de gauche à droite)</string>
+    <string name="reader_mode_paged_rtl">Paginé (de droite à gauche)</string>
+    <string name="reader_mode_paged_vertical">Paginé (vertical)</string>
+    <string name="reader_mode_long_strip">Bande verticale</string>
+    <string name="reader_mode_long_strip_gaps">Bande verticale avec espaces</string>
+    <string name="reader_novel_mode_scroll">Défilement</string>
+    <string name="reader_novel_mode_paged_ltr">Paginé (de gauche à droite)</string>
+    <string name="reader_novel_mode_paged_rtl">Paginé (de droite à gauche)</string>
+    <string name="reader_rotation_automatic">Automatique</string>
+    <string name="reader_rotation_portrait">Portrait</string>
+    <string name="reader_rotation_landscape">Paysage</string>
+    <string name="reader_rotation_portrait_up">Portrait vers le haut</string>
+    <string name="reader_navigation_buttons">Boutons</string>
+    <string name="reader_navigation_pull">Tirer</string>
+    <string name="reader_navigation_auto_advance">Avance automatique</string>
+    <string name="reader_navigation_infinite_scroll">Défilement infini</string>
+    <string name="reader_pull_sensitivity_light">Légère</string>
+    <string name="reader_pull_sensitivity_normal">Normale</string>
+    <string name="reader_pull_sensitivity_firm">Ferme</string>
+    <string name="reader_network_always">Toujours</string>
+    <string name="reader_network_wifi_only">Wi-Fi uniquement</string>
+    <string name="reader_network_never">Jamais</string>
+    <string name="reader_cache_ahead_minimal">Minimal (3 pages)</string>
+    <string name="reader_cache_ahead_standard">Standard (8 pages)</string>
+    <string name="reader_cache_ahead_generous">Généreux (20 pages)</string>
+    <string name="reader_cache_ahead_whole_chapter">Chapitre entier</string>
+    <string name="reader_floating_rotate_screen">Pivoter l’écran</string>
+    <string name="reader_floating_auto_scroll">Défilement auto</string>
+    <string name="reader_floating_share_page">Partager la page</string>
+    <string name="reader_floating_download_chapter">Télécharger le chapitre</string>
+    <string name="reader_floating_jump_to_page">Aller à la page</string>
+    <string name="reader_floating_reader_settings">Réglages du lecteur</string>
+</resources>

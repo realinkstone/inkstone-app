@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_network">Network</string>
+    <string name="settings_row_network_summary">Test the connection and sync only on Wi-Fi.</string>
+    <string name="settings_group_network">Network</string>
+    <string name="network_title">Network</string>
+    <string name="network_back">Back</string>
+    <string name="network_connection_section">Connection</string>
+    <string name="network_test">Test Connection</string>
+    <string name="network_test_summary">Checks that the app can reach the internet.</string>
+    <string name="network_test_running">Testing the connection</string>
+    <string name="network_test_connected">Connected in %1$d ms.</string>
+    <string name="network_sync_section">Sync</string>
+    <string name="network_wifi_only">Sync Only on Wi-Fi</string>
+    <string name="network_wifi_only_summary">Pause Account Sync on mobile data.</string>
+    <string name="network_assume_online">Treat This Device as Online</string>
+    <string name="network_assume_online_summary">For when Reader wrongly thinks you are offline.</string>
+    <string name="network_sync_note">Sync only on Wi-Fi turns away Account Sync on mobile data. A VPN or Personal Hotspot can defeat it.</string>
+    <string name="network_security_section">Security Checks</string>
+    <string name="network_security_review">Review Security Checks</string>
+    <string name="network_security_nothing">Nothing needs you right now.</string>
+    <string name="network_security_verified">%1$d verified</string>
+    <plurals name="network_security_needs_you">
+        <item quantity="one">%1$d needs you</item>
+        <item quantity="other">%1$d need you</item>
+    </plurals>
+    <string name="network_security_failed">%1$d couldn\'t verify</string>
+    <string name="network_security_auto_open">Open the Browser for Me</string>
+    <string name="network_security_auto_open_summary">Off: you choose when to open a check. On: a check opens by itself while you are looking at a source that needs it.</string>
+    <string name="network_security_keep">Keep Sites Verified</string>
+    <string name="network_security_keep_summary">Quietly renew checks for sites you used recently, while the app is open.</string>
+    <string name="network_security_reset">Reset Security Check Memory</string>
+    <string name="network_security_reset_summary">Forget which sites need you or couldn\'t be verified, so each one is tried again.</string>
+    <string name="network_security_reset_title">Reset security check memory?</string>
+    <string name="network_security_reset_body">Sites will be checked again the next time you use them.</string>
+    <string name="network_security_reset_confirm">Reset</string>
+    <string name="network_security_reset_done">Security check memory reset.</string>
+    <string name="network_security_cancel">Cancel</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_novel_menu_highlight">Sorot</string>
+    <string name="reader_novel_menu_note">Catatan</string>
+    <string name="reader_novel_menu_copy">Salin</string>
+    <string name="reader_novel_menu_share_card">Bagikan sebagai Kartu</string>
+    <string name="reader_novel_share_chooser">Bagikan kartu</string>
+    <string name="reader_novel_break_end">Akhir chapter</string>
+    <string name="reader_novel_break_auto">Membuka %1$s</string>
+    <string name="reader_novel_break_up_next">Selanjutnya: %1$s</string>
+    <string name="reader_novel_break_last">Itu chapter terakhir</string>
+    <string name="reader_novel_break_previous">Sebelumnya</string>
+    <string name="reader_novel_break_next">Berikutnya</string>
+    <string name="reader_novel_break_open_description">Buka %1$s</string>
+</resources>

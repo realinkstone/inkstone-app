@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dl_title">Downloads</string>
+    <string name="dl_storage">Total Storage</string>
+    <string name="dl_storage_none">Nothing downloaded yet</string>
+    <string name="dl_queue">Download Queue</string>
+    <string name="dl_queue_summary_idle">Nothing waiting</string>
+    <plurals name="dl_queue_summary">
+        <item quantity="one">%d chapter waiting</item>
+        <item quantity="other">%d chapters waiting</item>
+    </plurals>
+    <string name="dl_queue_paused">Paused</string>
+    <plurals name="dl_queue_failed">
+        <item quantity="one">, %d failed</item>
+        <item quantity="other">, %d failed</item>
+    </plurals>
+
+    <string name="dl_section_network">Network and Queue</string>
+    <string name="dl_cellular">Download Over Cellular</string>
+    <string name="dl_cellular_note">Allow downloads on mobile data, ask first, or wait for Wi-Fi.</string>
+    <string name="dl_cellular_allow">Allow</string>
+    <string name="dl_cellular_ask">Ask</string>
+    <string name="dl_cellular_never">Never</string>
+    <string name="dl_wifi_only">Wi-Fi Only for Auto-Downloads</string>
+    <string name="dl_wifi_only_on">Background downloads wait for Wi-Fi.</string>
+    <string name="dl_wifi_only_off">Background downloads use whichever connection there is.</string>
+    <string name="dl_series">Concurrent Series</string>
+    <string name="dl_series_note">Titles downloading at once, one chapter each. Request limits of a source still apply.</string>
+
+    <string name="dl_section_auto">Automatic</string>
+    <string name="dl_auto_new">Auto-Download New Chapters</string>
+    <string name="dl_auto_new_on">Chapters found by a library update are downloaded.</string>
+    <string name="dl_auto_new_off">Library updates only count new chapters.</string>
+    <string name="dl_scope">Auto-Download Scope</string>
+    <string name="dl_scope_all">Whole Library</string>
+    <string name="dl_scope_downloaded">Downloaded Titles</string>
+    <string name="dl_scope_note_all">Every title of the library is reached.</string>
+    <string name="dl_scope_note_downloaded">Only titles you have downloaded a chapter from are reached.</string>
+    <string name="dl_ahead">Download Ahead</string>
+    <string name="dl_ahead_off">Off</string>
+    <plurals name="dl_ahead_value">
+        <item quantity="one">%d chapter</item>
+        <item quantity="other">%d chapters</item>
+    </plurals>
+    <string name="dl_ahead_note">While you read, the next chapters download in the background.</string>
+
+    <string name="dl_section_speed">Speed and Reliability</string>
+    <string name="dl_threads">Download Threads</string>
+    <string name="dl_threads_note">Pages fetched at once within a chapter. More is faster but sources may refuse it.</string>
+    <string name="dl_request_delay">Request Delay</string>
+    <string name="dl_request_delay_note">Minimum gap between page requests to one source, for sources that limit how fast you ask.</string>
+    <string name="dl_retries">Retry Count</string>
+    <string name="dl_retries_note">Extra attempts for a page that fails on a network error or a busy server.</string>
+    <string name="dl_retry_delay">Retry Delay</string>
+    <string name="dl_retry_delay_note">Wait before the first retry, doubling each time. A source that asks you to wait wins.</string>
+    <string name="dl_auto_retry">Retry Failed Downloads Automatically</string>
+    <string name="dl_auto_retry_note">Failed downloads are tried again after 1 minute, then longer, while you are online.</string>
+    <string name="dl_auto_retry_attempts">Attempts</string>
+    <string name="dl_auto_retry_attempts_note">How many times a failed download is tried again before it stays failed.</string>
+    <string name="dl_chapter_delay">Delay Between Chapters</string>
+    <string name="dl_chapter_delay_note">Pause after each finished chapter before the next one starts.</string>
+    <string name="dl_value_none">None</string>
+
+    <string name="dl_section_titles">Downloaded Titles</string>
+    <string name="dl_titles_empty">No downloads yet</string>
+    <string name="dl_titles_empty_body">Chapters you download for offline reading will appear here.</string>
+    <string name="dl_title_detail">%1$s, %2$s</string>
+    <plurals name="dl_chapter_count">
+        <item quantity="one">%d chapter</item>
+        <item quantity="other">%d chapters</item>
+    </plurals>
+    <plurals name="dl_title_count">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
+
+    <string name="dl_section_manage">Manage</string>
+    <string name="dl_verify">Verify Downloads</string>
+    <string name="dl_verify_note">Checks every downloaded chapter still has all its pages.</string>
+    <string name="dl_cleanup">Clean Up Orphaned Files</string>
+    <string name="dl_cleanup_note">Removes chapter folders that no download refers to.</string>
+    <string name="dl_all_missing">Download All Missing</string>
+    <string name="dl_all_missing_note">Queues every chapter of every library title that is not downloaded.</string>
+    <string name="dl_delete_all">Delete All Downloads</string>
+    <string name="dl_working">Working</string>
+
+    <string name="dl_confirm_cancel">Cancel</string>
+    <string name="dl_confirm_delete_all_title">Delete All Downloads?</string>
+    <string name="dl_confirm_delete_all_body">This removes every downloaded chapter from this device. This cannot be undone.</string>
+    <string name="dl_confirm_delete_all_action">Delete All</string>
+    <string name="dl_confirm_missing_title">Download All Missing Chapters?</string>
+    <plurals name="dl_confirm_missing_body">
+        <item quantity="one">This checks %d library title and queues every chapter that is not downloaded. It can take a lot of space and data.</item>
+        <item quantity="other">This checks %d library titles and queues every chapter that is not downloaded. It can take a lot of space and data.</item>
+    </plurals>
+    <string name="dl_confirm_missing_action">Download</string>
+    <string name="dl_confirm_title_title">Delete Downloads?</string>
+    <plurals name="dl_confirm_title_body">
+        <item quantity="one">%2$s will lose its %1$d downloaded chapter.</item>
+        <item quantity="other">%2$s will lose its %1$d downloaded chapters.</item>
+    </plurals>
+    <string name="dl_confirm_title_action">Delete</string>
+
+    <string name="dlq_title">Download Queue</string>
+    <string name="dlq_pause">Pause All</string>
+    <string name="dlq_resume">Resume All</string>
+    <string name="dlq_retry_failed">Retry Failed</string>
+    <string name="dlq_clear_failed">Clear Failed</string>
+    <string name="dlq_empty">The queue is empty</string>
+    <string name="dlq_empty_body">Chapters you download wait here until they are done.</string>
+    <string name="dlq_status_queued">Waiting</string>
+    <string name="dlq_status_downloading">Downloading</string>
+    <string name="dlq_status_paused">Paused</string>
+    <string name="dlq_status_failed">Failed</string>
+    <string name="dlq_wait_wifi">Waiting for Wi-Fi</string>
+    <string name="dlq_wait_cellular">Waiting for your approval to use mobile data</string>
+    <string name="dlq_retry_in">Retrying in %1$s, attempt %2$d of %3$d</string>
+    <string name="dlq_retry_due">Waiting to retry, attempt %1$d of %2$d</string>
+    <plurals name="dlq_gave_up">
+        <item quantity="one">Gave up after %d attempt</item>
+        <item quantity="other">Gave up after %d attempts</item>
+    </plurals>
+    <string name="dlq_pages">%1$d of %2$d pages</string>
+    <string name="dlq_cancel">Cancel</string>
+    <string name="dlq_retry">Retry</string>
+    <string name="dlq_allow_cellular">Download on Mobile Data This Session</string>
+    <string name="dlq_held_cellular_ask">Chapters are waiting for your approval to use mobile data.</string>
+    <string name="dlq_held_cellular_never">Chapters are waiting for Wi-Fi. Mobile data is off for downloads.</string>
+    <string name="dlq_held_wifi">Background downloads are waiting for Wi-Fi.</string>
+    <string name="dlq_paused_banner">The queue is paused.</string>
+    <string name="dl_folder_row">Download Location</string>
+    <string name="dl_folder_row_summary">Where saved chapters are kept on this device.</string>
+    <string name="dl_show_folder">Show</string>
+    <string name="dl_title_show_folder">Show the folder of %1$s</string>
+    <string name="dl_export">Export</string>
+    <string name="dl_delete">Delete</string>
+    <string name="dl_title_delete">Delete downloads of this title</string>
+    <string name="dl_title_export">Create an artifact from %1$s</string>
+    <string name="dl_export_novel">Artifact from a Novel</string>
+    <string name="dl_export_novel_note">Save a library novel as an EPUB, a web page or a text file.</string>
+    <string name="dl_export_novel_pick">Choose a novel</string>
+    <string name="dlq_up">Up</string>
+    <string name="dlq_down">Down</string>
+    <string name="dlq_top">Top</string>
+    <string name="dlq_loading">Loading</string>
+    <plurals name="dlq_count">
+        <item quantity="one">chapter in the queue</item>
+        <item quantity="other">chapters in the queue</item>
+    </plurals>
+</resources>

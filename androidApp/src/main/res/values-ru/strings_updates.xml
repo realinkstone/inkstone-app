@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_channel_name">Обновления библиотеки</string>
+    <string name="updates_channel_description">Найдены новые главы для тайтла из вашей библиотеки.</string>
+</resources>

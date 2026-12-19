@@ -1,0 +1,8 @@
+-- Version 21: when the reader read, by the hour. The history keeps one row per chapter, stamped with the last time it was read, so a
+-- chapter reread on a later day moved its whole time and its day. `readingMomentEntity` keeps the time read in each UTC hour (the
+-- hour is the epoch millisecond divided by 3,600,000, so it does not depend on the zone the reader is in), and a row with no time is a
+-- chapter opened in that hour. Streaks and the days of the statistics are read from it, with the history rows for what came before.
+CREATE TABLE readingMomentEntity (
+    hour INTEGER NOT NULL PRIMARY KEY,
+    readMs INTEGER NOT NULL
+);

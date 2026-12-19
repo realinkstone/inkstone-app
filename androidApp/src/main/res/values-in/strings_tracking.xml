@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_tracking">Pelacakan</string>
+    <string name="settings_row_tracking_summary">Sinkronkan progres dan skor dengan AniList, MyAnimeList, dan lainnya</string>
+    <string name="tracking_no_browser">Tidak ada browser yang bisa membuka halaman masuk. Pasang satu dan coba lagi.</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Dibagikan kepadamu</string>
+    <string name="cs_received">Diterima</string>
+    <string name="cs_sent">Terkirim</string>
+    <string name="cs_new">Baru</string>
+    <string name="cs_from">Dari %1$s</string>
+    <string name="cs_to">Untuk %1$s</string>
+    <string name="cs_menu">Opsi untuk kiriman ini</string>
+    <string name="cs_remove">Hapus</string>
+    <string name="cs_take_back">Tarik kembali</string>
+    <string name="cs_empty_in_title">Belum ada yang dibagikan kepadamu</string>
+    <string name="cs_empty_in_body">Saat teman mengirim judul, judul itu muncul di sini selama 7 hari.</string>
+    <string name="cs_empty_out_title">Kamu belum membagikan judul</string>
+    <string name="cs_empty_out_body">Buka judul dan pilih Bagikan ke teman.</string>
+    <string name="cs_card_title">Judul untukmu</string>
+    <string name="cs_card_title_sent">Kirimanmu</string>
+    <string name="cs_card_from">%1$s mengirimimu</string>
+    <string name="cs_card_to">Kamu mengirim ini ke %1$s</string>
+    <string name="cs_card_on">di %1$s</string>
+    <string name="cs_card_start">Mulai Membaca</string>
+    <string name="cs_card_add">Tambah ke Pustaka</string>
+    <string name="cs_card_in_library">Ada di Pustaka</string>
+    <string name="cs_card_open">Buka Judul</string>
+    <string name="cs_card_find">Cari di Sumberku</string>
+    <string name="cs_card_missing">%1$s bukan salah satu sumbermu. Cari judul ini di sumber yang kamu punya.</string>
+    <string name="cs_card_reveal">Ketuk untuk menampilkan</string>
+    <string name="cs_card_hidden">Aturan kontenmu menyembunyikan judul ini.</string>
+    <string name="cs_card_more">Baca selengkapnya</string>
+    <string name="cs_card_less">Tampilkan lebih sedikit</string>
+    <string name="cs_card_no_synopsis">Tidak ada sinopsis.</string>
+    <string name="cs_card_covered">Sampul dan sinopsis tetap tersembunyi sampai kamu menampilkannya.</string>
+    <string name="cs_remove_title">Hapus kiriman ini?</string>
+    <string name="cs_remove_body">Kiriman ini keluar dari daftar Dibagikan Kepadamu.</string>
+    <string name="cs_take_back_title">Tarik kembali kiriman ini?</string>
+    <string name="cs_take_back_body">Kiriman ini keluar dari daftar Terkirim dan temanmu tidak lagi melihatnya.</string>
+    <string name="cs_card_save_failed">Tidak dapat menambahkannya ke pustakamu. Coba lagi.</string>
+    <string name="cs_kind_comic">Komik</string>
+    <string name="cs_kind_novel">Novel</string>
+    <string name="cs_cancel">Batal</string>
+    <plurals name="cs_chapters">
+        <item quantity="other">%1$d chapter</item>
+    </plurals>
+    <plurals name="cs_days_left">
+        <item quantity="other">%1$d hari lagi</item>
+    </plurals>
+</resources>

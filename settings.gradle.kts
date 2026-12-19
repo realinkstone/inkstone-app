@@ -1,0 +1,73 @@
+pluginManagement {
+    includeBuild("build-logic")
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
+rootProject.name = "InkstoneApp"
+
+include(":core:model")
+include(":core:common")
+include(":core:network")
+include(":core:database")
+include(":core:preferences")
+include(":core:js")
+include(":core:security")
+include(":core:webview")
+include(":core:images")
+include(":core:tracing")
+include(":core:diagnostics")
+include(":core:testing")
+include(":data:sources")
+include(":data:content")
+include(":data:library")
+include(":data:local")
+include(":data:servers")
+include(":data:backup")
+include(":data:downloads")
+include(":data:reader")
+include(":data:translation")
+include(":data:tts")
+include(":data:upscale")
+include(":data:comments")
+include(":data:moderation")
+include(":data:account")
+include(":data:social")
+include(":data:metadata")
+include(":data:tracking")
+include(":data:testing")
+include(":feature:sources")
+include(":feature:browse")
+include(":feature:series")
+include(":feature:library")
+include(":feature:history")
+include(":feature:backup")
+include(":feature:downloads")
+include(":feature:tracking")
+include(":feature:security")
+include(":feature:search")
+include(":feature:shell")
+include(":feature:settings")
+include(":feature:social")
+include(":feature:reader")
+include(":integration")
+include(":ui:mint")
+include(":ui:ink")
+include(":ui:inkstone")
+include(":ui:app")
+include(":androidApp")
+include(":desktopApp")
+include(":benchmark")

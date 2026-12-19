@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_done">Concluído</string>
+    <string name="settings_cancel">Cancelar</string>
+    <string name="settings_save">Salvar</string>
+    <string name="settings_delete">Excluir</string>
+    <string name="settings_remove">Remover</string>
+    <string name="settings_on">Ativado</string>
+    <string name="settings_off">Desativado</string>
+    <string name="settings_choose">Escolher</string>
+</resources>

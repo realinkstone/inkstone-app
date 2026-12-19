@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_title">Tradução ao vivo</string>
+    <string name="translation_intro">Traduz páginas de quadrinhos e capítulos de novels neste dispositivo. Toque no botão de traduzir no leitor, ou ative Mostrar ações com toque longo e pressione uma página.</string>
+    <string name="translation_unsupported">A tradução ao vivo não está disponível neste dispositivo.</string>
+    <string name="translation_languages">Idiomas</string>
+    <string name="translation_translate_into">Traduzir para</string>
+    <string name="translation_phone_language">Idioma do celular (%1$s)</string>
+    <string name="translation_page_language">Idioma da página</string>
+    <string name="translation_detect">Detectar automaticamente</string>
+    <string name="translation_languages_note">Páginas de quadrinhos em árabe, cirílico, grego, hebraico, tailandês e escritas indianas ainda não podem ser lidas. As novels funcionam em qualquer idioma.</string>
+    <string name="translation_novels">Novels</string>
+    <string name="translation_novel_language">Idioma da novel</string>
+    <string name="translation_show_as">Mostrar tradução como</string>
+    <string name="translation_translated">Traduzido</string>
+    <string name="translation_bilingual">Bilíngue</string>
+    <string name="translation_stop_auto">Parar de traduzir todos os títulos</string>
+    <string name="translation_auto_titles">%1$d títulos abrem traduzidos.</string>
+    <string name="translation_novels_note">Bilíngue mostra o original acima de cada parágrafo. Sempre traduzir este título fica nos ajustes do leitor de uma novel.</string>
+    <string name="translation_packs">Pacotes de idioma</string>
+    <string name="translation_wifi_only">Baixar só no Wi-Fi</string>
+    <string name="translation_wifi_only_note">Cada pacote tem cerca de 30 MB, baixado uma vez.</string>
+    <string name="translation_checking">Verificando este dispositivo</string>
+    <string name="translation_built_in">Integrado</string>
+    <string name="translation_on_device">Neste dispositivo</string>
+    <string name="translation_download">Baixar um idioma</string>
+    <string name="translation_downloading">Baixando</string>
+    <string name="translation_storage">Armazenamento</string>
+    <string name="translation_clear">Limpar traduções salvas</string>
+    <string name="translation_clear_action">Limpar</string>
+    <string name="translation_clear_note">%1$s guardado para que páginas e capítulos que você traduziu abram traduzidos de novo.</string>
+    <string name="translation_credit_apple">As traduções são automáticas e podem errar. A Tradução da Apple roda neste dispositivo, e o sistema guarda os pacotes de idioma. Seu texto fica aqui.</string>
+    <string name="translation_credit_google">As traduções são automáticas e podem errar. O Google Tradutor roda neste dispositivo; o Google pode ver estatísticas anônimas de uso quando os pacotes são baixados. Seu texto fica aqui.</string>
+</resources>

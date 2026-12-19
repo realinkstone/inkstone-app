@@ -1,0 +1,36 @@
+-- The tags of the merged catalogue's titles, one row each (migration 19). A title's rows are replaced when it is written.
+insertTag:
+INSERT OR IGNORE INTO catalogTagEntity (sourceId, mangaId, tag, label) VALUES (?, ?, ?, ?);
+
+deleteTagsOfTitle:
+DELETE FROM catalogTagEntity WHERE sourceId = ? AND mangaId = ?;
+
+-- Tags by how many works carry them, one count per group key.
+topTags:
+SELECT t.tag AS tag, MIN(t.label) AS label, COUNT(DISTINCT c.groupKey) AS works
+FROM catalogTagEntity t
+JOIN catalogTitleEntity c ON c.sourceId = t.sourceId AND c.mangaId = t.mangaId
+WHERE t.sourceId IN :sources
+  AND (:medium IS NULL OR c.medium IS NULL OR c.medium = :medium)
+GROUP BY t.tag
+ORDER BY works DESC, t.tag ASC
+LIMIT :limit;
+
+tagRowCount:
+SELECT COUNT(*) FROM catalogTagEntity;
+
+deleteTagsOutside:
+DELETE FROM catalogTagEntity WHERE sourceId NOT IN ?;
+
+deleteAllTags:
+DELETE FROM catalogTagEntity;
+
+deleteTagsOfSource:
+DELETE FROM catalogTagEntity WHERE sourceId = ?;
+
+-- Tag rows of titles the trim removed.
+deleteOrphanTags:
+DELETE FROM catalogTagEntity
+WHERE NOT EXISTS (
+    SELECT 1 FROM catalogTitleEntity c WHERE c.sourceId = catalogTagEntity.sourceId AND c.mangaId = catalogTagEntity.mangaId
+);

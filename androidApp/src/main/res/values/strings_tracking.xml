@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_tracking">Tracking</string>
+    <string name="settings_row_tracking_summary">Sync progress and scores with AniList, MyAnimeList and more</string>
+
+    <string name="tracking_title">Tracking</string>
+    <string name="tracking_no_browser">No browser could open the sign in page. Install one and try again.</string>
+    <string name="tracking_back">Back</string>
+    <string name="tracking_intro">Connect a service and Reader keeps your reading progress and scores in step with it.</string>
+
+    <string name="tracking_account_title">Sign in to track</string>
+    <string name="tracking_account_body">Tracker connections are tied to your Boundless account, so every device you sign in on has them already.</string>
+    <string name="tracking_account_action">Go to Account Sync</string>
+
+    <string name="tracking_load_failed">Your tracker connections could not be loaded.</string>
+    <string name="tracking_retry">Try Again</string>
+
+    <string name="tracking_section_services">Services</string>
+    <string name="tracking_detail">Track reading progress and sync your list with %1$s.</string>
+    <string name="tracking_status_connected">Connected</string>
+    <string name="tracking_status_connected_as">Connected as %1$s</string>
+    <string name="tracking_status_connecting">Connecting…</string>
+    <string name="tracking_status_disconnected">Not connected</string>
+    <string name="tracking_status_reconnect">Reconnect needed</string>
+    <string name="tracking_sign_in">Sign In</string>
+    <string name="tracking_reconnect">Reconnect</string>
+    <string name="tracking_sign_out">Sign Out</string>
+    <string name="tracking_cancel">Cancel</string>
+
+    <string name="tracking_credentials_title">Sign in to %1$s</string>
+    <string name="tracking_credentials_identifier">Email or username</string>
+    <string name="tracking_credentials_password">Password</string>
+    <string name="tracking_credentials_submit">Sign In</string>
+
+    <string name="tracking_disconnect_title">Sign out of %1$s?</string>
+    <string name="tracking_disconnect_body">Its links to your titles are removed from every device. The entries on %1$s itself stay as they are.</string>
+    <string name="tracking_disconnect_action">Sign Out</string>
+
+    <string name="track_card_title">Tracking</string>
+    <string name="track_card_not_linked">Not linked</string>
+    <string name="track_card_link">Link</string>
+    <string name="track_card_reconnect">Reconnect %1$s in Tracking to use it.</string>
+    <string name="track_card_connect">Connect a tracker in Tracking to follow this title.</string>
+    <string name="track_card_sign_in">Sign in to your Boundless account, then connect a tracker, to follow this title.</string>
+    <string name="track_card_open_tracking">Open Tracking</string>
+    <string name="track_card_refresh">Refresh</string>
+    <string name="track_card_link_all">Link All</string>
+    <string name="track_card_progress">Chapter %1$d</string>
+    <string name="track_card_progress_of">Chapter %1$d of %2$d</string>
+    <string name="track_card_not_on_list">Not on your list</string>
+    <string name="track_card_edit">Edit</string>
+    <string name="track_card_open_page">Open on %1$s</string>
+    <string name="track_card_unlink">Unlink</string>
+
+    <string name="track_search_title">Link to %1$s</string>
+    <string name="track_search_hint">Search %1$s</string>
+    <string name="track_search_empty">Nothing found. Try another spelling.</string>
+    <string name="track_search_chapters">%1$d chapters</string>
+    <string name="track_search_close">Close</string>
+
+    <string name="track_editor_title">%1$s</string>
+    <string name="track_editor_status">Status</string>
+    <string name="track_editor_progress">Chapters read</string>
+    <string name="track_editor_progress_decrease">Decrease progress</string>
+    <string name="track_editor_progress_increase">Increase progress</string>
+    <string name="track_editor_score">Score</string>
+    <string name="track_editor_no_score">No score</string>
+    <string name="track_editor_started">Started</string>
+    <string name="track_editor_finished">Finished</string>
+    <string name="track_editor_remove">Remove from %1$s list</string>
+    <string name="track_editor_done">Done</string>
+    <string name="track_remove_title">Remove from %1$s?</string>
+    <string name="track_remove_body">This deletes the entry on your %1$s list and unlinks the title.</string>
+    <string name="track_remove_action">Remove</string>
+
+    <string name="tracking_auto_link">Auto Link</string>
+    <string name="tracking_auto_link_note">Links a title when exactly one entry on your list has its name.</string>
+    <string name="tracking_auto_status">Auto Update Status</string>
+    <string name="tracking_auto_status_note">Completed when every chapter is read and the title has finished, Reading while it runs, Dropped when chapters are left and you stop reading, counted from the day you switch this on.</string>
+    <string name="tracking_library_row">Tracker Library</string>
+    <string name="tracking_library_row_summary">See your list, link titles and find them in your sources</string>
+
+    <string name="tracking_automation_title">Automation</string>
+    <string name="tracking_automation_note">Only titles in your Library are touched, and a tracker\'s progress is never lowered.</string>
+    <string name="tracking_drop_after">Drop After</string>
+    <string name="tracking_drop_after_days">%1$d days</string>
+    <string name="tracking_drop_after_never">Never</string>
+    <string name="tracking_drop_after_title">Drop After</string>
+    <string name="tracking_drop_after_body">A title with chapters left that you have not read for this long becomes Dropped. A status you set yourself, such as On Hold, is left alone.</string>
+    <string name="tracking_check_now">Check Now</string>
+    <string name="tracking_check_now_running">Checking…</string>
+    <string name="tracking_check_now_summary">Links and updates every title in your Library now</string>
+    <string name="tracking_last_check">Last check: %1$d linked, %2$d statuses updated, %3$d with no perfect match.</string>
+
+</resources>

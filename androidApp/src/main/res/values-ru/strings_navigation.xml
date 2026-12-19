@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Библиотека</string>
+    <string name="nav_browse">Каталог</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_history">История</string>
+    <string name="nav_more">Ещё</string>
+    <string name="nav_sidebar">Боковая панель</string>
+    <string name="nav_show_sidebar">Показать боковую панель</string>
+    <string name="nav_pin_sidebar">Не закрывать боковую панель</string>
+    <string name="nav_collapse_sidebar">Скрыть боковую панель</string>
+    <string name="nav_press_back_again">Нажмите «Назад» ещё раз для выхода</string>
+    <string name="nav_sidebar_hidden">Боковая панель скрыта. Проведите от левого края или удерживайте панель вкладок.</string>
+    <string name="nav_sidebar_hidden_action">Настройки</string>
+    <string name="nav_continue_reading">Продолжить чтение: %1$s, %2$s</string>
+</resources>

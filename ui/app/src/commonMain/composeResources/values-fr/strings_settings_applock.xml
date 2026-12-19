@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">Verrouillage de l’app</string>
+    <string name="applock_main_note">Demande %1$s ou un code PIN à l’ouverture de Reader. Distinct du Contrôle parental, qui filtre le contenu.</string>
+    <string name="applock_use_biometric">Utiliser %1$s</string>
+    <string name="applock_change_pin">Changer le code PIN</string>
+    <string name="applock_lock_after">Verrouiller après</string>
+    <string name="applock_grace_never">Jamais</string>
+    <string name="applock_grace_always">Toujours</string>
+    <string name="applock_grace_minutes">%1$dmin</string>
+    <string name="applock_grace_note_always">Chaque retour de l’arrière-plan redemande, même bref.</string>
+    <string name="applock_grace_note_never">Une fois déverrouillée, elle le reste jusqu’à la fermeture complète ou au redémarrage de Reader.</string>
+    <string name="applock_grace_note_one">Un passage rapide dans une autre app dans la minute après l’avoir quittée évite l’écran de verrouillage, au-delà il est redemandé.</string>
+    <string name="applock_grace_note_many">Un passage rapide dans une autre app dans les %1$d minutes après l’avoir quittée évite l’écran de verrouillage, au-delà il est redemandé.</string>
+    <string name="applock_screenshots">Captures d’écran</string>
+    <string name="applock_screenshots_allow">Autoriser</string>
+    <string name="applock_screenshots_safety">Adulte et Navigation privée</string>
+    <string name="applock_screenshots_always">Toujours bloquer</string>
+    <string name="applock_screenshots_note_allow">Les captures et l’enregistrement d’écran fonctionnent partout.</string>
+    <string name="applock_screenshots_note_safety">Bloque les captures et l’enregistrement d’écran quand la navigation privée est active ou qu’un titre Adulte ou Sans restriction est ouvert.</string>
+    <string name="applock_screenshots_note_always">Bloque les captures et l’enregistrement d’écran partout dans Reader.</string>
+    <string name="applock_hide_switcher">Masquer dans le sélecteur d’apps</string>
+    <string name="applock_hide_switcher_note">Couvre Reader d’un écran uni quand vous changez d’app. Fonctionne sans verrouillage de l’app. Ne peut pas bloquer les captures ni l’enregistrement d’écran ; iOS n’a aucun réglage pour cela.</string>
+    <string name="applock_create_title">Créer un code PIN de verrouillage de l’app</string>
+    <string name="applock_change_title">Changer le code PIN</string>
+    <string name="applock_confirm_title">Confirmez votre code PIN</string>
+    <string name="applock_cancel">Annuler</string>
+    <string name="applock_delete">Supprimer</string>
+</resources>

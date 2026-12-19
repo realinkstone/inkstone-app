@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Tutup</string>
+    <string name="web_done">Selesai</string>
+    <string name="web_check_title">Pemeriksaan keamanan untuk %1$s</string>
+    <string name="web_check_instruction">Selesaikan pengecekan di bawah. Ini tertutup sendiri saat Anda selesai.</string>
+    <string name="web_login_title">Masuk ke %1$s</string>
+    <string name="web_login_instruction">Masuk di halaman di bawah, lalu ketuk Selesai.</string>
+    <string name="web_login_missing">Belum ada info masuk. Masuk di halaman di bawah, lalu ketuk Selesai lagi.</string>
+</resources>

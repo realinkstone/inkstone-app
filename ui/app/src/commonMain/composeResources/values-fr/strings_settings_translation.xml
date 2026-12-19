@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_title">Traduction en direct</string>
+    <string name="translation_intro">Traduit les pages de comic et les chapitres de roman sur cet appareil. Touchez le bouton de traduction dans le lecteur, ou activez « Afficher les actions à l’appui long » et appuyez longuement sur une page.</string>
+    <string name="translation_unsupported">La traduction en direct n’est pas disponible sur cet appareil.</string>
+    <string name="translation_languages">Langues</string>
+    <string name="translation_translate_into">Traduire en</string>
+    <string name="translation_phone_language">Langue du téléphone (%1$s)</string>
+    <string name="translation_page_language">Langue de la page</string>
+    <string name="translation_detect">Détecter automatiquement</string>
+    <string name="translation_languages_note">Les pages de comic en arabe, cyrillique, grec, hébreu, thaï et écritures indiennes ne peuvent pas encore être lues. Les romans fonctionnent dans toutes les langues.</string>
+    <string name="translation_novels">Romans</string>
+    <string name="translation_novel_language">Langue du roman</string>
+    <string name="translation_show_as">Afficher la traduction en</string>
+    <string name="translation_translated">Traduit</string>
+    <string name="translation_bilingual">Bilingue</string>
+    <string name="translation_stop_auto">Arrêter de traduire tous les titres</string>
+    <string name="translation_auto_titles">%1$d titres s’ouvrent traduits.</string>
+    <string name="translation_novels_note">Bilingue affiche l’original au-dessus de chaque paragraphe. Toujours traduire ce titre se trouve dans les réglages du lecteur d’un roman.</string>
+    <string name="translation_packs">Packs de langue</string>
+    <string name="translation_wifi_only">Télécharger uniquement en Wi-Fi</string>
+    <string name="translation_wifi_only_note">Chaque pack fait environ 30 Mo, téléchargé une seule fois.</string>
+    <string name="translation_checking">Vérification de cet appareil</string>
+    <string name="translation_built_in">Intégré</string>
+    <string name="translation_on_device">Sur cet appareil</string>
+    <string name="translation_download">Télécharger une langue</string>
+    <string name="translation_downloading">Téléchargement</string>
+    <string name="translation_storage">Stockage</string>
+    <string name="translation_clear">Effacer les traductions enregistrées</string>
+    <string name="translation_clear_action">Effacer</string>
+    <string name="translation_clear_note">%1$s conservé pour que les pages et chapitres que vous avez traduits s’ouvrent de nouveau traduits.</string>
+    <string name="translation_credit_apple">Les traductions sont automatiques et peuvent être erronées. La traduction d’Apple s’exécute sur cet appareil, et le système garde ses packs de langue. Votre texte reste ici.</string>
+    <string name="translation_credit_google">Les traductions sont automatiques et peuvent être erronées. Google Traduction s’exécute sur cet appareil ; Google peut voir des statistiques d’usage anonymes au téléchargement des packs. Votre texte reste ici.</string>
+</resources>

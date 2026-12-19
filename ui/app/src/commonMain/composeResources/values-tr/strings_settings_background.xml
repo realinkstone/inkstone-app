@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Arka plan</string>
+    <string name="background_section">Uygulama arka planı</string>
+    <string name="background_note">Camın arkasında daha net bir kapak</string>
+    <string name="background_standard">Standart</string>
+    <string name="background_blurred">Bulanık çizim</string>
+    <string name="background_gallery">Çizim galerisi</string>
+    <string name="background_standard_note">Camın arkasında hiçbir şey olmayan düz sayfa.</string>
+    <string name="background_artwork">Çizim</string>
+    <string name="background_source">Görsel kaynağı</string>
+    <string name="background_source_read">Son okunan</string>
+    <string name="background_source_added">Son eklenen</string>
+    <string name="background_source_updated">Son güncellenen</string>
+    <string name="background_source_note">Yalnızca hiçbir içerik kuralının bulanıklaştırmadığı veya gizlemediği başlıklar; Yetişkin veya Kısıtlı olanlar asla.</string>
+    <string name="background_no_artwork">Bir başlığı kaydedin veya okuyun, kapağı burada görünür.</string>
+    <string name="background_look">Görünüm</string>
+    <string name="background_opacity">Görsel opaklığı</string>
+    <string name="background_overlay">Katman gücü</string>
+    <string name="background_blur">Görsel bulanıklığı</string>
+    <string name="background_restore">Varsayılanlara dön</string>
+</resources>

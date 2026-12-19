@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="textreplace_title">Metin değiştirme</string>
+    <string name="textreplace_share_subject">Reader Metin Değiştirme Kuralları</string>
+    <string name="textreplace_share_title">Kuralları dışa aktar</string>
+    <string name="textreplace_row_empty">Romanlarda okurken metin bul ve değiştir.</string>
+    <plurals name="textreplace_row_summary">
+        <item quantity="one">%2$d kuraldan %1$d tanesi açık.</item>
+        <item quantity="other">%2$d kuraldan %1$d tanesi açık.</item>
+    </plurals>
+    <string name="textreplace_sheet_apply">Değiştirme kurallarını uygula</string>
+    <string name="textreplace_sheet_apply_summary">Bu başlığı kaynağın yazdığı gibi okumak için kapatın.</string>
+    <string name="textreplace_sheet_none">Bu kaynağa henüz hiçbir kural uygulanmıyor.</string>
+    <string name="textreplace_sheet_manage">Kuralları yönet</string>
+</resources>

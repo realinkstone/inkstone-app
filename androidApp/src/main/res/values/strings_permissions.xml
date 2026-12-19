@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Permissions page -->
+    <string name="permissions_title">Permissions</string>
+    <string name="permissions_back">Back</string>
+    <string name="permissions_summary_ok">Everything is set</string>
+    <plurals name="permissions_summary_attention">
+        <item quantity="one">%1$d needs attention</item>
+        <item quantity="other">%1$d need attention</item>
+    </plurals>
+    <string name="permissions_action_allow">Allow</string>
+    <string name="permissions_action_settings">Open Settings</string>
+    <string name="permissions_action_choose_folder">Choose Folder</string>
+
+    <!-- What each status is called on its chip -->
+    <string name="permissions_status_allowed">Allowed</string>
+    <string name="permissions_status_ready">Ready</string>
+    <string name="permissions_status_unrestricted">Unrestricted</string>
+    <string name="permissions_status_not_asked">Not asked yet</string>
+    <string name="permissions_status_off">Off</string>
+    <string name="permissions_status_optimized">Optimized</string>
+    <string name="permissions_status_limited">Limited</string>
+    <string name="permissions_status_restricted">Restricted</string>
+    <string name="permissions_status_not_set_up">Not set up</string>
+    <string name="permissions_status_cant_open">Can\'t open</string>
+    <string name="permissions_status_needs_notifications">Needs notifications</string>
+    <string name="permissions_status_not_ready">Not ready</string>
+
+    <!-- The rows: what each permission is for, and what stops working without it -->
+    <string name="permissions_notifications_title">Notifications</string>
+    <string name="permissions_notifications_body">New chapter alerts and reading reminders. Off, none are shown.</string>
+    <string name="permissions_live_updates_title">Live Updates</string>
+    <string name="permissions_live_updates_body">Download progress on the lock screen and status bar. Off, it is an ordinary notification.</string>
+    <string name="permissions_background_title">Background Running</string>
+    <string name="permissions_background_body">Update checks and downloads while the app is closed. Optimized, they can be late or stop.</string>
+    <string name="permissions_install_updates_title">Install Updates</string>
+    <string name="permissions_install_updates_body">Lets Reader install a new version itself. Off, you install updates by hand.</string>
+    <string name="permissions_download_folder_title">Download Location</string>
+    <string name="permissions_download_folder_body">The folder you chose for saved chapters. If it can\'t be opened, the app\'s own folder is used.</string>
+    <string name="permissions_biometrics_title">Fingerprint or Face Unlock</string>
+    <string name="permissions_biometrics_body">Opens App Lock without typing the PIN. Without it, the PIN is always asked.</string>
+
+    <!-- The More hub -->
+    <string name="settings_row_permissions">Permissions</string>
+    <string name="settings_row_permissions_summary">Check what Reader is allowed to do on this device.</string>
+</resources>

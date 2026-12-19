@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checks_title">Security checks</string>
+    <string name="checks_intro">Some sites ask you to confirm you are human. We handle what we can in the background.</string>
+    <string name="checks_empty">Nothing needs you right now.</string>
+    <string name="checks_section_needs">Needs you</string>
+    <string name="checks_section_checking">Checking</string>
+    <string name="checks_section_failed">Couldn\'t verify</string>
+    <string name="checks_section_verified">Verified</string>
+    <string name="checks_needs_reason">This site wants a quick check from you.</string>
+    <string name="checks_checking_reason">Checking now</string>
+    <string name="checks_failed_reason">Couldn\'t verify. We\'ll try again after %1$s.</string>
+    <string name="checks_verified_until">Good until %1$s</string>
+    <string name="checks_verify">Verify in Browser</string>
+    <string name="checks_try_now">Try now</string>
+    <string name="checks_forget">Forget</string>
+    <string name="checks_another_open">Another check is open</string>
+    <string name="checks_outcome_verified">Verified.</string>
+    <string name="checks_outcome_not_cleared">The check didn\'t clear. Try again when you are ready.</string>
+    <string name="checks_outcome_forgotten">Saved check forgotten. The site may ask again.</string>
+    <string name="checks_outcome_forget_failed">Couldn\'t forget it. Try again.</string>
+    <string name="checks_footer">The browser only opens when you choose. Finish the check there and we take it from here.</string>
+</resources>

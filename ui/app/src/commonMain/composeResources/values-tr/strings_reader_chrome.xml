@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_find">Bul</string>
+    <string name="reader_chrome_auto">Otomatik</string>
+    <string name="reader_chrome_settings">Ayarlar</string>
+    <string name="reader_chrome_chapters">Bölümler</string>
+    <string name="reader_chrome_mode">Mod</string>
+    <string name="reader_chrome_direction">Yön</string>
+    <string name="reader_chrome_back">Geri</string>
+    <string name="reader_chrome_incognito">Gizli</string>
+    <string name="reader_chrome_translating">Çeviriliyor %1$s</string>
+    <string name="reader_chrome_bookmark_remove">Yer imini kaldır</string>
+    <string name="reader_chrome_bookmark_add">Bu sayfayı işaretle</string>
+    <string name="reader_chrome_more">Diğer</string>
+    <string name="reader_chrome_jump">Sayfaya git</string>
+    <string name="reader_chrome_slower">Daha yavaş</string>
+    <string name="reader_chrome_faster">Daha hızlı</string>
+    <string name="reader_chrome_previous_chapter">Önceki bölüm</string>
+    <string name="reader_chrome_next_chapter">Sonraki bölüm</string>
+    <string name="reader_chrome_progress">Okuma ilerlemesi</string>
+    <string name="reader_chrome_strip">Şerit</string>
+    <string name="reader_chrome_vertical">Dikey</string>
+    <string name="reader_chrome_paged">Sayfalı</string>
+    <string name="reader_chrome_translate">Çevir</string>
+    <string name="reader_chrome_comments">Yorumlar</string>
+    <string name="reader_chrome_listen">Dinle</string>
+    <string name="reader_chrome_pages">Sayfalar</string>
+    <string name="reader_chrome_scroll">Kaydır</string>
+    <string name="reader_chrome_mark">İşaretle</string>
+    <string name="reader_chrome_marks">İşaretler</string>
+    <plurals name="reader_chrome_pages_left">
+        <item quantity="one">%1$d sayfa kaldı</item>
+        <item quantity="other">%1$d sayfa kaldı</item>
+    </plurals>
+</resources>

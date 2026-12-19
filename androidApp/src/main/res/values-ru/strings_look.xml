@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_info_button">Подробнее</string>
+    <string name="look_rating_safe">Безопасно</string>
+    <string name="look_badge_pinned">Закреплено</string>
+    <string name="look_badge_in_library">В библиотеке</string>
+</resources>

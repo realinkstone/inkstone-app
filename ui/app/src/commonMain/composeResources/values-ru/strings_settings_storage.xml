@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Хранилище</string>
+    <string name="storage_cache">Кэш чтения</string>
+    <string name="storage_cache_note">Картинки глав сохраняются, чтобы открываться без сети. При достижении лимита сначала удаляются самые старые. Новый лимит применится при следующем открытии читалки.</string>
+    <string name="storage_limit">Лимит</string>
+    <string name="storage_cache_used">Сейчас в кэше</string>
+    <string name="storage_cache_empty">Кэш пуст</string>
+    <string name="storage_clear">Сбросить</string>
+    <string name="storage_clearing">Очистка</string>
+    <string name="storage_clear_note">Картинки загрузятся снова, когда вы будете их читать.</string>
+    <string name="storage_catalogue">Общий каталог</string>
+    <string name="storage_catalogue_build">Собрать весь каталог</string>
+    <string name="storage_catalogue_build_note">Пока приложение открыто, читает каждую страницу списков ваших источников, чтобы «Все источники» содержали больше.</string>
+    <string name="storage_catalogue_held">Хранится тайтлов</string>
+    <string name="storage_catalogue_count">Тайтлов: %1$d. Пополняется по мере просмотра.</string>
+    <string name="storage_catalogue_empty">Пусто</string>
+    <string name="storage_breakdown">На этом устройстве</string>
+    <string name="storage_breakdown_empty">Пока ничего не сохранено.</string>
+    <string name="storage_total">Всего</string>
+    <string name="storage_bucket_downloads">Скачанные главы</string>
+    <string name="storage_bucket_imports">Импортированные тайтлы</string>
+    <string name="storage_bucket_images">Изображения страниц и обложек</string>
+    <string name="storage_bucket_chapters">Текст глав и списки страниц</string>
+    <string name="storage_bucket_other">Другое</string>
+</resources>

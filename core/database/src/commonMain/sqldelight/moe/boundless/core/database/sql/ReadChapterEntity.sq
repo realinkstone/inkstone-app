@@ -1,0 +1,37 @@
+selectIdsForSeries:
+SELECT chapterId
+FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+countForSeries:
+SELECT COUNT(*)
+FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+isRead:
+SELECT COUNT(*)
+FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+-- When a chapter was marked read here, 0 for a mark that came from a backup, a tracker or another device. No row when it is unread.
+selectReadAt:
+SELECT readAtEpochMillis
+FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+insertRead:
+INSERT OR IGNORE INTO readChapterEntity (sourceId, mangaId, chapterId, readAtEpochMillis)
+VALUES (?, ?, ?, ?);
+
+deleteOne:
+DELETE FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+deleteForSeries:
+DELETE FROM readChapterEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- One title with marks per row, for a backup export and for "which titles have anything read".
+selectSeriesWithMarks:
+SELECT DISTINCT sourceId, mangaId
+FROM readChapterEntity;

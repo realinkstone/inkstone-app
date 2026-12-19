@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">Папка загрузок</string>
+    <string name="downloadsfolder_in_use">Используется</string>
+    <string name="downloadsfolder_app_storage">Хранилище приложения</string>
+    <string name="downloadsfolder_your_folder">Ваша папка</string>
+    <string name="downloadsfolder_fell_back">Выбранную папку не удалось открыть, поэтому используется собственная папка приложения.</string>
+    <string name="downloadsfolder_move">Переместить сохранённые главы</string>
+    <string name="downloadsfolder_choose">Выбрать папку</string>
+    <string name="downloadsfolder_moving">Перемещение %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Выберите любую папку на этом устройстве, внешнем диске или в iCloud Drive.</string>
+    <string name="downloadsfolder_use_app">Использовать хранилище приложения</string>
+    <string name="downloadsfolder_use_app_note">Вернуть сохранённые главы в собственную папку приложения.</string>
+    <string name="downloadsfolder_move_note">Сохранённые главы переносятся в выбранную папку, и новые загрузки идут туда же. Для большой библиотеки перенос может занять время, очередь ждёт его окончания.</string>
+</resources>

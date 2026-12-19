@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Preferensi sumber</string>
+    <string name="sourceprefs_update">Perbarui sumber saat dibuka</string>
+    <string name="sourceprefs_note">Jika aktif, sumber terpasang dicek pembaruannya beberapa detik setelah app dimulai.</string>
+    <string name="sourceprefs_clear">Hapus info masuk tersimpan dan data browser</string>
+    <string name="sourceprefs_clearing">Menghapus</string>
+    <string name="sourceprefs_confirm_title">Hapus info masuk tersimpan?</string>
+    <string name="sourceprefs_confirm_message">Lupakan semua info masuk tersimpan dan hapus data browser yang dipakai sumber? Anda perlu masuk lagi.</string>
+    <string name="sourceprefs_confirm_clear">Hapus</string>
+    <string name="sourceprefs_confirm_cancel">Batal</string>
+</resources>

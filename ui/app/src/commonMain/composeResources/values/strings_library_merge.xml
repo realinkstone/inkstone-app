@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_title">Merge duplicates</string>
+    <string name="merge_intro">Each title that goes in becomes a linked source of the title kept. Its chapters, history and trackers stay where they are, and nothing is deleted.</string>
+    <string name="merge_failed">Your library could not be compared.</string>
+    <string name="merge_retry">Try again</string>
+    <string name="merge_empty_title">No duplicates</string>
+    <string name="merge_empty_body">Every title in your library is a different book.</string>
+    <plurals name="merge_found">
+        <item quantity="one">%d book is saved more than once</item>
+        <item quantity="other">%d books are saved more than once</item>
+    </plurals>
+    <string name="merge_select_all">Select all</string>
+    <string name="merge_select_none">Select none</string>
+    <string name="merge_kept">Kept</string>
+    <string name="merge_local">File</string>
+    <plurals name="merge_read">
+        <item quantity="one">%d chapter read</item>
+        <item quantity="other">%d chapters read</item>
+    </plurals>
+    <string name="merge_merge_none">Nothing to merge</string>
+    <plurals name="merge_merge">
+        <item quantity="one">Merge %d title</item>
+        <item quantity="other">Merge %d titles</item>
+    </plurals>
+    <string name="merge_merging">Merging</string>
+    <string name="merge_group_on">Merge this book</string>
+    <string name="merge_group_off">Leave this book alone</string>
+    <string name="merge_title_on">Merge this title</string>
+    <string name="merge_title_off">Keep this title separate</string>
+    <plurals name="merge_confirm_title">
+        <item quantity="one">Merge %d title?</item>
+        <item quantity="other">Merge %d titles?</item>
+    </plurals>
+    <string name="merge_confirm_message">Each one becomes a linked source of the title kept, with its shelves, pin and add date. Undo puts it back.</string>
+    <string name="merge_confirm_ok">Merge</string>
+    <string name="merge_cancel">Cancel</string>
+    <plurals name="merge_done">
+        <item quantity="one">Merged %d title.</item>
+        <item quantity="other">Merged %d titles.</item>
+    </plurals>
+    <plurals name="merge_restored">
+        <item quantity="one">%d title came back.</item>
+        <item quantity="other">%d titles came back.</item>
+    </plurals>
+    <plurals name="merge_undo">
+        <item quantity="one">Undo last merge (%d title)</item>
+        <item quantity="other">Undo last merge (%d titles)</item>
+    </plurals>
+</resources>

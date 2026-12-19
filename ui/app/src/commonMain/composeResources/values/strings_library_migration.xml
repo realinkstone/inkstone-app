@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_title">Migrate Library</string>
+    <string name="migration_to">to %1$s</string>
+    <string name="migration_stop">Stop</string>
+    <string name="migration_nothing">Nothing to migrate.</string>
+    <string name="migration_checking">Checking %1$d of %2$d…</string>
+    <plurals name="migration_checked_all">
+        <item quantity="one">Checked all %1$d title.</item>
+        <item quantity="other">Checked all %1$d titles.</item>
+    </plurals>
+    <string name="migration_stopped">Stopped after %1$d of %2$d.</string>
+    <string name="migration_tab_found">Found (%1$d)</string>
+    <string name="migration_tab_review">Review (%1$d)</string>
+    <string name="migration_tab_not_found">Not Found (%1$d)</string>
+    <string name="migration_empty_checking">Still checking…</string>
+    <string name="migration_empty_found">No confident matches</string>
+    <string name="migration_empty_found_body">Titles %1$s clearly has will show up here as they are found.</string>
+    <string name="migration_empty_review">Nothing to review</string>
+    <string name="migration_empty_review_body">Uncertain matches worth a second look will show up here.</string>
+    <string name="migration_empty_not_found">Nothing missing</string>
+    <string name="migration_empty_not_found_body">Titles %1$s does not seem to have will show up here.</string>
+    <string name="migration_no_match">No match found</string>
+    <string name="migration_could_not_search">Could not search this source</string>
+    <string name="migration_percent">%1$d percent match</string>
+    <plurals name="migration_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <string name="migration_found_as">found as “%1$s”</string>
+    <string name="migration_included">Included</string>
+    <string name="migration_excluded">Excluded</string>
+    <string name="migration_dismiss">Remove from this list</string>
+    <string name="migration_move_none">Move Titles</string>
+    <plurals name="migration_move">
+        <item quantity="one">Move %1$d Title</item>
+        <item quantity="other">Move %1$d Titles</item>
+    </plurals>
+    <string name="migration_moving">Moving %1$d of %2$d…</string>
+    <plurals name="migration_confirm_title">
+        <item quantity="one">Move %1$d Title?</item>
+        <item quantity="other">Move %1$d Titles?</item>
+    </plurals>
+    <string name="migration_confirm_move">Move</string>
+    <string name="migration_confirm_message">Each title moves to %1$s and its old library entry is removed, which syncs to your other devices. Chapters read, history and tracker links are kept.</string>
+    <string name="migration_confirm_carry">Carrying over %1$s.</string>
+    <string name="migration_confirm_needs_connection">Carrying progress needs a connection to fetch each new chapter list.</string>
+    <string name="migration_carry_item_progress">reading progress</string>
+    <string name="migration_carry_item_history">the latest history entry</string>
+    <string name="migration_carry_item_trackers">tracker links</string>
+    <string name="migration_carry_item_cover">your own cover</string>
+    <string name="migration_leave_title">Stop Migrating?</string>
+    <string name="migration_leave_message">This search is still running. Leaving now stops it. Titles already found stay on their current source until you run migration again.</string>
+    <string name="migration_leave_confirm">Stop and Leave</string>
+    <string name="migration_cancel">Cancel</string>
+    <string name="migration_done_ok">OK</string>
+    <string name="migration_failed">The source could not be opened.</string>
+</resources>

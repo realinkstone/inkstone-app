@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parental_title">Ebeveyn denetimi</string>
+    <string name="parental_setup_note">Gözat, Ara ve okumayı belirli saatlerle sınırlayın ve türe göre anahtar sözcükle başlıkları engelleyin. Kitaplık ve Geçmiş açık kalır. Uygulama Kilidi ayrıdır.</string>
+    <string name="parental_setup_action">Ebeveyn denetimini kur</string>
+    <string name="parental_enter_pin">Ebeveyn PIN’ini gir</string>
+    <string name="parental_reset">Ebeveyn denetimini sıfırla</string>
+    <string name="parental_create_title">Ebeveyn PIN’i oluştur</string>
+    <string name="parental_change_title">Ebeveyn PIN’ini değiştir</string>
+    <string name="parental_pin_hint">4 haneli bir PIN girin</string>
+    <string name="parental_pin_confirm">PIN’inizi onaylayın</string>
+    <string name="parental_hours">Okuma saatleri</string>
+    <string name="parental_starts">Başlar</string>
+    <string name="parental_ends">Biter</string>
+    <string name="parental_hours_note">Bu aralığın dışında Gözat ve Ara engellenir ve hiçbir bölüm açılmaz. Kitaplık ve Geçmiş gezilebilir kalır.</string>
+    <string name="parental_keyword_hint">Yeni anahtar sözcük</string>
+    <string name="parental_keyword_add">Ekle</string>
+    <string name="parental_keyword_note">Her başlığın tür etiketlerini alt dize olarak eşler; bu yüzden bariz durumları yakalar ama her etiketleme alışkanlığını yakalamaz.</string>
+    <string name="parental_blocked_genres">Engellenen türler</string>
+    <string name="parental_remove">Kaldır</string>
+    <string name="parental_change_pin">PIN’i değiştir</string>
+    <string name="parental_disable">Ebeveyn denetimini kapat</string>
+    <string name="parental_disable_note">Bu, okuma saatlerini ve tür engel listesini tamamen kapatır.</string>
+    <string name="parental_disable_title">Ebeveyn denetimi kapatılsın mı?</string>
+    <string name="parental_reset_title">Ebeveyn denetimi sıfırlansın mı?</string>
+    <string name="parental_reset_body">Bu, PIN’i, okuma saatlerini ve tür engel listesini temizler. Önce cihaz parolanız sorulur.</string>
+    <string name="parental_confirm_disable">Devre dışı bırak</string>
+    <string name="parental_confirm_reset">Sıfırla</string>
+    <string name="parental_cancel">İptal</string>
+    <string name="parental_delete">Sil</string>
+</resources>

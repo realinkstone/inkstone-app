@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seriespage_title">Страница серии</string>
+    <string name="seriespage_banner_section">Баннер обложки</string>
+    <string name="seriespage_banner">Баннер обложки</string>
+    <string name="seriespage_banner_note">Показывать обложку мягким баннером за страницей серии.</string>
+    <string name="seriespage_range">Диапазон</string>
+    <string name="seriespage_range_note">Как далеко вниз по странице доходит баннер.</string>
+    <string name="seriespage_range_half">Половина</string>
+    <string name="seriespage_range_full">Полная</string>
+    <string name="seriespage_effect">Эффект</string>
+    <string name="seriespage_effect_note">«Своя» появляется, когда вы двигаете ползунки ниже.</string>
+    <string name="seriespage_effect_clear">Сбросить</string>
+    <string name="seriespage_effect_soft">Мягкий</string>
+    <string name="seriespage_effect_custom">Своя</string>
+    <string name="seriespage_effect_balanced">Сбалансированно</string>
+    <string name="seriespage_scroll">Прокручивать баннер вместе с содержимым</string>
+    <string name="seriespage_scroll_linked">Баннер поднимается вместе со страницей.</string>
+    <string name="seriespage_scroll_pinned">Баннер остаётся на месте и бледнеет при прокрутке.</string>
+    <string name="seriespage_advanced">Дополнительно</string>
+    <string name="seriespage_advanced_note">Размытие, верхняя непрозрачность и диапазон перехода.</string>
+    <string name="seriespage_restore">Вернуть сбалансированные</string>
+    <string name="seriespage_blur">Размытие</string>
+    <string name="seriespage_top_opacity">Прозрачность сверху</string>
+    <string name="seriespage_transition">Диапазон перехода</string>
+    <string name="seriespage_banner_footer">Обложки, которые настройки контента размывают или скрывают, никогда не показываются как баннер.</string>
+    <string name="seriespage_synopsis_section">Описание</string>
+    <string name="seriespage_synopsis">Разворачивать описание по умолчанию</string>
+    <string name="seriespage_synopsis_note">Показывать описание целиком при открытии серии.</string>
+    <string name="seriespage_cards_section">Карточки с информацией</string>
+    <string name="seriespage_tap_expand">Нажмите на карточку, чтобы показать больше</string>
+    <string name="seriespage_tap_expand_note">Нажмите в любом месте «Подробностей», «Также известен как» или «Жанров и тегов», чтобы открыть или свернуть раздел, а не только его кнопку «Ещё».</string>
+    <string name="seriespage_chapters_section">Список глав</string>
+    <string name="seriespage_newest_first">Сначала новые</string>
+    <string name="seriespage_newest_first_note">Показывать наибольший номер главы вверху.</string>
+    <string name="seriespage_hide_read">Скрыть прочитанные главы</string>
+    <string name="seriespage_hide_read_note">Исключайте дочитанные главы, оставляя ту, с которой вы продолжите.</string>
+    <string name="seriespage_merge">Объединять дубликаты глав</string>
+    <string name="seriespage_merge_note">Показывать одну главу на номер, если источник указывает номер несколько раз.</string>
+    <string name="seriespage_opening_section">Открытие</string>
+    <string name="seriespage_opening">Открывать серию на</string>
+    <string name="seriespage_opening_note">«Последнее использованное» снова открывает страницу «Инфо» или «Чтение», на которой вы остановились. В широких раскладках «Инфо» показывается рядом с главами в любом случае.</string>
+    <string name="seriespage_pane_read">Прочитано</string>
+    <string name="seriespage_pane_last">Последнее использованное</string>
+    <string name="seriespage_pane_info">Информация</string>
+</resources>

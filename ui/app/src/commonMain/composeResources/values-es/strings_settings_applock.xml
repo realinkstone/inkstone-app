@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">Bloqueo de la app</string>
+    <string name="applock_main_note">Pide %1$s o un PIN al abrir Reader. Es independiente del Control parental, que filtra el contenido.</string>
+    <string name="applock_use_biometric">Usar %1$s</string>
+    <string name="applock_change_pin">Cambiar PIN</string>
+    <string name="applock_lock_after">Bloquear tras</string>
+    <string name="applock_grace_never">Nunca</string>
+    <string name="applock_grace_always">Siempre</string>
+    <string name="applock_grace_minutes">%1$dmin</string>
+    <string name="applock_grace_note_always">Cada vuelta desde segundo plano vuelve a pedirlo, por breve que sea.</string>
+    <string name="applock_grace_note_never">Una vez desbloqueada, sigue desbloqueada hasta que Reader se cierre del todo o se reinicie.</string>
+    <string name="applock_grace_note_one">Un viaje rápido a otra app en menos de 1 minuto desde que sales evita la pantalla de bloqueo; si pasa más tiempo, vuelve a pedirse.</string>
+    <string name="applock_grace_note_many">Un viaje rápido a otra app en menos de %1$d minutos desde que sales evita la pantalla de bloqueo; si pasa más tiempo, vuelve a pedirse.</string>
+    <string name="applock_screenshots">Capturas de pantalla</string>
+    <string name="applock_screenshots_allow">Permitir</string>
+    <string name="applock_screenshots_safety">Adultos e Incógnito</string>
+    <string name="applock_screenshots_always">Bloquear siempre</string>
+    <string name="applock_screenshots_note_allow">Las capturas y la grabación de pantalla funcionan en todas partes.</string>
+    <string name="applock_screenshots_note_safety">Bloquea las capturas y la grabación de pantalla mientras el modo incógnito está activo o hay un título Adulto o Sin restricción abierto.</string>
+    <string name="applock_screenshots_note_always">Bloquea las capturas y la grabación de pantalla en todo Reader.</string>
+    <string name="applock_hide_switcher">Ocultar en el selector de apps</string>
+    <string name="applock_hide_switcher_note">Cubre Reader con una pantalla lisa al cambiar de app. Funciona sin el bloqueo de la app. No puede bloquear capturas ni grabación de pantalla; iOS no tiene ajuste para eso.</string>
+    <string name="applock_create_title">Crear PIN del bloqueo de la app</string>
+    <string name="applock_change_title">Cambiar PIN</string>
+    <string name="applock_confirm_title">Confirma tu PIN</string>
+    <string name="applock_cancel">Cancelar</string>
+    <string name="applock_delete">Eliminar</string>
+</resources>

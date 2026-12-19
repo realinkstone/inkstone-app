@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_updates">Pembaruan</string>
+    <string name="nav_upcoming">Akan Datang</string>
+    <string name="nav_stats">Statistik</string>
+</resources>

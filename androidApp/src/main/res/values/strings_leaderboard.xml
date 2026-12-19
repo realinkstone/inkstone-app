@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_cat_discord">Discord</string>
+    <string name="leaderboard_cat_chapters">Chapters</string>
+    <string name="leaderboard_cat_time">Reading time</string>
+    <string name="leaderboard_cat_streak">Streak</string>
+    <string name="leaderboard_retry">Try again</string>
+</resources>

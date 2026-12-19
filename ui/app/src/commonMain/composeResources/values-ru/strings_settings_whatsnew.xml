@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">Что нового</string>
+    <string name="whatsnew_failed">Не удалось загрузить заметки о выпуске.</string>
+    <string name="whatsnew_retry">Повторить</string>
+    <string name="whatsnew_new">Новое</string>
+    <string name="whatsnew_improved">Улучшено</string>
+    <string name="whatsnew_removed">Удалено</string>
+</resources>

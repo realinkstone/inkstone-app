@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="series_tab_info">Bilgi</string>
+    <string name="series_tab_read">Okundu</string>
+    <string name="series_tab_comments">Yorumlar</string>
+    <string name="series_tabs_description">Bu başlığın kısımları</string>
+</resources>

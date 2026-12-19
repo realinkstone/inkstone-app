@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Фон</string>
+    <string name="background_section">Фон приложения</string>
+    <string name="background_note">Более чёткая обложка за стеклом</string>
+    <string name="background_standard">Стандартный</string>
+    <string name="background_blurred">Размытый арт</string>
+    <string name="background_gallery">Галерея артов</string>
+    <string name="background_standard_note">Простая страница, за стеклом ничего нет.</string>
+    <string name="background_artwork">Арт</string>
+    <string name="background_source">Источник изображений</string>
+    <string name="background_source_read">Последнее прочитанное</string>
+    <string name="background_source_added">Последние добавленные</string>
+    <string name="background_source_updated">Последние обновлённые</string>
+    <string name="background_source_note">Только тайтлы, которые не размывает и не скрывает ни одно правило контента, и никогда не для взрослых и не ограниченные.</string>
+    <string name="background_no_artwork">Сохраните или прочитайте тайтл, и его обложка появится здесь.</string>
+    <string name="background_look">Вид</string>
+    <string name="background_opacity">Прозрачность изображения</string>
+    <string name="background_overlay">Сила наложения</string>
+    <string name="background_blur">Размытие изображения</string>
+    <string name="background_restore">Восстановить по умолчанию</string>
+</resources>

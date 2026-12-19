@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="libupd_title">Pembaruan pustaka</string>
+    <string name="libupd_update_all">Perbarui Semua</string>
+    <string name="libupd_update_all_hint">Cek semua judul sekarang</string>
+    <string name="libupd_checking">Mengecek %1$d dari %2$d</string>
+    <string name="libupd_auto">Cek pembaruan otomatis</string>
+    <string name="libupd_auto_on">Mengecek saat dibuka dan di latar belakang</string>
+    <string name="libupd_auto_off">Nonaktif. Perbarui Semua tetap mengecek secara manual</string>
+    <string name="libupd_interval">Cek setiap</string>
+    <string name="libupd_interval_hours">%1$d j</string>
+    <plurals name="libupd_interval_caption">
+        <item quantity="other">Paling sering sekali setiap %d jam</item>
+    </plurals>
+    <plurals name="libupd_interval_choice">
+        <item quantity="other">Setiap %d jam</item>
+    </plurals>
+    <string name="libupd_notify">Beri tahu saat ada chapter baru</string>
+    <string name="libupd_per_title">Satu notifikasi per judul</string>
+    <string name="libupd_per_title_on">Satu banner per judul yang diperbarui, hingga 5</string>
+    <string name="libupd_per_title_off">Satu ringkasan berkelompok per pengecekan</string>
+    <string name="libupd_notice">Notifikasi dimatikan untuk aplikasi ini, jadi chapter baru tidak diumumkan. Pengecekan tetap berjalan.</string>
+    <string name="libupd_notice_settings">Pengaturan notifikasi</string>
+    <string name="libupd_skip_completed">Lewati judul yang selesai</string>
+    <string name="libupd_skip_completed_on">Judul yang selesai tidak dicek</string>
+    <string name="libupd_skip_completed_off">Judul yang selesai juga dicek</string>
+    <string name="libupd_skip_unread">Lewati judul yang belum dibaca</string>
+    <string name="libupd_skip_unread_on">Judul yang tidak pernah Anda buka tidak dicek</string>
+    <string name="libupd_skip_unread_off">Judul yang tidak pernah Anda buka juga dicek</string>
+    <string name="libupd_shelves">Kategori yang dicek</string>
+    <string name="libupd_shelves_note">Hanya berlaku untuk pengecekan di latar belakang</string>
+    <string name="libupd_shelves_help">Pengecekan di latar belakang hanya melewati judul bila semua kategorinya dimatikan. Judul tanpa kategori mengikuti Tanpa Kategori.</string>
+    <string name="libupd_shelves_all">Semua</string>
+    <string name="libupd_shelves_some">%1$d dari %2$d</string>
+    <string name="libupd_wifi_only">Hanya Wi-Fi</string>
+    <string name="libupd_wifi_only_on">Pengecekan otomatis menunggu Wi-Fi</string>
+    <string name="libupd_wifi_only_off">Pengecekan otomatis dapat memakai data seluler</string>
+    <string name="libupd_unmetered_only">Hanya jaringan tanpa batas</string>
+    <string name="libupd_unmetered_only_on">Pengecekan otomatis melewati jaringan terukur</string>
+    <string name="libupd_unmetered_only_off">Jaringan terukur diizinkan</string>
+    <string name="libupd_smart_skip">Lewati cerdas</string>
+    <string name="libupd_smart_skip_on">Judul yang belum waktunya chapter dilewati</string>
+    <string name="libupd_smart_skip_off">Setiap judul dicek setiap kali</string>
+    <string name="libupd_hide_content">Sembunyikan isi notifikasi</string>
+    <string name="libupd_hide_content_on">Notifikasi menampilkan teks generik</string>
+    <string name="libupd_hide_content_off">Notifikasi menampilkan nama judul</string>
+    <string name="libupd_last_check">Pengecekan terakhir</string>
+    <string name="libupd_never_checked">Belum ada pengecekan yang dijalankan di perangkat ini.</string>
+    <string name="libupd_when">Kapan</string>
+    <string name="libupd_started_by">Dimulai oleh</string>
+    <string name="libupd_trigger_background">Latar Belakang</string>
+    <string name="libupd_trigger_launch">Saat app dibuka</string>
+    <string name="libupd_trigger_manual">Perbarui Semua atau tarik untuk menyegarkan</string>
+    <string name="libupd_checked">Sudah dicek</string>
+    <string name="libupd_skipped">Dilewati</string>
+    <string name="libupd_updated">Chapter baru di</string>
+    <string name="libupd_failed">Gagal</string>
+    <string name="libupd_took">Memakan waktu</string>
+    <string name="libupd_duration_ms">%1$d md</string>
+    <string name="libupd_duration_s">%1$s dtk</string>
+    <string name="libupd_duration_min">%1$d mnt %2$d dtk</string>
+    <plurals name="libupd_skip_missing">
+        <item quantity="other">%d judul ada di sumber yang belum terpasang.</item>
+    </plurals>
+    <plurals name="libupd_skip_disabled">
+        <item quantity="other">%d judul ada di sumber yang kamu matikan.</item>
+    </plurals>
+    <plurals name="libupd_skip_unreachable">
+        <item quantity="other">%d judul dilewati karena sumbernya berhenti merespons.</item>
+    </plurals>
+    <string name="libupd_by_source">Menurut sumber</string>
+    <string name="libupd_source_failed">%1$d gagal</string>
+    <string name="libupd_source_stopped">berhenti lebih awal</string>
+    <string name="libupd_footnote">Interval adalah batas minimum, bukan janji. Sistem bisa menjalankan pengecekan lebih lambat, misalnya saat perangkat diam atau menghemat baterai.</string>
+    <plurals name="libupd_source_titles">
+        <item quantity="other">%d judul</item>
+    </plurals>
+    <string name="libupd_section_checks">Pengecekan</string>
+    <string name="libupd_section_skip">Yang dilewati pengecekan</string>
+    <string name="libupd_section_notifications">Notifikasi</string>
+    <string name="libupd_cancel">Selesai</string>
+</resources>

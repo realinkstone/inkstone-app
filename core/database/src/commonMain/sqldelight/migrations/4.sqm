@@ -1,0 +1,36 @@
+-- Version 4: the notes, highlights and bookmarks of the novel reader (design docs/design/reader.md, section 11.4).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- Keys are the Flutter keys: a title is `sourceId` plus `mangaId`, a mark has the id the Flutter store minted (time and random
+-- in base 36), so one backup record of `novel_marks_store_v1` is one row. A mark is anchored by its text (`quote`, the
+-- characters before it in `prefix`, which `occurrence` of the quote it is, the `paragraph` it was made in), never by a position,
+-- so it survives a change of font, size, window or a refetch of the chapter. `progress` (0 to 1) only sorts a mark and opens
+-- the chapter it belongs to when that chapter is not the one on screen.
+--
+-- `kind` is the lower case name (`highlight`, `note`, `bookmark`), `color` and `style` the lower case names of the Flutter enums.
+-- Times are epoch milliseconds. `updatedAtEpochMillis` is the clock account sync will compare; removals are hard deletes now and
+-- the sync slice adds its own tombstone table, as the library does (ADR 0013).
+CREATE TABLE novelMarkEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    id TEXT NOT NULL,
+    chapterId TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    quote TEXT NOT NULL DEFAULT '',
+    prefix TEXT NOT NULL DEFAULT '',
+    occurrence INTEGER NOT NULL DEFAULT 0,
+    paragraph INTEGER NOT NULL DEFAULT 0,
+    progress REAL NOT NULL DEFAULT 0,
+    color TEXT NOT NULL,
+    style TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    createdAtEpochMillis INTEGER NOT NULL,
+    updatedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId, id)
+);
+
+-- The marks of one chapter in reading order (the open chapter), and the marks of a title by chapter then place.
+CREATE INDEX novelMarkByChapter ON novelMarkEntity (sourceId, mangaId, chapterId, paragraph, createdAtEpochMillis);
+
+-- A mark is looked up by id alone (an edit from the marks sheet, a tap on a highlight).
+CREATE INDEX novelMarkById ON novelMarkEntity (id);

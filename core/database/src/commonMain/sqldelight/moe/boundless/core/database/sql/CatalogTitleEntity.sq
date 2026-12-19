@@ -1,0 +1,145 @@
+-- The merged catalogue (migrations 18 and 19). Groups are pages of groupKey; a page's rows are read by key afterwards.
+
+-- Android 8 ships SQLite 3.19, which has no UPSERT: a write is insertIfNew, then refresh on the row either way.
+insertIfNew:
+INSERT OR IGNORE INTO catalogTitleEntity (
+    sourceId, mangaId, title, image, headersJson, medium, chapterCount, status, contentRating, tagsJson, groupKey, sortKey,
+    latestRank, popularRank, seenAtEpochMillis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- A field a page left out keeps what an earlier page said.
+refresh:
+UPDATE catalogTitleEntity SET
+    title = :title,
+    image = COALESCE(:image, image),
+    headersJson = COALESCE(:headersJson, headersJson),
+    medium = COALESCE(:medium, medium),
+    chapterCount = COALESCE(:chapterCount, chapterCount),
+    status = COALESCE(:status, status),
+    contentRating = COALESCE(:contentRating, contentRating),
+    tagsJson = CASE WHEN :tagsJson = '[]' THEN tagsJson ELSE :tagsJson END,
+    groupKey = :groupKey,
+    sortKey = :sortKey,
+    latestRank = COALESCE(:latestRank, latestRank),
+    popularRank = COALESCE(:popularRank, popularRank),
+    seenAtEpochMillis = :seenAtEpochMillis
+WHERE sourceId = :sourceId AND mangaId = :mangaId;
+
+-- A fresh first page of a feed replaces the ranks it held.
+clearLatestRanks:
+UPDATE catalogTitleEntity SET latestRank = NULL WHERE sourceId = ?;
+
+clearPopularRanks:
+UPDATE catalogTitleEntity SET popularRank = NULL WHERE sourceId = ?;
+
+-- The same kind filter as the page that chose the keys, so a novel of a comic's name does not come back under Comics.
+rowsOfGroups:
+SELECT * FROM catalogTitleEntity
+WHERE groupKey IN :keys AND sourceId IN :sources
+  AND (:medium IS NULL OR medium IS NULL OR medium = :medium);
+
+rowsOfGroup:
+SELECT * FROM catalogTitleEntity
+WHERE groupKey = ?;
+
+rowOf:
+SELECT * FROM catalogTitleEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Renames the words of the group keys that start with :compact (a key is the words, then a bar, then the sequel, numbers, editions and
+-- novel tag, which stay). A novel alias renames the novels' keys and a comic one the rest.
+regroup:
+UPDATE catalogTitleEntity SET
+    groupKey = :canonical || substr(groupKey, instr(groupKey, '|'))
+WHERE groupKey >= :compact || '|' AND groupKey < :compact || '}'
+  AND ((:novel = 1 AND medium = 'novel') OR (:novel = 0 AND (medium IS NULL OR medium <> 'novel')));
+
+
+countGroups:
+SELECT COUNT(DISTINCT groupKey) FROM catalogTitleEntity
+WHERE sourceId IN :sources
+  AND (:medium IS NULL OR medium IS NULL OR medium = :medium)
+  AND (:query = '' OR sortKey LIKE '%' || :query || '%' ESCAPE '\')
+  AND (:tag = '' OR rowid IN (SELECT c.rowid FROM catalogTagEntity t JOIN catalogTitleEntity c ON c.sourceId = t.sourceId AND c.mangaId = t.mangaId WHERE t.tag = :tag));
+
+pageByLatest:
+SELECT groupKey FROM catalogTitleEntity
+WHERE sourceId IN :sources
+  AND (:medium IS NULL OR medium IS NULL OR medium = :medium)
+  AND (:query = '' OR sortKey LIKE '%' || :query || '%' ESCAPE '\')
+  AND (:tag = '' OR rowid IN (SELECT c.rowid FROM catalogTagEntity t JOIN catalogTitleEntity c ON c.sourceId = t.sourceId AND c.mangaId = t.mangaId WHERE t.tag = :tag))
+GROUP BY groupKey
+ORDER BY MIN(COALESCE(latestRank, 1000000)) ASC, MAX(seenAtEpochMillis) DESC, (unicode(substr(groupKey, 1, 1)) * 31 + unicode(substr(groupKey, 2, 1)) * 17 + length(groupKey) * 7 + unicode(substr(groupKey, -1, 1)) * 13) % 997 ASC, groupKey ASC
+LIMIT :limit OFFSET :offset;
+
+pageByPopular:
+SELECT groupKey FROM catalogTitleEntity
+WHERE sourceId IN :sources
+  AND (:medium IS NULL OR medium IS NULL OR medium = :medium)
+  AND (:query = '' OR sortKey LIKE '%' || :query || '%' ESCAPE '\')
+  AND (:tag = '' OR rowid IN (SELECT c.rowid FROM catalogTagEntity t JOIN catalogTitleEntity c ON c.sourceId = t.sourceId AND c.mangaId = t.mangaId WHERE t.tag = :tag))
+GROUP BY groupKey
+ORDER BY MIN(COALESCE(popularRank, 1000000)) ASC, COUNT(*) DESC, MAX(seenAtEpochMillis) DESC, (unicode(substr(groupKey, 1, 1)) * 31 + unicode(substr(groupKey, 2, 1)) * 17 + length(groupKey) * 7 + unicode(substr(groupKey, -1, 1)) * 13) % 997 ASC, groupKey ASC
+LIMIT :limit OFFSET :offset;
+
+pageByName:
+SELECT groupKey FROM catalogTitleEntity
+WHERE sourceId IN :sources
+  AND (:medium IS NULL OR medium IS NULL OR medium = :medium)
+  AND (:query = '' OR sortKey LIKE '%' || :query || '%' ESCAPE '\')
+  AND (:tag = '' OR rowid IN (SELECT c.rowid FROM catalogTagEntity t JOIN catalogTitleEntity c ON c.sourceId = t.sourceId AND c.mangaId = t.mangaId WHERE t.tag = :tag))
+GROUP BY groupKey
+ORDER BY MIN(sortKey) ASC, groupKey ASC
+LIMIT :limit OFFSET :offset;
+
+pageByChapters:
+SELECT groupKey FROM catalogTitleEntity
+WHERE sourceId IN :sources
+  AND (:medium IS NULL OR medium IS NULL OR medium = :medium)
+  AND (:query = '' OR sortKey LIKE '%' || :query || '%' ESCAPE '\')
+  AND (:tag = '' OR rowid IN (SELECT c.rowid FROM catalogTagEntity t JOIN catalogTitleEntity c ON c.sourceId = t.sourceId AND c.mangaId = t.mangaId WHERE t.tag = :tag))
+GROUP BY groupKey
+ORDER BY MAX(COALESCE(chapterCount, -1)) DESC, MIN(sortKey) ASC, groupKey ASC
+LIMIT :limit OFFSET :offset;
+
+deleteForSource:
+DELETE FROM catalogTitleEntity WHERE sourceId = ?;
+
+-- What sources no longer installed left behind.
+deleteOutside:
+DELETE FROM catalogTitleEntity WHERE sourceId NOT IN ?;
+
+deleteAll:
+DELETE FROM catalogTitleEntity;
+
+rowCount:
+SELECT COUNT(*) FROM catalogTitleEntity;
+
+-- Which of these ids a crawl pass saw at or after `since`: not new to the pass.
+seenSince:
+SELECT mangaId FROM catalogTitleEntity
+WHERE sourceId = :sourceId AND seenAtEpochMillis >= :since AND mangaId IN :ids;
+
+-- Trimming, in the order of what is worth least: titles of sources no longer installed, then titles that sit in no feed's first
+-- page (found by a search or a deep page), oldest seen first, then anything oldest seen first.
+deleteOutsideLimited:
+DELETE FROM catalogTitleEntity
+WHERE rowid IN (SELECT rowid FROM catalogTitleEntity WHERE sourceId NOT IN :installed LIMIT :limit);
+
+deleteUnrankedOldest:
+DELETE FROM catalogTitleEntity
+WHERE rowid IN (
+    SELECT rowid FROM catalogTitleEntity WHERE latestRank IS NULL AND popularRank IS NULL ORDER BY seenAtEpochMillis ASC LIMIT :limit
+);
+
+deleteOldest:
+DELETE FROM catalogTitleEntity
+WHERE rowid IN (SELECT rowid FROM catalogTitleEntity ORDER BY seenAtEpochMillis ASC LIMIT :limit);
+
+-- Titles saved before version 19 have their tags only in `tagsJson`; read in rowid order, a batch after the last one read.
+tagsAfter:
+SELECT rowid AS id, sourceId, mangaId, tagsJson FROM catalogTitleEntity
+WHERE rowid > :after AND tagsJson != '[]'
+ORDER BY rowid ASC
+LIMIT :limit;

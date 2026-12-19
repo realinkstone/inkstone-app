@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Pustaka</string>
+    <string name="nav_browse">Jelajah</string>
+    <string name="nav_search">Cari</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_more">Lainnya</string>
+    <string name="nav_sidebar">Sidebar</string>
+    <string name="nav_show_sidebar">Tampilkan bilah sisi</string>
+    <string name="nav_pin_sidebar">Biarkan bilah sisi terbuka</string>
+    <string name="nav_collapse_sidebar">Sembunyikan bilah sisi</string>
+    <string name="nav_press_back_again">Tekan kembali sekali lagi untuk keluar</string>
+    <string name="nav_sidebar_hidden">Bilah sisi disembunyikan. Geser dari tepi kiri atau tahan bilah tab.</string>
+    <string name="nav_sidebar_hidden_action">Pengaturan</string>
+    <string name="nav_continue_reading">Lanjutkan membaca %1$s, %2$s</string>
+</resources>

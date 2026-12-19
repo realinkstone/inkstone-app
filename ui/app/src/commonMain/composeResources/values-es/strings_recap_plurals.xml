@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="recap_hours">
+        <item quantity="one">hora de lectura</item>
+        <item quantity="other">horas de lectura</item>
+    </plurals>
+    <plurals name="recap_days_read">
+        <item quantity="one">%1$d día con un capítulo</item>
+        <item quantity="other">%1$d días con un capítulo</item>
+    </plurals>
+</resources>

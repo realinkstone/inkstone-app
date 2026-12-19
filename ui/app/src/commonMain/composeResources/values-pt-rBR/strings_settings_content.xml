@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">Conteúdo</string>
+    <string name="content_covers">Capas, do seu jeito</string>
+    <string name="content_covers_show">Mostrar</string>
+    <string name="content_covers_blur">Desfoque</string>
+    <string name="content_covers_hide">Ocultar</string>
+    <string name="content_note">Capas desfocadas podem ser tocadas para revelar. Títulos sem classificação ficam como Desconhecido.</string>
+    <string name="content_ratings_eyebrow">Como cada classificação aparece</string>
+    <string name="content_ratings">Classificações</string>
+    <string name="content_rating_unknown">Desconhecido</string>
+    <string name="content_rating_mature">Adulto</string>
+    <string name="content_rating_restricted">Restrito</string>
+    <string name="content_lock_mature">Títulos adultos continuam ocultos até você entrar. Entre para mudar isso.</string>
+    <string name="content_lock_restricted">O conteúdo restrito está bloqueado. Títulos e fontes restritos ficam ocultos até o desbloqueio.</string>
+    <string name="content_adult_sources">Mostrar fontes restritas nos repositórios</string>
+</resources>

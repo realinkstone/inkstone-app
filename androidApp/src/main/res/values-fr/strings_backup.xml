@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_share_title">Enregistrer ou partager la sauvegarde</string>
+    <string name="backup_import_failed">Impossible de copier ce fichier.</string>
+    <string name="backup_share_missing">Aucune app ne peut recevoir le fichier de sauvegarde.</string>
+</resources>

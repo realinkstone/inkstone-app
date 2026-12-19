@@ -1,0 +1,27 @@
+-- Version 18: the merged catalogue, every title a source page or search returned, so All Sources groups one work held by several
+-- sources (docs/design/merged-catalogue.md). A cache: not backed up, not synced. Never edit a shipped migration.
+--
+-- `groupKey` is catalogGroupKey: two rows share it exactly when they are one book. `medium` is 'comics', 'novel' or NULL.
+-- `latestRank` and `popularRank` are the place in the source's latest and lead feed when last fetched, NULL otherwise.
+CREATE TABLE catalogTitleEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    title TEXT NOT NULL,
+    image TEXT,
+    headersJson TEXT,
+    medium TEXT,
+    chapterCount INTEGER,
+    status TEXT,
+    contentRating TEXT,
+    tagsJson TEXT NOT NULL,
+    groupKey TEXT NOT NULL,
+    sortKey TEXT NOT NULL,
+    latestRank INTEGER,
+    popularRank INTEGER,
+    seenAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId)
+);
+
+CREATE INDEX catalogTitleGroup ON catalogTitleEntity (groupKey);
+CREATE INDEX catalogTitleSeen ON catalogTitleEntity (seenAtEpochMillis);
+CREATE INDEX catalogTitleSort ON catalogTitleEntity (sortKey);

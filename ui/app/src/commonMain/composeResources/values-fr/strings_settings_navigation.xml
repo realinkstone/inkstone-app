@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Navigation</string>
+    <string name="navigation_tabs">Onglets</string>
+    <string name="navigation_tabs_footer">Déplacez un onglet avec les flèches. Bibliothèque et Plus sont toujours affichés, et l’app s’ouvre toujours sur Bibliothèque.</string>
+    <string name="navigation_tabs_capacity">La barre d’onglets contient %1$d onglets, donc afficher un onglet en remplace un qui est affiché.</string>
+    <string name="navigation_tabs_layers">La barre d’onglets en affiche %1$d. Les autres que vous affichez s’ouvrent par un double appui sur un onglet de la barre, que vous choisissez ci-dessous.</string>
+    <string name="navigation_layer">Partenaire du double appui</string>
+    <string name="navigation_always_shown">Toujours affiché</string>
+    <string name="navigation_left_out">Non affiché car la barre est pleine</string>
+    <string name="navigation_restore">Rétablir les onglets par défaut</string>
+    <string name="navigation_replace_title">Remplacer un onglet par %1$s</string>
+    <string name="navigation_replace_message">%1$s prend la place de l’onglet que vous choisissez, et cet onglet se désactive.</string>
+    <string name="navigation_replace_message_capacity">La barre d’onglets en contient %2$d. %1$s prend la place de l’onglet que vous choisissez, et cet onglet est désactivé.</string>
+    <string name="navigation_replace_choice">Remplacer %1$s</string>
+    <string name="navigation_cancel">Annuler</string>
+    <string name="navigation_move_up">Monter</string>
+    <string name="navigation_move_down">Descendre</string>
+    <string name="navigation_tab_bar">Barre d’onglets</string>
+    <string name="navigation_hide_bar">Masquer la barre d’onglets au défilement</string>
+    <string name="navigation_hide_bar_note">La barre disparaît quand vous faites défiler vers le bas.</string>
+    <string name="navigation_compact">Barre d’onglets compacte</string>
+    <string name="navigation_compact_note">Des boutons ronds avec les icônes seules, pour que la barre prenne peu de place. Désactivée, la barre complète avec les noms revient.</string>
+    <string name="navigation_pairs">Double appui</string>
+    <string name="navigation_pairs_footer">Un appui ouvre l’onglet aussitôt. Un second appui au même endroit peu après ouvre son partenaire, et un appui ramène l’onglet principal.</string>
+    <string name="navigation_pair_note">Le double appui ouvre %1$s</string>
+    <string name="navigation_pair_none">Pas de double appui</string>
+    <string name="navigation_pair_title">Double appui sur %1$s</string>
+    <string name="navigation_pair_message">Choisissez l’onglet qu’ouvre un second appui sur %1$s.</string>
+    <string name="navigation_pair_choice_none">Aucun</string>
+    <string name="navigation_library">Bibliothèque</string>
+    <string name="navigation_continue">Bouton Reprendre la lecture</string>
+    <string name="navigation_continue_note">Un bouton dans la bibliothèque ouvre le dernier titre que vous avez lu.</string>
+    <string name="navigation_bar_footer_hide">Ceci s’applique quand la fenêtre affiche une barre d’onglets. Une barre latérale n’a pas de barre à masquer.</string>
+    <string name="navigation_bar_footer">Ceci s’applique quand la fenêtre affiche une barre d’onglets. Une fenêtre d’iPad avec la barre latérale affiche la barre latérale à la place.</string>
+    <string name="navigation_sidebar">Barre latérale</string>
+    <string name="navigation_sidebar_auto">Automatique</string>
+    <string name="navigation_sidebar_always">Toujours</string>
+    <string name="navigation_sidebar_never">Jamais</string>
+    <string name="navigation_sidebar_footer">Automatique ancre la barre latérale sur une fenêtre large. Toujours l’ancre dès qu’il y a de la place. Jamais la garde masquée jusqu’à ce que vous l’affichiez.</string>
+    <string name="navigation_sidebar_style">Style de la barre latérale</string>
+</resources>

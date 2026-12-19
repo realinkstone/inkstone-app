@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Autorisations</string>
+    <string name="permissions_summary_set">Tout est prêt</string>
+    <string name="permissions_summary_attention">%1$d demandent votre attention</string>
+    <string name="permissions_name_notifications">Notifications</string>
+    <string name="permissions_name_liveupdates">Live Activities</string>
+    <string name="permissions_name_background">Actualisation en arrière-plan</string>
+    <string name="permissions_name_installupdates">Installer les mises à jour</string>
+    <string name="permissions_name_mobiledata">Données mobiles</string>
+    <string name="permissions_name_downloadfolder">Emplacement des téléchargements</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID ou Touch ID</string>
+    <string name="permissions_name_photos">Photos</string>
+    <string name="permissions_name_camera">Appareil photo</string>
+    <string name="permissions_body_notifications">Alertes de nouveaux chapitres et rappels de lecture. Désactivé, aucun n’est affiché.</string>
+    <string name="permissions_body_liveupdates">Progression des téléchargements sur l’écran de verrouillage et dans la Dynamic Island. Désactivé, elle n’est pas affichée.</string>
+    <string name="permissions_body_background">Recherche de mises à jour quand l’app est fermée. Désactivé, elle attend que vous ouvriez l’app.</string>
+    <string name="permissions_body_installupdates">Installer une nouvelle version depuis l’app.</string>
+    <string name="permissions_body_mobiledata">Téléchargements et mises à jour hors Wi-Fi. Désactivé, ils attendent le Wi-Fi.</string>
+    <string name="permissions_body_downloadfolder">Le dossier choisi pour les chapitres enregistrés. S’il ne peut pas être ouvert, le dossier propre à l’app est utilisé.</string>
+    <string name="permissions_body_icloud">La synchronisation iCloud et les sauvegardes conservent leurs fichiers dans votre iCloud Drive. Déconnectées, elles ne peuvent pas s’exécuter.</string>
+    <string name="permissions_body_biometrics">Ouvre le verrouillage de l’app sans le code PIN. Le système peut demander une confirmation à la première utilisation.</string>
+    <string name="permissions_body_photos">Enregistrer l’image ajoute une page à vos photos. Désactivé, l’enregistrement est impossible.</string>
+    <string name="permissions_body_camera">Prenez une photo à utiliser comme couverture d’un titre. Désactivé, vous pouvez toujours en choisir une parmi vos photos.</string>
+    <string name="permissions_status_not_asked">Pas encore demandé</string>
+    <string name="permissions_status_off">Désactivé</string>
+    <string name="permissions_status_limited">Limité</string>
+    <string name="permissions_status_restricted">Restreint</string>
+    <string name="permissions_status_on">Activé</string>
+    <string name="permissions_status_ready">Prêt</string>
+    <string name="permissions_status_signed_in">Connecté</string>
+    <string name="permissions_status_allowed">Autorisé</string>
+    <string name="permissions_status_not_set_up">Non configuré</string>
+    <string name="permissions_status_cant_open">Ouverture impossible</string>
+    <string name="permissions_status_not_signed_in">Non connecté</string>
+    <string name="permissions_status_not_ready">Pas prêt</string>
+    <string name="permissions_action_allow">Autoriser</string>
+    <string name="permissions_action_open_settings">Ouvrir les réglages</string>
+    <string name="permissions_action_choose_folder">Choisir un dossier</string>
+</resources>

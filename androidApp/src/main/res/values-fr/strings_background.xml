@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_background">Arrière-plan</string>
+    <string name="appearance_background_summary">Une couverture plus nette derrière le verre.</string>
+</resources>

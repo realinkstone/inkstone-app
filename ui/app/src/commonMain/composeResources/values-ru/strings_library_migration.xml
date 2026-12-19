@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_title">Перенос библиотеки</string>
+    <string name="migration_to">в %1$s</string>
+    <string name="migration_stop">Остановить</string>
+    <string name="migration_nothing">Нечего переносить.</string>
+    <string name="migration_checking">Проверка: %1$d из %2$d…</string>
+    <plurals name="migration_checked_all">
+        <item quantity="one">Проверен %1$d тайтл.</item>
+        <item quantity="few">Проверено %1$d тайтла.</item>
+        <item quantity="many">Проверено %1$d тайтлов.</item>
+        <item quantity="other">Проверено %1$d тайтла.</item>
+    </plurals>
+    <string name="migration_stopped">Остановлено после %1$d из %2$d.</string>
+    <string name="migration_tab_found">Найдено (%1$d)</string>
+    <string name="migration_tab_review">Проверка (%1$d)</string>
+    <string name="migration_tab_not_found">Не найдено (%1$d)</string>
+    <string name="migration_empty_checking">Всё ещё проверяем…</string>
+    <string name="migration_empty_found">Уверенных совпадений нет</string>
+    <string name="migration_empty_found_body">Тайтлы, которые у %1$s явно есть, будут появляться здесь по мере обнаружения.</string>
+    <string name="migration_empty_review">Нечего проверять</string>
+    <string name="migration_empty_review_body">Сомнительные совпадения, которые стоит перепроверить, появятся здесь.</string>
+    <string name="migration_empty_not_found">Ничего не пропало</string>
+    <string name="migration_empty_not_found_body">Тайтлы, которых, похоже, нет у %1$s, будут появляться здесь.</string>
+    <string name="migration_no_match">Совпадений не найдено</string>
+    <string name="migration_could_not_search">Не удалось выполнить поиск в этом источнике</string>
+    <string name="migration_percent">Совпадение, процентов: %1$d</string>
+    <plurals name="migration_chapters">
+        <item quantity="one">%1$d глава</item>
+        <item quantity="few">%1$d главы</item>
+        <item quantity="many">%1$d глав</item>
+        <item quantity="other">%1$d главы</item>
+    </plurals>
+    <string name="migration_found_as">найдено как «%1$s»</string>
+    <string name="migration_included">Включено</string>
+    <string name="migration_excluded">Исключено</string>
+    <string name="migration_dismiss">Убрать из этого списка</string>
+    <string name="migration_move_none">Переместить тайтлы</string>
+    <plurals name="migration_move">
+        <item quantity="one">Перенести %1$d тайтл</item>
+        <item quantity="few">Перенести %1$d тайтла</item>
+        <item quantity="many">Перенести %1$d тайтлов</item>
+        <item quantity="other">Перенести %1$d тайтла</item>
+    </plurals>
+    <string name="migration_moving">Перемещение: %1$d из %2$d…</string>
+    <plurals name="migration_confirm_title">
+        <item quantity="one">Перенести %1$d тайтл?</item>
+        <item quantity="few">Перенести %1$d тайтла?</item>
+        <item quantity="many">Перенести %1$d тайтлов?</item>
+        <item quantity="other">Перенести %1$d тайтла?</item>
+    </plurals>
+    <string name="migration_confirm_move">Переместить</string>
+    <string name="migration_confirm_message">Каждый тайтл переходит в «%1$s», а его старая запись в библиотеке удаляется, что синхронизируется с другими вашими устройствами. Прочитанные главы, история и связи с трекерами сохраняются.</string>
+    <string name="migration_confirm_carry">Переносим: %1$s.</string>
+    <string name="migration_confirm_needs_connection">Для переноса прогресса нужно подключение, чтобы получить список новых глав.</string>
+    <string name="migration_carry_item_progress">прогресс чтения</string>
+    <string name="migration_carry_item_history">последняя запись истории</string>
+    <string name="migration_carry_item_trackers">связи с трекерами</string>
+    <string name="migration_carry_item_cover">ваша обложка</string>
+    <string name="migration_leave_title">Остановить перенос?</string>
+    <string name="migration_leave_message">Этот поиск ещё идёт. Если выйти сейчас, он остановится. Уже найденные тайтлы остаются в текущем источнике, пока вы снова не запустите перенос.</string>
+    <string name="migration_leave_confirm">Остановить и выйти</string>
+    <string name="migration_cancel">Отмена</string>
+    <string name="migration_done_ok">OK</string>
+    <string name="migration_failed">Не удалось открыть источник.</string>
+</resources>

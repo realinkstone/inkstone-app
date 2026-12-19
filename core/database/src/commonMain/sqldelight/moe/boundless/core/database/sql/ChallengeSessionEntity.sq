@@ -1,0 +1,18 @@
+selectAll:
+SELECT *
+FROM challengeSessionEntity;
+
+selectByOrigin:
+SELECT *
+FROM challengeSessionEntity
+WHERE origin = ?;
+
+upsert:
+INSERT OR REPLACE INTO challengeSessionEntity (origin, userAgent, mode, solvedAtEpochMillis, expiresAtEpochMillis)
+VALUES (?, ?, ?, ?, ?);
+
+deleteByOrigin:
+DELETE FROM challengeSessionEntity WHERE origin = ?;
+
+deleteAll:
+DELETE FROM challengeSessionEntity;

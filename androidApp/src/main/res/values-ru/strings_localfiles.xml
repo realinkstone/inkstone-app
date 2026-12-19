@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_local_files">Локальные файлы</string>
+    <string name="settings_row_local_files_summary">Читайте комиксы и книги, которые вы добавляете файлами.</string>
+</resources>

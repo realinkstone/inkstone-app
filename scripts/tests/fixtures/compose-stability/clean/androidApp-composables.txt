@@ -1,0 +1,96 @@
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.sources.SourcesRoute(
+  stable viewModel: SourcesViewModel? = @dynamic <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.sources.SourcesScreen(
+  stable state: SourcesUiState
+  stable onEvent: Function1<SourcesEvent, Unit>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.sources.SectionHeader(
+  stable title: String
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.sources.SavedRepoRow(
+  stable repo: SavedRepo
+  stable onSelect: Function0<Unit>
+  stable onRemove: Function0<Unit>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.sources.SourceRow(
+  stable source: SourceListing
+)
+restartable skippable scheme("[0, [0]]") fun moe.boundless.kmp.ui.BoundlessTheme(
+  stable content: Function2<Composer, Int, Unit>
+)
+fun moe.boundless.kmp.ui.adaptive.rememberAdaptiveGridCells(
+  stable spacing: Dp = @dynamic <expression>
+): AdaptiveGridCells
+fun moe.boundless.kmp.ui.adaptive.rememberWindowWidthClass()
+fun moe.boundless.kmp.ui.adaptive.rememberWindowWidthDp()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.RatingBadge(
+  stable rating: ContentRating
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.StatusBadge(
+  stable status: MangaStatus
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.BadgePill(
+  stable style: BadgeStyle
+  stable modifier: Modifier
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.BadgesPreview()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.EmptyState(
+  stable icon: ImageVector
+  stable title: String
+  stable modifier: Modifier? = @static <expression>
+  stable body: String? = @static null
+  stable action: StateAction? = @static null
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.EmptyStatePreview()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.ErrorState(
+  stable error: ScreenError
+  stable onRetry: Function0<Unit>
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.ErrorStatePreview()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.LoadingFooter(
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.LoadingFooterPreview()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.MessageHost(
+  stable message: UserMessage?
+  stable onShown: Function1<Long, Unit>
+  stable modifier: Modifier? = @static <expression>
+  stable hostState: SnackbarHostState? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.MessageSnackbar(
+  stable data: SnackbarData
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.MessageSnackbarPreview()
+restartable skippable fun moe.boundless.kmp.ui.components.NavRequestEffect(
+  request: NavRequest<D>?
+  stable onHandled: Function1<Long, Unit>
+  stable perform: Function1<D, Unit>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.components.StateLayout(
+  stable icon: ImageVector
+  stable title: String?
+  stable body: String?
+  stable action: StateAction?
+  stable actionTag: String
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.images.CoverImage(
+  stable ref: ImageRef?
+  stable blurred: Boolean
+  stable modifier: Modifier? = @static <expression>
+  stable contentDescription: String? = @static null
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.images.SourceIcon(
+  stable ref: ImageRef?
+  stable size: Dp
+  stable modifier: Modifier? = @static <expression>
+  stable contentDescription: String? = @static null
+)
+fun moe.boundless.kmp.ui.images.rememberImagePlaceholder()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.ui.images.ImagePlaceholderBox(
+  stable modifier: Modifier? = @static <expression>
+)

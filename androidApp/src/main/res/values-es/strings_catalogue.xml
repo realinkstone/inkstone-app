@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalogue_copies_count">También disponible en (%1$d)</string>
+    <string name="catalogue_copy_chapters">%1$d cap</string>
+    <string name="catalogue_copy_unavailable">Fuente no disponible</string>
+    <string name="catalogue_copy_open">Abrir en %1$s</string>
+    <string name="catalogue_find">Buscar en otras fuentes</string>
+    <string name="catalogue_find_again">Buscar de nuevo</string>
+    <string name="catalogue_finding">Buscando en otras fuentes</string>
+    <string name="catalogue_find_none">No se encontró en otras fuentes</string>
+    <string name="catalogue_scope_this">Esta fuente</string>
+    <string name="catalogue_scope_all">Todas las fuentes</string>
+    <plurals name="catalogue_extra_chapters">
+        <item quantity="one">%1$d capítulo más de otras fuentes</item>
+        <item quantity="many">%1$d capítulos más de otras fuentes</item>
+        <item quantity="other">%1$d capítulos más de otras fuentes</item>
+    </plurals>
+    <string name="catalogue_lists_loading">Cargando listas de capítulos de otras fuentes</string>
+    <plurals name="catalogue_lists_failed">
+        <item quantity="one">No se pudo leer %1$d fuente</item>
+        <item quantity="many">No se pudieron leer %1$d fuentes</item>
+        <item quantity="other">No se pudieron leer %1$d fuentes</item>
+    </plurals>
+    <string name="catalogue_row_also_on">también en %1$s</string>
+    <string name="catalogue_rows_empty">No se encontraron capítulos en ninguna fuente</string>
+</resources>

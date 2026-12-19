@@ -1,0 +1,60 @@
+-- Version 2: installed sources, the reader's values for their settings, and the sessions solved or logged in for a
+-- site. Never edit a shipped migration: add the next number instead.
+--
+-- Secrets are not in this file. A password setting, the state a source stores for itself (session tokens) and the
+-- cookies of a session live in the SecretStore (Android Keystore, Apple Keychain), see ADR 0003. What sits here for them
+-- is only what is not secret: that a setting is secret, and a session's agent, mode and times.
+
+-- The four switches are 0 or 1: the built-in Boolean mapping does not work in a migration file.
+CREATE TABLE installedSourceEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    version TEXT NOT NULL,
+    repoUrl TEXT NOT NULL,
+    medium TEXT NOT NULL,
+    description TEXT,
+    website TEXT,
+    iconUrl TEXT,
+    rating TEXT NOT NULL,
+    language TEXT,
+    sha256 TEXT,
+    hostsJson TEXT NOT NULL,
+    settingsSchemaJson TEXT NOT NULL,
+    enabled INTEGER NOT NULL DEFAULT 1,
+    pinned INTEGER NOT NULL DEFAULT 0,
+    alwaysIncognito INTEGER NOT NULL DEFAULT 0,
+    allowAllHosts INTEGER NOT NULL DEFAULT 0,
+    ratingOverride TEXT,
+    pinnedFeedIdsJson TEXT NOT NULL DEFAULT '[]',
+    sortOrder INTEGER NOT NULL,
+    installedAtEpochMillis INTEGER NOT NULL,
+    updatedAtEpochMillis INTEGER NOT NULL
+);
+
+CREATE INDEX installedSourceListOrder ON installedSourceEntity (pinned DESC, sortOrder ASC, id ASC);
+
+-- The code is apart from the row so listing sources never reads hundreds of kilobytes of JavaScript.
+CREATE TABLE installedSourceCodeEntity (
+    sourceId TEXT NOT NULL PRIMARY KEY,
+    code TEXT NOT NULL
+);
+
+-- Values the reader typed for a source's settings. Not tied to installedSourceEntity: they outlive a reinstall.
+-- A secret setting (a field declared secure) has secret = 1 and an empty value: the real value is in the SecretStore.
+CREATE TABLE sourceSettingEntity (
+    sourceId TEXT NOT NULL,
+    key TEXT NOT NULL,
+    value TEXT NOT NULL,
+    secret INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (sourceId, key)
+);
+
+-- One solved Cloudflare check or saved login per site (scheme, host and port), reused by every source and screen that
+-- reaches it. Its cookies are in the SecretStore under the origin.
+CREATE TABLE challengeSessionEntity (
+    origin TEXT NOT NULL PRIMARY KEY,
+    userAgent TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    solvedAtEpochMillis INTEGER NOT NULL,
+    expiresAtEpochMillis INTEGER
+);

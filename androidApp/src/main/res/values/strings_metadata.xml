@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metadata_loading">Looking this title up…</string>
+    <string name="metadata_retry">Couldn\'t read the databases. Tap to retry.</string>
+    <string name="metadata_staff">%1$s: %2$s</string>
+    <string name="metadata_story">Story</string>
+    <string name="metadata_art">Art</string>
+    <string name="metadata_publishers">Publishers: %1$s</string>
+    <string name="metadata_find_hint">Tap a title to look it up in your sources</string>
+    <string name="metadata_shared_readers">%1$d readers</string>
+    <string name="metadata_show_spoilers">Show spoiler tags</string>
+    <string name="metadata_hide_spoilers">Hide spoiler tags</string>
+    <string name="metadata_characters">Characters</string>
+    <string name="metadata_scores">Scores</string>
+    <string name="metadata_breakdown">Breakdown</string>
+    <plurals name="metadata_more_sites">
+        <item quantity="one">%1$d more site</item>
+        <item quantity="other">%1$d more sites</item>
+    </plurals>
+    <string name="metadata_more_scores">More scores</string>
+    <string name="metadata_score_histogram">How readers scored it</string>
+    <string name="metadata_score_histogram_of">%1$s scores</string>
+    <string name="metadata_list_shares">What readers do with it</string>
+    <string name="metadata_list_shares_of">%1$s lists</string>
+    <string name="metadata_see_all_characters">See all (%1$d)</string>
+    <string name="metadata_staff_title">Staff</string>
+    <string name="metadata_related">Related</string>
+    <string name="metadata_also_like">Readers also like</string>
+    <string name="metadata_links">Find it elsewhere</string>
+    <string name="metadata_open_page">Open on %1$s</string>
+    <string name="metadata_details">Details</string>
+    <string name="metadata_alt_titles">Also known as</string>
+    <string name="metadata_genres_tags">Genres and tags</string>
+    <string name="metadata_credits">Details from %1$s</string>
+    <string name="metadata_more">More (%1$d)</string>
+    <string name="metadata_less">Less</string>
+    <string name="metadata_show_more">Show more</string>
+    <string name="metadata_show_less">Show less</string>
+</resources>

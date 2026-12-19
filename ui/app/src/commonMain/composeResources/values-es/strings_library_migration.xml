@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_title">Migrar biblioteca</string>
+    <string name="migration_to">a %1$s</string>
+    <string name="migration_stop">Detener</string>
+    <string name="migration_nothing">Nada que migrar.</string>
+    <string name="migration_checking">Comprobando %1$d de %2$d…</string>
+    <plurals name="migration_checked_all">
+        <item quantity="one">Se comprobó %1$d título en total.</item>
+        <item quantity="many">Se comprobaron los %1$d títulos.</item>
+        <item quantity="other">Se comprobaron los %1$d títulos.</item>
+    </plurals>
+    <string name="migration_stopped">Detenido tras %1$d de %2$d.</string>
+    <string name="migration_tab_found">Encontrados (%1$d)</string>
+    <string name="migration_tab_review">Revisar (%1$d)</string>
+    <string name="migration_tab_not_found">No encontrados (%1$d)</string>
+    <string name="migration_empty_checking">Sigue comprobando…</string>
+    <string name="migration_empty_found">Sin coincidencias seguras</string>
+    <string name="migration_empty_found_body">Los títulos que %1$s claramente tiene aparecerán aquí a medida que se encuentren.</string>
+    <string name="migration_empty_review">Nada que revisar</string>
+    <string name="migration_empty_review_body">Aquí aparecerán las coincidencias dudosas que merecen otra mirada.</string>
+    <string name="migration_empty_not_found">No falta nada</string>
+    <string name="migration_empty_not_found_body">Los títulos que %1$s parece no tener aparecerán aquí.</string>
+    <string name="migration_no_match">No se encontró ninguna coincidencia</string>
+    <string name="migration_could_not_search">No se pudo buscar en esta fuente</string>
+    <string name="migration_percent">%1$d por ciento de coincidencia</string>
+    <plurals name="migration_chapters">
+        <item quantity="one">%1$d capítulo</item>
+        <item quantity="many">%1$d capítulos</item>
+        <item quantity="other">%1$d capítulos</item>
+    </plurals>
+    <string name="migration_found_as">encontrado como «%1$s»</string>
+    <string name="migration_included">Incluido</string>
+    <string name="migration_excluded">Excluido</string>
+    <string name="migration_dismiss">Quitar de esta lista</string>
+    <string name="migration_move_none">Mover títulos</string>
+    <plurals name="migration_move">
+        <item quantity="one">Mover %1$d título</item>
+        <item quantity="many">Mover %1$d títulos</item>
+        <item quantity="other">Mover %1$d títulos</item>
+    </plurals>
+    <string name="migration_moving">Moviendo %1$d de %2$d…</string>
+    <plurals name="migration_confirm_title">
+        <item quantity="one">¿Mover %1$d título?</item>
+        <item quantity="many">¿Mover %1$d títulos?</item>
+        <item quantity="other">¿Mover %1$d títulos?</item>
+    </plurals>
+    <string name="migration_confirm_move">Mover</string>
+    <string name="migration_confirm_message">Cada título pasa a %1$s y se elimina su entrada anterior de la biblioteca, lo que se sincroniza con tus otros dispositivos. Se conservan los capítulos leídos, el historial y los vínculos con trackers.</string>
+    <string name="migration_confirm_carry">Transfiriendo %1$s.</string>
+    <string name="migration_confirm_needs_connection">Transferir el progreso requiere conexión para obtener la lista de capítulos nueva.</string>
+    <string name="migration_carry_item_progress">progreso de lectura</string>
+    <string name="migration_carry_item_history">la última entrada del historial</string>
+    <string name="migration_carry_item_trackers">vínculos con trackers</string>
+    <string name="migration_carry_item_cover">tu propia portada</string>
+    <string name="migration_leave_title">¿Detener la migración?</string>
+    <string name="migration_leave_message">Esta búsqueda sigue en curso. Si sales ahora, se detiene. Los títulos ya encontrados se quedan en su fuente actual hasta que vuelvas a ejecutar la migración.</string>
+    <string name="migration_leave_confirm">Detener y salir</string>
+    <string name="migration_cancel">Cancelar</string>
+    <string name="migration_done_ok">Aceptar</string>
+    <string name="migration_failed">No se pudo abrir la fuente.</string>
+</resources>

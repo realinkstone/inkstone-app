@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_folder_app">Хранилище приложения</string>
+    <string name="downloads_folder_app_note">Собственная папка приложения. Удаляется вместе с приложением.</string>
+    <string name="downloads_folder_phone">Память телефона</string>
+    <string name="downloads_folder_card">SD-карта или USB-накопитель %1$d</string>
+    <string name="downloads_folder_volume_note">Папка Reader на этом накопителе. Удаляется вместе с приложением.</string>
+    <string name="downloads_folder_footer">Сохранённые главы переносятся в выбранную папку, и новые загрузки идут туда же. Для большой библиотеки перенос может занять время, очередь ждёт его окончания.</string>
+</resources>

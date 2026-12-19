@@ -1,0 +1,11 @@
+select:
+SELECT *
+FROM libraryUpdateStatusEntity
+WHERE id = 0;
+
+upsert:
+INSERT OR REPLACE INTO libraryUpdateStatusEntity (
+    id, atEpochMillis, triggerName, checked, skipped, updated, failed, skippedMissing, skippedDisabled,
+    skippedUnreachable, durationMs, sourcesJson
+)
+VALUES (0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);

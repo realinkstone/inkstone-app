@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_banner_title">Mise à jour disponible</string>
+    <string name="updates_banner_body">Reader %1$s est disponible.</string>
+    <string name="updates_banner_update">Mettre à jour</string>
+    <string name="updates_banner_retry">Réessayer</string>
+    <string name="updates_banner_downloading">Téléchargement %1$d%%</string>
+    <string name="updates_banner_allow">Autorisez les installations depuis Reader, puis touchez Mettre à jour.</string>
+    <string name="updates_banner_installing">Ouverture de l’installateur.</string>
+    <string name="updates_banner_failed">La mise à jour ne s’est pas terminée. Réessayez.</string>
+    <string name="updates_banner_dismiss">Ignorer</string>
+    <string name="updates_row">Rechercher les mises à jour</string>
+    <string name="updates_row_summary">Cherche une version plus récente.</string>
+    <string name="updates_row_checking">Recherche de mises à jour</string>
+    <string name="updates_row_available">%1$s disponible</string>
+    <string name="updates_dialog_available_title">Mise à jour disponible</string>
+    <string name="updates_dialog_available_body">Reader %1$s est disponible.</string>
+    <string name="updates_dialog_view">Mettre à jour</string>
+    <string name="updates_dialog_later">Plus tard</string>
+    <string name="updates_dialog_up_to_date">Tu es à jour.</string>
+    <string name="updates_dialog_failed">Impossible de chercher les mises à jour. Réessaie dans un instant.</string>
+    <string name="updates_dialog_ok">OK</string>
+</resources>

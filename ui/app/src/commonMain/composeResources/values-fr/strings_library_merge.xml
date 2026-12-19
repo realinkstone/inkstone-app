@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_title">Fusionner les doublons</string>
+    <string name="merge_intro">Chaque titre ajouté devient une source liée du titre conservé. Ses chapitres, son historique et ses suivis restent où ils sont, et rien n’est supprimé.</string>
+    <string name="merge_failed">Votre bibliothèque n’a pas pu être comparée.</string>
+    <string name="merge_retry">Réessayer</string>
+    <string name="merge_empty_title">Aucun doublon</string>
+    <string name="merge_empty_body">Chaque titre de votre bibliothèque est un livre différent.</string>
+    <plurals name="merge_found">
+        <item quantity="one">%d livre est enregistré plusieurs fois</item>
+        <item quantity="many">%d livres sont enregistrés plusieurs fois</item>
+        <item quantity="other">%d livres sont enregistrés plusieurs fois</item>
+    </plurals>
+    <string name="merge_select_all">Tout sélectionner</string>
+    <string name="merge_select_none">Ne rien sélectionner</string>
+    <string name="merge_kept">Conservé</string>
+    <string name="merge_local">Fichier</string>
+    <plurals name="merge_read">
+        <item quantity="one">%d chapitre lu</item>
+        <item quantity="many">%d chapitres lus</item>
+        <item quantity="other">%d chapitres lus</item>
+    </plurals>
+    <string name="merge_merge_none">Rien à fusionner</string>
+    <plurals name="merge_merge">
+        <item quantity="one">Fusionner %d titre</item>
+        <item quantity="many">Fusionner %d titres</item>
+        <item quantity="other">Fusionner %d titres</item>
+    </plurals>
+    <string name="merge_merging">Fusion</string>
+    <string name="merge_group_on">Fusionner ce livre</string>
+    <string name="merge_group_off">Laisser ce livre tranquille</string>
+    <string name="merge_title_on">Fusionner ce titre</string>
+    <string name="merge_title_off">Garder ce titre séparé</string>
+    <plurals name="merge_confirm_title">
+        <item quantity="one">Fusionner %d titre ?</item>
+        <item quantity="many">Fusionner %d titres ?</item>
+        <item quantity="other">Fusionner %d titres ?</item>
+    </plurals>
+    <string name="merge_confirm_message">Chacun devient une source liée du titre conservé, avec ses étagères, son épinglage et sa date d’ajout. Annuler le remet en place.</string>
+    <string name="merge_confirm_ok">Fusionner</string>
+    <string name="merge_cancel">Annuler</string>
+    <plurals name="merge_done">
+        <item quantity="one">%d titre fusionné.</item>
+        <item quantity="many">%d titres fusionnés.</item>
+        <item quantity="other">%d titres fusionnés.</item>
+    </plurals>
+    <plurals name="merge_restored">
+        <item quantity="one">%d titre est revenu.</item>
+        <item quantity="many">%d titres sont revenus.</item>
+        <item quantity="other">%d titres sont revenus.</item>
+    </plurals>
+    <plurals name="merge_undo">
+        <item quantity="one">Annuler la dernière fusion (%d titre)</item>
+        <item quantity="many">Annuler la dernière fusion (%d titres)</item>
+        <item quantity="other">Annuler la dernière fusion (%d titres)</item>
+    </plurals>
+</resources>

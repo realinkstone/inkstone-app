@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="languages_title">Diller</string>
+    <string name="languages_section">Dil</string>
+    <string name="languages_note">Başlıkların, bölümlerin ve bir kaynağın yazdığı her şeyin adları kaynağın yazdığı gibi kalır.</string>
+    <string name="languages_device">Cihaz dili</string>
+</resources>

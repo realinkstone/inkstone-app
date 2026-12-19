@@ -1,0 +1,146 @@
+unstable class moe.boundless.kmp.BoundlessApplication {
+  runtime val applicationScope: CoroutineScope
+  <runtime stability> = Unstable
+}
+unstable class moe.boundless.kmp.MainActivity {
+  <runtime stability> = Unstable
+}
+runtime class moe.boundless.kmp.perf.AndroidTracer {
+  runtime val sink: SectionSink
+  runtime val cookies: CookieSource
+  runtime val switch: TracingSwitch
+  <runtime stability> = Runtime(TracingSwitch),Runtime(CookieSource)
+}
+stable class moe.boundless.kmp.perf.AndroidxSectionSink {
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.perf.PerfSetup {
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.perf.StrictModePlan {
+  stable val threadDetectAll: Boolean
+  stable val threadPenaltyLog: Boolean
+  stable val vmDetectLeakedClosableObjects: Boolean
+  stable val vmDetectLeakedSqlLiteObjects: Boolean
+  stable val vmDetectActivityLeaks: Boolean
+  stable val vmPenaltyLog: Boolean
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.perf.StrictModeSetup {
+  <runtime stability> = Stable
+}
+unstable class moe.boundless.kmp.perf.CookieSource {
+  unstable val counter: AtomicInteger
+  <runtime stability> = Unstable
+}
+stable class moe.boundless.kmp.perf.TracingSwitch {
+  stable val enabled: Function0<Boolean>
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.ui.TestTags {
+  stable val TAB_BROWSE: String
+  stable val TAB_SOURCES: String
+  stable val TAB_SETTINGS: String
+  stable val SOURCES_LIST: String
+  stable val ADD_REPO_FIELD: String
+  stable val ADD_REPO_BUTTON: String
+  stable val CATALOG_LIST: String
+  stable val BROWSE_GRID: String
+  stable val BROWSE_SEARCH: String
+  stable val SERIES_CHAPTERS: String
+  stable val CONTINUE_BUTTON: String
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.ui.adaptive.AdaptiveGridCells {
+  stable val maxTileWidth: Dp
+  stable val spacing: Dp
+}
+stable class moe.boundless.kmp.ui.components.BadgeColors {
+  stable val safe: Color
+  stable val caution: Color
+  stable val danger: Color
+  stable val completed: Color
+  stable val onTone: Color
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.ui.components.BadgeStyle {
+  stable val label: Int
+  stable val color: Color
+}
+stable class moe.boundless.kmp.ui.components.CommonTags {
+  stable val EMPTY_STATE: String
+  stable val EMPTY_ACTION: String
+  stable val ERROR_STATE: String
+  stable val ERROR_RETRY: String
+  stable val LOADING_FOOTER: String
+  stable val RATING_BADGE: String
+  stable val STATUS_BADGE: String
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.ui.components.MessageVisuals {
+  stable val isError: Boolean
+  stable val message: String
+  stable val actionLabel: String?
+  stable val withDismissAction: Boolean
+  stable val duration: SnackbarDuration
+}
+stable class moe.boundless.kmp.ui.components.StateAction {
+  stable val label: String
+  stable val onClick: Function0<Unit>
+}
+unstable class moe.boundless.kmp.ui.images.DescrambleException {
+  <runtime stability> = Unstable
+}
+runtime class moe.boundless.kmp.ui.images.DiskEvictingDecoder {
+  runtime val delegate: Decoder
+  stable val diskCacheKey: String?
+  stable val evict: Function1<String, Unit>
+  <runtime stability> = Uncertain(Decoder)
+}
+runtime class moe.boundless.kmp.ui.images.DiskEvictingDecoderFactory {
+  runtime val delegate: Factory
+  <runtime stability> = Uncertain(Factory)
+}
+stable class moe.boundless.kmp.ui.images.ImageCacheBudget {
+  stable val MEMORY_FRACTION: Double
+  stable val MEMORY_CAP_BYTES: Long
+  stable val DISK_BYTES: Long
+  stable val FALLBACK_MEMORY_CLASS_MB: Int
+  stable val DISK_DIRECTORY: String
+  stable val BYTES_PER_MB: Long
+  <runtime stability> = Stable
+}
+unstable class moe.boundless.kmp.ui.images.ImageRefFetcherDependencies {
+  runtime val resolver: Lazy<ImageRequestResolver>
+  runtime val gateway: Lazy<ImageDescrambleGateway>
+  runtime val client: Lazy<NetworkClient>
+  unstable val network: Factory
+  <runtime stability> = Unstable
+}
+unstable class moe.boundless.kmp.ui.images.ImageRefFetcherFactory {
+  unstable val dependencies: ImageRefFetcherDependencies
+  <runtime stability> = Unstable
+}
+unstable class moe.boundless.kmp.ui.images.ImageRefFetcher {
+  stable val ref: ImageRef
+  unstable val options: Options
+  runtime val imageLoader: ImageLoader
+  unstable val dependencies: ImageRefFetcherDependencies
+  <runtime stability> = Unstable
+}
+stable class moe.boundless.kmp.ui.images.ImageRefInterceptor {
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.ui.images.ImageRefKeyer {
+  <runtime stability> = Stable
+}
+stable class moe.boundless.kmp.ui.theme.Dimens {
+  stable val spaceXs: Dp
+  stable val spaceS: Dp
+  stable val spaceM: Dp
+  stable val spaceL: Dp
+  stable val spaceXl: Dp
+  stable val gridSpacing: Dp
+  stable val readableMaxWidth: Dp
+  <runtime stability> = Stable
+}

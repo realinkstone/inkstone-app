@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_folder_app">Uygulama deposu</string>
+    <string name="downloads_folder_app_note">Uygulamanın kendi klasörü. Uygulama kaldırılınca silinir.</string>
+    <string name="downloads_folder_phone">Telefon depolaması</string>
+    <string name="downloads_folder_card">SD kart veya USB sürücü %1$d</string>
+    <string name="downloads_folder_volume_note">O depolamada Reader için bir klasör. Uygulama kaldırılınca silinir.</string>
+    <string name="downloads_folder_footer">Kayıtlı bölümler seçtiğin klasöre taşınır, yeni indirmeler de oraya gider. Büyük bir kitaplıkta taşıma biraz sürebilir; kuyruk bitene kadar bekler.</string>
+</resources>

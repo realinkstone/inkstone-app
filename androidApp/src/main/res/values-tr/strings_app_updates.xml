@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_banner_title">Güncelleme mevcut</string>
+    <string name="updates_banner_body">Reader %1$s çıktı.</string>
+    <string name="updates_banner_update">Güncelle</string>
+    <string name="updates_banner_retry">Yeniden dene</string>
+    <string name="updates_banner_downloading">İndiriliyor %1$d%%</string>
+    <string name="updates_banner_allow">Reader’dan yüklemeye izin ver, sonra Güncelle’ye dokun.</string>
+    <string name="updates_banner_installing">Yükleyici açılıyor.</string>
+    <string name="updates_banner_failed">Güncelleme tamamlanmadı. Tekrar dene.</string>
+    <string name="updates_banner_dismiss">Kapat</string>
+    <string name="updates_row">Güncellemeleri denetle</string>
+    <string name="updates_row_summary">Daha yeni bir sürüm arar.</string>
+    <string name="updates_row_checking">Güncellemeler denetleniyor</string>
+    <string name="updates_row_available">%1$s mevcut</string>
+    <string name="updates_dialog_available_title">Güncelleme Mevcut</string>
+    <string name="updates_dialog_available_body">Reader %1$s çıktı.</string>
+    <string name="updates_dialog_view">Güncelle</string>
+    <string name="updates_dialog_later">Sonra</string>
+    <string name="updates_dialog_up_to_date">Güncelsin.</string>
+    <string name="updates_dialog_failed">Güncellemeler denetlenemedi. Biraz sonra tekrar dene.</string>
+    <string name="updates_dialog_ok">Tamam</string>
+</resources>

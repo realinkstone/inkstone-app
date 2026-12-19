@@ -1,0 +1,2 @@
+# Screens that still open an old sheet: Android PanelSheet or ModalBottomSheet, iPhone SwiftUI .sheet,
+# .fullScreenCover or .panelSheet. Move each to a Mint sheet, then delete its line. OldSheetLedgerTest keeps this true.

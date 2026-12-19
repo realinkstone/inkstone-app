@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checks_title">Vérifications de sécurité</string>
+    <string name="checks_intro">Certains sites vous demandent de confirmer que vous êtes humain. Nous gérons ce que nous pouvons en arrière-plan.</string>
+    <string name="checks_empty">Rien ne vous attend pour le moment.</string>
+    <string name="checks_section_needs">À traiter</string>
+    <string name="checks_section_checking">Vérification</string>
+    <string name="checks_section_failed">Vérification impossible</string>
+    <string name="checks_section_verified">Vérifié</string>
+    <string name="checks_needs_reason">Ce site veut une vérification rapide de votre part.</string>
+    <string name="checks_checking_reason">Vérification en cours</string>
+    <string name="checks_failed_reason">Vérification impossible. Nous réessaierons après %1$s.</string>
+    <string name="checks_verified_until">Valable jusqu’au %1$s</string>
+    <string name="checks_verify">Vérifier dans le navigateur</string>
+    <string name="checks_try_now">Réessayer maintenant</string>
+    <string name="checks_forget">Oublier</string>
+    <string name="checks_outcome_verified">Vérifié.</string>
+    <string name="checks_outcome_not_cleared">La vérification n’a pas abouti. Réessayez quand vous êtes prêt.</string>
+    <string name="checks_outcome_forgotten">Vérification enregistrée oubliée. Le site peut la redemander.</string>
+    <string name="checks_outcome_forget_failed">Impossible de l’oublier. Réessayez.</string>
+    <string name="checks_footer">Le navigateur ne s’ouvre que si vous le choisissez. Terminez la vérification là-bas et nous prenons le relais.</string>
+</resources>

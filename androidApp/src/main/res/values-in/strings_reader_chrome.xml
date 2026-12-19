@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_comments">Komentar</string>
+    <string name="reader_chrome_action_direction">Ganti arah baca</string>
+    <string name="reader_chrome_action_reading_mode">Ganti mode baca</string>
+    <string name="reader_chrome_action_quick_settings">Pengaturan baca</string>
+    <string name="reader_chrome_action_font_smaller">Perkecil ukuran font</string>
+    <string name="reader_chrome_action_font_larger">Perbesar ukuran font</string>
+    <string name="reader_chrome_action_layout">Beralih antara gulir dan halaman</string>
+    <string name="reader_chrome_action_find">Cari di chapter</string>
+    <string name="reader_chrome_action_bookmark">Beri bookmark halaman ini</string>
+    <string name="reader_chrome_action_marks">Tanda dan bookmark</string>
+    <string name="reader_chrome_action_translate">Terjemahkan chapter ini</string>
+    <string name="reader_chrome_loading">Memuat chapter</string>
+</resources>

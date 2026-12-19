@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Значки карточек</string>
+    <string name="cardbadges_show">Показывать на обложках</string>
+    <string name="cardbadges_corners">Углы</string>
+    <string name="cardbadges_corners_note">Значки в одном углу выстраиваются от края. Пока у тайтла есть новые главы, «Новые главы» важнее числа непрочитанных.</string>
+    <string name="cardbadges_reset">Сбросить углы</string>
+    <string name="cardbadges_text">Текст карточки</string>
+    <string name="cardbadges_extra">Показывать доп. сведения на карточках</string>
+    <string name="cardbadges_extra_note">Строка под каждым тайтлом в библиотеке со статусом, числом глав и оценкой трекера. У компактных обложек её нет.</string>
+    <string name="cardbadges_kind_content_rating">Возрастной рейтинг</string>
+    <string name="cardbadges_kind_reading_status">Статус чтения</string>
+    <string name="cardbadges_kind_new_chapters">Новые главы</string>
+    <string name="cardbadges_kind_unread_count">Число непрочитанных</string>
+    <string name="cardbadges_kind_downloaded_count">Число скачанных</string>
+    <string name="cardbadges_kind_pinned">Закреплено</string>
+    <string name="cardbadges_kind_tracker_score">Оценка трекера</string>
+    <string name="cardbadges_kind_source">Название источника</string>
+    <string name="cardbadges_kind_in_library">В библиотеке</string>
+    <string name="cardbadges_switch_in_library">В библиотеке в каталоге и поиске</string>
+    <string name="cardbadges_note_tracker_score">Оценка из вашего трекера, если у тайтла она есть.</string>
+    <string name="cardbadges_note_source">Название источника, из которого пришёл тайтл библиотеки.</string>
+    <string name="cardbadges_note_in_library">Отмечает обложки в каталоге и поиске, которые вы уже сохранили.</string>
+    <string name="cardbadges_corner_top_left">Сверху слева</string>
+    <string name="cardbadges_corner_top_right">Сверху справа</string>
+    <string name="cardbadges_corner_bottom_left">Снизу слева</string>
+    <string name="cardbadges_corner_bottom_right">Снизу справа</string>
+</resources>

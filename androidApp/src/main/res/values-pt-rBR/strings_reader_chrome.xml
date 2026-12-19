@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_comments">Comentários</string>
+    <string name="reader_chrome_action_direction">Alternar direção de leitura</string>
+    <string name="reader_chrome_action_reading_mode">Alternar modo de leitura</string>
+    <string name="reader_chrome_action_quick_settings">Ajustes de leitura</string>
+    <string name="reader_chrome_action_font_smaller">Diminuir tamanho da fonte</string>
+    <string name="reader_chrome_action_font_larger">Aumentar tamanho da fonte</string>
+    <string name="reader_chrome_action_layout">Alternar entre rolagem e páginas</string>
+    <string name="reader_chrome_action_find">Buscar no capítulo</string>
+    <string name="reader_chrome_action_bookmark">Adicionar esta página aos favoritos</string>
+    <string name="reader_chrome_action_marks">Marcas e favoritos</string>
+    <string name="reader_chrome_action_translate">Traduzir este capítulo</string>
+    <string name="reader_chrome_loading">Carregando o capítulo</string>
+</resources>

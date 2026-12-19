@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_notice_title">Bab baru</string>
+    <string name="update_notice_body">Sebuah judul di perpustakaanmu punya bab baru.</string>
+    <string name="update_notice_summary">Bab baru siap dibaca di perpustakaanmu.</string>
+    <plurals name="update_notice_chapters">
+        <item quantity="other">%d bab baru.</item>
+    </plurals>
+    <plurals name="update_notice_across">
+        <item quantity="other">%1$d bab baru di %2$s.</item>
+    </plurals>
+    <plurals name="update_notice_titles">
+        <item quantity="other">%d judul</item>
+    </plurals>
+    <string name="update_notice_more">dan %s lainnya</string>
+</resources>

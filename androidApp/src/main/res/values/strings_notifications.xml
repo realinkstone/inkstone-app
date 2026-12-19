@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Notifications page -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_back">Back</string>
+    <string name="notifications_status_title">Status</string>
+    <string name="notifications_status_available">Available</string>
+    <string name="notifications_status_unavailable">Not Set Up Yet</string>
+    <string name="notifications_status_unavailable_body">This build doesn\'t have push notifications configured yet.</string>
+    <string name="notifications_device_title">Device</string>
+    <string name="notifications_device_settings">Notification Settings</string>
+    <string name="notifications_permission_allowed">Allowed</string>
+    <string name="notifications_permission_denied">Turned off in system settings</string>
+    <string name="notifications_permission_unknown">Not asked yet</string>
+    <string name="notifications_guide">Background Checks Not Arriving</string>
+    <string name="notifications_guide_summary">Some phones stop background work. See the fix.</string>
+    <string name="notifications_push_title">Push Notifications</string>
+    <string name="notifications_push_note">Lets Reader notify you about things that happen to your account, like a reply to your comment, even when the app is closed.</string>
+    <string name="notifications_streak_title">Streak Reminder</string>
+    <string name="notifications_streak_label">Don\'t Lose Your Streak</string>
+    <string name="notifications_streak_note">A reminder each evening, only if you haven\'t read anything yet that day. Purely local, needs no account or server.</string>
+    <string name="notifications_weekly_title">Weekly Goal</string>
+    <string name="notifications_weekly_label">Remind Me If Behind</string>
+    <string name="notifications_weekly_note">A reminder in the evening, only if this week\'s pace has fallen behind your target. Purely local, needs no account or server.</string>
+    <string name="notifications_weekly_target">Chapters Per Week</string>
+    <plurals name="notifications_weekly_progress">
+        <item quantity="one">%1$d chapter read this week</item>
+        <item quantity="other">%1$d chapters read this week</item>
+    </plurals>
+
+    <!-- The reminders themselves -->
+    <string name="reminder_streak_channel">Streak reminder</string>
+    <string name="reminder_streak_channel_description">An evening reminder when you haven\'t read yet that day.</string>
+    <string name="reminder_weekly_channel">Weekly goal reminder</string>
+    <string name="reminder_weekly_channel_description">An evening reminder when this week\'s reading is behind your target.</string>
+
+    <!-- The More hub -->
+    <string name="settings_row_notifications">Push Notifications</string>
+    <string name="settings_row_notifications_summary">Reading reminders and push notifications.</string>
+    <string name="settings_group_notifications">Notifications</string>
+</resources>

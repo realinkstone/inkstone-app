@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Registro de erros</string>
+    <string name="errorlog_share">Compartilhar</string>
+    <string name="errorlog_copy">Copiar</string>
+    <string name="errorlog_copy_message">Copiar esta mensagem</string>
+    <string name="errorlog_message_copied">Mensagem copiada.</string>
+    <string name="errorlog_clear">Limpar</string>
+    <string name="errorlog_empty_title">Nenhum erro registrado.</string>
+    <string name="errorlog_empty_body">Erros e avisos reais aparecerão aqui à medida que acontecem, e continuam após reabrir o app.</string>
+    <string name="errorlog_confirm_title">Limpar registro de erros?</string>
+    <string name="errorlog_confirm_body">Isto remove tudo o que foi capturado até agora. Não pode ser desfeito.</string>
+    <string name="errorlog_cancel">Cancelar</string>
+    <string name="errorlog_source_tag">Fonte %1$s</string>
+    <string name="errorlog_source_note">Isto veio da fonte, não do Reader. Avise o autor da fonte ou tente outra fonte.</string>
+    <string name="errorlog_entry_one">1 entrada · mantida por %1$d dias</string>
+    <string name="errorlog_entry_many">%1$d entradas · mantidas por %2$d dias</string>
+    <string name="errorlog_level_warning">Aviso</string>
+    <string name="errorlog_level_crash">Falha</string>
+    <string name="errorlog_level_info">Info</string>
+    <string name="errorlog_level_error">Erro</string>
+    <string name="errorlog_expand">Mostrar tudo</string>
+    <string name="errorlog_collapse">Mostrar menos</string>
+</resources>

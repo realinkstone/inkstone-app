@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_tracking">Takip</string>
+    <string name="settings_row_tracking_summary">İlerlemeyi ve puanları AniList, MyAnimeList ve daha fazlasıyla eşitle</string>
+    <string name="tracking_no_browser">Hiçbir tarayıcı giriş sayfasını açamadı. Bir tane yükle ve tekrar dene.</string>
+</resources>

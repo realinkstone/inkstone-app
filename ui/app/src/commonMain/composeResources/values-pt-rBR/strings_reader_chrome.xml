@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_find">Buscar</string>
+    <string name="reader_chrome_auto">Auto</string>
+    <string name="reader_chrome_settings">Ajustes</string>
+    <string name="reader_chrome_chapters">Capítulos</string>
+    <string name="reader_chrome_mode">Modo</string>
+    <string name="reader_chrome_direction">Direção</string>
+    <string name="reader_chrome_back">Voltar</string>
+    <string name="reader_chrome_incognito">Anônimo</string>
+    <string name="reader_chrome_translating">Traduzindo %1$s</string>
+    <string name="reader_chrome_bookmark_remove">Remover marcador</string>
+    <string name="reader_chrome_bookmark_add">Marcar esta página</string>
+    <string name="reader_chrome_more">Mais</string>
+    <string name="reader_chrome_jump">Ir para a página</string>
+    <string name="reader_chrome_slower">Mais lento</string>
+    <string name="reader_chrome_faster">Mais rápido</string>
+    <string name="reader_chrome_previous_chapter">Capítulo anterior</string>
+    <string name="reader_chrome_next_chapter">Próximo capítulo</string>
+    <string name="reader_chrome_progress">Progresso da leitura</string>
+    <string name="reader_chrome_strip">Tira</string>
+    <string name="reader_chrome_vertical">Vertical</string>
+    <string name="reader_chrome_paged">Páginas</string>
+    <string name="reader_chrome_translate">Traduzir</string>
+    <string name="reader_chrome_comments">Comentários</string>
+    <string name="reader_chrome_listen">Ouvir</string>
+    <string name="reader_chrome_pages">Páginas</string>
+    <string name="reader_chrome_scroll">Rolagem</string>
+    <string name="reader_chrome_mark">Marcar</string>
+    <string name="reader_chrome_marks">Marcadores</string>
+    <plurals name="reader_chrome_pages_left">
+        <item quantity="one">%1$d página restante</item>
+        <item quantity="many">%1$d páginas restantes</item>
+        <item quantity="other">%1$d páginas restantes</item>
+    </plurals>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Seninle paylaşılanlar</string>
+    <string name="cs_received">Gelenler</string>
+    <string name="cs_sent">Gönderilenler</string>
+    <string name="cs_new">Yeni</string>
+    <string name="cs_from">Gönderen: %1$s</string>
+    <string name="cs_to">Alıcı: %1$s</string>
+    <string name="cs_menu">Bu paylaşımın seçenekleri</string>
+    <string name="cs_remove">Kaldır</string>
+    <string name="cs_take_back">Geri al</string>
+    <string name="cs_empty_in_title">Seninle henüz bir şey paylaşılmadı</string>
+    <string name="cs_empty_in_body">Bir arkadaşın sana eser gönderdiğinde 7 gün burada kalır.</string>
+    <string name="cs_empty_out_title">Henüz bir başlık paylaşmadın</string>
+    <string name="cs_empty_out_body">Bir başlık aç ve Arkadaşınla paylaş’ı seç.</string>
+    <string name="cs_card_title">Senin için bir başlık</string>
+    <string name="cs_card_title_sent">Paylaşımın</string>
+    <string name="cs_card_from">%1$s sana gönderdi</string>
+    <string name="cs_card_to">Bunu %1$s kişisine gönderdin</string>
+    <string name="cs_card_on">%1$s üzerinde</string>
+    <string name="cs_card_start">Okumaya Başla</string>
+    <string name="cs_card_add">Kitaplığa Ekle</string>
+    <string name="cs_card_in_library">Kitaplıkta</string>
+    <string name="cs_card_open">Eseri Aç</string>
+    <string name="cs_card_find">Kaynaklarımda Bul</string>
+    <string name="cs_card_missing">%1$s kaynaklarından biri değil. Bunun yerine sahip olduğun kaynaklarda bu başlığı ara.</string>
+    <string name="cs_card_reveal">Göstermek için dokun</string>
+    <string name="cs_card_hidden">İçerik kuralların bu başlığı gizliyor.</string>
+    <string name="cs_card_more">Devamını oku</string>
+    <string name="cs_card_less">Daha az göster</string>
+    <string name="cs_card_no_synopsis">Özet yok.</string>
+    <string name="cs_card_covered">Kapak ve özet, sen gösterene kadar gizli kalır.</string>
+    <string name="cs_remove_title">Bu paylaşım kaldırılsın mı?</string>
+    <string name="cs_remove_body">Seninle Paylaşılanlar listenden çıkar.</string>
+    <string name="cs_take_back_title">Bu paylaşım geri alınsın mı?</string>
+    <string name="cs_take_back_body">Gönderilenler listenden çıkar ve arkadaşın artık göremez.</string>
+    <string name="cs_card_save_failed">Kitaplığına eklenemedi. Tekrar dene.</string>
+    <string name="cs_kind_comic">Çizgi roman</string>
+    <string name="cs_kind_novel">Roman</string>
+    <string name="cs_cancel">İptal</string>
+    <plurals name="cs_chapters">
+        <item quantity="one">%1$d bölüm</item>
+        <item quantity="other">%1$d bölüm</item>
+    </plurals>
+    <plurals name="cs_days_left">
+        <item quantity="one">%1$d gün kaldı</item>
+        <item quantity="other">%1$d gün kaldı</item>
+    </plurals>
+</resources>

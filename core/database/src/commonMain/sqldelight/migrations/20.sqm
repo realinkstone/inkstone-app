@@ -1,0 +1,24 @@
+-- Version 20: alternate titles for the merged catalogue (docs/design/merged-catalogue.md, section 3). A cache like versions 18 and 19:
+-- not backed up, not synced.
+--
+-- `catalogAliasEntity` says that a title name goes by another name in a title database: `compact` is the folded words of the name a
+-- catalogue title carries, `canonical` the folded words of the name the database knows the work by, `record` which database record
+-- said so (`provider:id`). `novel` keeps a comic's names apart from a novel's. The group key of a title with such a name is the key
+-- of the canonical name, so the two spellings are one work.
+-- `catalogAskedEntity` remembers which names were asked, and whether a database knew them, so a name is not asked again.
+CREATE TABLE catalogAliasEntity (
+    compact TEXT NOT NULL,
+    novel INTEGER NOT NULL,
+    canonical TEXT NOT NULL,
+    record TEXT NOT NULL,
+    learnedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (compact, novel)
+);
+
+CREATE TABLE catalogAskedEntity (
+    compact TEXT NOT NULL,
+    novel INTEGER NOT NULL,
+    found INTEGER NOT NULL,
+    askedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (compact, novel)
+);

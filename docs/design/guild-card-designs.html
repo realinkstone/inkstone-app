@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guild and profile card designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#0A0B11; --surface:#14161F; --text:#E9EBF5; --muted:#868DA5;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --b0:#4B3AED; --b1:#3D6FE0; --b2:#17AACB;
+  --gold0:#E8732A; --gold1:#F2954A; --gold2:#FFC66D;
+  --silver0:#C7C7CF; --silver1:#E8E8ED; --silver2:#A3A3AD;
+  --bronze0:#8A4B22; --bronze1:#C97B45; --bronze2:#E9B07D;
+  --r-pill:17px; --r-btn:20px; --r-tile:26px; --r-card:32px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--text);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.4;padding:48px 24px 96px}
+.wrap{max-width:1040px;margin:0 auto}
+.caps{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#8F86FF}
+h1{font-size:32px;font-weight:500;margin:6px 0 8px}
+h2{font-size:25px;font-weight:600;margin:64px 0 6px}
+p.lede{color:var(--muted);font-size:16px;max-width:62ch}
+.meta{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:28px;margin-top:28px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.cell .label{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px}
+.cell .label b{font-size:15px;font-weight:700}
+
+/* ---------- profile card ---------- */
+.card{position:relative;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line);padding:22px 24px;display:flex;align-items:center;gap:18px;overflow:hidden;isolation:isolate}
+.av{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;
+  background:radial-gradient(120% 120% at 20% 10%,#6a52ff 0,var(--b0) 45%,var(--b2) 120%)}
+.who{min-width:0;flex:1}
+.name{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.handle{color:var(--muted);font-size:15px;margin:2px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(75,58,237,.22);color:var(--text);white-space:nowrap}
+.chev{color:var(--muted);font-size:20px}
+
+/* A. standard (what ships today) */
+/* B. accent edge: 1.5px gradient border, static */
+.f-edge{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--b0),var(--b1) 55%,var(--b2)) border-box}
+/* C. hairline duo: outer line, inner accent ring */
+.f-duo{border-color:var(--line2);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px rgba(75,58,237,.55)}
+/* D. aurora: the app's own soft accent radials inside the card */
+.f-aurora{background:radial-gradient(60% 120% at 0% 0%,rgba(75,58,237,.38),transparent 62%),radial-gradient(55% 120% at 100% 100%,rgba(23,170,203,.28),transparent 60%),var(--surface)}
+/* E. sheen: border plus one slow light sweep */
+.f-sheen{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--b0),var(--b1),var(--b2)) border-box}
+.f-sheen::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
+/* F. season metals: earned, never bought */
+.f-gold{border:1.5px solid transparent;background:radial-gradient(60% 140% at 0% 0%,rgba(242,149,74,.20),transparent 60%),linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--gold0),var(--gold2) 50%,var(--gold1)) border-box}
+.f-gold .av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold1)}
+.f-silver{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--silver2),var(--silver1) 50%,var(--silver0)) border-box}
+.f-silver .av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--silver0)}
+.f-bronze{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--bronze0),var(--bronze2) 50%,var(--bronze1)) border-box}
+.f-bronze .av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--bronze1)}
+.season-chip{background:linear-gradient(90deg,rgba(242,149,74,.28),rgba(255,198,109,.18))}
+
+/* ---------- guild card ---------- */
+.guild{border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.banner{height:84px;position:relative}
+.banner .tag{position:absolute;left:20px;bottom:-16px;font-weight:700;font-size:15px;letter-spacing:.08em;padding:6px 12px;border-radius:var(--r-pill);background:var(--ground);border:1px solid var(--line2)}
+.p-lines{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),linear-gradient(120deg,var(--c0),var(--c1))}
+.p-dots{background:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px) 0 0/16px 16px,linear-gradient(120deg,var(--c0),var(--c1))}
+.p-waves{background:repeating-radial-gradient(circle at 100% 140%,rgba(255,255,255,.08) 0 2px,transparent 2px 18px),linear-gradient(120deg,var(--c0),var(--c1))}
+.gbody{padding:30px 22px 20px}
+.gtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gname{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.gdesc{color:var(--muted);font-size:14px;margin:4px 0 14px;max-width:40ch}
+.stats{display:flex;gap:18px;margin-bottom:16px}
+.stats div b{display:block;font-size:18px;font-weight:700}
+.stats div span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mode{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line2)}
+.mode.open{color:#4DDBAB;border-color:rgba(77,219,171,.4)}
+.mode.req{color:#F2B34D;border-color:rgba(242,179,77,.4)}
+.mode.inv{color:var(--muted)}
+.rp{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(138,63,232,.22)}
+.btn{margin-left:auto;font:inherit;font-size:15px;font-weight:600;color:#fff;border:0;padding:10px 20px;border-radius:var(--r-btn);background:linear-gradient(135deg,var(--c0),var(--c1));cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text)}
+.rankbadge{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+
+/* ---------- season board ---------- */
+.board{margin-top:28px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line);padding:26px 26px 12px;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 0% 0%,rgba(75,58,237,.30),transparent 62%),radial-gradient(40% 70% at 100% 0%,rgba(23,170,203,.18),transparent 60%);pointer-events:none}
+.bh{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.bh h3{font-size:25px;font-weight:600}
+.pbar{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin:6px 0 22px;overflow:hidden}
+.pbar i{display:block;height:100%;width:80%;border-radius:inherit;background:linear-gradient(90deg,var(--b0),var(--b2))}
+.top3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}
+@media(max-width:620px){.top3{grid-template-columns:1fr}}
+.pod{border-radius:var(--r-tile);padding:16px 18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.num{font-size:84px;font-weight:700;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px transparent;background-clip:text;-webkit-background-clip:text}
+.n1 .num{background-image:linear-gradient(135deg,var(--gold0),var(--gold2));-webkit-text-stroke:0;color:transparent;opacity:1}
+.stroke{ -webkit-text-stroke:2px var(--sc); background:none !important; color:transparent}
+.pod .gn{font-size:17px;font-weight:700;margin-top:8px}
+.pod .gm{font-size:13px;color:var(--muted)}
+.lrow{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:14px 4px;border-top:1px solid var(--line)}
+.lrow .rk{font-size:18px;font-weight:700;color:var(--muted);text-align:center}
+.lrow .tg{font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:var(--r-pill);background:rgba(255,255,255,.07);margin-right:8px}
+.lrow .pts{font-weight:700}
+.lrow.me{background:rgba(75,58,237,.14);border-radius:18px;border-top-color:transparent}
+
+/* ---------- effects ---------- */
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
+.fxc{border-radius:var(--r-tile);background:var(--surface);border:1px solid var(--line);padding:16px}
+.fxc h4{font-size:15px;font-weight:700;margin:12px 0 4px}
+.fxc p{font-size:13px;color:var(--muted)}
+.demo{height:84px;border-radius:18px;position:relative;overflow:hidden;background:var(--ground);border:1px solid var(--line);display:grid;place-items:center}
+.d-sheen::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);background-size:260% 100%;animation:sheen 7s ease-in-out infinite}
+.d-aur{background:radial-gradient(55% 90% at 20% 30%,rgba(75,58,237,.55),transparent 65%),radial-gradient(50% 90% at 80% 80%,rgba(23,170,203,.45),transparent 65%),var(--ground);background-size:140% 140%;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0 0}to{background-position:100% 60%}}
+.d-ring svg{width:56px;height:56px;transform:rotate(-90deg)}
+.d-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.d-ring .tr{stroke:rgba(255,255,255,.1)}
+.d-ring .fg{stroke:url(#rg);stroke-dasharray:138;stroke-dashoffset:138;animation:ring 3.4s ease-out infinite}
+@keyframes ring{0%{stroke-dashoffset:138}60%,100%{stroke-dashoffset:34}}
+.d-num span{font-size:56px;font-weight:700;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.6px var(--b2);animation:fill 4s ease-in-out infinite}
+@keyframes fill{0%,20%{color:transparent}60%,100%{color:rgba(23,170,203,.9)}}
+.d-pop .medal{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold0),var(--gold2));animation:pop 3.2s cubic-bezier(.2,1.4,.4,1) infinite}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.12);opacity:1}40%,85%{transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.d-ring .fg{stroke-dashoffset:34}.d-num span{color:rgba(23,170,203,.9)}}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#8F86FF;padding:8px 10px}
+td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+.notes li{margin:8px 0 8px 18px;color:var(--muted);font-size:15px}
+.notes b{color:var(--text)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4B3AED"/><stop offset="1" stop-color="#17AACB"/></linearGradient></defs></svg>
+<div class="wrap">
+  <div class="caps">Draft 1, sample data</div>
+  <h1>Profile and guild cards</h1>
+  <p class="lede">Built from the app's real tokens: Bricolage Grotesque, ground #0A0B11, surface #14161F, glass radii 17, 20, 26, 32, the Default palette's brand stops. Every frame sits on the card you have today. Frames are cosmetics; points never come from them.</p>
+
+  <h2>Profile card frames</h2>
+  <p class="lede">Left to right in each row: what ships, then the upgrades. Gold, silver and bronze are earned from a season's finish and last the next month.</p>
+  <div class="grid">
+    <div class="cell"><div class="label"><b>Standard</b><span class="meta">default, free</span></div>
+      <div class="card"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Creator</span><span class="chip">Verified</span><span class="chip">Level 163</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Accent Edge</b><span class="meta">static, follows your accent</span></div>
+      <div class="card f-edge"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Creator</span><span class="chip">Verified</span><span class="chip">Level 163</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Hairline Duo</b><span class="meta">static, quiet</span></div>
+      <div class="card f-duo"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Creator</span><span class="chip">Verified</span><span class="chip">Level 163</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Aurora</b><span class="meta">the app's ambient radials</span></div>
+      <div class="card f-aurora"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Creator</span><span class="chip">Verified</span><span class="chip">Level 163</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Sheen</b><span class="meta">one sweep every 7 s</span></div>
+      <div class="card f-sheen"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Creator</span><span class="chip">Verified</span><span class="chip">Level 163</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Season Gold</b><span class="meta">earned, No. 1 last season</span></div>
+      <div class="card f-gold"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Creator</span><span class="chip">Verified</span><span class="chip season-chip">Season No. 1</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Season Silver</b><span class="meta">earned, No. 2</span></div>
+      <div class="card f-silver"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Verified</span><span class="chip">Level 163</span><span class="chip">Season No. 2</span></div></div><span class="chev">&#8250;</span></div></div>
+    <div class="cell"><div class="label"><b>Season Bronze</b><span class="meta">earned, No. 3</span></div>
+      <div class="card f-bronze"><div class="av">&#8734;</div><div class="who"><div class="name">Wuji</div><div class="handle">@wuji</div><div class="chips"><span class="chip">Verified</span><span class="chip">Level 163</span><span class="chip">Season No. 3</span></div></div><span class="chev">&#8250;</span></div></div>
+  </div>
+
+  <h2>Guild cards</h2>
+  <p class="lede">A banner band with a pattern in the guild's two colours, the tag as a pill on its edge, the join mode as a coloured outline, Roleplay as a purple pill. The button changes with the mode: Join, Apply, or Invite only with no button.</p>
+  <div class="grid">
+    <div class="guild" style="--c0:#4B3AED;--c1:#17AACB"><div class="banner p-lines"><span class="tag">KAZE</span></div><div class="gbody">
+      <div class="gtop"><div><div class="gname">Kaze Readers</div><div class="gdesc">Weekly chapter sprints, a spoiler free room, new members welcome.</div></div><span class="rankbadge">No. 3 this month</span></div>
+      <div class="stats"><div><b>42</b><span>members</span></div><div><b>31</b><span>active</span></div><div><b>1,284</b><span>chapters this month</span></div></div>
+      <div class="row"><span class="mode open">Open</span><button class="btn">Join</button></div></div></div>
+    <div class="guild" style="--c0:#D62828;--c1:#FFC93F"><div class="banner p-dots"><span class="tag">EMBR</span></div><div class="gbody">
+      <div class="gtop"><div><div class="gname">Ember Court</div><div class="gdesc">A reading court with ranks, titles and a story we tell as we go.</div></div><span class="rankbadge">No. 1 this month</span></div>
+      <div class="stats"><div><b>88</b><span>members</span></div><div><b>71</b><span>active</span></div><div><b>3,902</b><span>chapters this month</span></div></div>
+      <div class="row"><span class="mode req">Request</span><span class="rp">Roleplay</span><button class="btn">Apply</button></div></div></div>
+    <div class="guild" style="--c0:#12A37E;--c1:#CFF7E7"><div class="banner p-waves"><span class="tag">MINT</span></div><div class="gbody">
+      <div class="gtop"><div><div class="gname">Mint Grove</div><div class="gdesc">A small private circle of friends who read together.</div></div><span class="rankbadge">No. 9 this month</span></div>
+      <div class="stats"><div><b>14</b><span>members</span></div><div><b>11</b><span>active</span></div><div><b>402</b><span>chapters this month</span></div></div>
+      <div class="row"><span class="mode inv">Invite only</span><button class="btn ghost" disabled>Invite only</button></div></div></div>
+  </div>
+
+  <h2>Monthly season board</h2>
+  <p class="lede">Resets on the 1st. Top three get a metal frame and a Season chip for the next month. The numerals are the large stroked ones you liked on Browse. Guilds rank by points per active member so a small guild can win.</p>
+  <div class="board">
+    <div class="bh"><div><div class="caps">Season, November</div><h3>Guild board</h3></div><div class="meta">Ends in 6 days</div></div>
+    <div class="pbar"><i></i></div>
+    <div class="top3">
+      <div class="pod n1"><div class="num">1</div><div class="gn">Ember Court</div><div class="gm">54.9 pts per member</div></div>
+      <div class="pod"><div class="num stroke" style="--sc:#C7C7CF">2</div><div class="gn">Wave Archive</div><div class="gm">51.2 pts per member</div></div>
+      <div class="pod"><div class="num stroke" style="--sc:#C97B45">3</div><div class="gn">Kaze Readers</div><div class="gm">47.8 pts per member</div></div>
+    </div>
+    <div class="lrow"><span class="rk">4</span><div><span class="tg">NOVA</span>Nova Press</div><span class="pts">44.1</span></div>
+    <div class="lrow"><span class="rk">5</span><div><span class="tg">ROYL</span>Royal Pages</div><span class="pts">41.6</span></div>
+    <div class="lrow me"><span class="rk">6</span><div><span class="tg">MINT</span>Mint Grove (yours)</div><span class="pts">39.3</span></div>
+    <div class="lrow"><span class="rk">7</span><div><span class="tg">VOID</span>Void Shelf</div><span class="pts">36.0</span></div>
+  </div>
+
+  <h2>Effects</h2>
+  <p class="lede">Few, slow, and only where they say something. Each one has a still fallback, and all stop under Reduce Motion.</p>
+  <div class="fx">
+    <div class="fxc"><div class="demo d-sheen"><span class="caps">Sheen</span></div><h4>Sheen</h4><p>One diagonal light sweep across a frame every 7 s. Runs only while the card is on screen.</p></div>
+    <div class="fxc"><div class="demo d-aur"></div><h4>Aurora drift</h4><p>The accent radials move 12 s each way. Still when the screen is static or Low Power is on.</p></div>
+    <div class="fxc"><div class="demo d-ring"><svg viewBox="0 0 56 56"><circle class="tr" cx="28" cy="28" r="22"/><circle class="fg" cx="28" cy="28" r="22"/></svg></div><h4>Goal ring</h4><p>A guild's weekly goal fills once when the page opens, then rests at its value.</p></div>
+    <div class="fxc"><div class="demo d-num"><span>1</span></div><h4>Numeral fill</h4><p>A rank numeral starts as a stroke and fills once when it changes. No loop.</p></div>
+    <div class="fxc"><div class="demo d-pop"><div class="medal"></div></div><h4>Season medal</h4><p>On the first open of a new month the earned medal pops in once, then lives as a chip.</p></div>
+  </div>
+
+  <h2>Rules</h2>
+  <ul class="notes">
+    <li><b>Earned vs bought.</b> Metal frames and Season chips come only from a finish. Patreon and staff grants unlock the free-choice frames, banner patterns and tag styles. Money never buys points or a metal.</li>
+    <li><b>Glass.</b> Real Liquid Glass only on iOS 26 surfaces. A frame is drawn on a flat card; no glass under opacity, blur or these overlays.</li>
+    <li><b>Contrast.</b> Text on a banner uses the ink rule from the accent palettes. A banner whose two colours break 3:1 against its tag pill is refused at save.</li>
+    <li><b>Motion.</b> Reduce Motion and Low Power show the still version. Only the Sheen loops; nothing else repeats.</li>
+    <li><b>Safety.</b> A guild name, tag and description go through the same filter as comments. A banner is a pattern plus two colours, never an uploaded image.</li>
+    <li><b>Same on three UIs.</b> Compose on Android and desktop, SwiftUI on Apple, drawn from one frame spec in <code>core/model</code>, so a frame looks the same everywhere.</li>
+  </ul>
+</div>
+</body>
+</html>

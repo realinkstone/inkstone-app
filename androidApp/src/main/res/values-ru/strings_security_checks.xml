@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checks_title">Проверки безопасности</string>
+    <string name="checks_intro">Некоторые сайты просят подтвердить, что вы человек. Что можем, мы делаем в фоне.</string>
+    <string name="checks_empty">Сейчас от вас ничего не требуется.</string>
+    <string name="checks_section_needs">Нужны вы</string>
+    <string name="checks_section_checking">Проверка</string>
+    <string name="checks_section_failed">Не удалось проверить</string>
+    <string name="checks_section_verified">Проверено</string>
+    <string name="checks_needs_reason">Этому сайту нужна быстрая проверка от вас.</string>
+    <string name="checks_checking_reason">Проверяем сейчас</string>
+    <string name="checks_failed_reason">Не удалось проверить. Повторим после %1$s.</string>
+    <string name="checks_verified_until">Действует до %1$s</string>
+    <string name="checks_verify">Проверить в браузере</string>
+    <string name="checks_try_now">Повторить сейчас</string>
+    <string name="checks_forget">Забыть</string>
+    <string name="checks_outcome_verified">Проверено.</string>
+    <string name="checks_outcome_not_cleared">Проверка не пройдена. Повторите, когда будете готовы.</string>
+    <string name="checks_outcome_forgotten">Сохранённая проверка забыта. Сайт может спросить снова.</string>
+    <string name="checks_outcome_forget_failed">Не удалось забыть. Повторите попытку.</string>
+    <string name="checks_footer">Браузер открывается только по вашему выбору. Завершите проверку там, а дальше мы всё сделаем сами.</string>
+</resources>

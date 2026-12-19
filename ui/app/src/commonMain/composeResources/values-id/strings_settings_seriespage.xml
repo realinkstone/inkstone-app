@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seriespage_title">Halaman seri</string>
+    <string name="seriespage_banner_section">Banner sampul</string>
+    <string name="seriespage_banner">Banner sampul</string>
+    <string name="seriespage_banner_note">Tampilkan sampul sebagai banner lembut di belakang halaman seri.</string>
+    <string name="seriespage_range">Rentang</string>
+    <string name="seriespage_range_note">Seberapa jauh ke bawah halaman banner menjangkau.</string>
+    <string name="seriespage_range_half">Setengah</string>
+    <string name="seriespage_range_full">Penuh</string>
+    <string name="seriespage_effect">Efek</string>
+    <string name="seriespage_effect_note">Kustom muncul saat Anda menyesuaikan slider di bawah.</string>
+    <string name="seriespage_effect_clear">Hapus</string>
+    <string name="seriespage_effect_soft">Lembut</string>
+    <string name="seriespage_effect_custom">Kustom</string>
+    <string name="seriespage_effect_balanced">Seimbang</string>
+    <string name="seriespage_scroll">Gulir banner bersama konten</string>
+    <string name="seriespage_scroll_linked">Banner bergerak naik bersama halaman.</string>
+    <string name="seriespage_scroll_pinned">Banner tetap di tempat dan memudar saat Anda menggulir.</string>
+    <string name="seriespage_advanced">Lanjutan</string>
+    <string name="seriespage_advanced_note">Blur, opasitas atas, dan rentang transisi.</string>
+    <string name="seriespage_restore">Pulihkan seimbang</string>
+    <string name="seriespage_blur">Blur</string>
+    <string name="seriespage_top_opacity">Opasitas atas</string>
+    <string name="seriespage_transition">Jangkauan transisi</string>
+    <string name="seriespage_banner_footer">Sampul yang diburamkan atau disembunyikan pengaturan Konten tidak pernah muncul sebagai banner.</string>
+    <string name="seriespage_synopsis_section">Sinopsis</string>
+    <string name="seriespage_synopsis">Perluas sinopsis secara default</string>
+    <string name="seriespage_synopsis_note">Tampilkan seluruh sinopsis saat seri dibuka.</string>
+    <string name="seriespage_cards_section">Kartu info</string>
+    <string name="seriespage_tap_expand">Ketuk kartu untuk melihat lebih banyak</string>
+    <string name="seriespage_tap_expand_note">Ketuk di mana saja pada Detail, Juga dikenal sebagai, atau Genre dan tag untuk membuka atau melipatnya, tidak hanya tombol Lainnya.</string>
+    <string name="seriespage_chapters_section">Daftar chapter</string>
+    <string name="seriespage_newest_first">Terbaru dulu</string>
+    <string name="seriespage_newest_first_note">Tampilkan nomor chapter tertinggi di atas.</string>
+    <string name="seriespage_hide_read">Sembunyikan chapter yang sudah dibaca</string>
+    <string name="seriespage_hide_read_note">Kecualikan chapter yang sudah selesai, sambil mempertahankan yang Anda lanjutkan.</string>
+    <string name="seriespage_merge">Gabungkan chapter duplikat</string>
+    <string name="seriespage_merge_note">Tampilkan satu chapter per nomor saat sumber mencantumkan satu nomor lebih dari sekali.</string>
+    <string name="seriespage_opening_section">Membuka</string>
+    <string name="seriespage_opening">Buka seri di</string>
+    <string name="seriespage_opening_note">Terakhir dipakai membuka kembali halaman Info atau Baca yang Anda tinggalkan. Tata letak lebar menampilkan Info di samping chapter dalam kedua kasus.</string>
+    <string name="seriespage_pane_read">Sudah dibaca</string>
+    <string name="seriespage_pane_last">Terakhir dipakai</string>
+    <string name="seriespage_pane_info">Info</string>
+</resources>

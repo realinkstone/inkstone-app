@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Permisos</string>
+    <string name="permissions_summary_set">Todo listo</string>
+    <string name="permissions_summary_attention">%1$d requieren atención</string>
+    <string name="permissions_name_notifications">Notificaciones</string>
+    <string name="permissions_name_liveupdates">Actividades en vivo</string>
+    <string name="permissions_name_background">Actualización en segundo plano</string>
+    <string name="permissions_name_installupdates">Instalar actualizaciones</string>
+    <string name="permissions_name_mobiledata">Datos móviles</string>
+    <string name="permissions_name_downloadfolder">Ubicación de descargas</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID o Touch ID</string>
+    <string name="permissions_name_photos">Fotos</string>
+    <string name="permissions_name_camera">Cámara</string>
+    <string name="permissions_body_notifications">Avisos de capítulos nuevos y recordatorios de lectura. Si está desactivado, no se muestra ninguno.</string>
+    <string name="permissions_body_liveupdates">Progreso de las descargas en la pantalla de bloqueo y en la Dynamic Island. Si está desactivado, no se muestra.</string>
+    <string name="permissions_body_background">Búsqueda de actualizaciones con la app cerrada. Si está desactivado, esperan a que abras la app.</string>
+    <string name="permissions_body_installupdates">Instalar una versión nueva desde dentro de la app.</string>
+    <string name="permissions_body_mobiledata">Descargas y actualizaciones sin Wi-Fi. Si está desactivado, esperan a tener Wi-Fi.</string>
+    <string name="permissions_body_downloadfolder">La carpeta que elegiste para los capítulos guardados. Si no se puede abrir, se usa la carpeta propia de la app.</string>
+    <string name="permissions_body_icloud">La sincronización y las copias de seguridad de iCloud guardan archivos en tu iCloud Drive. Sin sesión iniciada, no pueden funcionar.</string>
+    <string name="permissions_body_biometrics">Abre el bloqueo de la app sin el PIN. Es posible que el sistema lo pida la primera vez.</string>
+    <string name="permissions_body_photos">Guardar imagen añade una página a tus fotos. Si está desactivado, no se puede guardar.</string>
+    <string name="permissions_body_camera">Haz una foto para usarla como portada de un título. Desactivado, aún puedes elegir una de tus fotos.</string>
+    <string name="permissions_status_not_asked">Aún sin preguntar</string>
+    <string name="permissions_status_off">Desactivado</string>
+    <string name="permissions_status_limited">Limitado</string>
+    <string name="permissions_status_restricted">Restringido</string>
+    <string name="permissions_status_on">Activado</string>
+    <string name="permissions_status_ready">Listo</string>
+    <string name="permissions_status_signed_in">Sesión iniciada</string>
+    <string name="permissions_status_allowed">Permitido</string>
+    <string name="permissions_status_not_set_up">Sin configurar</string>
+    <string name="permissions_status_cant_open">No se puede abrir</string>
+    <string name="permissions_status_not_signed_in">Sin sesión iniciada</string>
+    <string name="permissions_status_not_ready">No está listo</string>
+    <string name="permissions_action_allow">Permitir</string>
+    <string name="permissions_action_open_settings">Abrir ajustes</string>
+    <string name="permissions_action_choose_folder">Elegir carpeta</string>
+</resources>

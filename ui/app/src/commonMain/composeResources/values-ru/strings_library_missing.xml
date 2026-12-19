@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="missing_title">Недостающие источники</string>
+    <string name="missing_intro">У этих источников есть тайтлы в вашей библиотеке, но они не установлены на этом устройстве. Reader ищет каждый в добавленных вами репозиториях.</string>
+    <string name="missing_failed">Не удалось прочитать вашу библиотеку.</string>
+    <string name="missing_empty_title">Ничего не отсутствует</string>
+    <string name="missing_empty_body">Все источники, которые использует ваша библиотека, установлены.</string>
+    <string name="missing_no_repos">Вы не добавили на этом устройстве ни одного репозитория, поэтому искать негде. Добавьте его и повторите поиск.</string>
+    <string name="missing_add_repo">Добавить репозиторий</string>
+    <string name="missing_rescan">Искать снова</string>
+    <plurals name="missing_unreachable">
+        <item quantity="one">%d репозиторий не ответил.</item>
+        <item quantity="few">%d репозитория не ответили.</item>
+        <item quantity="many">%d репозиториев не ответили.</item>
+        <item quantity="other">%d репозитория не ответили.</item>
+    </plurals>
+    <plurals name="missing_titles">
+        <item quantity="one">%d тайтл</item>
+        <item quantity="few">%d тайтла</item>
+        <item quantity="many">%d тайтлов</item>
+        <item quantity="other">%d тайтла</item>
+    </plurals>
+    <string name="missing_found_in">Найдено в: %1$s</string>
+    <string name="missing_replacement">%1$s в «%2$s» это замена. Установите её, затем перенесите в неё свои тайтлы.</string>
+    <string name="missing_replacement_installed">«%1$s» установлен. Перенесите в него свои тайтлы.</string>
+    <string name="missing_not_found">Не найдено в ваших репозиториях</string>
+    <string name="missing_install">Установить</string>
+    <string name="missing_installing">Установка</string>
+    <string name="missing_migrate">Перенести</string>
+    <plurals name="missing_install_all">
+        <item quantity="one">Установить %d источник</item>
+        <item quantity="few">Установить %d источника</item>
+        <item quantity="many">Установить %d источников</item>
+        <item quantity="other">Установить %d источника</item>
+    </plurals>
+    <string name="missing_install_none">Нечего устанавливать</string>
+</resources>

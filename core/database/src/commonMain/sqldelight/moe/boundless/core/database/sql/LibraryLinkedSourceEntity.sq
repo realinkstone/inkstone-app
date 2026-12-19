@@ -1,0 +1,64 @@
+-- The links from a saved title to the copies other sources hold of it (see 11.sqm).
+
+selectForOwner:
+SELECT *
+FROM libraryLinkedSourceEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY position ASC, linkedSourceId ASC, linkedMangaId ASC;
+
+-- The saved title a linked copy is bound to, the first one linked if the copy was bound to several.
+selectOwnerOfCopy:
+SELECT sourceId, mangaId
+FROM libraryLinkedSourceEntity
+WHERE linkedSourceId = ? AND linkedMangaId = ?
+ORDER BY position ASC, sourceId ASC, mangaId ASC
+LIMIT 1;
+
+isLinked:
+SELECT COUNT(*)
+FROM libraryLinkedSourceEntity
+WHERE sourceId = ? AND mangaId = ? AND linkedSourceId = ? AND linkedMangaId = ?;
+
+countForOwner:
+SELECT COUNT(*)
+FROM libraryLinkedSourceEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- A link that is there is kept, so linking the same copy twice changes nothing.
+insertLink:
+INSERT OR IGNORE INTO libraryLinkedSourceEntity (sourceId, mangaId, linkedSourceId, linkedMangaId, linkedLabel, position)
+VALUES (?, ?, ?, ?, ?, ?);
+
+deleteLink:
+DELETE FROM libraryLinkedSourceEntity
+WHERE sourceId = ? AND mangaId = ? AND linkedSourceId = ? AND linkedMangaId = ?;
+
+-- A migrated title keeps its links, except the one that became the title itself.
+copyToOwner:
+INSERT OR IGNORE INTO libraryLinkedSourceEntity (sourceId, mangaId, linkedSourceId, linkedMangaId, linkedLabel, position)
+SELECT :newSourceId, :newMangaId, linkedSourceId, linkedMangaId, linkedLabel, position
+FROM libraryLinkedSourceEntity
+WHERE sourceId = :sourceId AND mangaId = :mangaId
+  AND (linkedSourceId <> :newSourceId OR linkedMangaId <> :newMangaId);
+
+deleteForOwner:
+DELETE FROM libraryLinkedSourceEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- The saved titles of other sources that contain `pattern` (a LIKE pattern built from the title's first word, escaped with a backslash),
+-- oldest first. The stored sort key is only lower case, so the exact comparison of the words is made on these few rows by the caller.
+selectMatchCandidates:
+SELECT sourceId, mangaId, sourceLabel, title
+FROM libraryEntryEntity
+WHERE sourceId <> ? AND titleKey LIKE ? ESCAPE '\'
+ORDER BY addedAtEpochMillis ASC, sourceId ASC, mangaId ASC;
+
+-- Every link in the order of an export. The table is small (a handful of rows per title that has any), so it is read whole.
+selectEvery:
+SELECT *
+FROM libraryLinkedSourceEntity
+ORDER BY sourceId ASC, mangaId ASC, position ASC, linkedSourceId ASC, linkedMangaId ASC;
+
+countAll:
+SELECT COUNT(*)
+FROM libraryLinkedSourceEntity;

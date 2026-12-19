@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_banner_title">Pembaruan tersedia</string>
+    <string name="updates_banner_body">Reader %1$s sudah rilis.</string>
+    <string name="updates_banner_update">Perbarui</string>
+    <string name="updates_banner_retry">Coba Lagi</string>
+    <string name="updates_banner_downloading">Mengunduh %1$d%%</string>
+    <string name="updates_banner_allow">Izinkan instalasi dari Reader, lalu ketuk Perbarui.</string>
+    <string name="updates_banner_installing">Membuka pemasang.</string>
+    <string name="updates_banner_failed">Pembaruan tidak selesai. Coba lagi.</string>
+    <string name="updates_banner_dismiss">Tutup</string>
+    <string name="updates_row">Cek Pembaruan</string>
+    <string name="updates_row_summary">Mencari rilis yang lebih baru.</string>
+    <string name="updates_row_checking">Memeriksa pembaruan</string>
+    <string name="updates_row_available">%1$s tersedia</string>
+    <string name="updates_dialog_available_title">Pembaruan Tersedia</string>
+    <string name="updates_dialog_available_body">Reader %1$s sudah rilis.</string>
+    <string name="updates_dialog_view">Perbarui</string>
+    <string name="updates_dialog_later">Nanti</string>
+    <string name="updates_dialog_up_to_date">Kamu sudah memakai versi terbaru.</string>
+    <string name="updates_dialog_failed">Gagal memeriksa pembaruan. Coba lagi sebentar lagi.</string>
+    <string name="updates_dialog_ok">OK</string>
+</resources>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="libupd_title">Library updates</string>
+    <string name="libupd_update_all">Update All</string>
+    <string name="libupd_update_all_hint">Check every title right now</string>
+    <string name="libupd_checking">Checking %1$d of %2$d</string>
+    <string name="libupd_auto">Auto-check for updates</string>
+    <string name="libupd_auto_on">Checks at launch and in the background</string>
+    <string name="libupd_auto_off">Off. Update All still checks by hand</string>
+    <string name="libupd_interval">Check every</string>
+    <string name="libupd_interval_hours">%1$d h</string>
+    <plurals name="libupd_interval_caption">
+        <item quantity="one">At most once an hour</item>
+        <item quantity="other">At most once every %d hours</item>
+    </plurals>
+    <plurals name="libupd_interval_choice">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %d hours</item>
+    </plurals>
+    <string name="libupd_notify">Notify on new chapters</string>
+    <string name="libupd_per_title">One notification per title</string>
+    <string name="libupd_per_title_on">A banner per updated title, up to 5</string>
+    <string name="libupd_per_title_off">One grouped summary per check</string>
+    <string name="libupd_notice">Notifications are off for this app, so new chapters will not be announced. The checks still run.</string>
+    <string name="libupd_notice_settings">Notification settings</string>
+    <string name="libupd_skip_completed">Skip completed titles</string>
+    <string name="libupd_skip_completed_on">Completed titles are not checked</string>
+    <string name="libupd_skip_completed_off">Completed titles are checked too</string>
+    <string name="libupd_skip_unread">Skip unread titles</string>
+    <string name="libupd_skip_unread_on">Titles you never opened are not checked</string>
+    <string name="libupd_skip_unread_off">Titles you never opened are checked too</string>
+    <string name="libupd_shelves">Categories to check</string>
+    <string name="libupd_shelves_note">Applies to background checks only</string>
+    <string name="libupd_shelves_help">A background check skips a title only when every category it is on is switched off. A title on no category follows Uncategorized.</string>
+    <string name="libupd_shelves_all">All</string>
+    <string name="libupd_shelves_some">%1$d of %2$d</string>
+    <string name="libupd_wifi_only">Wi-Fi only</string>
+    <string name="libupd_wifi_only_on">Automatic checks wait for Wi-Fi</string>
+    <string name="libupd_wifi_only_off">Automatic checks can use mobile data</string>
+    <string name="libupd_unmetered_only">Unmetered only</string>
+    <string name="libupd_unmetered_only_on">Automatic checks skip metered networks</string>
+    <string name="libupd_unmetered_only_off">Metered networks are allowed</string>
+    <string name="libupd_smart_skip">Smart skip</string>
+    <string name="libupd_smart_skip_on">Titles not due a chapter are skipped</string>
+    <string name="libupd_smart_skip_off">Every title is checked each time</string>
+    <string name="libupd_hide_content">Hide notification content</string>
+    <string name="libupd_hide_content_on">Notifications show generic text</string>
+    <string name="libupd_hide_content_off">Notifications show title names</string>
+    <string name="libupd_last_check">Last check</string>
+    <string name="libupd_never_checked">No check has run on this device yet.</string>
+    <string name="libupd_when">When</string>
+    <string name="libupd_started_by">Started by</string>
+    <string name="libupd_trigger_background">Background</string>
+    <string name="libupd_trigger_launch">When the app opened</string>
+    <string name="libupd_trigger_manual">Update All or pull to refresh</string>
+    <string name="libupd_checked">Checked</string>
+    <string name="libupd_skipped">Skipped</string>
+    <string name="libupd_updated">New chapters in</string>
+    <string name="libupd_failed">Failed</string>
+    <string name="libupd_took">Took</string>
+    <string name="libupd_duration_ms">%1$d ms</string>
+    <string name="libupd_duration_s">%1$s s</string>
+    <string name="libupd_duration_min">%1$d min %2$d s</string>
+    <plurals name="libupd_skip_missing">
+        <item quantity="one">%d title is on a source that is not installed.</item>
+        <item quantity="other">%d titles are on sources that are not installed.</item>
+    </plurals>
+    <plurals name="libupd_skip_disabled">
+        <item quantity="one">%d title is on a source you turned off.</item>
+        <item quantity="other">%d titles are on sources you turned off.</item>
+    </plurals>
+    <plurals name="libupd_skip_unreachable">
+        <item quantity="one">%d title was skipped because its source stopped answering.</item>
+        <item quantity="other">%d titles were skipped because their sources stopped answering.</item>
+    </plurals>
+    <string name="libupd_by_source">By source</string>
+    <string name="libupd_source_failed">%1$d failed</string>
+    <string name="libupd_source_stopped">stopped early</string>
+    <string name="libupd_footnote">The interval is a minimum, not a promise. The system can run a check later, for example while the device rests or saves battery.</string>
+    <plurals name="libupd_source_titles">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
+    <string name="libupd_section_checks">Checks</string>
+    <string name="libupd_section_skip">What a check skips</string>
+    <string name="libupd_section_notifications">Notifications</string>
+    <string name="libupd_cancel">Done</string>
+</resources>

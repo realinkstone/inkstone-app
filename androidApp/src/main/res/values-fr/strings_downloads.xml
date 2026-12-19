@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_channel_name">Téléchargements</string>
+    <string name="downloads_channel_description">Affiche le chapitre en cours de téléchargement et sa progression.</string>
+    <string name="downloads_notification_title">Téléchargement des chapitres</string>
+    <string name="downloads_notification_generic">Téléchargement</string>
+    <string name="downloads_notification_chapter">%1$s, %2$s</string>
+    <string name="downloads_notification_pause">Tout mettre en pause</string>
+    <string name="downloads_notification_more">%1$d autres en attente</string>
+    <plurals name="downloads_notification_waiting">
+        <item quantity="one">%d chapitre en cours</item>
+        <item quantity="many">%d chapitres en cours</item>
+        <item quantity="other">%d chapitres en cours</item>
+    </plurals>
+    <string name="settings_row_downloads">Téléchargements</string>
+    <string name="settings_row_downloads_summary">Chapitres hors ligne, file d’attente et stockage</string>
+</resources>

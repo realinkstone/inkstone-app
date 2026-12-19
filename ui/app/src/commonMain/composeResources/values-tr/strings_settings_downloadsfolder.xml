@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">İndirme konumu</string>
+    <string name="downloadsfolder_in_use">Kullanımda</string>
+    <string name="downloadsfolder_app_storage">Uygulama deposu</string>
+    <string name="downloadsfolder_your_folder">Senin klasörün</string>
+    <string name="downloadsfolder_fell_back">Seçtiğin klasör açılamadı, bu yüzden uygulamanın kendi klasörü kullanılıyor.</string>
+    <string name="downloadsfolder_move">Kayıtlı bölümleri taşı</string>
+    <string name="downloadsfolder_choose">Klasör seç</string>
+    <string name="downloadsfolder_moving">Taşınıyor %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Bu cihazda, harici bir diskte veya iCloud Drive’da herhangi bir klasör seç.</string>
+    <string name="downloadsfolder_use_app">Uygulama depolamasını kullan</string>
+    <string name="downloadsfolder_use_app_note">Kayıtlı bölümleri uygulamanın kendi klasörüne geri taşı.</string>
+    <string name="downloadsfolder_move_note">Kayıtlı bölümler seçtiğin klasöre taşınır, yeni indirmeler de oraya gider. Büyük bir kitaplıkta taşıma biraz sürebilir; kuyruk bitene kadar bekler.</string>
+</resources>

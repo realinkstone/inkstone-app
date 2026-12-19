@@ -1,0 +1,12 @@
+selectAll:
+SELECT url, name, addedAtEpochMillis
+FROM savedRepoEntity
+ORDER BY addedAtEpochMillis ASC, url ASC;
+
+upsert:
+INSERT OR REPLACE INTO savedRepoEntity (url, name, addedAtEpochMillis)
+VALUES (?, ?, ?);
+
+deleteByUrl:
+DELETE FROM savedRepoEntity
+WHERE url = ?;

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seriespage_title">Seri sayfası</string>
+    <string name="seriespage_banner_section">Kapak afişi</string>
+    <string name="seriespage_banner">Kapak afişi</string>
+    <string name="seriespage_banner_note">Kapağı seri sayfasının arkasında yumuşak bir afiş olarak göster.</string>
+    <string name="seriespage_range">Aralık</string>
+    <string name="seriespage_range_note">Afişin sayfada ne kadar aşağı uzandığı.</string>
+    <string name="seriespage_range_half">Yarım</string>
+    <string name="seriespage_range_full">Tam</string>
+    <string name="seriespage_effect">Efekt</string>
+    <string name="seriespage_effect_note">Özel, aşağıdaki kaydırıcıları ayarladığınızda görünür.</string>
+    <string name="seriespage_effect_clear">Temizle</string>
+    <string name="seriespage_effect_soft">Yumuşak</string>
+    <string name="seriespage_effect_custom">Özel</string>
+    <string name="seriespage_effect_balanced">Dengeli</string>
+    <string name="seriespage_scroll">Afişi içerikle birlikte kaydır</string>
+    <string name="seriespage_scroll_linked">Afiş sayfayla birlikte yukarı kayar.</string>
+    <string name="seriespage_scroll_pinned">Afiş yerinde kalır ve kaydırdıkça solar.</string>
+    <string name="seriespage_advanced">Gelişmiş</string>
+    <string name="seriespage_advanced_note">Bulanıklık, üst opaklık ve geçiş aralığı.</string>
+    <string name="seriespage_restore">Dengeli olanı geri yükle</string>
+    <string name="seriespage_blur">Bulanıklık</string>
+    <string name="seriespage_top_opacity">Üst opaklık</string>
+    <string name="seriespage_transition">Geçiş aralığı</string>
+    <string name="seriespage_banner_footer">İçerik ayarlarının bulanıklaştırdığı veya gizlediği kapaklar asla afiş olarak görünmez.</string>
+    <string name="seriespage_synopsis_section">Özet</string>
+    <string name="seriespage_synopsis">Özeti varsayılan olarak genişlet</string>
+    <string name="seriespage_synopsis_note">Bir seri açıldığında özetin tamamını göster.</string>
+    <string name="seriespage_cards_section">Bilgi kartları</string>
+    <string name="seriespage_tap_expand">Daha fazlasını göstermek için bir karta dokun</string>
+    <string name="seriespage_tap_expand_note">Ayrıntılar, Diğer Adlar veya Türler ve Etiketler’in herhangi bir yerine dokunarak açın ya da kapatın; yalnızca Daha Fazla düğmesi değil.</string>
+    <string name="seriespage_chapters_section">Bölüm listesi</string>
+    <string name="seriespage_newest_first">Önce en yeni</string>
+    <string name="seriespage_newest_first_note">En yüksek bölüm numarasını üstte göster.</string>
+    <string name="seriespage_hide_read">Okunan bölümleri gizle</string>
+    <string name="seriespage_hide_read_note">Bitirdiğiniz bölümleri dışarıda bırakın, kaldığınız bölümü koruyun.</string>
+    <string name="seriespage_merge">Yinelenen bölümleri birleştir</string>
+    <string name="seriespage_merge_note">Bir kaynak bir numarayı birden fazla kez listeliyorsa her numara için tek bölüm göster.</string>
+    <string name="seriespage_opening_section">Açılıyor</string>
+    <string name="seriespage_opening">Seriyi şurada aç</string>
+    <string name="seriespage_opening_note">Son kullanılan, bıraktığınız Bilgi veya Oku sayfasını yeniden açar. Geniş düzenlerde Bilgi her durumda bölümlerin yanında görünür.</string>
+    <string name="seriespage_pane_read">Okundu</string>
+    <string name="seriespage_pane_last">Son kullanılan</string>
+    <string name="seriespage_pane_info">Bilgi</string>
+</resources>

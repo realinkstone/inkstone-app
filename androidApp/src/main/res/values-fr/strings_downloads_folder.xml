@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_folder_app">Stockage de l’app</string>
+    <string name="downloads_folder_app_note">Le dossier propre à l’app. Supprimé à la désinstallation de l’app.</string>
+    <string name="downloads_folder_phone">Stockage du téléphone</string>
+    <string name="downloads_folder_card">Carte SD ou clé USB %1$d</string>
+    <string name="downloads_folder_volume_note">Un dossier pour Reader sur ce stockage. Supprimé à la désinstallation de l’app.</string>
+    <string name="downloads_folder_footer">Les chapitres enregistrés vont dans le dossier choisi, et les nouveaux téléchargements aussi. Le déplacement peut durer pour une grande bibliothèque, et la file attend la fin.</string>
+</resources>

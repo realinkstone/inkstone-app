@@ -1,0 +1,17 @@
+-- The User-Agent a source declared for the pictures of one image host (migration 15).
+
+selectAll:
+SELECT sourceId, origin, userAgent
+FROM sourceImageAgentEntity;
+
+upsert:
+INSERT OR REPLACE INTO sourceImageAgentEntity (sourceId, origin, userAgent)
+VALUES (?, ?, ?);
+
+deleteOne:
+DELETE FROM sourceImageAgentEntity
+WHERE sourceId = ? AND origin = ?;
+
+deleteForSource:
+DELETE FROM sourceImageAgentEntity
+WHERE sourceId = ?;

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_library_cards">Kitaplık kartları</string>
+    <string name="appearance_library_cards_summary">Kompakt ızgara, ayrıntılı liste, ızgara boyutu ve okuma ilerlemesi.</string>
+    <string name="appearance_series_page">Seri sayfası</string>
+    <string name="appearance_series_page_summary">Kapak afişi, özet ve serinin hangi sayfada açılacağı.</string>
+    <string name="appearance_card_badges">Kart rozetleri</string>
+    <string name="appearance_card_badges_summary">Kapakların hangi rozetleri taşıdığı ve her birinin hangi köşede durduğu.</string>
+</resources>

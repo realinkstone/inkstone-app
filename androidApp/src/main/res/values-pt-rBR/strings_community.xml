@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_community">Comunidade</string>
+    <string name="community_share_action">Compartilhar com um amigo</string>
+</resources>

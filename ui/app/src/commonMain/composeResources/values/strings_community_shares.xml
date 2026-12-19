@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Shared with you</string>
+    <string name="cs_received">Received</string>
+    <string name="cs_sent">Sent</string>
+    <string name="cs_new">New</string>
+    <string name="cs_from">From %1$s</string>
+    <string name="cs_to">To %1$s</string>
+    <string name="cs_menu">Options for this share</string>
+    <string name="cs_remove">Remove</string>
+    <string name="cs_take_back">Take back</string>
+    <string name="cs_empty_in_title">Nothing shared with you yet</string>
+    <string name="cs_empty_in_body">When a friend sends you a title, it shows up here for 7 days.</string>
+    <string name="cs_empty_out_title">You have not shared a title</string>
+    <string name="cs_empty_out_body">Open a title and choose Share with a friend.</string>
+    <string name="cs_card_title">A title for you</string>
+    <string name="cs_card_title_sent">Your share</string>
+    <string name="cs_card_from">%1$s sent you</string>
+    <string name="cs_card_to">You sent this to %1$s</string>
+    <string name="cs_card_on">on %1$s</string>
+    <string name="cs_card_start">Start Reading</string>
+    <string name="cs_card_add">Add to Library</string>
+    <string name="cs_card_in_library">In Library</string>
+    <string name="cs_card_open">Open Title</string>
+    <string name="cs_card_find">Find in My Sources</string>
+    <string name="cs_card_missing">%1$s is not one of your sources. Search the sources you have for this title instead.</string>
+    <string name="cs_card_reveal">Tap to show</string>
+    <string name="cs_card_hidden">Your content rules hide this title.</string>
+    <string name="cs_card_more">Read more</string>
+    <string name="cs_card_less">Show less</string>
+    <string name="cs_card_no_synopsis">No synopsis.</string>
+    <string name="cs_card_covered">The cover and the synopsis stay hidden until you show them.</string>
+    <string name="cs_remove_title">Remove this share?</string>
+    <string name="cs_remove_body">It leaves your Shared With You list.</string>
+    <string name="cs_take_back_title">Take this share back?</string>
+    <string name="cs_take_back_body">It leaves your Sent list and your friend no longer sees it.</string>
+    <string name="cs_card_save_failed">Could not add it to your library. Try again.</string>
+    <string name="cs_kind_comic">Comic</string>
+    <string name="cs_kind_novel">Novel</string>
+    <string name="cs_cancel">Cancel</string>
+    <plurals name="cs_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <plurals name="cs_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+</resources>

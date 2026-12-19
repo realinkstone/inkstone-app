@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_notice_title">Yeni bölümler</string>
+    <string name="update_notice_body">Kitaplığındaki bir eserin yeni bölümleri var.</string>
+    <string name="update_notice_summary">Kitaplığında yeni bölümler hazır.</string>
+    <plurals name="update_notice_chapters">
+        <item quantity="one">%d yeni bölüm.</item>
+        <item quantity="other">%d yeni bölüm.</item>
+    </plurals>
+    <plurals name="update_notice_across">
+        <item quantity="one">%2$s içinde %1$d yeni bölüm.</item>
+        <item quantity="other">%2$s içinde %1$d yeni bölüm.</item>
+    </plurals>
+    <plurals name="update_notice_titles">
+        <item quantity="one">%d eser</item>
+        <item quantity="other">%d eser</item>
+    </plurals>
+    <string name="update_notice_more">ve %s tane daha</string>
+</resources>

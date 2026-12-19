@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">Ubicación de descargas</string>
+    <string name="downloadsfolder_in_use">En uso</string>
+    <string name="downloadsfolder_app_storage">Almacenamiento de la app</string>
+    <string name="downloadsfolder_your_folder">Tu carpeta</string>
+    <string name="downloadsfolder_fell_back">No se pudo abrir la carpeta elegida, así que se usa la carpeta propia de la app.</string>
+    <string name="downloadsfolder_move">Mover capítulos guardados</string>
+    <string name="downloadsfolder_choose">Elegir una carpeta</string>
+    <string name="downloadsfolder_moving">Moviendo %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Elige cualquier carpeta, en este dispositivo, una unidad externa o iCloud Drive.</string>
+    <string name="downloadsfolder_use_app">Usar almacenamiento de la app</string>
+    <string name="downloadsfolder_use_app_note">Devuelve los capítulos guardados a la carpeta propia de la app.</string>
+    <string name="downloadsfolder_move_note">Los capítulos guardados se mueven a la carpeta que elijas y las descargas nuevas van allí. Mover puede tardar con una biblioteca grande, y la cola espera a que termine.</string>
+</resources>

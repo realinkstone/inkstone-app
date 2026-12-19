@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Insignias de las tarjetas</string>
+    <string name="cardbadges_show">Mostrar en las portadas</string>
+    <string name="cardbadges_corners">Esquinas</string>
+    <string name="cardbadges_corners_note">Las insignias que comparten esquina se apilan desde el borde. Capítulos nuevos tiene prioridad sobre Sin leer mientras un título tenga capítulos nuevos.</string>
+    <string name="cardbadges_reset">Restablecer esquinas</string>
+    <string name="cardbadges_text">Texto de la tarjeta</string>
+    <string name="cardbadges_extra">Mostrar info extra en las tarjetas</string>
+    <string name="cardbadges_extra_note">Una línea bajo cada título de la biblioteca con su estado, número de capítulos y puntuación del tracker. Las portadas compactas no muestran ninguna.</string>
+    <string name="cardbadges_kind_content_rating">Clasificación de contenido</string>
+    <string name="cardbadges_kind_reading_status">Estado de lectura</string>
+    <string name="cardbadges_kind_new_chapters">Capítulos nuevos</string>
+    <string name="cardbadges_kind_unread_count">Número de sin leer</string>
+    <string name="cardbadges_kind_downloaded_count">Número de descargados</string>
+    <string name="cardbadges_kind_pinned">Fijado</string>
+    <string name="cardbadges_kind_tracker_score">Puntuación del tracker</string>
+    <string name="cardbadges_kind_source">Nombre de la fuente</string>
+    <string name="cardbadges_kind_in_library">En la biblioteca</string>
+    <string name="cardbadges_switch_in_library">En la biblioteca en Explorar y Buscar</string>
+    <string name="cardbadges_note_tracker_score">La puntuación de tu tracker, cuando un título la tiene.</string>
+    <string name="cardbadges_note_source">El nombre de la fuente de la que viene un título de la biblioteca.</string>
+    <string name="cardbadges_note_in_library">Marca las portadas de Explorar y Buscar que ya guardaste.</string>
+    <string name="cardbadges_corner_top_left">Arriba a la izquierda</string>
+    <string name="cardbadges_corner_top_right">Arriba a la derecha</string>
+    <string name="cardbadges_corner_bottom_left">Abajo a la izquierda</string>
+    <string name="cardbadges_corner_bottom_right">Abajo a la derecha</string>
+</resources>

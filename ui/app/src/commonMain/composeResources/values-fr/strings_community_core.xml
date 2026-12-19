@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Connectez-vous à boundless.moe pour utiliser cela.</string>
+    <string name="cx_err_forbidden">Vous n’avez pas le droit de faire cela.</string>
+    <string name="cx_err_not_found">Introuvable.</string>
+    <string name="cx_err_cooldown">Vous avez quitté une guilde récemment. Vous pourrez bientôt en rejoindre une autre.</string>
+    <string name="cx_err_banned">Cette guilde ne vous est pas ouverte.</string>
+    <string name="cx_err_bars">Vous ne remplissez pas encore les conditions de cette guilde.</string>
+    <string name="cx_err_full">Cette guilde est pleine.</string>
+    <string name="cx_err_pending">Votre demande est déjà en attente.</string>
+    <string name="cx_err_leader">Confiez la guilde à quelqu’un d’autre avant de partir.</string>
+    <string name="cx_err_limit">Trop de demandes pour le moment. Réessayez dans un instant.</string>
+    <string name="cx_err_filtered">Ce texte n’est pas autorisé. Modifie-le et réessaie.</string>
+    <string name="cx_err_invalid">Quelque chose n’est pas valide.</string>
+    <string name="cx_err_rank_limit">Cette guilde a déjà tous les rangs possibles.</string>
+    <string name="cx_err_not_accepting">Ce lecteur n’accepte pas les demandes d’ami.</string>
+    <string name="cx_err_nudge_today">Vous l’avez déjà relancé aujourd’hui.</string>
+    <string name="cx_err_offline">Pas de connexion. Vérifiez votre réseau et réessayez.</string>
+    <string name="cx_err_other">Un problème est survenu. Réessayez.</string>
+    <string name="cx_err_restricted">Un titre Restreint ne peut pas être partagé.</string>
+    <string name="cx_mode_open">Ouvrir</string>
+    <string name="cx_mode_request">Sur demande</string>
+    <string name="cx_mode_invite">Sur invitation</string>
+    <string name="cx_mode_closed">Fermé</string>
+    <string name="cx_season_chip">Saison n° %1$d</string>
+    <string name="cx_failed_title">Chargement impossible</string>
+    <string name="cx_retry">Réessayer</string>
+</resources>

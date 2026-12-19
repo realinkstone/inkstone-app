@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_tab_all">Tümü</string>
+    <string name="library_tab_uncategorized">Kategorisiz</string>
+    <string name="library_chip_all">Tümü</string>
+    <string name="library_chip_unread">Okunmadı</string>
+    <string name="library_chip_started">Başladı</string>
+    <string name="library_chip_completed">Tamamlandı</string>
+    <string name="library_chip_downloaded">İndirildi</string>
+    <string name="library_chip_tracked">Takip edilen</string>
+    <string name="library_cover_hidden">Kapak içerik ayarların nedeniyle gizli</string>
+    <string name="library_pinned">Sabitlendi</string>
+    <plurals name="library_badge_new">
+        <item quantity="one">%d yeni bölüm</item>
+        <item quantity="other">%d yeni bölüm</item>
+    </plurals>
+    <plurals name="library_badge_unread">
+        <item quantity="one">%d okunmamış bölüm</item>
+        <item quantity="other">%d okunmamış bölüm</item>
+    </plurals>
+    <string name="library_badge_score">Puan %1$s</string>
+    <string name="library_card_info_chapters">%1$d böl</string>
+    <plurals name="library_badge_downloaded">
+        <item quantity="one">%d indirilen bölüm</item>
+        <item quantity="other">%d indirilen bölüm</item>
+    </plurals>
+    <string name="library_readout_percent_left">%%%1$d kaldı</string>
+    <string name="library_readout_chapters_read">%1$d/%2$d</string>
+    <string name="library_readout_chapters_left">%1$d kaldı</string>
+    <string name="library_sort_title">Başlık</string>
+    <string name="library_sort_date_added">Eklenme tarihi</string>
+    <string name="library_sort_last_read">Son okunan</string>
+    <string name="library_sort_chapter_count">Bölüm sayısı</string>
+    <string name="library_sort_tracker_score">Takipçi puanı</string>
+    <string name="library_sort_latest_updated">Son güncellenen</string>
+    <string name="library_sort_new_chapters">Yeni bölümler</string>
+    <string name="library_sort_unread_count">Okunmamış sayısı</string>
+    <string name="library_sort_reading_progress">Okuma ilerlemesi</string>
+    <string name="library_sort_random">Rastgele</string>
+    <string name="library_display_grid">Izgara</string>
+    <string name="library_display_compact_grid">Kompakt ızgara</string>
+    <string name="library_display_list">Liste</string>
+    <string name="library_display_detailed_list">Ayrıntılı liste</string>
+    <string name="library_density_compact">Küçük</string>
+    <string name="library_density_medium">Orta</string>
+    <string name="library_density_large">Büyük</string>
+    <string name="library_readout_name_off">Kapalı</string>
+    <string name="library_readout_name_percent_read">Okunan yüzde</string>
+    <string name="library_readout_name_percent_left">Kalan yüzde</string>
+    <string name="library_readout_name_chapters_read">Okunan bölümler</string>
+    <string name="library_readout_name_chapters_left">Kalan bölümler</string>
+    <string name="library_status_ongoing">Devam ediyor</string>
+    <string name="library_status_completed">Tamamlandı</string>
+    <string name="library_status_hiatus">Ara verildi</string>
+    <string name="library_status_cancelled">İptal edildi</string>
+    <string name="library_status_unknown">Bilinmiyor</string>
+    <string name="library_type_all">Tümü</string>
+    <string name="library_type_comics">Çizgi romanlar</string>
+    <string name="library_type_novels">Romanlar</string>
+    <string name="library_categories_sort_default">Kitaplık varsayılanı</string>
+    <string name="library_categories_sort_custom">Özel sıra</string>
+    <string name="library_assign_state_on">Bu kategoride</string>
+    <string name="library_assign_state_some">Bazı başlıklar bu kategoride</string>
+    <string name="library_assign_state_off">Bu kategoride değil</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_share_title">Bagikan log kesalahan</string>
+    <string name="errorlog_share_subject">Log Kesalahan Reader</string>
+    <string name="settings_row_error_log">Log Kesalahan</string>
+    <string name="settings_row_error_log_summary">Masalah yang dialami aplikasi, untuk dibagikan ke dukungan.</string>
+</resources>

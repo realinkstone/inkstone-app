@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_library_cards">Cartes de la bibliothèque</string>
+    <string name="appearance_library_cards_summary">Grille compacte, liste détaillée, taille de la grille et progression de lecture.</string>
+    <string name="appearance_series_page">Page de la série</string>
+    <string name="appearance_series_page_summary">Bannière de couverture, synopsis et page sur laquelle s’ouvre une série.</string>
+    <string name="appearance_card_badges">Badges des cartes</string>
+    <string name="appearance_card_badges_summary">Les badges que portent les couvertures et le coin où chacun se place.</string>
+</resources>

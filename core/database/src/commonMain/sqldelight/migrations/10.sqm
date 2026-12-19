@@ -1,0 +1,31 @@
+-- Version 10: the library folders the app keeps in step with the imported titles (design docs/design/local-files.md, Watched folders).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- A folder is one `watchedFolderEntity` row. What a scan skipped and what it last did are small JSON documents, kept whole because
+-- they are only ever read and written with the folder. `watchedFolderRemovedEntity` remembers the id a removed folder had, so picking
+-- the same folder again gets the same id back and with it every stable title id.
+CREATE TABLE watchedFolderEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    uri TEXT NOT NULL,
+    bookmark TEXT,
+    identityKey TEXT NOT NULL,
+    displayPath TEXT NOT NULL,
+    addedAtEpochMillis INTEGER NOT NULL,
+    lastScanAtEpochMillis INTEGER,
+    lastScanStatus TEXT,
+    state TEXT NOT NULL,
+    lastError TEXT,
+    autoScan INTEGER NOT NULL,
+    ignoredSeriesIds TEXT NOT NULL,
+    skipped TEXT NOT NULL,
+    lastReport TEXT
+);
+
+CREATE UNIQUE INDEX watchedFolderByIdentity ON watchedFolderEntity (identityKey);
+
+CREATE TABLE watchedFolderRemovedEntity (
+    identityKey TEXT NOT NULL PRIMARY KEY,
+    folderId TEXT NOT NULL
+);

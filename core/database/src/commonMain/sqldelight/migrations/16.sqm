@@ -1,0 +1,9 @@
+-- Version 16: what a failed download remembers so the queue can try it again by itself (docs/design/downloads.md).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- `failureKind` is why the chapter failed: 'network' when trying again later can help, 'permanent' when it cannot. `attemptCount` is
+-- the automatic retry that is waiting, or the retries spent when the chapter gave up, and `nextRetryAtEpochMillis` is when the waiting
+-- retry is due. A row from before this reads NULL, 0 and NULL, which is a plain failure that only a tap on Retry tries again.
+ALTER TABLE downloadEntity ADD COLUMN failureKind TEXT;
+ALTER TABLE downloadEntity ADD COLUMN attemptCount INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE downloadEntity ADD COLUMN nextRetryAtEpochMillis INTEGER;

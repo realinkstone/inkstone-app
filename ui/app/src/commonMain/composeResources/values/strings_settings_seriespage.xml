@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seriespage_title">Series page</string>
+    <string name="seriespage_banner_section">Cover banner</string>
+    <string name="seriespage_banner">Cover banner</string>
+    <string name="seriespage_banner_note">Show the cover as a soft banner behind the series page.</string>
+    <string name="seriespage_range">Range</string>
+    <string name="seriespage_range_note">How far down the page the banner reaches.</string>
+    <string name="seriespage_range_half">Half</string>
+    <string name="seriespage_range_full">Full</string>
+    <string name="seriespage_effect">Effect</string>
+    <string name="seriespage_effect_note">Custom appears when you adjust the sliders below.</string>
+    <string name="seriespage_effect_clear">Clear</string>
+    <string name="seriespage_effect_soft">Soft</string>
+    <string name="seriespage_effect_custom">Custom</string>
+    <string name="seriespage_effect_balanced">Balanced</string>
+    <string name="seriespage_scroll">Scroll banner with content</string>
+    <string name="seriespage_scroll_linked">The banner moves up with the page.</string>
+    <string name="seriespage_scroll_pinned">The banner stays put and fades as you scroll.</string>
+    <string name="seriespage_advanced">Advanced</string>
+    <string name="seriespage_advanced_note">Blur, top opacity and transition range.</string>
+    <string name="seriespage_restore">Restore balanced</string>
+    <string name="seriespage_blur">Blur</string>
+    <string name="seriespage_top_opacity">Top opacity</string>
+    <string name="seriespage_transition">Transition range</string>
+    <string name="seriespage_banner_footer">Covers that Content settings blur or hide never appear as a banner.</string>
+    <string name="seriespage_synopsis_section">Synopsis</string>
+    <string name="seriespage_synopsis">Expand synopsis by default</string>
+    <string name="seriespage_synopsis_note">Show the whole synopsis when a series opens.</string>
+    <string name="seriespage_cards_section">Info cards</string>
+    <string name="seriespage_tap_expand">Tap a card to show more</string>
+    <string name="seriespage_tap_expand_note">Tap anywhere on Details, Also known as or Genres and tags to open or fold it, not only its More button.</string>
+    <string name="seriespage_chapters_section">Chapter list</string>
+    <string name="seriespage_newest_first">Newest first</string>
+    <string name="seriespage_newest_first_note">Show the highest chapter number at the top.</string>
+    <string name="seriespage_hide_read">Hide read chapters</string>
+    <string name="seriespage_hide_read_note">Leave out chapters you finished, keeping the one you resume at.</string>
+    <string name="seriespage_merge">Merge duplicate chapters</string>
+    <string name="seriespage_merge_note">Show one chapter per number when a source lists a number more than once.</string>
+    <string name="seriespage_opening_section">Opening</string>
+    <string name="seriespage_opening">Open series on</string>
+    <string name="seriespage_opening_note">Last used reopens the Info or Read page you left. Wide layouts show Info beside the chapters either way.</string>
+    <string name="seriespage_pane_read">Read</string>
+    <string name="seriespage_pane_last">Last used</string>
+    <string name="seriespage_pane_info">Info</string>
+</resources>

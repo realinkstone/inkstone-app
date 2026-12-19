@@ -1,0 +1,43 @@
+selectAll:
+SELECT *
+FROM libraryCategoryEntity
+ORDER BY sortOrder ASC, id ASC;
+
+selectById:
+SELECT *
+FROM libraryCategoryEntity
+WHERE id = ?;
+
+selectByNameKey:
+SELECT *
+FROM libraryCategoryEntity
+WHERE nameKey = ?;
+
+nextSortOrder:
+SELECT COALESCE(MAX(sortOrder), -1) + 1
+FROM libraryCategoryEntity;
+
+insertCategory:
+INSERT INTO libraryCategoryEntity (id, name, nameKey, sortOrder, updatedAtEpochMillis, trackUpdates, sortMode, sortDescending, showInLibrary)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+rename:
+UPDATE libraryCategoryEntity
+SET name = ?, nameKey = ?, updatedAtEpochMillis = ?
+WHERE id = ?;
+
+setSortOrder:
+UPDATE libraryCategoryEntity
+SET sortOrder = ?, updatedAtEpochMillis = ?
+WHERE id = ?;
+
+-- The options that stay on this device in the Flutter app (trackUpdates, sortMode, sortDescending, showInLibrary) do not
+-- move `updatedAtEpochMillis`, which only a create, a rename, a reorder and a delete move.
+setOptions:
+UPDATE libraryCategoryEntity
+SET trackUpdates = ?, sortMode = ?, sortDescending = ?, showInLibrary = ?
+WHERE id = ?;
+
+deleteById:
+DELETE FROM libraryCategoryEntity
+WHERE id = ?;

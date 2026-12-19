@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_search">Search settings</string>
+    <string name="settings_group_extensions">Extensions</string>
+    <string name="settings_group_privacy">Privacy</string>
+    <string name="settings_row_parental">Parental Controls</string>
+    <string name="settings_row_parental_summary">Reading hours and a genre blocklist behind a PIN.</string>
+    <string name="settings_row_source_safety">Source Safety</string>
+    <string name="settings_row_source_safety_summary">Hide mature titles from outward surfaces and the Library, and set incognito.</string>
+    <string name="settings_row_app_lock">App Lock</string>
+    <string name="settings_row_app_lock_summary">Ask for a biometric or PIN before Reader opens.</string>
+    <string name="settings_group_content_family">Content &amp; Family</string>
+    <string name="settings_row_content">Content</string>
+    <string name="settings_row_source_preferences">Source Preferences</string>
+    <string name="settings_page_back">Back</string>
+    <string name="settings_covers_title">Covers, on your terms</string>
+
+    <string name="settings_group_appearance">Appearance</string>
+    <string name="settings_group_library">Library</string>
+    <string name="settings_group_sources">Sources</string>
+    <string name="settings_row_appearance">Appearance</string>
+    <string name="settings_row_appearance_summary">Accent color, display, theme and font</string>
+    <string name="settings_row_library_updates">Library Updates</string>
+    <string name="settings_row_library_updates_summary">Check for new chapters and choose how to be told</string>
+    <string name="settings_row_recent_updates">Recent Updates</string>
+    <string name="settings_row_recent_updates_summary">The titles that gained chapters, newest first</string>
+    <string name="settings_row_upcoming">Upcoming Releases</string>
+    <string name="settings_row_upcoming_summary">When the next chapters are due, and what to leave out</string>
+    <string name="settings_row_statistics">Statistics</string>
+    <string name="settings_row_statistics_summary">Time read, streaks and habits</string>
+    <string name="settings_row_backup">Backup and Restore</string>
+    <string name="settings_row_backup_summary">Export, import and automatic backups</string>
+    <string name="settings_row_navigation">Navigation</string>
+    <string name="settings_row_navigation_summary">Tabs, the sidebar and the Continue Reading button</string>
+    <string name="settings_row_sources">Sources</string>
+    <string name="settings_row_sources_summary">Installed sources and repositories</string>
+
+    <string name="settings_content_title">Content</string>
+    <string name="settings_content_intro">Choose how covers are shown by rating. A blurred cover can be tapped to reveal it. Titles with no rating stay Unknown.</string>
+
+    <string name="settings_rating_unknown">Unknown</string>
+    <string name="settings_rating_mature">Mature</string>
+    <string name="settings_rating_restricted">Restricted</string>
+
+    <string name="settings_action_show">Show</string>
+    <string name="settings_action_blur">Blur</string>
+    <string name="settings_action_hide">Hide</string>
+    <string name="settings_choice_description">%1$s: %2$s</string>
+
+    <string name="settings_mature_locked">Sign in to change</string>
+    <string name="settings_restricted_locked">Restricted content is locked</string>
+
+    <string name="settings_adult_sources">Show restricted sources in repositories</string>
+    <string name="settings_adult_sources_hint">Lists restricted sources in the catalog of a repository.</string>
+
+    <string name="settings_sources_title">Source settings</string>
+    <string name="settings_auto_update">Update sources on launch</string>
+    <string name="settings_auto_update_hint">Checks your installed sources for updates a few seconds after the app opens.</string>
+
+    <string name="settings_clear_logins">Clear saved logins and browser data</string>
+    <string name="settings_clear_logins_hint">Every source forgets its saved login and solved security checks.</string>
+    <string name="settings_clearing_logins">Clearing saved logins</string>
+    <string name="settings_clear_dialog_title">Clear saved logins?</string>
+    <string name="settings_clear_dialog_message">Every source forgets its saved login, and the browser data kept for security checks is removed. You can sign in again at any time.</string>
+    <string name="settings_clear_confirm">Clear</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_group_support">Support</string>
+    <string name="settings_row_contact">Contact Support</string>
+    <string name="settings_row_contact_summary">Email us about a bug or a question.</string>
+    <string name="settings_row_community">Join Community</string>
+    <string name="settings_row_community_summary">Chat with other readers on Discord.</string>
+    <string name="settings_group_about">About</string>
+    <string name="settings_row_version_summary">Mention this if you contact support about a bug.</string>
+    <string name="settings_row_whats_new">What\'s New</string>
+    <string name="settings_row_whats_new_summary">Release notes for recent versions.</string>
+    <string name="settings_row_privacy">Privacy Policy</string>
+    <string name="settings_row_terms">Terms of Use</string>
+    <string name="settings_about_note">Reader is for the comics and novels you bring yourself. Reading never needs an account; signing in adds sync, comments and profiles.</string>
+    <string name="settings_group_moderation">Moderation</string>
+    <string name="settings_row_moderation">Comment Moderation</string>
+    <string name="settings_row_moderation_summary">Review reports, remove comments, mute or ban.</string>
+</resources>

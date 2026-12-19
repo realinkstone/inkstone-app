@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_sheets_order_oldest">Terlama dulu</string>
+    <string name="reader_sheets_order_newest">Terbaru dulu</string>
+    <string name="reader_sheets_row_current">Chapter saat ini</string>
+    <string name="reader_sheets_row_read">Sudah dibaca</string>
+    <string name="reader_sheets_row_unread">Belum dibaca</string>
+    <string name="reader_sheets_row_locked">Terkunci, terbuka dalam %1$s</string>
+    <string name="reader_sheets_size_small">Kecil</string>
+    <string name="reader_sheets_size_medium">Sedang</string>
+    <string name="reader_sheets_size_large">Besar</string>
+    <string name="reader_sheets_shape_tall">Tinggi</string>
+    <string name="reader_sheets_shape_portrait">Potret</string>
+    <string name="reader_sheets_shape_square">Persegi</string>
+    <string name="reader_sheets_actions_saved">Disimpan di Gambar</string>
+    <string name="reader_sheets_actions_save_failed">Halaman itu tidak bisa disimpan.</string>
+    <string name="reader_sheets_marks_sort_chapter">Menurut Chapter</string>
+    <string name="reader_sheets_marks_sort_time">Terbaru Dulu</string>
+    <string name="reader_sheets_marks_tab_all">Semua</string>
+    <string name="reader_sheets_marks_tab_highlights">Sorotan</string>
+    <string name="reader_sheets_marks_tab_notes">Catatan</string>
+    <string name="reader_sheets_marks_tab_bookmarks">Bookmark</string>
+</resources>

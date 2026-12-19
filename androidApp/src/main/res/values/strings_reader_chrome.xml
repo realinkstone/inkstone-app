@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_close">Close</string>
+    <string name="reader_chrome_incognito">Incognito: history paused</string>
+
+    <string name="reader_chrome_action_comments">Comments</string>
+    <string name="reader_chrome_action_direction">Switch reading direction</string>
+    <string name="reader_chrome_action_reading_mode">Toggle reading mode</string>
+    <string name="reader_chrome_action_quick_settings">Reading settings</string>
+    <string name="reader_chrome_action_font_smaller">Decrease font size</string>
+    <string name="reader_chrome_action_font_larger">Increase font size</string>
+    <string name="reader_chrome_action_layout">Switch between scrolling and pages</string>
+    <string name="reader_chrome_action_find">Find in chapter</string>
+    <string name="reader_chrome_action_bookmark">Bookmark this page</string>
+    <string name="reader_chrome_action_marks">Marks and bookmarks</string>
+    <string name="reader_chrome_action_translate">Translate this chapter</string>
+
+    <string name="reader_chrome_chapters">Choose a chapter</string>
+    <string name="reader_chrome_title_description">%1$s, %2$s</string>
+    <string name="reader_chrome_previous_chapter">Previous chapter</string>
+    <string name="reader_chrome_next_chapter">Next chapter</string>
+    <string name="reader_chrome_start_auto_scroll">Start auto-scroll</string>
+    <string name="reader_chrome_pause_auto_scroll">Pause auto-scroll</string>
+    <string name="reader_chrome_jump_to_page">Jump to page</string>
+    <string name="reader_chrome_progress">Reading progress</string>
+
+    <string name="reader_chrome_loading">Loading the chapter</string>
+    <string name="reader_chrome_translate_options">Translation options</string>
+</resources>

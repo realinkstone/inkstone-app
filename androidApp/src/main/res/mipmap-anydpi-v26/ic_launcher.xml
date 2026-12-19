@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Inkstone mark on sumi; a one colour drop and seal for themed icons. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_inkstone_fg" />
+    <monochrome android:drawable="@drawable/ic_inkstone_mono" />
+</adaptive-icon>

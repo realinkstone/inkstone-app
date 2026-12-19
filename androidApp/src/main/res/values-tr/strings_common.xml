@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_retry">Yeniden dene</string>
+    <string name="common_verify_check">Tarayıcıda doğrula</string>
+    <string name="common_loading">Yükleniyor</string>
+    <string name="common_rating_mature">Yetişkin</string>
+    <string name="common_rating_restricted">Kısıtlı</string>
+    <string name="common_status_ongoing">Devam ediyor</string>
+    <string name="common_status_completed">Tamamlandı</string>
+    <string name="common_status_hiatus">Ara verildi</string>
+    <string name="common_status_cancelled">İptal edildi</string>
+</resources>

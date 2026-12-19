@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Постранично (слева направо)</string>
+    <string name="reader_mode_paged_rtl">Постранично (справа налево)</string>
+    <string name="reader_mode_paged_vertical">Постранично (вертикально)</string>
+    <string name="reader_mode_long_strip">Длинная лента</string>
+    <string name="reader_mode_long_strip_gaps">Длинная лента с промежутками</string>
+    <string name="reader_novel_mode_scroll">Прокрутка</string>
+    <string name="reader_novel_mode_paged_ltr">Постранично (слева направо)</string>
+    <string name="reader_novel_mode_paged_rtl">Постранично (справа налево)</string>
+    <string name="reader_rotation_automatic">Автоматически</string>
+    <string name="reader_rotation_portrait">Портретная</string>
+    <string name="reader_rotation_landscape">Альбомная</string>
+    <string name="reader_rotation_portrait_up">Портретная, вверх</string>
+    <string name="reader_navigation_buttons">Кнопки</string>
+    <string name="reader_navigation_pull">Потяните</string>
+    <string name="reader_navigation_auto_advance">Автопереход</string>
+    <string name="reader_navigation_infinite_scroll">Бесконечная прокрутка</string>
+    <string name="reader_pull_sensitivity_light">Лёгкая</string>
+    <string name="reader_pull_sensitivity_normal">Обычная</string>
+    <string name="reader_pull_sensitivity_firm">Плотная</string>
+    <string name="reader_network_always">Всегда</string>
+    <string name="reader_network_wifi_only">Только Wi-Fi</string>
+    <string name="reader_network_never">Никогда</string>
+    <string name="reader_cache_ahead_minimal">Минимальная (3 страницы)</string>
+    <string name="reader_cache_ahead_standard">Стандартная (8 страниц)</string>
+    <string name="reader_cache_ahead_generous">Щедрая (20 страниц)</string>
+    <string name="reader_cache_ahead_whole_chapter">Вся глава</string>
+    <string name="reader_floating_rotate_screen">Повернуть экран</string>
+    <string name="reader_floating_auto_scroll">Автопрокрутка</string>
+    <string name="reader_floating_share_page">Поделиться страницей</string>
+    <string name="reader_floating_download_chapter">Скачать главу</string>
+    <string name="reader_floating_jump_to_page">Перейти к странице</string>
+    <string name="reader_floating_reader_settings">Настройки читалки</string>
+</resources>

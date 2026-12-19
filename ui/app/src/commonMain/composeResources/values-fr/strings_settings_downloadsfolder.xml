@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloadsfolder_title">Emplacement des téléchargements</string>
+    <string name="downloadsfolder_in_use">En cours d’utilisation</string>
+    <string name="downloadsfolder_app_storage">Stockage de l’app</string>
+    <string name="downloadsfolder_your_folder">Ton dossier</string>
+    <string name="downloadsfolder_fell_back">Le dossier choisi n’a pas pu être ouvert, le dossier propre à l’app est donc utilisé.</string>
+    <string name="downloadsfolder_move">Déplacer les chapitres enregistrés</string>
+    <string name="downloadsfolder_choose">Choisir un dossier</string>
+    <string name="downloadsfolder_moving">Déplacement %1$d%%</string>
+    <string name="downloadsfolder_choose_note">Choisis n’importe quel dossier, sur cet appareil, un disque externe ou iCloud Drive.</string>
+    <string name="downloadsfolder_use_app">Utiliser le stockage de l’app</string>
+    <string name="downloadsfolder_use_app_note">Remet les chapitres enregistrés dans le dossier propre à l’app.</string>
+    <string name="downloadsfolder_move_note">Les chapitres enregistrés vont dans le dossier choisi, et les nouveaux téléchargements aussi. Le déplacement peut durer pour une grande bibliothèque, et la file attend la fin.</string>
+</resources>

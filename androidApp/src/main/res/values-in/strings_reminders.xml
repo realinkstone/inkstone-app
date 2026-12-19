@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_title">Jangan putuskan rentetanmu</string>
+    <string name="reminder_streak_body">Kamu belum membaca apa pun hari ini. Buka satu bab untuk menjaganya.</string>
+    <string name="reminder_weekly_title">Tertinggal dari target bacaanmu</string>
+    <plurals name="reminder_weekly_body">
+        <item quantity="other">Kamu sudah membaca %1$d dari %2$d bab minggu ini. Masih ada waktu.</item>
+    </plurals>
+</resources>

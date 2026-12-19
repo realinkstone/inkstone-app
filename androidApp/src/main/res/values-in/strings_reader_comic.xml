@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_comic_page">Halaman %1$d</string>
+    <string name="reader_comic_page_error">Halaman %1$d: %2$s</string>
+    <string name="reader_comic_error_no_connection">Tidak ada koneksi</string>
+    <string name="reader_comic_error_timed_out">Waktu habis</string>
+    <string name="reader_comic_error_server">Kesalahan server</string>
+    <string name="reader_comic_error_unknown">Tidak dapat memuat halaman ini</string>
+    <string name="reader_comic_retry">Coba Lagi</string>
+    <string name="reader_comic_end_of">Akhir %1$s</string>
+    <string name="reader_comic_end_of_series">Akhir seri</string>
+    <string name="reader_comic_next">Berikutnya: %1$s</string>
+    <string name="reader_comic_pull_up">Tarik ke atas untuk %1$s</string>
+    <string name="reader_comic_next_chapter_fallback">chapter berikutnya</string>
+    <string name="reader_comic_divider">Akhir %1$s. Sekarang: %2$s.</string>
+    <string name="reader_comic_card_ended">Akhir %1$s</string>
+    <string name="reader_comic_zoom_in">Perbesar</string>
+    <string name="reader_comic_zoom_out">Perkecil</string>
+</resources>

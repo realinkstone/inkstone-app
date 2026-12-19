@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Fundo</string>
+    <string name="background_section">Plano de fundo do app</string>
+    <string name="background_note">Uma capa mais nítida atrás do vidro</string>
+    <string name="background_standard">Padrão</string>
+    <string name="background_blurred">Arte desfocada</string>
+    <string name="background_gallery">Galeria de arte</string>
+    <string name="background_standard_note">A página lisa, sem nada atrás do vidro.</string>
+    <string name="background_artwork">Arte</string>
+    <string name="background_source">Fonte da arte</string>
+    <string name="background_source_read">Última leitura</string>
+    <string name="background_source_added">Adicionados recentemente</string>
+    <string name="background_source_updated">Atualizados recentemente</string>
+    <string name="background_source_note">Só títulos que nenhuma regra de conteúdo desfoca ou oculta, e nunca os adultos ou restritos.</string>
+    <string name="background_no_artwork">Salve ou leia um título e a capa dele aparece aqui.</string>
+    <string name="background_look">Aparência</string>
+    <string name="background_opacity">Opacidade da imagem</string>
+    <string name="background_overlay">Intensidade da camada</string>
+    <string name="background_blur">Desfoque da imagem</string>
+    <string name="background_restore">Restaurar padrões</string>
+</resources>

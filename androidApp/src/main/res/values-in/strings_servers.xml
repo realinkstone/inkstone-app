@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_servers">Server</string>
+    <string name="settings_row_servers_summary">Baca dari server milikmu: Komga, Kavita, atau katalog OPDS.</string>
+</resources>

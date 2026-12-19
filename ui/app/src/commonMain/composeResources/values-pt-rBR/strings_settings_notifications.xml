@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notificações</string>
+    <string name="notifications_status">Status</string>
+    <string name="notifications_status_available">Disponível</string>
+    <string name="notifications_status_unavailable">Ainda não configurado</string>
+    <string name="notifications_status_unavailable_body">Esta versão ainda não tem notificações push configuradas.</string>
+    <string name="notifications_device">Dispositivo</string>
+    <string name="notifications_open">Abrir</string>
+    <string name="notifications_guide">Verificações em segundo plano não chegam</string>
+    <string name="notifications_guide_summary">Alguns celulares interrompem tarefas em segundo plano. Veja a solução.</string>
+    <string name="notifications_device_settings">Ajustes de notificações</string>
+    <string name="notifications_permission_allowed">Permitido</string>
+    <string name="notifications_permission_denied">Desativado nos ajustes do sistema</string>
+    <string name="notifications_permission_unknown">Ainda não solicitado</string>
+    <string name="notifications_push">Notificações push</string>
+    <string name="notifications_push_note">Deixa o Reader avisar você sobre o que acontece na sua conta, como uma resposta ao seu comentário, mesmo com o app fechado.</string>
+    <string name="notifications_streak">Lembrete de sequência</string>
+    <string name="notifications_streak_label">Não perca sua sequência</string>
+    <string name="notifications_streak_note">Um lembrete toda noite, só se você ainda não leu nada naquele dia. Totalmente local, sem conta nem servidor.</string>
+    <string name="notifications_weekly">Meta semanal</string>
+    <string name="notifications_weekly_label">Lembrar se eu estiver atrasado</string>
+    <string name="notifications_weekly_note">Um lembrete à noite, só se o ritmo desta semana ficou abaixo da sua meta. Totalmente local, sem conta nem servidor.</string>
+    <string name="notifications_weekly_target">Capítulos por semana</string>
+    <string name="notifications_weekly_progress">%1$d capítulos lidos esta semana</string>
+</resources>

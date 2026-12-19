@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">Contenu</string>
+    <string name="content_covers">Des couvertures, selon vos règles</string>
+    <string name="content_covers_show">Afficher</string>
+    <string name="content_covers_blur">Flou</string>
+    <string name="content_covers_hide">Masquer</string>
+    <string name="content_note">Les couvertures floutées peuvent être touchées pour les révéler. Les titres non classés restent Inconnus.</string>
+    <string name="content_ratings_eyebrow">Comment chaque classification s’affiche</string>
+    <string name="content_ratings">Classifications</string>
+    <string name="content_rating_unknown">Inconnu</string>
+    <string name="content_rating_mature">Adulte</string>
+    <string name="content_rating_restricted">Restreint</string>
+    <string name="content_lock_mature">Les titres pour adultes restent masqués jusqu’à votre connexion. Connectez-vous pour changer cela.</string>
+    <string name="content_lock_restricted">Le contenu restreint est verrouillé. Les titres et sources restreints restent masqués jusqu’au déverrouillage.</string>
+    <string name="content_adult_sources">Afficher les sources restreintes dans les dépôts</string>
+</resources>

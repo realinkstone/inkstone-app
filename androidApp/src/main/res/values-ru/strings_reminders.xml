@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_title">Не потеряйте серию</string>
+    <string name="reminder_streak_body">Сегодня вы ещё ничего не читали. Откройте главу, чтобы сохранить её.</string>
+    <string name="reminder_weekly_title">Вы отстаёте от цели по чтению</string>
+    <plurals name="reminder_weekly_body">
+        <item quantity="one">На этой неделе прочитано %1$d из %2$d глав. Ещё есть время.</item>
+        <item quantity="few">На этой неделе прочитано %1$d из %2$d глав. Ещё есть время.</item>
+        <item quantity="many">На этой неделе прочитано %1$d из %2$d глав. Ещё есть время.</item>
+        <item quantity="other">На этой неделе прочитано %1$d из %2$d глав. Ещё есть время.</item>
+    </plurals>
+</resources>

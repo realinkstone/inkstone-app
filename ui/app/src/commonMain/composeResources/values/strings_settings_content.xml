@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">Content</string>
+    <string name="content_covers">Covers, on your terms</string>
+    <string name="content_covers_show">Show</string>
+    <string name="content_covers_blur">Blur</string>
+    <string name="content_covers_hide">Hide</string>
+    <string name="content_note">Blurred covers can be tapped to reveal. Unrated titles stay Unknown.</string>
+    <string name="content_ratings_eyebrow">How each rating shows</string>
+    <string name="content_ratings">Ratings</string>
+    <string name="content_rating_unknown">Unknown</string>
+    <string name="content_rating_mature">Mature</string>
+    <string name="content_rating_restricted">Restricted</string>
+    <string name="content_lock_mature">Mature titles stay hidden until you sign in. Sign in to change this.</string>
+    <string name="content_lock_restricted">Restricted content is locked. Restricted titles and sources stay hidden until it is unlocked.</string>
+    <string name="content_adult_sources">Show restricted sources in repositories</string>
+</resources>

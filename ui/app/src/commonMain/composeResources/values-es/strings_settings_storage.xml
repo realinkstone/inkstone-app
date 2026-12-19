@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Almacenamiento</string>
+    <string name="storage_cache">Caché de lectura</string>
+    <string name="storage_cache_note">Las imágenes de los capítulos se conservan para que se abran sin red. Al llegar al límite, se eliminan primero las más antiguas. Un límite nuevo se aplica la próxima vez que se abra un lector.</string>
+    <string name="storage_limit">Límite</string>
+    <string name="storage_cache_used">En caché ahora</string>
+    <string name="storage_cache_empty">Nada en caché</string>
+    <string name="storage_clear">Quitar</string>
+    <string name="storage_clearing">Borrando</string>
+    <string name="storage_clear_note">Las imágenes se vuelven a obtener cuando las lees.</string>
+    <string name="storage_catalogue">Catálogo combinado</string>
+    <string name="storage_catalogue_build">Crear el catálogo completo</string>
+    <string name="storage_catalogue_build_note">Lee todas las páginas de las listas de tus fuentes mientras la app está abierta, para que Todas las fuentes tenga más.</string>
+    <string name="storage_catalogue_held">Títulos guardados</string>
+    <string name="storage_catalogue_count">%1$d títulos. Se vuelve a llenar mientras exploras.</string>
+    <string name="storage_catalogue_empty">Vacío</string>
+    <string name="storage_breakdown">En este dispositivo</string>
+    <string name="storage_breakdown_empty">Aún no hay nada almacenado.</string>
+    <string name="storage_total">Total</string>
+    <string name="storage_bucket_downloads">Capítulos descargados</string>
+    <string name="storage_bucket_imports">Títulos importados</string>
+    <string name="storage_bucket_images">Imágenes de páginas y portadas</string>
+    <string name="storage_bucket_chapters">Texto de capítulos y listas de páginas</string>
+    <string name="storage_bucket_other">Otro</string>
+</resources>

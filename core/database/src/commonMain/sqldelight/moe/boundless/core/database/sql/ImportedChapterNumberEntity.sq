@@ -1,0 +1,31 @@
+-- The chapter numbers (in thousandths) a foreign import knew were read. A restore is a union, so there is no delete by number.
+selectForSeries:
+SELECT numberKey
+FROM importedChapterNumberEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY numberKey ASC;
+
+countAll:
+SELECT COUNT(*)
+FROM importedChapterNumberEntity;
+
+-- The titles of the page after (afterSourceId, afterMangaId), at most :limit, in primary key order. A title is never split
+-- over two pages, so the writer never meets one key twice.
+titlesAfter:
+SELECT sourceId, mangaId
+FROM importedChapterNumberEntity
+WHERE sourceId >= :afterSourceId AND (sourceId > :afterSourceId OR mangaId > :afterMangaId)
+GROUP BY sourceId, mangaId
+ORDER BY sourceId ASC, mangaId ASC
+LIMIT :limit;
+
+firstTitles:
+SELECT sourceId, mangaId
+FROM importedChapterNumberEntity
+GROUP BY sourceId, mangaId
+ORDER BY sourceId ASC, mangaId ASC
+LIMIT :limit;
+
+insertNumber:
+INSERT OR IGNORE INTO importedChapterNumberEntity (sourceId, mangaId, numberKey)
+VALUES (?, ?, ?);

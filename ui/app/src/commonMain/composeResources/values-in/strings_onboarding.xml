@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_continue">Lanjutkan</string>
+    <string name="onboarding_start">Mulai membaca</string>
+    <string name="onboarding_step_of">Langkah %1$d dari %2$d</string>
+    <string name="onboarding_welcome_eyebrow">Selamat datang</string>
+    <string name="onboarding_welcome_title">Boundless</string>
+    <string name="onboarding_welcome_product">Reader</string>
+    <string name="onboarding_welcome_body">Reader untuk manga, manhwa, dan novel yang Anda bawa sendiri. Tidak menyediakan konten apa pun, dan membaca tidak memerlukan akun.</string>
+    <string name="onboarding_accent_eyebrow">Aksen</string>
+    <string name="onboarding_accent_title">Aksenmu</string>
+    <string name="onboarding_accent_body">Mewarnai tombol, sorotan, dan tanda di seluruh aplikasi. Ubah kapan saja di Tampilan.</string>
+    <string name="onboarding_icon_eyebrow">Ikon</string>
+    <string name="onboarding_icon_title">Ikonmu</string>
+    <string name="onboarding_icon_body">Cocok dengan aksen apa pun yang Anda suka. Ubah kapan saja di Tampilan.</string>
+    <string name="onboarding_sidebar_eyebrow">Sidebar</string>
+    <string name="onboarding_sidebar_title">Bilah sisimu</string>
+    <string name="onboarding_sidebar_body">Pilih tampilan bilah sisi. Ubah kapan saja di Navigasi.</string>
+    <string name="onboarding_finish_eyebrow">Siap</string>
+    <string name="onboarding_finish_title">Siap digunakan</string>
+    <string name="onboarding_finish_body">Tambah sumber dari Jelajahi kapan pun kamu siap.</string>
+    <string name="lock_eyebrow">Reader</string>
+    <string name="lock_title">Terkunci</string>
+    <string name="lock_pin_dots">%1$d dari %2$d</string>
+    <string name="lock_delete">Hapus</string>
+    <string name="lock_choose_new">Pilih PIN baru.</string>
+    <string name="lock_choose_again">Masukkan PIN baru sekali lagi.</string>
+    <string name="lock_needs_new">PIN-mu tidak terbawa dari versi sebelumnya. Konfirmasi bahwa ini kamu untuk membuat yang baru.</string>
+    <string name="lock_set_new_pin">Atur PIN Baru</string>
+    <string name="lock_no_record_note">PIN tersimpan tidak ada di perangkat ini. Reset menonaktifkan Kunci App; atur PIN baru dari Pengaturan.</string>
+    <string name="lock_reset">Reset Kunci App</string>
+    <string name="lock_cancel">Batal</string>
+    <string name="lock_use_biometric">Gunakan %1$s</string>
+    <string name="lock_forgot">Lupa PIN?</string>
+</resources>

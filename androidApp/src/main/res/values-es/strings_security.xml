@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_biometric_name">Biometría</string>
+    <string name="parental_hours_closed_title">Fuera del horario de lectura</string>
+    <string name="parental_hours_closed_body">Explorar y Buscar solo están disponibles durante el horario de lectura definido en el Control parental. Pide a un adulto que lo ajuste en Ajustes.</string>
+    <string name="safety_title">Seguridad de la fuente</string>
+    <string name="safety_back">Atrás</string>
+    <string name="safety_intro_title">Guarda los títulos para ti</string>
+    <string name="safety_intro_body">Elige dónde se ocultan los títulos %1$s: fuera de la app y en tu biblioteca. La fuente, la clasificación y las palabras clave del Control parental deciden qué cuenta.</string>
+    <string name="safety_intro_note">Esto solo oculta cosas de la vista. Nunca levanta un bloqueo del Control parental ni cambia un ajuste de contenido, y no se elimina nada.</string>
+    <string name="safety_categories_unlocked">Adultos o sin restricción</string>
+    <string name="safety_categories_locked">Adultos</string>
+    <string name="safety_hide_on">Ocultar en</string>
+    <string name="safety_surface_notifications">Notificaciones de actualizaciones</string>
+    <string name="safety_surface_history">Historial y continuar</string>
+    <string name="safety_surface_updates">Feed de actualizaciones</string>
+    <string name="safety_note_notifications">Un título oculto recibe un texto genérico y su notificación no aparece en la pantalla de bloqueo de Android. Con Desactivado no se oculta nada.</string>
+    <string name="safety_note_history">Un título oculto no aparece en el historial ni en Continuar leyendo, pero se sigue registrando, así retomas donde lo dejaste.</string>
+    <string name="safety_note_updates">Un título oculto no aparece en Actualizaciones recientes. La búsqueda de actualizaciones sigue encontrando sus capítulos nuevos.</string>
+    <string name="safety_level_off">Desactivado</string>
+    <string name="safety_level_unrestricted">Sin restricción</string>
+    <string name="safety_level_mature_up">Adultos y superior</string>
+    <string name="safety_level_mature">Adultos</string>
+    <string name="safety_library">Ocultar de la biblioteca</string>
+    <string name="safety_hide_mature">Ocultar títulos para adultos</string>
+    <string name="safety_hide_mature_unlocked">También oculta los títulos sin restricción.</string>
+    <string name="safety_hide_unrestricted">Ocultar títulos sin restricción</string>
+    <string name="safety_hide_sources">Ocultar fuentes</string>
+    <string name="safety_sources_none">Ninguno elegido</string>
+    <plurals name="safety_sources_chosen">
+        <item quantity="one">%d fuente elegida</item>
+        <item quantity="many">%d fuentes elegidas</item>
+        <item quantity="other">%d fuentes elegidas</item>
+    </plurals>
+    <string name="safety_library_note">Los títulos ocultos salen de la cuadrícula y los recuentos de la biblioteca y no envían notificaciones de actualización. Siguen guardados, sincronizados y en las copias de seguridad, y se abren desde Explorar y el historial.</string>
+    <string name="safety_sources_note">Todos los títulos de una fuente activada aquí se ocultan de tu biblioteca, sea cual sea su clasificación.</string>
+    <string name="safety_sources_empty">No hay fuentes instaladas.</string>
+    <string name="safety_incognito">Incógnito</string>
+    <string name="safety_incognito_mode">Modo incógnito</string>
+    <string name="safety_incognito_mode_note">Pausa el historial en esta sesión. Se desactiva la próxima vez que abras la app.</string>
+    <string name="safety_incognito_mode_note_kept">Pausa el historial. Se activa en cada inicio.</string>
+    <string name="safety_keep_incognito">Mantener incógnito activado al abrir</string>
+    <string name="safety_keep_incognito_note">Empieza cada inicio con el modo incógnito activado. Una insignia se muestra mientras está activado.</string>
+    <string name="safety_incognito_for">Incógnito para títulos %1$s</string>
+    <string name="safety_rule_never">Nunca</string>
+    <string name="safety_rule_ask">Preguntar</string>
+    <string name="safety_rule_always">Siempre</string>
+    <string name="safety_applies_to">Se aplica a</string>
+    <string name="safety_min_mature">Adultos y superior</string>
+    <string name="safety_min_unrestricted">Sin restricción</string>
+    <string name="safety_rule_note_never">Incógnito sigue desactivado salvo que lo actives tú.</string>
+    <string name="safety_rule_note_ask">Se te pregunta una vez por título en cada sesión. Los títulos en incógnito no se añaden al historial, así que no tienen posición para Continuar.</string>
+    <string name="safety_rule_note_always">Estos títulos se abren en incógnito: sin entrada en el historial, así que sin posición para Continuar. Desactívalo por título en los ajustes del lector.</string>
+    <string name="safety_pause_trackers">Pausar tracker y progreso en la nube</string>
+    <string name="safety_pause_trackers_note">Mientras el modo incógnito está activado</string>
+    <string name="safety_pause_trackers_footer">Desactivado por defecto: incógnito solo pausa el historial. Activado, los capítulos terminados en incógnito nunca se envían a tus trackers ni al progreso en la nube. Aquí siguen figurando como leídos.</string>
+</resources>

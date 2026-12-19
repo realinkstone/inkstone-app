@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Only the GitHub APK build installs its own update (see appupdate/AppInstaller). The Play bundle never carries this. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <!-- The system's answer to an install session: it asks the reader to confirm, or reports why it failed. -->
+        <receiver
+            android:name="moe.boundless.kmp.appupdate.InstallResultReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

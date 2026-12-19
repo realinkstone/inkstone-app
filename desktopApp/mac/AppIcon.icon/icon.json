@@ -1,0 +1,18 @@
+{
+  "fill": {
+    "solid": "srgb:0.04314,0.04314,0.04314,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "R.png",
+          "name": "R"
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

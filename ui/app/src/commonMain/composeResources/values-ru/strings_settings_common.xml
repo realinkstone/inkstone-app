@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_done">Готово</string>
+    <string name="settings_cancel">Отмена</string>
+    <string name="settings_save">Сохранить</string>
+    <string name="settings_delete">Удалить</string>
+    <string name="settings_remove">Удалить</string>
+    <string name="settings_on">Вкл.</string>
+    <string name="settings_off">Выкл.</string>
+    <string name="settings_choose">Выбрать</string>
+</resources>

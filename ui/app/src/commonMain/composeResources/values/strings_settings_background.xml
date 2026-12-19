@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Background</string>
+    <string name="background_section">App background</string>
+    <string name="background_note">A clearer cover behind the glass</string>
+    <string name="background_standard">Standard</string>
+    <string name="background_blurred">Blurred artwork</string>
+    <string name="background_gallery">Artwork gallery</string>
+    <string name="background_standard_note">The plain page, with nothing behind the glass.</string>
+    <string name="background_artwork">Artwork</string>
+    <string name="background_source">Artwork source</string>
+    <string name="background_source_read">Last read</string>
+    <string name="background_source_added">Latest added</string>
+    <string name="background_source_updated">Latest updated</string>
+    <string name="background_source_note">Only titles that no content rule blurs or hides, and never Mature or Restricted ones.</string>
+    <string name="background_no_artwork">Save or read a title and its cover shows here.</string>
+    <string name="background_look">Look</string>
+    <string name="background_opacity">Image opacity</string>
+    <string name="background_overlay">Overlay strength</string>
+    <string name="background_blur">Image blur</string>
+    <string name="background_restore">Restore defaults</string>
+</resources>

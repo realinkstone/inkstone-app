@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_novel_menu_highlight">Resaltar</string>
+    <string name="reader_novel_menu_note">Nota</string>
+    <string name="reader_novel_menu_copy">Copiar</string>
+    <string name="reader_novel_menu_share_card">Compartir como tarjeta</string>
+    <string name="reader_novel_share_chooser">Compartir tarjeta</string>
+    <string name="reader_novel_break_end">Fin del capítulo</string>
+    <string name="reader_novel_break_auto">Abriendo %1$s</string>
+    <string name="reader_novel_break_up_next">A continuación: %1$s</string>
+    <string name="reader_novel_break_last">Ese era el último capítulo</string>
+    <string name="reader_novel_break_previous">Anterior</string>
+    <string name="reader_novel_break_next">Siguiente</string>
+    <string name="reader_novel_break_open_description">Abrir %1$s</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_extensions">Расширения</string>
+    <string name="settings_group_privacy">Конфиденциальность</string>
+    <string name="settings_row_parental">Родительский контроль</string>
+    <string name="settings_row_parental_summary">Часы чтения и чёрный список жанров под PIN-кодом.</string>
+    <string name="settings_row_source_safety">Безопасность источника</string>
+    <string name="settings_row_source_safety_summary">Скрывать тайтлы для взрослых из внешних разделов и библиотеки и задавать режим инкогнито.</string>
+    <string name="settings_row_app_lock">Блокировка приложения</string>
+    <string name="settings_row_app_lock_summary">Запрашивать биометрию или PIN-код перед открытием Reader.</string>
+    <string name="settings_group_content_family">Контент и семья</string>
+    <string name="settings_page_back">Назад</string>
+    <string name="settings_group_appearance">Оформление</string>
+    <string name="settings_group_library">Библиотека</string>
+    <string name="settings_row_appearance">Оформление</string>
+    <string name="settings_row_appearance_summary">Цвет акцента, экран, тема и шрифт</string>
+    <string name="settings_row_library_updates">Обновления библиотеки</string>
+    <string name="settings_row_library_updates_summary">Проверка новых глав и способ уведомления</string>
+    <string name="settings_row_recent_updates">Недавние обновления</string>
+    <string name="settings_row_recent_updates_summary">Тайтлы с новыми главами, сначала свежие</string>
+    <string name="settings_row_upcoming">Скорые релизы</string>
+    <string name="settings_row_upcoming_summary">Когда выйдут следующие главы и что исключить</string>
+    <string name="settings_row_statistics">Статистика</string>
+    <string name="settings_row_statistics_summary">Время чтения, серии и привычки</string>
+    <string name="settings_row_backup">Резервное копирование и восстановление</string>
+    <string name="settings_row_backup_summary">Экспорт, импорт и автоматические резервные копии</string>
+    <string name="settings_row_navigation">Навигация</string>
+    <string name="settings_row_navigation_summary">Вкладки, боковая панель и кнопка «Продолжить чтение»</string>
+    <string name="settings_row_sources">Источники</string>
+    <string name="settings_row_sources_summary">Установленные источники и репозитории</string>
+    <string name="settings_rating_unknown">Неизвестно</string>
+    <string name="settings_rating_mature">Для взрослых</string>
+    <string name="settings_rating_restricted">Ограничено</string>
+    <string name="settings_action_show">Показать</string>
+    <string name="settings_action_blur">Размытие</string>
+    <string name="settings_action_hide">Скрыть</string>
+    <string name="settings_mature_locked">Войдите, чтобы изменить</string>
+    <string name="settings_restricted_locked">Ограниченный контент заблокирован</string>
+    <string name="settings_group_support">Поддержка</string>
+</resources>

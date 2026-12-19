@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Search Settings page -->
+    <string name="settingssearch_title">Search Settings</string>
+    <string name="settingssearch_back">Back</string>
+    <string name="settingssearch_hint">Search settings</string>
+    <string name="settingssearch_clear">Clear search</string>
+    <string name="settingssearch_prompt_title">Search across every setting</string>
+    <string name="settingssearch_prompt_body">Type a name like "grayscale" or "reading hours" to jump straight to it.</string>
+    <string name="settingssearch_none_title">No matching settings</string>
+    <string name="settingssearch_none_body">Nothing found for "%1$s".</string>
+    <plurals name="settingssearch_count">
+        <item quantity="one">%1$d setting</item>
+        <item quantity="other">%1$d settings</item>
+    </plurals>
+    <string name="settingssearch_result">%1$s, %2$s</string>
+</resources>

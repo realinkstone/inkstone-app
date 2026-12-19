@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="textreplace_title">Substituição de texto</string>
+    <string name="textreplace_share_subject">Regras de substituição de texto do Reader</string>
+    <string name="textreplace_share_title">Exportar regras</string>
+    <string name="textreplace_row_empty">Busque e substitua texto nas novels enquanto você lê.</string>
+    <plurals name="textreplace_row_summary">
+        <item quantity="one">%1$d de %2$d regra está ativa.</item>
+        <item quantity="many">%1$d de %2$d regras estão ativas.</item>
+        <item quantity="other">%1$d de %2$d regras estão ativas.</item>
+    </plurals>
+    <string name="textreplace_sheet_apply">Aplicar regras de substituição</string>
+    <string name="textreplace_sheet_apply_summary">Desative para ler este título como a fonte o escreveu.</string>
+    <string name="textreplace_sheet_none">Nenhuma regra se aplica a esta fonte ainda.</string>
+    <string name="textreplace_sheet_manage">Gerenciar regras</string>
+</resources>

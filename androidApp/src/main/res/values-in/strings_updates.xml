@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_channel_name">Pembaruan Pustaka</string>
+    <string name="updates_channel_description">Chapter baru ditemukan untuk judul di pustakamu.</string>
+</resources>

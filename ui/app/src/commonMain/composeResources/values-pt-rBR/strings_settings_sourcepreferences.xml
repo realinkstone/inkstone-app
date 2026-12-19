@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Preferências das fontes</string>
+    <string name="sourceprefs_update">Atualizar fontes ao abrir</string>
+    <string name="sourceprefs_note">Ativado, as fontes instaladas são verificadas em busca de atualizações alguns segundos depois de o app iniciar.</string>
+    <string name="sourceprefs_clear">Limpar logins salvos e dados do navegador</string>
+    <string name="sourceprefs_clearing">Limpando</string>
+    <string name="sourceprefs_confirm_title">Limpar logins salvos?</string>
+    <string name="sourceprefs_confirm_message">Esquecer todos os logins salvos e limpar os dados de navegador que as fontes usam? Você precisará entrar de novo.</string>
+    <string name="sourceprefs_confirm_clear">Limpar</string>
+    <string name="sourceprefs_confirm_cancel">Cancelar</string>
+</resources>

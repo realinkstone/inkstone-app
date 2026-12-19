@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">Novedades</string>
+    <string name="whatsnew_failed">No se pudieron cargar las notas de la versión.</string>
+    <string name="whatsnew_retry">Reintentar</string>
+    <string name="whatsnew_new">Nuevo</string>
+    <string name="whatsnew_improved">Mejorado</string>
+    <string name="whatsnew_removed">Eliminado</string>
+</resources>

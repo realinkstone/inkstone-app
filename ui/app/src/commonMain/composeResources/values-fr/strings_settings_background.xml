@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Arrière-plan</string>
+    <string name="background_section">Arrière-plan de l’app</string>
+    <string name="background_note">Une couverture plus nette derrière le verre</string>
+    <string name="background_standard">Standard</string>
+    <string name="background_blurred">Illustration floutée</string>
+    <string name="background_gallery">Galerie d’illustrations</string>
+    <string name="background_standard_note">La page simple, sans rien derrière le verre.</string>
+    <string name="background_artwork">Illustration</string>
+    <string name="background_source">Source de l’illustration</string>
+    <string name="background_source_read">Dernière lecture</string>
+    <string name="background_source_added">Dernier ajout</string>
+    <string name="background_source_updated">Dernière mise à jour</string>
+    <string name="background_source_note">Uniquement les titres qu’aucune règle de contenu ne floute ou ne masque, et jamais ceux pour adultes ou restreints.</string>
+    <string name="background_no_artwork">Enregistrez ou lisez un titre et sa couverture apparaît ici.</string>
+    <string name="background_look">Apparence</string>
+    <string name="background_opacity">Opacité de l’image</string>
+    <string name="background_overlay">Intensité de la superposition</string>
+    <string name="background_blur">Flou de l’image</string>
+    <string name="background_restore">Rétablir les valeurs par défaut</string>
+</resources>

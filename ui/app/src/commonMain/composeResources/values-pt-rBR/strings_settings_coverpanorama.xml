@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Panorama da capa</string>
+    <string name="panorama_background">Fundo da capa</string>
+    <string name="panorama_standard">Padrão</string>
+    <string name="panorama_panorama">Panorama</string>
+    <string name="panorama_note_on">Uma capa grande e levemente desfocada atrás do topo das páginas de séries, que pode se mover devagar sozinha.</string>
+    <string name="panorama_note_off">As páginas de séries mantêm o visual normal da capa.</string>
+    <string name="panorama_turn_on">Ative o Panorama para escolher um visual e um movimento.</string>
+    <string name="panorama_look">Aparência</string>
+    <string name="panorama_look_crisp">Nítido</string>
+    <string name="panorama_look_smooth">Suave</string>
+    <string name="panorama_look_hazy">Nebuloso</string>
+    <string name="panorama_look_crisp_note">Mantém mais detalhes. A capa continua fácil de reconhecer.</string>
+    <string name="panorama_look_smooth_note">Suavizado, com as formas ainda visíveis.</string>
+    <string name="panorama_look_hazy_note">Um desfoque forte que vira uma mancha das cores da capa.</string>
+    <string name="panorama_motion">Movimento</string>
+    <string name="panorama_moving">Capa em movimento</string>
+    <string name="panorama_moving_note">A capa dá zoom e se move devagar. Desativado, ela fica parada.</string>
+    <string name="panorama_moving_reduced">Pausado porque o movimento reduzido está ativado. Sua escolha é mantida.</string>
+    <string name="panorama_speed">Velocidade</string>
+    <string name="panorama_speed_note">Com que velocidade a capa dá zoom e se move.</string>
+    <string name="panorama_speed_slow">Lento</string>
+    <string name="panorama_speed_normal">Normal</string>
+    <string name="panorama_speed_fast">Rápido</string>
+    <string name="panorama_footer">Títulos que suas regras de conteúdo desfocam ou ocultam nunca mostram um panorama. A capa pausa quando fora de vista, coberta ou parada.</string>
+</resources>

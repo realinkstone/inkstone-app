@@ -1,0 +1,7 @@
+-- Version 17: what a tracker or database last said about a saved title's publication, so the Library shows the status its series
+-- page shows (docs/design/library-history.md). Never edit a shipped migration: add the next number instead.
+--
+-- `trackerStatus` is a MangaStatus name ('Ongoing', 'Completed', 'Hiatus' or 'Cancelled') and `trackerStatusAtEpochMillis` when it
+-- was said. A row from before this reads NULL and NULL, which is the source's own status, as before.
+ALTER TABLE libraryEntryEntity ADD COLUMN trackerStatus TEXT;
+ALTER TABLE libraryEntryEntity ADD COLUMN trackerStatusAtEpochMillis INTEGER;

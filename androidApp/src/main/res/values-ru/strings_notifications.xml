@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_channel">Напоминание о серии</string>
+    <string name="reminder_streak_channel_description">Вечернее напоминание, если вы ещё не читали в этот день.</string>
+    <string name="reminder_weekly_channel">Напоминание о недельной цели</string>
+    <string name="reminder_weekly_channel_description">Вечернее напоминание, если чтение на этой неделе отстаёт от цели.</string>
+    <string name="settings_row_notifications">Push-уведомления</string>
+    <string name="settings_row_notifications_summary">Напоминания о чтении и push-уведомления.</string>
+    <string name="settings_group_notifications">Уведомления</string>
+</resources>

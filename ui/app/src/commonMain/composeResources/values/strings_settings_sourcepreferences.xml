@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Source preferences</string>
+    <string name="sourceprefs_update">Update sources on launch</string>
+    <string name="sourceprefs_note">When on, installed sources are checked for updates a few seconds after the app starts.</string>
+    <string name="sourceprefs_clear">Clear saved logins and browser data</string>
+    <string name="sourceprefs_clearing">Clearing</string>
+    <string name="sourceprefs_confirm_title">Clear saved logins?</string>
+    <string name="sourceprefs_confirm_message">Forget every saved login and clear the browser data sources use? You will need to log in again.</string>
+    <string name="sourceprefs_confirm_clear">Clear</string>
+    <string name="sourceprefs_confirm_cancel">Cancel</string>
+</resources>

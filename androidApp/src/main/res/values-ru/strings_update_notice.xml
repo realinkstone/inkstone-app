@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_notice_title">Новые главы</string>
+    <string name="update_notice_body">В вашей библиотеке у одного из тайтлов вышли новые главы.</string>
+    <string name="update_notice_summary">В вашей библиотеке есть новые главы.</string>
+    <plurals name="update_notice_chapters">
+        <item quantity="one">%d новая глава.</item>
+        <item quantity="few">%d новые главы.</item>
+        <item quantity="many">%d новых глав.</item>
+        <item quantity="other">%d новых глав.</item>
+    </plurals>
+    <plurals name="update_notice_across">
+        <item quantity="one">%1$d новая глава в %2$s.</item>
+        <item quantity="few">%1$d новые главы в %2$s.</item>
+        <item quantity="many">%1$d новых глав в %2$s.</item>
+        <item quantity="other">%1$d новых глав в %2$s.</item>
+    </plurals>
+    <plurals name="update_notice_titles">
+        <item quantity="one">%d тайтле</item>
+        <item quantity="few">%d тайтлах</item>
+        <item quantity="many">%d тайтлах</item>
+        <item quantity="other">%d тайтлах</item>
+    </plurals>
+    <string name="update_notice_more">и ещё %s</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_read_aloud">Sesli oku</string>
+    <string name="read_aloud_channel">Sesli oku</string>
+    <string name="read_aloud_previous">Önceki paragraf</string>
+    <string name="read_aloud_next">Sonraki paragraf</string>
+    <string name="read_aloud_play">Oynat</string>
+    <string name="read_aloud_pause">Duraklat</string>
+    <string name="read_aloud_stop">Durdur</string>
+</resources>

@@ -1,0 +1,39 @@
+-- The queries of Merge Duplicates: the titles it weighs, the last merge it can undo (migration 12), and the few writes the library
+-- tables have no query for. No table lives here.
+
+-- Every saved title with what ranks it against its copies: how much was read, how many history rows, whether a tracker is linked.
+selectCandidates:
+SELECT e.sourceId, e.mangaId, e.sourceLabel, e.title, e.medium, e.pinned, e.addedAtEpochMillis, e.readCount,
+    (SELECT COUNT(*) FROM readingHistoryEntity h WHERE h.sourceId = e.sourceId AND h.mangaId = e.mangaId) AS historyRows,
+    CASE WHEN EXISTS (SELECT 1 FROM trackingLinkEntity t WHERE t.sourceId = e.sourceId AND t.mangaId = e.mangaId) THEN 1 ELSE 0 END AS tracked
+FROM libraryEntryEntity e
+ORDER BY e.sourceId ASC, e.mangaId ASC;
+
+-- The kept title takes the earlier add date of the titles that went into it. Its update time moves so account sync sends the change.
+setAddedAt:
+UPDATE libraryEntryEntity
+SET addedAtEpochMillis = :addedAt, updatedAtEpochMillis = :updatedAt
+WHERE sourceId = :sourceId AND mangaId = :mangaId;
+
+-- An undo gives the add date back without touching the update time, which the restored title keeps as it was.
+restoreAddedAt:
+UPDATE libraryEntryEntity
+SET addedAtEpochMillis = :addedAt
+WHERE sourceId = :sourceId AND mangaId = :mangaId;
+
+-- A title that is its own card again is nobody's linked copy.
+deleteLinksToCopy:
+DELETE FROM libraryLinkedSourceEntity
+WHERE linkedSourceId = ? AND linkedMangaId = ?;
+
+selectLedger:
+SELECT mergedAtEpochMillis, snapshotJson
+FROM libraryMergeLedgerEntity
+WHERE id = 1;
+
+upsertLedger:
+INSERT OR REPLACE INTO libraryMergeLedgerEntity (id, mergedAtEpochMillis, snapshotJson)
+VALUES (1, ?, ?);
+
+deleteLedger:
+DELETE FROM libraryMergeLedgerEntity;

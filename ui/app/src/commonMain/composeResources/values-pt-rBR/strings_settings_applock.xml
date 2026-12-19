@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">Bloqueio do app</string>
+    <string name="applock_main_note">Pede %1$s ou um PIN ao abrir o Reader. Separado do Controle parental, que filtra conteúdo.</string>
+    <string name="applock_use_biometric">Usar %1$s</string>
+    <string name="applock_change_pin">Alterar PIN</string>
+    <string name="applock_lock_after">Bloquear após</string>
+    <string name="applock_grace_never">Nunca</string>
+    <string name="applock_grace_always">Sempre</string>
+    <string name="applock_grace_minutes">%1$dmin</string>
+    <string name="applock_grace_note_always">Todo retorno do segundo plano pede de novo, por mais breve que seja.</string>
+    <string name="applock_grace_note_never">Depois de desbloqueado, continua desbloqueado até o Reader fechar por completo ou reiniciar.</string>
+    <string name="applock_grace_note_one">Uma saída rápida para outro app em até 1 minuto pula a tela de bloqueio; mais tempo que isso pede de novo.</string>
+    <string name="applock_grace_note_many">Uma saída rápida para outro app em até %1$d minutos pula a tela de bloqueio; mais tempo que isso pede de novo.</string>
+    <string name="applock_screenshots">Capturas de tela</string>
+    <string name="applock_screenshots_allow">Permitir</string>
+    <string name="applock_screenshots_safety">Adulto e anônimo</string>
+    <string name="applock_screenshots_always">Sempre bloquear</string>
+    <string name="applock_screenshots_note_allow">Capturas e gravações de tela funcionam em qualquer lugar.</string>
+    <string name="applock_screenshots_note_safety">Bloqueia capturas e gravações de tela enquanto o modo anônimo está ativo ou um título Adulto ou Sem restrição está aberto.</string>
+    <string name="applock_screenshots_note_always">Bloqueia capturas e gravações de tela em todo o Reader.</string>
+    <string name="applock_hide_switcher">Ocultar no seletor de apps</string>
+    <string name="applock_hide_switcher_note">Cobre o Reader com uma tela lisa ao sair dele. Funciona sem o Bloqueio do app. Não bloqueia capturas nem gravações de tela; o iOS não tem ajuste para isso.</string>
+    <string name="applock_create_title">Criar PIN do Bloqueio do app</string>
+    <string name="applock_change_title">Alterar PIN</string>
+    <string name="applock_confirm_title">Confirme seu PIN</string>
+    <string name="applock_cancel">Cancelar</string>
+    <string name="applock_delete">Excluir</string>
+</resources>

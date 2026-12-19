@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_tab_all">Semua</string>
+    <string name="library_tab_uncategorized">Tanpa Kategori</string>
+    <string name="library_chip_all">Semua</string>
+    <string name="library_chip_unread">Belum dibaca</string>
+    <string name="library_chip_started">Dimulai</string>
+    <string name="library_chip_completed">Selesai</string>
+    <string name="library_chip_downloaded">Diunduh</string>
+    <string name="library_chip_tracked">Dilacak</string>
+    <string name="library_cover_hidden">Sampul disembunyikan oleh pengaturan kontenmu</string>
+    <string name="library_pinned">Disematkan</string>
+    <plurals name="library_badge_new">
+        <item quantity="other">%d chapter baru</item>
+    </plurals>
+    <plurals name="library_badge_unread">
+        <item quantity="other">%d chapter belum dibaca</item>
+    </plurals>
+    <string name="library_badge_score">Skor %1$s</string>
+    <string name="library_card_info_chapters">%1$d ch</string>
+    <plurals name="library_badge_downloaded">
+        <item quantity="other">%d chapter terunduh</item>
+    </plurals>
+    <string name="library_readout_percent_left">%1$d%% tersisa</string>
+    <string name="library_readout_chapters_read">%1$d/%2$d</string>
+    <string name="library_readout_chapters_left">%1$d tersisa</string>
+    <string name="library_sort_title">Judul</string>
+    <string name="library_sort_date_added">Tanggal ditambahkan</string>
+    <string name="library_sort_last_read">Terakhir dibaca</string>
+    <string name="library_sort_chapter_count">Jumlah chapter</string>
+    <string name="library_sort_tracker_score">Skor pelacak</string>
+    <string name="library_sort_latest_updated">Terakhir diperbarui</string>
+    <string name="library_sort_new_chapters">Chapter baru</string>
+    <string name="library_sort_unread_count">Jumlah belum dibaca</string>
+    <string name="library_sort_reading_progress">Progres membaca</string>
+    <string name="library_sort_random">Acak</string>
+    <string name="library_display_grid">Grid</string>
+    <string name="library_display_compact_grid">Grid ringkas</string>
+    <string name="library_display_list">Daftar</string>
+    <string name="library_display_detailed_list">Daftar rinci</string>
+    <string name="library_density_compact">Kecil</string>
+    <string name="library_density_medium">Sedang</string>
+    <string name="library_density_large">Besar</string>
+    <string name="library_readout_name_off">Nonaktif</string>
+    <string name="library_readout_name_percent_read">Persen dibaca</string>
+    <string name="library_readout_name_percent_left">Persen tersisa</string>
+    <string name="library_readout_name_chapters_read">Chapter dibaca</string>
+    <string name="library_readout_name_chapters_left">Chapter tersisa</string>
+    <string name="library_status_ongoing">Berjalan</string>
+    <string name="library_status_completed">Selesai</string>
+    <string name="library_status_hiatus">Sedang hiatus</string>
+    <string name="library_status_cancelled">Dibatalkan</string>
+    <string name="library_status_unknown">Tidak diketahui</string>
+    <string name="library_type_all">Semua</string>
+    <string name="library_type_comics">Komik</string>
+    <string name="library_type_novels">Novel</string>
+    <string name="library_categories_sort_default">Default Pustaka</string>
+    <string name="library_categories_sort_custom">Urutan kustom</string>
+    <string name="library_assign_state_on">Ada di kategori ini</string>
+    <string name="library_assign_state_some">Sebagian judul ada di kategori ini</string>
+    <string name="library_assign_state_off">Tidak ada di kategori ini</string>
+</resources>

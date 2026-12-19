@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="languages_title">Idiomas</string>
+    <string name="languages_section">Idioma</string>
+    <string name="languages_note">Nomes de títulos, capítulos e tudo o que uma fonte escreve ficam como a fonte escreveu.</string>
+    <string name="languages_device">Idioma do dispositivo</string>
+</resources>

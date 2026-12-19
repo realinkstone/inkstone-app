@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_extensions">Extensiones</string>
+    <string name="settings_group_privacy">Privacidad</string>
+    <string name="settings_row_parental">Control parental</string>
+    <string name="settings_row_parental_summary">Horario de lectura y lista de géneros bloqueados protegidos con un PIN.</string>
+    <string name="settings_row_source_safety">Seguridad de la fuente</string>
+    <string name="settings_row_source_safety_summary">Oculta los títulos para adultos de las superficies externas y de la biblioteca, y activa el modo incógnito.</string>
+    <string name="settings_row_app_lock">Bloqueo de la app</string>
+    <string name="settings_row_app_lock_summary">Pide biometría o PIN antes de abrir Reader.</string>
+    <string name="settings_group_content_family">Contenido y familia</string>
+    <string name="settings_page_back">Atrás</string>
+    <string name="settings_group_appearance">Apariencia</string>
+    <string name="settings_group_library">Biblioteca</string>
+    <string name="settings_row_appearance">Apariencia</string>
+    <string name="settings_row_appearance_summary">Color de acento, pantalla, tema y fuente</string>
+    <string name="settings_row_library_updates">Actualizaciones de la biblioteca</string>
+    <string name="settings_row_library_updates_summary">Busca capítulos nuevos y elige cómo recibir avisos</string>
+    <string name="settings_row_recent_updates">Actualizaciones recientes</string>
+    <string name="settings_row_recent_updates_summary">Los títulos que ganaron capítulos, los más recientes primero</string>
+    <string name="settings_row_upcoming">Próximos lanzamientos</string>
+    <string name="settings_row_upcoming_summary">Cuándo salen los próximos capítulos y qué dejar fuera</string>
+    <string name="settings_row_statistics">Estadísticas</string>
+    <string name="settings_row_statistics_summary">Tiempo de lectura, rachas y hábitos</string>
+    <string name="settings_row_backup">Copia de seguridad y restauración</string>
+    <string name="settings_row_backup_summary">Exportación, importación y copias automáticas</string>
+    <string name="settings_row_navigation">Navegación</string>
+    <string name="settings_row_navigation_summary">Pestañas, barra lateral y el botón Continuar leyendo</string>
+    <string name="settings_row_sources">Fuentes</string>
+    <string name="settings_row_sources_summary">Fuentes instaladas y repositorios</string>
+    <string name="settings_rating_unknown">Desconocido</string>
+    <string name="settings_rating_mature">Adultos</string>
+    <string name="settings_rating_restricted">Restringido</string>
+    <string name="settings_action_show">Mostrar</string>
+    <string name="settings_action_blur">Desenfoque</string>
+    <string name="settings_action_hide">Ocultar</string>
+    <string name="settings_mature_locked">Inicia sesión para cambiar</string>
+    <string name="settings_restricted_locked">El contenido restringido está bloqueado</string>
+    <string name="settings_group_support">Soporte</string>
+</resources>

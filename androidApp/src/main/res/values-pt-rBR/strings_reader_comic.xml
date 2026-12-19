@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_comic_page">Página %1$d</string>
+    <string name="reader_comic_page_error">Página %1$d: %2$s</string>
+    <string name="reader_comic_error_no_connection">Sem conexão</string>
+    <string name="reader_comic_error_timed_out">Tempo esgotado</string>
+    <string name="reader_comic_error_server">Erro do servidor</string>
+    <string name="reader_comic_error_unknown">Não foi possível carregar esta página</string>
+    <string name="reader_comic_retry">Tentar de novo</string>
+    <string name="reader_comic_end_of">Fim de %1$s</string>
+    <string name="reader_comic_end_of_series">Fim da série</string>
+    <string name="reader_comic_next">Próximo: %1$s</string>
+    <string name="reader_comic_pull_up">Puxe para cima para %1$s</string>
+    <string name="reader_comic_next_chapter_fallback">o próximo capítulo</string>
+    <string name="reader_comic_divider">Fim de %1$s. Agora: %2$s.</string>
+    <string name="reader_comic_card_ended">Fim de %1$s</string>
+    <string name="reader_comic_zoom_in">Aumentar zoom</string>
+    <string name="reader_comic_zoom_out">Diminuir zoom</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Storage page -->
+    <string name="storage_title">Storage</string>
+    <string name="storage_back">Back</string>
+    <string name="storage_cache_title">Reading Cache</string>
+    <string name="storage_cache_note">Chapter pictures are kept so they reopen without the network. At the limit, the oldest go first. A new limit applies next time a reader opens.</string>
+    <string name="storage_cache_used">Reading cache</string>
+    <string name="storage_cache_empty">Nothing cached</string>
+    <string name="storage_cache_clear">Clear Reading Cache</string>
+    <string name="storage_cache_clear_summary">Pictures are fetched again when you read them.</string>
+    <string name="storage_cache_clearing">Clearing…</string>
+    <string name="storage_catalogue_build">Build Whole Catalogue</string>
+    <string name="storage_catalogue_build_summary">Reads every page of your sources\' lists while the app is open, so All Sources holds more.</string>
+    <string name="storage_catalogue_clear">Clear Merged Catalogue</string>
+    <plurals name="storage_catalogue_summary">
+        <item quantity="one">%1$d title. It fills again as you browse.</item>
+        <item quantity="other">%1$d titles. It fills again as you browse.</item>
+    </plurals>
+    <string name="storage_catalogue_empty">Empty</string>
+    <string name="storage_breakdown_title">Storage Breakdown</string>
+    <string name="storage_breakdown_empty">Nothing is stored yet.</string>
+    <string name="storage_total">Total</string>
+    <string name="storage_bucket_downloads">Downloaded Chapters</string>
+    <string name="storage_bucket_imports">Imported Titles</string>
+    <string name="storage_bucket_images">Page and Cover Images</string>
+    <string name="storage_bucket_chapters">Chapter Text and Page Lists</string>
+    <string name="storage_bucket_other">Other</string>
+    <string name="storage_bucket_other_summary">The error log and automatic backups.</string>
+</resources>

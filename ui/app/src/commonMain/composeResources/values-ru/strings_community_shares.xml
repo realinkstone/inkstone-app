@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Вам прислали</string>
+    <string name="cs_received">Полученные</string>
+    <string name="cs_sent">Отправленные</string>
+    <string name="cs_new">Новое</string>
+    <string name="cs_from">От: %1$s</string>
+    <string name="cs_to">Кому: %1$s</string>
+    <string name="cs_menu">Параметры этой отправки</string>
+    <string name="cs_remove">Удалить</string>
+    <string name="cs_take_back">Отозвать</string>
+    <string name="cs_empty_in_title">Вам пока ничего не присылали</string>
+    <string name="cs_empty_in_body">Когда друг пришлёт тайтл, он появится здесь на 7 дней.</string>
+    <string name="cs_empty_out_title">Вы пока ничего не отправляли</string>
+    <string name="cs_empty_out_body">Откройте тайтл и выберите «Поделиться с другом».</string>
+    <string name="cs_card_title">Тайтл для вас</string>
+    <string name="cs_card_title_sent">Ваша отправка</string>
+    <string name="cs_card_from">%1$s отправил(а) вам</string>
+    <string name="cs_card_to">Вы отправили это пользователю %1$s</string>
+    <string name="cs_card_on">в %1$s</string>
+    <string name="cs_card_start">Начать читать</string>
+    <string name="cs_card_add">В библиотеку</string>
+    <string name="cs_card_in_library">В библиотеке</string>
+    <string name="cs_card_open">Открыть тайтл</string>
+    <string name="cs_card_find">Найти в моих источниках</string>
+    <string name="cs_card_missing">%1$s нет среди ваших источников. Поищите этот тайтл в тех источниках, что у вас есть.</string>
+    <string name="cs_card_reveal">Нажмите, чтобы показать</string>
+    <string name="cs_card_hidden">Ваши правила контента скрывают этот тайтл.</string>
+    <string name="cs_card_more">Читать далее</string>
+    <string name="cs_card_less">Свернуть</string>
+    <string name="cs_card_no_synopsis">Нет описания.</string>
+    <string name="cs_card_covered">Обложка и описание скрыты, пока вы их не покажете.</string>
+    <string name="cs_remove_title">Убрать эту отправку?</string>
+    <string name="cs_remove_body">Она исчезнет из списка «Вам прислали».</string>
+    <string name="cs_take_back_title">Забрать эту отправку обратно?</string>
+    <string name="cs_take_back_body">Она исчезнет из списка отправленных, и друг её больше не увидит.</string>
+    <string name="cs_card_save_failed">Не удалось добавить в библиотеку. Повторите.</string>
+    <string name="cs_kind_comic">Комикс</string>
+    <string name="cs_kind_novel">Новелла</string>
+    <string name="cs_cancel">Отмена</string>
+    <plurals name="cs_chapters">
+        <item quantity="one">%1$d глава</item>
+        <item quantity="few">%1$d главы</item>
+        <item quantity="many">%1$d глав</item>
+        <item quantity="other">%1$d главы</item>
+    </plurals>
+    <plurals name="cs_days_left">
+        <item quantity="one">Остался %1$d день</item>
+        <item quantity="few">Осталось %1$d дня</item>
+        <item quantity="many">Осталось %1$d дней</item>
+        <item quantity="other">Осталось %1$d дня</item>
+    </plurals>
+</resources>

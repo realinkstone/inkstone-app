@@ -1,0 +1,23 @@
+-- Version 5: what a backup restore keeps that the library tables have no place for (design docs/design/backup.md, section 4.1).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- A tracker link is only a pointer from a saved or unsaved title to its entry in a tracker, so it is stored whether or not a
+-- tracker is signed in (there is no tracker slice yet). `tracker` is the Flutter name (`anilist`, `mal`, ...), `trackerMediaId`
+-- the tracker's own id as text. A present link is never overwritten by a restore: the key is the link.
+CREATE TABLE trackingLinkEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    tracker TEXT NOT NULL,
+    trackerMediaId TEXT NOT NULL,
+    createdAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId, tracker)
+) WITHOUT ROWID;
+
+-- The chapter numbers a Mihon or Paperback import knew were read, in thousandths (`round(n * 1000)`), which Library Migration
+-- reads to mark the same chapters read on a new source. A union: a restore adds keys and never removes one.
+CREATE TABLE importedChapterNumberEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    numberKey INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId, numberKey)
+) WITHOUT ROWID;

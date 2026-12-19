@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The dark neutral every launch surface paints and the splash starts from. -->
+    <color name="boot_background">#FF0B0B0C</color>
+</resources>

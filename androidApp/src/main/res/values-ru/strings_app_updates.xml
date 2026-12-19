@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_banner_title">Доступно обновление</string>
+    <string name="updates_banner_body">Вышел Reader %1$s.</string>
+    <string name="updates_banner_update">Обновить</string>
+    <string name="updates_banner_retry">Повторить</string>
+    <string name="updates_banner_downloading">Загрузка %1$d%%</string>
+    <string name="updates_banner_allow">Разрешите установку из Reader и нажмите «Обновить».</string>
+    <string name="updates_banner_installing">Открывается установщик.</string>
+    <string name="updates_banner_failed">Обновление не завершилось. Попробуйте снова.</string>
+    <string name="updates_banner_dismiss">Скрыть</string>
+    <string name="updates_row">Проверить обновления</string>
+    <string name="updates_row_summary">Ищет более новую версию.</string>
+    <string name="updates_row_checking">Проверка обновлений</string>
+    <string name="updates_row_available">Доступна %1$s</string>
+    <string name="updates_dialog_available_title">Доступно обновление</string>
+    <string name="updates_dialog_available_body">Вышел Reader %1$s.</string>
+    <string name="updates_dialog_view">Обновить</string>
+    <string name="updates_dialog_later">Позже</string>
+    <string name="updates_dialog_up_to_date">У вас последняя версия.</string>
+    <string name="updates_dialog_failed">Не удалось проверить обновления. Повторите чуть позже.</string>
+    <string name="updates_dialog_ok">OK</string>
+</resources>

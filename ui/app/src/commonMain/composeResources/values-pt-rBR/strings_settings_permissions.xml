@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Permissões</string>
+    <string name="permissions_summary_set">Tudo configurado</string>
+    <string name="permissions_summary_attention">%1$d precisam de atenção</string>
+    <string name="permissions_name_notifications">Notificações</string>
+    <string name="permissions_name_liveupdates">Atividades ao vivo</string>
+    <string name="permissions_name_background">Atualização em segundo plano</string>
+    <string name="permissions_name_installupdates">Instalar atualizações</string>
+    <string name="permissions_name_mobiledata">Dados móveis</string>
+    <string name="permissions_name_downloadfolder">Local de download</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID ou Touch ID</string>
+    <string name="permissions_name_photos">Fotos</string>
+    <string name="permissions_name_camera">Câmera</string>
+    <string name="permissions_body_notifications">Alertas de novos capítulos e lembretes de leitura. Desativado, nenhum é exibido.</string>
+    <string name="permissions_body_liveupdates">Progresso dos downloads na tela de bloqueio e na Dynamic Island. Desativado, não é exibido.</string>
+    <string name="permissions_body_background">Verificação de atualizações com o app fechado. Desativado, elas esperam até você abrir o app.</string>
+    <string name="permissions_body_installupdates">Instalar uma nova versão de dentro do app.</string>
+    <string name="permissions_body_mobiledata">Downloads e atualizações fora do Wi-Fi. Desativado, eles esperam pelo Wi-Fi.</string>
+    <string name="permissions_body_downloadfolder">A pasta que você escolheu para os capítulos salvos. Se não puder ser aberta, a pasta do próprio app é usada.</string>
+    <string name="permissions_body_icloud">A sincronização e os backups do iCloud guardam arquivos no seu iCloud Drive. Sem login, eles não funcionam.</string>
+    <string name="permissions_body_biometrics">Abre o Bloqueio do app sem o PIN. O sistema pode pedir confirmação na primeira vez.</string>
+    <string name="permissions_body_photos">Salvar imagem adiciona uma página às suas fotos. Desativado, não é possível salvar.</string>
+    <string name="permissions_body_camera">Tire uma foto para usar como capa de um título. Desativado, você ainda pode escolher uma das suas fotos.</string>
+    <string name="permissions_status_not_asked">Ainda não solicitado</string>
+    <string name="permissions_status_off">Desativado</string>
+    <string name="permissions_status_limited">Limitado</string>
+    <string name="permissions_status_restricted">Restrito</string>
+    <string name="permissions_status_on">Ativado</string>
+    <string name="permissions_status_ready">Pronto</string>
+    <string name="permissions_status_signed_in">Com login</string>
+    <string name="permissions_status_allowed">Permitido</string>
+    <string name="permissions_status_not_set_up">Não configurado</string>
+    <string name="permissions_status_cant_open">Não abre</string>
+    <string name="permissions_status_not_signed_in">Sem login</string>
+    <string name="permissions_status_not_ready">Não está pronto</string>
+    <string name="permissions_action_allow">Permitir</string>
+    <string name="permissions_action_open_settings">Abrir ajustes</string>
+    <string name="permissions_action_choose_folder">Escolher pasta</string>
+</resources>

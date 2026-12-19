@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_comic_page">Sayfa %1$d</string>
+    <string name="reader_comic_page_error">Sayfa %1$d: %2$s</string>
+    <string name="reader_comic_error_no_connection">Bağlantı yok</string>
+    <string name="reader_comic_error_timed_out">Zaman aşımı</string>
+    <string name="reader_comic_error_server">Sunucu hatası</string>
+    <string name="reader_comic_error_unknown">Bu sayfa yüklenemedi</string>
+    <string name="reader_comic_retry">Yeniden dene</string>
+    <string name="reader_comic_end_of">%1$s sonu</string>
+    <string name="reader_comic_end_of_series">Serinin sonu</string>
+    <string name="reader_comic_next">Sonraki: %1$s</string>
+    <string name="reader_comic_pull_up">%1$s için yukarı çekin</string>
+    <string name="reader_comic_next_chapter_fallback">sonraki bölüm</string>
+    <string name="reader_comic_divider">%1$s sonu. Sırada: %2$s.</string>
+    <string name="reader_comic_card_ended">%1$s sonu</string>
+    <string name="reader_comic_zoom_in">Yakınlaştır</string>
+    <string name="reader_comic_zoom_out">Uzaklaştır</string>
+</resources>

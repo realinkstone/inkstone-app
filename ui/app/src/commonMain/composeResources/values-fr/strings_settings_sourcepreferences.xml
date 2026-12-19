@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Préférences des sources</string>
+    <string name="sourceprefs_update">Mettre à jour les sources au lancement</string>
+    <string name="sourceprefs_note">Activé, les sources installées sont vérifiées pour des mises à jour quelques secondes après le démarrage de l’app.</string>
+    <string name="sourceprefs_clear">Effacer les identifiants enregistrés et les données du navigateur</string>
+    <string name="sourceprefs_clearing">Effacement</string>
+    <string name="sourceprefs_confirm_title">Effacer les identifiants enregistrés ?</string>
+    <string name="sourceprefs_confirm_message">Oublier tous les identifiants enregistrés et effacer les données de navigateur utilisées par les sources ? Vous devrez vous reconnecter.</string>
+    <string name="sourceprefs_confirm_clear">Effacer</string>
+    <string name="sourceprefs_confirm_cancel">Annuler</string>
+</resources>

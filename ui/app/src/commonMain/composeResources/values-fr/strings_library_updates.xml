@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="libupd_title">Mises à jour de la bibliothèque</string>
+    <string name="libupd_update_all">Tout mettre à jour</string>
+    <string name="libupd_update_all_hint">Vérifier tous les titres maintenant</string>
+    <string name="libupd_checking">Vérification de %1$d sur %2$d</string>
+    <string name="libupd_auto">Vérifier automatiquement les mises à jour</string>
+    <string name="libupd_auto_on">Vérifie au lancement et en arrière-plan</string>
+    <string name="libupd_auto_off">Désactivé. Tout mettre à jour vérifie toujours à la main</string>
+    <string name="libupd_interval">Vérifier toutes les</string>
+    <string name="libupd_interval_hours">%1$d h</string>
+    <plurals name="libupd_interval_caption">
+        <item quantity="one">Au plus une fois par heure</item>
+        <item quantity="many">Au plus une fois toutes les %d heures</item>
+        <item quantity="other">Au plus une fois toutes les %d heures</item>
+    </plurals>
+    <plurals name="libupd_interval_choice">
+        <item quantity="one">Toutes les heures</item>
+        <item quantity="many">Toutes les %d heures</item>
+        <item quantity="other">Toutes les %d heures</item>
+    </plurals>
+    <string name="libupd_notify">Notifier les nouveaux chapitres</string>
+    <string name="libupd_per_title">Une notification par titre</string>
+    <string name="libupd_per_title_on">Une bannière par titre mis à jour, jusqu’à 5</string>
+    <string name="libupd_per_title_off">Un résumé groupé par vérification</string>
+    <string name="libupd_notice">Les notifications sont désactivées pour cette app, les nouveaux chapitres ne seront donc pas annoncés. Les vérifications continuent.</string>
+    <string name="libupd_notice_settings">Réglages des notifications</string>
+    <string name="libupd_skip_completed">Ignorer les titres terminés</string>
+    <string name="libupd_skip_completed_on">Les titres terminés ne sont pas vérifiés</string>
+    <string name="libupd_skip_completed_off">Les titres terminés sont aussi vérifiés</string>
+    <string name="libupd_skip_unread">Ignorer les titres non lus</string>
+    <string name="libupd_skip_unread_on">Les titres que vous n’avez jamais ouverts ne sont pas vérifiés</string>
+    <string name="libupd_skip_unread_off">Les titres que vous n’avez jamais ouverts sont aussi vérifiés</string>
+    <string name="libupd_shelves">Catégories à vérifier</string>
+    <string name="libupd_shelves_note">S’applique uniquement aux vérifications en arrière-plan</string>
+    <string name="libupd_shelves_help">Une vérification en arrière-plan n’ignore un titre que si toutes ses catégories sont désactivées. Un titre sans catégorie suit Sans catégorie.</string>
+    <string name="libupd_shelves_all">Tout</string>
+    <string name="libupd_shelves_some">%1$d sur %2$d</string>
+    <string name="libupd_wifi_only">Wi-Fi uniquement</string>
+    <string name="libupd_wifi_only_on">Les vérifications automatiques attendent le Wi-Fi</string>
+    <string name="libupd_wifi_only_off">Les vérifications automatiques peuvent utiliser les données mobiles</string>
+    <string name="libupd_unmetered_only">Réseaux non limités uniquement</string>
+    <string name="libupd_unmetered_only_on">Les vérifications automatiques évitent les réseaux à usage limité</string>
+    <string name="libupd_unmetered_only_off">Les réseaux à usage limité sont autorisés</string>
+    <string name="libupd_smart_skip">Saut intelligent</string>
+    <string name="libupd_smart_skip_on">Les titres sans chapitre attendu sont ignorés</string>
+    <string name="libupd_smart_skip_off">Tous les titres sont vérifiés à chaque fois</string>
+    <string name="libupd_hide_content">Masquer le contenu des notifications</string>
+    <string name="libupd_hide_content_on">Les notifications affichent un texte générique</string>
+    <string name="libupd_hide_content_off">Les notifications affichent les noms des titres</string>
+    <string name="libupd_last_check">Dernière vérification</string>
+    <string name="libupd_never_checked">Aucune vérification n’a encore été effectuée sur cet appareil.</string>
+    <string name="libupd_when">Quand</string>
+    <string name="libupd_started_by">Commencé par</string>
+    <string name="libupd_trigger_background">Arrière-plan</string>
+    <string name="libupd_trigger_launch">À l’ouverture de l’app</string>
+    <string name="libupd_trigger_manual">Tout mettre à jour ou tirer pour actualiser</string>
+    <string name="libupd_checked">Vérifié</string>
+    <string name="libupd_skipped">Ignoré</string>
+    <string name="libupd_updated">Nouveaux chapitres dans</string>
+    <string name="libupd_failed">Échec</string>
+    <string name="libupd_took">A pris</string>
+    <string name="libupd_duration_ms">%1$d ms</string>
+    <string name="libupd_duration_s">%1$s s</string>
+    <string name="libupd_duration_min">%1$d min %2$d s</string>
+    <plurals name="libupd_skip_missing">
+        <item quantity="one">%d titre est sur une source qui n’est pas installée.</item>
+        <item quantity="many">%d titres sont sur des sources qui ne sont pas installées.</item>
+        <item quantity="other">%d titres sont sur des sources qui ne sont pas installées.</item>
+    </plurals>
+    <plurals name="libupd_skip_disabled">
+        <item quantity="one">%d titre est sur une source que vous avez désactivée.</item>
+        <item quantity="many">%d titres sont sur des sources que vous avez désactivées.</item>
+        <item quantity="other">%d titres sont sur des sources que vous avez désactivées.</item>
+    </plurals>
+    <plurals name="libupd_skip_unreachable">
+        <item quantity="one">%d titre a été ignoré car sa source ne répond plus.</item>
+        <item quantity="many">%d titres ont été ignorés car leurs sources ne répondent plus.</item>
+        <item quantity="other">%d titres ont été ignorés car leurs sources ne répondent plus.</item>
+    </plurals>
+    <string name="libupd_by_source">Par source</string>
+    <string name="libupd_source_failed">%1$d échoués</string>
+    <string name="libupd_source_stopped">arrêté prématurément</string>
+    <string name="libupd_footnote">L’intervalle est un minimum, pas une promesse. Le système peut lancer une vérification plus tard, par exemple quand l’appareil est au repos ou économise la batterie.</string>
+    <plurals name="libupd_source_titles">
+        <item quantity="one">%d titre</item>
+        <item quantity="many">%d titres</item>
+        <item quantity="other">%d titres</item>
+    </plurals>
+    <string name="libupd_section_checks">Vérifications</string>
+    <string name="libupd_section_skip">Ce qu’une vérification ignore</string>
+    <string name="libupd_section_notifications">Notifications</string>
+    <string name="libupd_cancel">OK</string>
+</resources>

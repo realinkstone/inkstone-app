@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Разрешения</string>
+    <string name="permissions_summary_set">Всё настроено</string>
+    <string name="permissions_summary_attention">Требуют внимания: %1$d</string>
+    <string name="permissions_name_notifications">Уведомления</string>
+    <string name="permissions_name_liveupdates">Live Activities</string>
+    <string name="permissions_name_background">Фоновое обновление</string>
+    <string name="permissions_name_installupdates">Установка обновлений</string>
+    <string name="permissions_name_mobiledata">Мобильные данные</string>
+    <string name="permissions_name_downloadfolder">Папка загрузок</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID или Touch ID</string>
+    <string name="permissions_name_photos">Фото</string>
+    <string name="permissions_name_camera">Камера</string>
+    <string name="permissions_body_notifications">Уведомления о новых главах и напоминания о чтении. Если выключено, они не показываются.</string>
+    <string name="permissions_body_liveupdates">Ход загрузки на экране блокировки и в Dynamic Island. Если выключено, он не показывается.</string>
+    <string name="permissions_body_background">Проверка обновлений при закрытом приложении. Если выключено, она ждёт, пока вы откроете приложение.</string>
+    <string name="permissions_body_installupdates">Установка новой версии из самого приложения.</string>
+    <string name="permissions_body_mobiledata">Загрузки и обновления без Wi-Fi. Если выключено, они ждут Wi-Fi.</string>
+    <string name="permissions_body_downloadfolder">Папка, выбранная для сохранённых глав. Если её не удаётся открыть, используется собственная папка приложения.</string>
+    <string name="permissions_body_icloud">Синхронизация iCloud и резервные копии хранят файлы в вашем iCloud Drive. Без входа они не работают.</string>
+    <string name="permissions_body_biometrics">Открывает блокировку приложения без PIN-кода. При первом использовании система может запросить подтверждение.</string>
+    <string name="permissions_body_photos">«Сохранить изображение» добавляет страницу в ваши фото. Если выключено, сохранить нельзя.</string>
+    <string name="permissions_body_camera">Сделайте фото для обложки тайтла. Если выключено, обложку всё равно можно выбрать из фото.</string>
+    <string name="permissions_status_not_asked">Ещё не запрашивалось</string>
+    <string name="permissions_status_off">Выкл.</string>
+    <string name="permissions_status_limited">Ограничено</string>
+    <string name="permissions_status_restricted">Ограничено</string>
+    <string name="permissions_status_on">Вкл.</string>
+    <string name="permissions_status_ready">Готово</string>
+    <string name="permissions_status_signed_in">Вход выполнен</string>
+    <string name="permissions_status_allowed">Разрешено</string>
+    <string name="permissions_status_not_set_up">Не настроено</string>
+    <string name="permissions_status_cant_open">Не открывается</string>
+    <string name="permissions_status_not_signed_in">Вход не выполнен</string>
+    <string name="permissions_status_not_ready">Не готово</string>
+    <string name="permissions_action_allow">Разрешить</string>
+    <string name="permissions_action_open_settings">Открыть настройки</string>
+    <string name="permissions_action_choose_folder">Выбрать папку</string>
+</resources>

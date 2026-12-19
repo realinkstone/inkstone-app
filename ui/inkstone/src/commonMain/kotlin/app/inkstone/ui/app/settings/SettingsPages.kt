@@ -1,0 +1,735 @@
+package app.inkstone.ui.app.settings
+
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
+import app.inkstone.ui.ink.inkClickable
+import app.inkstone.ui.ink.inkPressScale
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import app.inkstone.ui.app.InkNavigator
+import app.inkstone.ui.app.InkSettings
+import app.inkstone.ui.app.LocalInkstoneHost
+import app.inkstone.ui.ink.Ink
+import app.inkstone.ui.ink.InkButton
+import app.inkstone.ui.ink.InkButtonKind
+import app.inkstone.ui.ink.InkCard
+import app.inkstone.ui.ink.InkHeadline
+import app.inkstone.ui.ink.InkIconButton
+import app.inkstone.ui.ink.InkIcons
+import app.inkstone.ui.ink.InkKicker
+import app.inkstone.ui.ink.InkPalette
+import app.inkstone.ui.ink.InkPillTabs
+import app.inkstone.ui.ink.InkRow
+import app.inkstone.ui.ink.InkShapes
+import app.inkstone.ui.ink.InkSpace
+import app.inkstone.ui.ink.InkSwitch
+import app.inkstone.ui.ink.InkText
+import moe.boundless.core.model.design.AppearanceMode
+import moe.boundless.core.model.downloads.AutoDownloadScope
+import moe.boundless.core.model.downloads.ComicExportFormat
+import moe.boundless.core.model.downloads.MeteredPolicy
+import moe.boundless.feature.backup.screen.BackupEvent
+import moe.boundless.feature.backup.screen.BackupFlow
+import moe.boundless.feature.backup.screen.BackupRequest
+import moe.boundless.feature.backup.screen.BackupViewModel
+import moe.boundless.feature.backup.screen.RestoreAvailability
+import moe.boundless.feature.backup.screen.RunPhase
+import moe.boundless.feature.downloads.folder.DownloadsFolderEvent
+import moe.boundless.feature.downloads.folder.DownloadsFolderViewModel
+import moe.boundless.feature.downloads.screen.DownloadsEvent
+import moe.boundless.feature.downloads.screen.DownloadsViewModel
+import moe.boundless.feature.reader.settings.ReadingSettingsEvent
+import moe.boundless.feature.reader.settings.ReadingSettingsKind
+import moe.boundless.feature.reader.settings.ReadingSettingsViewModel
+import moe.boundless.feature.reader.settings.SettingRow
+import moe.boundless.feature.settings.appearance.AppearanceEvent
+import moe.boundless.feature.settings.appearance.AppearanceViewModel
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
+import kotlin.math.roundToInt
+
+/** One settings page, chosen from You. */
+@Composable
+internal fun SettingsPage(
+    section: InkSettings,
+    nav: InkNavigator,
+) {
+    when (section) {
+        InkSettings.Appearance -> AppearancePage(nav)
+        InkSettings.Comics -> ReadingPage(ReadingSettingsKind.Comics, section, nav)
+        InkSettings.Novels -> ReadingPage(ReadingSettingsKind.Novels, section, nav)
+        InkSettings.General -> ReadingPage(ReadingSettingsKind.General, section, nav)
+        InkSettings.Downloads -> DownloadsPage(nav)
+        InkSettings.Backup -> BackupPage(nav)
+    }
+}
+
+// ---- The frame every settings page shares ----
+
+@Composable
+private fun SettingsFrame(
+    section: InkSettings,
+    nav: InkNavigator,
+    content: LazyListScope.() -> Unit,
+) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp)) {
+        item {
+            Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
+            Column(Modifier.padding(horizontal = InkSpace.Gutter).padding(bottom = 12.dp)) {
+                InkKicker("Settings")
+                Spacer(Modifier.height(8.dp))
+                InkHeadline(section.title, "", size = 36)
+                Spacer(Modifier.height(6.dp))
+                BasicText(section.note, style = InkText.small())
+            }
+        }
+        content()
+    }
+}
+
+private fun LazyListScope.group(title: String) {
+    item { InkKicker(title, Modifier.padding(start = InkSpace.Gutter, top = 26.dp, bottom = 6.dp)) }
+}
+
+@Composable
+private fun ToggleRow(
+    title: String,
+    summary: String?,
+    value: Boolean,
+    enabled: Boolean = true,
+    onChange: (Boolean) -> Unit,
+) {
+    InkRow(
+        title = title,
+        subtitle = summary,
+        onClick = if (enabled) ({ onChange(!value) }) else null,
+        trailing = { InkSwitch(value, { if (enabled) onChange(it) }) },
+        modifier = Modifier.alpha(if (enabled) 1f else 0.45f),
+    )
+}
+
+@Composable
+private fun ChoiceRow(
+    title: String,
+    summary: String?,
+    options: List<String>,
+    selected: Int,
+    enabled: Boolean = true,
+    onPick: (Int) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.45f).padding(vertical = 10.dp)) {
+        Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
+            BasicText(title, style = InkText.title())
+            summary?.let { BasicText(it, style = InkText.small()) }
+        }
+        Spacer(Modifier.height(8.dp))
+        InkPillTabs(options, selected, { if (enabled) onPick(it) })
+    }
+}
+
+@Composable
+private fun StepperRow(
+    title: String,
+    summary: String?,
+    value: Int,
+    range: IntRange,
+    format: (Int) -> String = { it.toString() },
+    onChange: (Int) -> Unit,
+) {
+    InkRow(
+        title = title,
+        subtitle = summary,
+        trailing = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                StepButton("−", value > range.first) { onChange(value - 1) }
+                BasicText(format(value), Modifier.width(64.dp), style = InkText.figure(20).copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+                StepButton("+", value < range.last) { onChange(value + 1) }
+            }
+        },
+    )
+}
+
+@Composable
+private fun StepButton(
+    word: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val c = Ink.colors
+    val press = remember { MutableInteractionSource() }
+    Box(
+        Modifier
+            .inkPressScale(press, 0.86f)
+            .size(36.dp)
+            .clip(CircleShape)
+            .border(1.dp, c.hairline, CircleShape)
+            .clickable(press, LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
+            .alpha(if (enabled) 1f else 0.3f),
+        contentAlignment = Alignment.Center,
+    ) { BasicText(word, style = InkText.title()) }
+}
+
+@Composable
+private fun SliderRow(
+    title: String,
+    summary: String?,
+    value: Double,
+    min: Double,
+    max: Double,
+    step: Double,
+    enabled: Boolean,
+    onChange: (Double) -> Unit,
+) {
+    val c = Ink.colors
+    var dragging by remember { mutableStateOf<Double?>(null) }
+    val shown = dragging ?: value
+    fun snap(v: Double): Double {
+        val clamped = v.coerceIn(min, max)
+        return if (step > 0) (min + ((clamped - min) / step).roundToInt() * step).coerceIn(min, max) else clamped
+    }
+    Column(Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.45f).padding(horizontal = InkSpace.Gutter, vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                BasicText(title, style = InkText.title())
+                summary?.let { BasicText(it, style = InkText.small()) }
+            }
+            BasicText(numberText(shown, step), style = InkText.figure(18).copy(color = c.seal))
+        }
+        Spacer(Modifier.height(10.dp))
+        val density = LocalDensity.current
+        BoxWithConstraints(Modifier.fillMaxWidth().height(28.dp), contentAlignment = Alignment.CenterStart) {
+            val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+            val span = (max - min).takeIf { it > 0 } ?: 1.0
+            fun at(x: Float): Double = snap(min + (x / width).coerceIn(0f, 1f) * span)
+            val f = ((shown - min) / span).toFloat().coerceIn(0f, 1f)
+            Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(c.hairline))
+            Box(Modifier.fillMaxWidth(f).height(3.dp).clip(CircleShape).background(c.seal))
+            Box(
+                Modifier
+                    .offset(x = with(density) { (width * f).toDp() } - 8.dp)
+                    .size(16.dp)
+                    .clip(CircleShape)
+                    .background(c.seal)
+                    .border(2.dp, c.paper, CircleShape),
+            )
+            if (enabled) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .pointerInput(width, min, max) { detectTapGestures { onChange(at(it.x)) } }
+                        .pointerInput(width, min, max) {
+                            detectHorizontalDragGestures(
+                                onDragStart = { dragging = at(it.x) },
+                                onDragEnd = {
+                                    dragging?.let(onChange)
+                                    dragging = null
+                                },
+                                onDragCancel = { dragging = null },
+                            ) { change, _ -> dragging = at(change.position.x) }
+                        },
+                )
+            }
+        }
+    }
+}
+
+private fun numberText(
+    v: Double,
+    step: Double,
+): String =
+    if (step >= 1.0 || v == kotlin.math.floor(v)) {
+        v.roundToInt().toString()
+    } else {
+        val tenths = (v * 100).roundToInt() / 100.0
+        tenths.toString()
+    }
+
+private fun humanize(id: String): String =
+    id
+        .replace(Regex("([a-z])([A-Z])"), "$1 $2")
+        .replace('_', ' ')
+        .replaceFirstChar { it.uppercase() }
+
+private fun label(id: String): String = READING_LABELS[id] ?: humanize(id)
+
+// ---- Appearance ----
+
+@Composable
+private fun AppearancePage(nav: InkNavigator) {
+    val vm = koinViewModel<AppearanceViewModel>()
+    val state by vm.state.collectAsState()
+    val modes =
+        listOf(
+            Triple(AppearanceMode.System, "System", null),
+            Triple(AppearanceMode.Light, "Light", InkPalette.Light),
+            Triple(AppearanceMode.Dark, "Dark", InkPalette.Dark),
+            Triple(AppearanceMode.Amoled, "Black", InkPalette.Black),
+        )
+    SettingsFrame(InkSettings.Appearance, nav) {
+        group("Theme")
+        item {
+            Row(Modifier.padding(horizontal = InkSpace.Gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                modes.forEach { (mode, word, palette) ->
+                    val chosen = state.settings.mode == mode
+                    val press = remember { MutableInteractionSource() }
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .inkPressScale(press, 0.95f)
+                            .clip(InkShapes.Card)
+                            .border(if (chosen) 2.dp else 1.dp, if (chosen) Ink.colors.seal else Ink.colors.hairline, InkShapes.Card)
+                            .clickable(press, LocalIndication.current, role = Role.Button) { vm.onEvent(AppearanceEvent.SetDisplayMode(mode)) }
+                            .padding(8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Swatch(palette)
+                        Spacer(Modifier.height(8.dp))
+                        BasicText(word, style = InkText.action().copy(color = if (chosen) Ink.colors.seal else Ink.colors.ink))
+                    }
+                }
+            }
+        }
+        item {
+            BasicText(
+                "System follows your device. Black turns the page fully black, which saves power on OLED screens.",
+                Modifier.padding(horizontal = InkSpace.Gutter, vertical = 14.dp),
+                style = InkText.small(),
+            )
+        }
+    }
+}
+
+/** A tiny page in [palette]'s colours; System shows light and dark halves. */
+@Composable
+private fun Swatch(palette: InkPalette?) {
+    Box(Modifier.fillMaxWidth().height(86.dp).clip(InkShapes.Tile).border(1.dp, Ink.colors.hairline, InkShapes.Tile)) {
+        if (palette == null) {
+            Row(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxSize().background(InkPalette.Light.paper))
+                Box(Modifier.weight(1f).fillMaxSize().background(InkPalette.Dark.paper))
+            }
+            Box(Modifier.align(Alignment.Center).size(14.dp).clip(CircleShape).background(InkPalette.Light.seal))
+        } else {
+            Column(Modifier.fillMaxSize().background(palette.paper).padding(8.dp)) {
+                Box(Modifier.fillMaxWidth(0.7f).height(6.dp).clip(CircleShape).background(palette.ink))
+                Spacer(Modifier.height(5.dp))
+                Box(Modifier.fillMaxWidth(0.45f).height(6.dp).clip(CircleShape).background(palette.seal))
+                Spacer(Modifier.height(8.dp))
+                Box(Modifier.fillMaxWidth().height(26.dp).clip(InkShapes.Tile).background(palette.tile))
+            }
+        }
+    }
+}
+
+// ---- Reading: the engine's rows, drawn in Ink ----
+
+@Composable
+private fun ReadingPage(
+    kind: ReadingSettingsKind,
+    section: InkSettings,
+    nav: InkNavigator,
+) {
+    val vm = koinViewModel<ReadingSettingsViewModel>(key = "reading-$kind", parameters = { parametersOf(kind, moe.boundless.feature.reader.settings.ReadingSettingsSurface.Page, kind != ReadingSettingsKind.General) })
+    val state by vm.state.collectAsState()
+    SettingsFrame(section, nav) {
+        state.sections.forEach { s ->
+            val rows = s.rows.filter { it is SettingRow.Toggle || it is SettingRow.Slider || it is SettingRow.Choice || it is SettingRow.Action }
+            if (rows.isEmpty()) return@forEach
+            group(READING_LABELS["section_${s.id}"] ?: humanize(s.id))
+            items(rows, key = { "${s.id}/${it.id}" }) { row -> ReadingRow(row, vm::onEvent) }
+        }
+    }
+}
+
+@Composable
+private fun ReadingRow(
+    row: SettingRow,
+    onEvent: (ReadingSettingsEvent) -> Unit,
+) {
+    val summary = READING_LABELS["${row.id}_summary"]
+    when (row) {
+        is SettingRow.Toggle -> ToggleRow(label(row.id), summary, row.value, row.enabled) { onEvent(ReadingSettingsEvent.SetToggle(row.id, it)) }
+        is SettingRow.Slider ->
+            SliderRow(label(row.id), summary, row.value, row.min, row.max, row.step, row.enabled) {
+                onEvent(ReadingSettingsEvent.SetNumber(row.id, it))
+            }
+        is SettingRow.Choice -> {
+            val words = row.options.map { READING_LABELS["${row.id}_${it.id}"] ?: humanize(it.id) }
+            val selected = row.options.indexOfFirst { it.id == row.selected }.coerceAtLeast(0)
+            ChoiceRow(label(row.id), summary, words, selected, row.enabled) { onEvent(ReadingSettingsEvent.SetChoice(row.id, row.options[it].id)) }
+        }
+        is SettingRow.Action ->
+            Box(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 8.dp)) {
+                InkButton(label(row.id), { onEvent(ReadingSettingsEvent.Run(row.id)) }, kind = InkButtonKind.Ghost, enabled = row.enabled)
+            }
+        else -> Unit
+    }
+}
+
+// ---- Downloads ----
+
+private val METERED = listOf(MeteredPolicy.Allow, MeteredPolicy.Ask, MeteredPolicy.Never)
+private val SCOPES = listOf(AutoDownloadScope.AllLibrary, AutoDownloadScope.OnlyTitlesWithDownloads)
+private val FORMATS = listOf(ComicExportFormat.CbzSingle, ComicExportFormat.CbzPerChapter, ComicExportFormat.Epub, ComicExportFormat.Pdf, ComicExportFormat.ImageZip)
+
+@Composable
+private fun DownloadsPage(nav: InkNavigator) {
+    val vm = koinViewModel<DownloadsViewModel>()
+    val state by vm.state.collectAsState()
+    val folderVm = koinViewModel<DownloadsFolderViewModel>()
+    val folder by folderVm.state.collectAsState()
+    val host = LocalInkstoneHost.current
+    val places = remember(host) { host.downloadPlaces() }
+    val s = state.settings
+    val on: (DownloadsEvent) -> Unit = vm::onEvent
+    SettingsFrame(InkSettings.Downloads, nav) {
+        item {
+            InkCard(Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        BasicText(bytesText(state.totalBytes), style = InkText.figure(28))
+                        BasicText("${state.titles.size} titles downloaded · ${state.queueCount} waiting", style = InkText.small())
+                    }
+                    if (state.failedCount > 0) BasicText("${state.failedCount} failed", style = InkText.small().copy(color = Ink.colors.danger))
+                }
+            }
+        }
+        group("Folder")
+        if (places.isEmpty()) {
+            item { InkRow("Current folder", subtitle = folder.current) }
+        } else {
+            items(places, key = { it.path }) { place ->
+                val chosen = folder.current == place.path
+                InkRow(
+                    title = place.label,
+                    subtitle = place.note,
+                    onClick = { if (!chosen) folderVm.onEvent(DownloadsFolderEvent.Choose(place.path)) },
+                    trailing = { if (chosen) app.inkstone.ui.ink.InkIcon(InkIcons.Check, tint = Ink.colors.seal) },
+                )
+            }
+        }
+        folder.moving?.let { f ->
+            item { BasicText("Moving downloads… ${(f * 100).roundToInt()}%", Modifier.padding(horizontal = InkSpace.Gutter, vertical = 6.dp), style = InkText.small()) }
+        }
+        group("Automatic")
+        item { ToggleRow("Download new chapters", "When a title in your library gets one", s.autoDownloadNewChapters) { on(DownloadsEvent.SetAutoDownloadNewChapters(it)) } }
+        item {
+            ChoiceRow("For", null, listOf("Whole library", "Titles with downloads"), SCOPES.indexOf(s.autoDownloadScope).coerceAtLeast(0), s.autoDownloadNewChapters) {
+                on(DownloadsEvent.SetAutoDownloadScope(SCOPES[it]))
+            }
+        }
+        item { ToggleRow("Only on Wi-Fi", "Automatic downloads wait for Wi-Fi", s.wifiOnlyForAutoDownloads) { on(DownloadsEvent.SetWifiOnlyForAutoDownloads(it)) } }
+        item { StepperRow("Download ahead", "Chapters fetched past the one you read", s.downloadAhead, 0..10) { on(DownloadsEvent.SetDownloadAhead(it)) } }
+        item {
+            ChoiceRow("On mobile data", null, listOf("Allow", "Ask", "Never"), METERED.indexOf(s.meteredPolicy).coerceAtLeast(0)) {
+                on(DownloadsEvent.SetMeteredPolicy(METERED[it]))
+            }
+        }
+        group("Speed")
+        item { StepperRow("Titles at once", null, s.maxActiveSeries, 1..5) { on(DownloadsEvent.SetMaxActiveSeries(it)) } }
+        item { StepperRow("Pages at once", "Lower it if a source answers with errors", s.pageThreads, 1..8) { on(DownloadsEvent.SetPageThreads(it)) } }
+        item { ToggleRow("Retry failed chapters", null, s.autoRetryFailed) { on(DownloadsEvent.SetAutoRetryFailed(it)) } }
+        group("Saving to a file")
+        item {
+            ChoiceRow("Comic format", "Used when you save a title out of Inkstone", listOf("CBZ", "CBZ per chapter", "EPUB", "PDF", "Images"), FORMATS.indexOf(s.exportFormat).coerceAtLeast(0)) {
+                on(DownloadsEvent.SetExportFormat(FORMATS[it]))
+            }
+        }
+        item { ToggleRow("Include details", "Title, author and genres inside the file", s.exportIncludeMetadata) { on(DownloadsEvent.SetExportIncludeMetadata(it)) } }
+        group("Upkeep")
+        item {
+            Row(Modifier.padding(horizontal = InkSpace.Gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                InkButton("Check files", { on(DownloadsEvent.Verify) }, kind = InkButtonKind.Ghost)
+                InkButton("Clean up", { on(DownloadsEvent.CleanUp) }, kind = InkButtonKind.Ghost)
+                InkButton("Delete all", { on(DownloadsEvent.AskDeleteAll) }, kind = InkButtonKind.Quiet)
+            }
+        }
+        state.pending?.let { pending ->
+            item {
+                InkCard(Modifier.fillMaxWidth().padding(InkSpace.Gutter)) {
+                    Column {
+                        BasicText(
+                            when (pending) {
+                                is moe.boundless.feature.downloads.screen.DownloadsPending.DeleteAll -> "Delete every download? This cannot be undone."
+                                is moe.boundless.feature.downloads.screen.DownloadsPending.DeleteTitle -> "Delete ${pending.chapters} chapters of ${pending.title}?"
+                                is moe.boundless.feature.downloads.screen.DownloadsPending.DownloadAllMissing -> "Download what is missing for ${pending.titles} titles?"
+                            },
+                            style = InkText.title(),
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            InkButton("Yes", { on(DownloadsEvent.ConfirmPending) })
+                            InkButton("Cancel", { on(DownloadsEvent.DismissPending) }, kind = InkButtonKind.Ghost)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun bytesText(bytes: Long): String =
+    when {
+        bytes >= 1L shl 30 -> "${(bytes / (1L shl 30).toDouble() * 10).roundToInt() / 10.0} GB"
+        bytes >= 1L shl 20 -> "${bytes / (1L shl 20)} MB"
+        bytes > 0 -> "${bytes / 1024} KB"
+        else -> "Nothing yet"
+    }
+
+// ---- Backup and restore ----
+
+@Composable
+private fun BackupPage(nav: InkNavigator) {
+    val vm = koinViewModel<BackupViewModel>()
+    val state by vm.state.collectAsState()
+    val host = LocalInkstoneHost.current
+    val choose = host.rememberFileChooser { vm.onEvent(BackupEvent.FilePicked(it)) }
+    LaunchedEffect(state.request?.requestId) {
+        val r = state.request ?: return@LaunchedEffect
+        when (r) {
+            is BackupRequest.ShareFile -> host.shareFile(r.path, r.name)
+        }
+        vm.onEvent(BackupEvent.RequestHandled(r.requestId))
+    }
+    val sched = state.schedule
+    SettingsFrame(InkSettings.Backup, nav) {
+        item {
+            Row(Modifier.padding(horizontal = InkSpace.Gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                InkButton("Back up now", { vm.onEvent(BackupEvent.StartExport) }, icon = InkIcons.Download, modifier = Modifier.weight(1f))
+                InkButton("Restore", choose, kind = InkButtonKind.Ghost, icon = InkIcons.Refresh, modifier = Modifier.weight(1f))
+            }
+        }
+        item {
+            BasicText(
+                "Backups are files you keep: nothing goes to a cloud. Restore reads backups from Inkstone, Boundless, Sumizuri, Mihon and Tachiyomi (.tachibk), Mangayomi and Paperback.",
+                Modifier.padding(horizontal = InkSpace.Gutter, vertical = 12.dp),
+                style = InkText.small(),
+            )
+        }
+        if (state.flow !is BackupFlow.Idle) item { FlowCard(state.flow, vm::onEvent) }
+        group("Automatic backups")
+        item { ToggleRow("Back up on a schedule", "Kept on this device; share any of them below", sched.enabled) { vm.onEvent(BackupEvent.SetAutoBackup(it)) } }
+        item {
+            val choices = sched.intervalChoices()
+            ChoiceRow("Every", null, choices.map { intervalWord(it) }, choices.indexOf(sched.intervalHours).coerceAtLeast(0), sched.enabled) {
+                vm.onEvent(BackupEvent.SetInterval(choices[it]))
+            }
+        }
+        item {
+            ChoiceRow("Keep", null, state.keepChoices.map { if (it <= 0) "All" else "$it" }, state.keepChoices.indexOf(sched.keepCount).coerceAtLeast(0), sched.enabled) {
+                vm.onEvent(BackupEvent.SetKeep(state.keepChoices[it]))
+            }
+        }
+        item { ToggleRow("Safety copy before a restore", "A backup of what you have now, made first", sched.safetySnapshot) { vm.onEvent(BackupEvent.SetSafetySnapshot(it)) } }
+        if (state.snapshots.isNotEmpty()) {
+            group("On this device")
+            items(state.snapshots, key = { it.fileName }) { snap ->
+                InkRow(
+                    title = snap.fileName,
+                    subtitle = bytesText(snap.sizeBytes),
+                    trailing = {
+                        Row {
+                            InkIconButton(InkIcons.Refresh, "Restore this backup", { vm.onEvent(BackupEvent.RestoreSnapshot(snap.fileName)) })
+                            InkIconButton(InkIcons.Close, "Delete this backup", { vm.onEvent(BackupEvent.DeleteSnapshot(snap.fileName)) }, tint = Ink.colors.muted)
+                        }
+                    },
+                )
+            }
+        }
+    }
+}
+
+private fun intervalWord(hours: Int): String =
+    when {
+        hours % 168 == 0 -> if (hours == 168) "Week" else "${hours / 168} weeks"
+        hours % 24 == 0 -> if (hours == 24) "Day" else "${hours / 24} days"
+        else -> "${hours}h"
+    }
+
+@Composable
+private fun FlowCard(
+    flow: BackupFlow,
+    onEvent: (BackupEvent) -> Unit,
+) {
+    val c = Ink.colors
+    InkCard(Modifier.fillMaxWidth().padding(InkSpace.Gutter)) {
+        Column {
+            when (flow) {
+                is BackupFlow.ChoosingExport -> {
+                    BasicText("What to back up", style = InkText.heading(22))
+                    Spacer(Modifier.height(8.dp))
+                    flow.groups.forEach { g ->
+                        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            BasicText(g.label, Modifier.weight(1f), style = InkText.body().copy(color = if (g.unavailable) c.muted else c.ink))
+                            InkSwitch(g.selected, { if (!g.unavailable) onEvent(BackupEvent.ToggleExportGroup(g.section)) })
+                        }
+                    }
+                    Actions("Continue", { onEvent(BackupEvent.ContinueExport) }, onEvent)
+                }
+                BackupFlow.AskingExportPassword -> ExportPassword(onEvent)
+                is BackupFlow.Exporting -> Progress("Writing the backup", flow.done, flow.total)
+                BackupFlow.Opening -> BasicText("Reading the file…", style = InkText.title())
+                is BackupFlow.AskingPassword -> PasswordAsk(flow.wrong, onEvent)
+                is BackupFlow.ChoosingRestore -> {
+                    BasicText("Restore from ${originName(flow.origin)}", style = InkText.heading(22))
+                    flow.notes.forEach { BasicText(it, style = InkText.small()) }
+                    Spacer(Modifier.height(8.dp))
+                    flow.rows.forEach { r ->
+                        val available = r.availability == RestoreAvailability.Available
+                        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                BasicText(r.label, style = InkText.body().copy(color = if (available) c.ink else c.muted))
+                                r.preview?.let { p -> BasicText("${p.toAdd} new · ${p.toUpdate} updated", style = InkText.small()) }
+                                if (!available) BasicText("Not in this file", style = InkText.small())
+                            }
+                            if (available) InkSwitch(r.selected, { onEvent(BackupEvent.ToggleRestoreSection(r.section)) })
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    if (flow.canRestore) Actions("Restore", { onEvent(BackupEvent.ConfirmRestore) }, onEvent) else Actions(null, {}, onEvent)
+                }
+                is BackupFlow.SnapshotFailed -> {
+                    BasicText("The safety copy failed", style = InkText.heading(22))
+                    BasicText(flow.message, style = InkText.small())
+                    Actions("Restore anyway", { onEvent(BackupEvent.RestoreWithoutSnapshot) }, onEvent)
+                }
+                is BackupFlow.Restoring -> {
+                    BasicText(if (flow.cancelling) "Stopping…" else "Restoring", style = InkText.heading(22))
+                    flow.rows.forEach { r -> RunLine(r.label, r.phase, r.done, r.total) }
+                    if (!flow.cancelling) InkButton("Stop", { onEvent(BackupEvent.Cancel) }, kind = InkButtonKind.Quiet)
+                }
+                is BackupFlow.Finished -> {
+                    BasicText("Restored", style = InkText.heading(22))
+                    BasicText("${flow.summary.totalAdded} items added", style = InkText.small())
+                    flow.summary.notes.forEach { BasicText(it, style = InkText.small()) }
+                    flow.rows.forEach { r -> RunLine(r.label, r.phase, r.done, r.total) }
+                    Spacer(Modifier.height(8.dp))
+                    InkButton("Done", { onEvent(BackupEvent.DismissResult) })
+                }
+                BackupFlow.Idle -> Unit
+            }
+        }
+    }
+}
+
+@Composable
+private fun Actions(
+    primary: String?,
+    onPrimary: () -> Unit,
+    onEvent: (BackupEvent) -> Unit,
+) {
+    Spacer(Modifier.height(8.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (primary != null) InkButton(primary, onPrimary)
+        InkButton("Cancel", { onEvent(BackupEvent.Cancel) }, kind = InkButtonKind.Ghost)
+    }
+}
+
+@Composable
+private fun Progress(
+    title: String,
+    done: Int,
+    total: Int,
+) {
+    val c = Ink.colors
+    BasicText(title, style = InkText.title())
+    Spacer(Modifier.height(8.dp))
+    val f = if (total > 0) done.toFloat() / total else 0f
+    Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(c.hairline)) {
+        Box(Modifier.fillMaxWidth(f).height(4.dp).background(c.seal))
+    }
+}
+
+@Composable
+private fun RunLine(
+    label: String,
+    phase: RunPhase,
+    done: Int,
+    total: Int,
+) {
+    val c = Ink.colors
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        BasicText(label, Modifier.weight(1f), style = InkText.body())
+        BasicText(
+            when (phase) {
+                RunPhase.Running -> if (total > 0) "$done / $total" else "…"
+                else -> phase.name.uppercase()
+            },
+            style = InkText.kicker().copy(color = if (phase == RunPhase.Failed) c.danger else c.muted),
+        )
+    }
+}
+
+@Composable
+private fun PasswordAsk(
+    wrong: Boolean,
+    onEvent: (BackupEvent) -> Unit,
+) {
+    var text by remember { mutableStateOf("") }
+    BasicText("This backup is locked", style = InkText.heading(22))
+    if (wrong) BasicText("That password did not open it.", style = InkText.small().copy(color = Ink.colors.danger))
+    Spacer(Modifier.height(10.dp))
+    app.inkstone.ui.ink.InkSearchField(text, { text = it }, "Password", Modifier.fillMaxWidth(), secure = true)
+    Actions("Open", { onEvent(BackupEvent.PasswordEntered(text)) }, onEvent)
+}
+
+private fun originName(origin: moe.boundless.core.model.backup.BackupOrigin): String =
+    when (origin) {
+        moe.boundless.core.model.backup.BackupOrigin.Mihon -> "Mihon"
+        moe.boundless.core.model.backup.BackupOrigin.Paperback -> "Paperback"
+        moe.boundless.core.model.backup.BackupOrigin.Sumizuri -> "Sumizuri"
+        moe.boundless.core.model.backup.BackupOrigin.Mangayomi -> "Mangayomi"
+        moe.boundless.core.model.backup.BackupOrigin.BoundlessKmp -> "an Inkstone backup"
+        else -> "a Boundless backup"
+    }
+
+@Composable
+private fun ExportPassword(onEvent: (BackupEvent) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    BasicText("Lock the file with a password?", style = InkText.heading(22))
+    BasicText("Without one, anyone with the file can read your library. Inkstone and Boundless open a locked file; other apps cannot.", style = InkText.small())
+    Spacer(Modifier.height(10.dp))
+    app.inkstone.ui.ink.InkSearchField(text, { text = it }, "Password (optional)", Modifier.fillMaxWidth(), secure = true)
+    Actions(
+        if (text.isEmpty()) "Save without a password" else "Save locked",
+        { onEvent(BackupEvent.ConfirmExport(text.ifEmpty { null })) },
+        onEvent,
+    )
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Fermer</string>
+    <string name="web_done">OK</string>
+    <string name="web_check_title">Vérification de sécurité pour %1$s</string>
+    <string name="web_check_instruction">Terminez la vérification ci-dessous. Cette fenêtre se ferme toute seule à la fin.</string>
+    <string name="web_login_title">Se connecter à %1$s</string>
+    <string name="web_login_instruction">Connectez-vous sur la page ci-dessous, puis touchez OK.</string>
+    <string name="web_login_missing">Aucune connexion trouvée. Connectez-vous sur la page ci-dessous, puis touchez de nouveau OK.</string>
+</resources>

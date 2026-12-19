@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_updates">Mises à jour</string>
+    <string name="nav_upcoming">À venir</string>
+    <string name="nav_stats">Stats</string>
+</resources>

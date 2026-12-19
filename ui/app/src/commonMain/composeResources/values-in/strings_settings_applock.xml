@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">Kunci aplikasi</string>
+    <string name="applock_main_note">Meminta %1$s atau PIN saat Reader dibuka. Terpisah dari Kontrol Orang Tua, yang menyaring konten.</string>
+    <string name="applock_use_biometric">Gunakan %1$s</string>
+    <string name="applock_change_pin">Ubah PIN</string>
+    <string name="applock_lock_after">Kunci setelah</string>
+    <string name="applock_grace_never">Tidak Pernah</string>
+    <string name="applock_grace_always">Selalu</string>
+    <string name="applock_grace_minutes">%1$dmnt</string>
+    <string name="applock_grace_note_always">Setiap kembali dari latar belakang meminta lagi, sesingkat apa pun.</string>
+    <string name="applock_grace_note_never">Setelah dibuka, tetap terbuka sampai Reader benar-benar ditutup atau dimulai ulang.</string>
+    <string name="applock_grace_note_one">Berpindah sebentar ke app lain dalam 1 menit setelah keluar melewati layar kunci, lebih lama dari itu akan meminta lagi.</string>
+    <string name="applock_grace_note_many">Berpindah sebentar ke app lain dalam %1$d menit setelah keluar melewati layar kunci, lebih lama dari itu akan meminta lagi.</string>
+    <string name="applock_screenshots">Tangkapan layar</string>
+    <string name="applock_screenshots_allow">Izinkan</string>
+    <string name="applock_screenshots_safety">Dewasa dan Penyamaran</string>
+    <string name="applock_screenshots_always">Selalu blokir</string>
+    <string name="applock_screenshots_note_allow">Tangkapan dan rekaman layar berfungsi di mana saja.</string>
+    <string name="applock_screenshots_note_safety">Memblokir tangkapan dan rekaman layar saat Penyamaran aktif atau judul Dewasa atau Tanpa Batasan terbuka.</string>
+    <string name="applock_screenshots_note_always">Memblokir tangkapan dan rekaman layar di seluruh Reader.</string>
+    <string name="applock_hide_switcher">Sembunyikan di pengalih aplikasi</string>
+    <string name="applock_hide_switcher_note">Menutup Reader dengan layar polos saat kamu berpindah. Berfungsi tanpa Kunci Aplikasi. Tidak dapat memblokir tangkapan atau rekaman layar; iOS tidak punya pengaturan untuk itu.</string>
+    <string name="applock_create_title">Buat PIN Kunci App</string>
+    <string name="applock_change_title">Ubah PIN</string>
+    <string name="applock_confirm_title">Konfirmasi PIN Anda</string>
+    <string name="applock_cancel">Batal</string>
+    <string name="applock_delete">Hapus</string>
+</resources>

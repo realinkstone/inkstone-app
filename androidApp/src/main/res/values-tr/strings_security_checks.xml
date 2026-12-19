@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checks_title">Güvenlik denetimleri</string>
+    <string name="checks_intro">Bazı siteler insan olduğunuzu doğrulamanızı ister. Elimizden geleni arka planda hallederiz.</string>
+    <string name="checks_empty">Şu anda sizi bekleyen bir şey yok.</string>
+    <string name="checks_section_needs">Size ihtiyaç duyuyor</string>
+    <string name="checks_section_checking">Denetleniyor</string>
+    <string name="checks_section_failed">Doğrulanamadı</string>
+    <string name="checks_section_verified">Doğrulandı</string>
+    <string name="checks_needs_reason">Bu site sizden hızlı bir denetim istiyor.</string>
+    <string name="checks_checking_reason">Şimdi denetleniyor</string>
+    <string name="checks_failed_reason">Doğrulanamadı. %1$s sonra yeniden denenecek.</string>
+    <string name="checks_verified_until">%1$s tarihine kadar geçerli</string>
+    <string name="checks_verify">Tarayıcıda doğrula</string>
+    <string name="checks_try_now">Şimdi dene</string>
+    <string name="checks_forget">Unut</string>
+    <string name="checks_outcome_verified">Doğrulandı.</string>
+    <string name="checks_outcome_not_cleared">Denetim geçilmedi. Hazır olduğunuzda yeniden deneyin.</string>
+    <string name="checks_outcome_forgotten">Kayıtlı denetim unutuldu. Site yeniden isteyebilir.</string>
+    <string name="checks_outcome_forget_failed">Unutturulamadı. Yeniden deneyin.</string>
+    <string name="checks_footer">Tarayıcı yalnızca siz seçince açılır. Denetimi orada bitirin, gerisini biz hallederiz.</string>
+</resources>

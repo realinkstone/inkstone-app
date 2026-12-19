@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reading settings find their words by name (`reader_settings_<id>`), which the resource shrinker cannot see in a release build:
+     it removed them, and every row showed its raw id. Keep every one. -->
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/reader_settings_*" />

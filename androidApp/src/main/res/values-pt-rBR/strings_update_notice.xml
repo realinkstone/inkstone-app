@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_notice_title">Novos capítulos</string>
+    <string name="update_notice_body">Um título da sua biblioteca tem novos capítulos.</string>
+    <string name="update_notice_summary">Há novos capítulos na sua biblioteca.</string>
+    <plurals name="update_notice_chapters">
+        <item quantity="one">%d novo capítulo.</item>
+        <item quantity="many">%d novos capítulos.</item>
+        <item quantity="other">%d novos capítulos.</item>
+    </plurals>
+    <plurals name="update_notice_across">
+        <item quantity="one">%1$d novo capítulo em %2$s.</item>
+        <item quantity="many">%1$d novos capítulos em %2$s.</item>
+        <item quantity="other">%1$d novos capítulos em %2$s.</item>
+    </plurals>
+    <plurals name="update_notice_titles">
+        <item quantity="one">%d título</item>
+        <item quantity="many">%d títulos</item>
+        <item quantity="other">%d títulos</item>
+    </plurals>
+    <string name="update_notice_more">e mais %s</string>
+</resources>

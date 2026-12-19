@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_title">Sincronização iCloud</string>
+    <string name="icloud_status">Status</string>
+    <string name="icloud_drive">iCloud Drive</string>
+    <string name="icloud_checking">Verificando</string>
+    <string name="icloud_available">Disponível</string>
+    <string name="icloud_unavailable">Indisponível</string>
+    <string name="icloud_sign_in">Entre no iCloud no app Ajustes para usar isto.</string>
+    <string name="icloud_sync_section">Sincronizar</string>
+    <string name="icloud_sync">Sincronização iCloud</string>
+    <string name="icloud_sync_note">Mantém sua biblioteca, categorias e histórico de leitura no seu próprio iCloud Drive. Sem precisar de conta. Separado da Sincronização da conta.</string>
+    <string name="icloud_auto">Sincronização automática</string>
+    <string name="icloud_auto_note">Atualiza em segundo plano e enquanto você lê, geralmente em segundos.</string>
+    <string name="icloud_wifi_only">Sincronizar só no Wi-Fi</string>
+    <string name="icloud_wifi_only_note">Sincronizar agora espera o Wi-Fi em vez de usar dados móveis. Uma VPN ou o Hotspot Pessoal pode escondê-lo.</string>
+    <string name="icloud_last_synced">Última sincronização</string>
+    <string name="icloud_never">Nunca</string>
+    <string name="icloud_sync_now">Sincronizar agora</string>
+    <string name="icloud_syncing">Sincronizando</string>
+    <string name="icloud_handoff_section">Handoff</string>
+    <string name="icloud_handoff">Handoff</string>
+    <string name="icloud_handoff_note">Continue o capítulo que você está lendo em outro dispositivo Apple.</string>
+    <string name="icloud_devices">Dispositivos</string>
+    <string name="icloud_this_device">%1$s (este dispositivo)</string>
+    <string name="icloud_devices_empty">Abra o Reader em outro dispositivo com o mesmo Apple ID e a Sincronização iCloud ativada, e ele aparece aqui. Toque nele para continuar lendo.</string>
+    <string name="icloud_nothing_read">Nada lido ainda</string>
+    <string name="icloud_device_name">Nome do dispositivo</string>
+    <string name="icloud_device_name_note">Aparece nos seus outros dispositivos.</string>
+    <string name="icloud_not_named">Sem nome</string>
+    <string name="icloud_data">Dados do iCloud</string>
+    <string name="icloud_snapshot">No seu snapshot</string>
+    <string name="icloud_no_snapshot">Nenhum instantâneo ainda</string>
+    <string name="icloud_no_snapshot_note">Nada foi sincronizado com o iCloud por nenhum dos seus dispositivos ainda.</string>
+    <string name="icloud_retry">Toque para tentar de novo.</string>
+    <string name="icloud_titles">%1$d títulos</string>
+    <string name="icloud_categories">%1$d categorias</string>
+    <string name="icloud_history">%1$d linhas de histórico</string>
+    <string name="icloud_updated">Snapshot atualizado</string>
+    <string name="icloud_delete">Excluir snapshot do iCloud</string>
+    <string name="icloud_deleting">Excluindo</string>
+    <string name="icloud_delete_title">Excluir snapshot do iCloud?</string>
+    <string name="icloud_delete_body">Isso remove a biblioteca, as categorias e o histórico que o Reader guardou no seu iCloud Drive. Sua biblioteca neste dispositivo continua.</string>
+    <string name="icloud_data_note">Excluir o snapshot só remove a cópia sincronizada do Reader no iCloud. Não mexe em nada neste dispositivo.</string>
+</resources>

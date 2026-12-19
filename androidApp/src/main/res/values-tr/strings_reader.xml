@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Sayfalı (soldan sağa)</string>
+    <string name="reader_mode_paged_rtl">Sayfalı (sağdan sola)</string>
+    <string name="reader_mode_paged_vertical">Sayfalı (dikey)</string>
+    <string name="reader_mode_long_strip">Uzun şerit</string>
+    <string name="reader_mode_long_strip_gaps">Boşluklu uzun şerit</string>
+    <string name="reader_novel_mode_scroll">Kaydırma</string>
+    <string name="reader_novel_mode_paged_ltr">Sayfalı (soldan sağa)</string>
+    <string name="reader_novel_mode_paged_rtl">Sayfalı (sağdan sola)</string>
+    <string name="reader_rotation_automatic">Otomatik</string>
+    <string name="reader_rotation_portrait">Dikey</string>
+    <string name="reader_rotation_landscape">Yatay</string>
+    <string name="reader_rotation_portrait_up">Dikey (yukarı)</string>
+    <string name="reader_navigation_buttons">Düğmeler</string>
+    <string name="reader_navigation_pull">Çekme</string>
+    <string name="reader_navigation_auto_advance">Otomatik ilerle</string>
+    <string name="reader_navigation_infinite_scroll">Sonsuz kaydırma</string>
+    <string name="reader_pull_sensitivity_light">Hafif</string>
+    <string name="reader_pull_sensitivity_normal">Normal</string>
+    <string name="reader_pull_sensitivity_firm">Sert</string>
+    <string name="reader_network_always">Her zaman</string>
+    <string name="reader_network_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="reader_network_never">Hiçbir zaman</string>
+    <string name="reader_cache_ahead_minimal">Asgari (3 sayfa)</string>
+    <string name="reader_cache_ahead_standard">Standart (8 sayfa)</string>
+    <string name="reader_cache_ahead_generous">Cömert (20 sayfa)</string>
+    <string name="reader_cache_ahead_whole_chapter">Tüm bölüm</string>
+    <string name="reader_floating_rotate_screen">Ekranı döndür</string>
+    <string name="reader_floating_auto_scroll">Otomatik kaydırma</string>
+    <string name="reader_floating_share_page">Sayfayı paylaş</string>
+    <string name="reader_floating_download_chapter">Bölümü indir</string>
+    <string name="reader_floating_jump_to_page">Sayfaya git</string>
+    <string name="reader_floating_reader_settings">Okuyucu ayarları</string>
+</resources>

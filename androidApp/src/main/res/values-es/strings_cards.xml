@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_library_cards">Tarjetas de la biblioteca</string>
+    <string name="appearance_library_cards_summary">Cuadrícula compacta, lista detallada, tamaño de cuadrícula y progreso de lectura.</string>
+    <string name="appearance_series_page">Página de la serie</string>
+    <string name="appearance_series_page_summary">Banner de portada, sinopsis y qué página abre una serie.</string>
+    <string name="appearance_card_badges">Insignias de tarjetas</string>
+    <string name="appearance_card_badges_summary">Qué insignias llevan las portadas y en qué esquina va cada una.</string>
+</resources>

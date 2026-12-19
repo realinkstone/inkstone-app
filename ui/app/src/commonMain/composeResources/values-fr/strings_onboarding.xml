@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_continue">Continuer</string>
+    <string name="onboarding_start">Commencer la lecture</string>
+    <string name="onboarding_step_of">Étape %1$d sur %2$d</string>
+    <string name="onboarding_welcome_eyebrow">Bienvenue</string>
+    <string name="onboarding_welcome_title">Boundless</string>
+    <string name="onboarding_welcome_product">Lecteur</string>
+    <string name="onboarding_welcome_body">Un lecteur pour les mangas, manhwas et romans que vous apportez vous-même. Il n’héberge aucun contenu, et la lecture ne nécessite aucun compte.</string>
+    <string name="onboarding_accent_eyebrow">Accent</string>
+    <string name="onboarding_accent_title">Votre accent</string>
+    <string name="onboarding_accent_body">Colore les boutons, surbrillances et repères dans toute l’app. Modifiable à tout moment dans Apparence.</string>
+    <string name="onboarding_icon_eyebrow">Icône</string>
+    <string name="onboarding_icon_title">Votre icône</string>
+    <string name="onboarding_icon_body">S’accorde à la couleur d’accentuation de votre choix. Changez-le à tout moment dans Apparence.</string>
+    <string name="onboarding_sidebar_eyebrow">Barre latérale</string>
+    <string name="onboarding_sidebar_title">Votre barre latérale</string>
+    <string name="onboarding_sidebar_body">Choisissez l’apparence de la barre latérale. Modifiable à tout moment dans Navigation.</string>
+    <string name="onboarding_finish_eyebrow">Prêt</string>
+    <string name="onboarding_finish_title">Tout est prêt</string>
+    <string name="onboarding_finish_body">Ajoutez une source depuis Parcourir quand vous voulez.</string>
+    <string name="lock_eyebrow">Lecteur</string>
+    <string name="lock_title">Verrouillé</string>
+    <string name="lock_pin_dots">%1$d sur %2$d</string>
+    <string name="lock_delete">Supprimer</string>
+    <string name="lock_choose_new">Choisissez un nouveau code PIN.</string>
+    <string name="lock_choose_again">Saisissez de nouveau le nouveau code PIN.</string>
+    <string name="lock_needs_new">Votre code PIN n’a pas été conservé depuis la version précédente. Confirmez votre identité pour en définir un nouveau.</string>
+    <string name="lock_set_new_pin">Définir un nouveau code PIN</string>
+    <string name="lock_no_record_note">Le code PIN enregistré est absent de cet appareil. La réinitialisation désactive le verrouillage de l’app ; définissez un nouveau code PIN dans les réglages.</string>
+    <string name="lock_reset">Réinitialiser le verrouillage de l’app</string>
+    <string name="lock_cancel">Annuler</string>
+    <string name="lock_use_biometric">Utiliser %1$s</string>
+    <string name="lock_forgot">Code PIN oublié ?</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Войдите на boundless.moe, чтобы этим пользоваться.</string>
+    <string name="cx_err_forbidden">У вас нет прав на это действие.</string>
+    <string name="cx_err_not_found">Не найдено.</string>
+    <string name="cx_err_cooldown">Вы недавно вышли из гильдии. Скоро сможете вступить в другую.</string>
+    <string name="cx_err_banned">Эта гильдия для вас закрыта.</string>
+    <string name="cx_err_bars">Вы пока не соответствуете требованиям этой гильдии.</string>
+    <string name="cx_err_full">Эта гильдия заполнена.</string>
+    <string name="cx_err_pending">Ваша заявка уже ожидает.</string>
+    <string name="cx_err_leader">Передайте гильдию другому, прежде чем выйти.</string>
+    <string name="cx_err_limit">Слишком много запросов. Попробуйте чуть позже.</string>
+    <string name="cx_err_filtered">Этот текст не разрешён. Измените его и повторите.</string>
+    <string name="cx_err_invalid">Что-то здесь указано неверно.</string>
+    <string name="cx_err_rank_limit">В этой гильдии уже максимум рангов.</string>
+    <string name="cx_err_not_accepting">Этот читатель не принимает заявки в друзья.</string>
+    <string name="cx_err_nudge_today">Вы уже подталкивали его сегодня.</string>
+    <string name="cx_err_offline">Нет соединения. Проверьте сеть и повторите.</string>
+    <string name="cx_err_other">Что-то пошло не так. Повторите.</string>
+    <string name="cx_err_restricted">Тайтл с ограничением нельзя отправить.</string>
+    <string name="cx_mode_open">Открыть</string>
+    <string name="cx_mode_request">По заявке</string>
+    <string name="cx_mode_invite">Только по приглашению</string>
+    <string name="cx_mode_closed">Закрыта</string>
+    <string name="cx_season_chip">Сезон № %1$d</string>
+    <string name="cx_failed_title">Не удалось загрузить</string>
+    <string name="cx_retry">Повторить</string>
+</resources>

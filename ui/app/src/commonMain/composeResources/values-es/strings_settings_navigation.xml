@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Navegación</string>
+    <string name="navigation_tabs">Pestañas</string>
+    <string name="navigation_tabs_footer">Mueve una pestaña con las flechas. Biblioteca y Más siempre se muestran, y la app sigue abriéndose en Biblioteca.</string>
+    <string name="navigation_tabs_capacity">La barra de pestañas tiene %1$d pestañas, así que mostrar una pestaña reemplaza una de las visibles.</string>
+    <string name="navigation_tabs_layers">La barra de pestañas dibuja %1$d pestañas. Las que muestres de más se abren con un doble toque en una pestaña de la barra, que eliges abajo.</string>
+    <string name="navigation_layer">Pareja de doble toque</string>
+    <string name="navigation_always_shown">Siempre visible</string>
+    <string name="navigation_left_out">No se muestra porque la barra está llena</string>
+    <string name="navigation_restore">Restablecer pestañas por defecto</string>
+    <string name="navigation_replace_title">Reemplazar una pestaña por %1$s</string>
+    <string name="navigation_replace_message">%1$s ocupa el lugar de la pestaña que elijas, y esa pestaña se desactiva.</string>
+    <string name="navigation_replace_message_capacity">La barra de pestañas admite %2$d pestañas. %1$s ocupa el lugar de la pestaña que elijas, y esa pestaña se desactiva.</string>
+    <string name="navigation_replace_choice">Reemplazar %1$s</string>
+    <string name="navigation_cancel">Cancelar</string>
+    <string name="navigation_move_up">Subir</string>
+    <string name="navigation_move_down">Bajar</string>
+    <string name="navigation_tab_bar">Barra de pestañas</string>
+    <string name="navigation_hide_bar">Ocultar la barra de pestañas al desplazarse</string>
+    <string name="navigation_hide_bar_note">La barra se esconde al desplazarte hacia abajo.</string>
+    <string name="navigation_compact">Barra de pestañas compacta</string>
+    <string name="navigation_compact_note">Botones redondos solo con los iconos, para que la barra ocupe poco de la página. Desactivado, vuelve la barra completa con nombres.</string>
+    <string name="navigation_pairs">Doble toque</string>
+    <string name="navigation_pairs_footer">Un toque abre la pestaña al instante. Un segundo toque en el mismo sitio enseguida abre su pareja, y un toque más devuelve la pestaña principal.</string>
+    <string name="navigation_pair_note">El doble toque abre %1$s</string>
+    <string name="navigation_pair_none">Sin doble toque</string>
+    <string name="navigation_pair_title">Doble toque en %1$s</string>
+    <string name="navigation_pair_message">Elige la pestaña que abre un segundo toque en %1$s.</string>
+    <string name="navigation_pair_choice_none">Ninguno</string>
+    <string name="navigation_library">Biblioteca</string>
+    <string name="navigation_continue">Botón de continuar leyendo</string>
+    <string name="navigation_continue_note">Un botón en la biblioteca abre el último título que leíste.</string>
+    <string name="navigation_bar_footer_hide">Esto se aplica mientras la ventana muestra una barra de pestañas. Una barra lateral no tiene barra que ocultar.</string>
+    <string name="navigation_bar_footer">Esto se aplica mientras la ventana muestra una barra de pestañas. Una ventana de iPad con la barra lateral muestra la barra lateral.</string>
+    <string name="navigation_sidebar">Barra lateral</string>
+    <string name="navigation_sidebar_auto">Automático</string>
+    <string name="navigation_sidebar_always">Siempre</string>
+    <string name="navigation_sidebar_never">Nunca</string>
+    <string name="navigation_sidebar_footer">Automático fija la barra lateral en una ventana ancha. Siempre la fija donde haya espacio. Nunca la mantiene oculta hasta que la traes.</string>
+    <string name="navigation_sidebar_style">Estilo de la barra lateral</string>
+</resources>

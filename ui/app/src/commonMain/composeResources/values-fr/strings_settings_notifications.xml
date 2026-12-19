@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_status">Statut</string>
+    <string name="notifications_status_available">Disponible</string>
+    <string name="notifications_status_unavailable">Pas encore configuré</string>
+    <string name="notifications_status_unavailable_body">Cette version n’a pas encore les notifications push configurées.</string>
+    <string name="notifications_device">Appareil</string>
+    <string name="notifications_open">Ouvrir</string>
+    <string name="notifications_guide">Les vérifications en arrière-plan n’arrivent pas</string>
+    <string name="notifications_guide_summary">Certains téléphones arrêtent les tâches en arrière-plan. Voir la solution.</string>
+    <string name="notifications_device_settings">Réglages des notifications</string>
+    <string name="notifications_permission_allowed">Autorisé</string>
+    <string name="notifications_permission_denied">Désactivé dans les réglages système</string>
+    <string name="notifications_permission_unknown">Pas encore demandé</string>
+    <string name="notifications_push">Notifications push</string>
+    <string name="notifications_push_note">Permet à Reader de vous prévenir de ce qui arrive sur votre compte, comme une réponse à votre commentaire, même app fermée.</string>
+    <string name="notifications_streak">Rappel de série</string>
+    <string name="notifications_streak_label">Ne perdez pas votre série</string>
+    <string name="notifications_streak_note">Un rappel chaque soir, seulement si vous n’avez encore rien lu ce jour-là. Entièrement local, sans compte ni serveur.</string>
+    <string name="notifications_weekly">Objectif de la semaine</string>
+    <string name="notifications_weekly_label">Me prévenir si je suis en retard</string>
+    <string name="notifications_weekly_note">Un rappel le soir, seulement si le rythme de cette semaine est en dessous de votre objectif. Entièrement local, sans compte ni serveur.</string>
+    <string name="notifications_weekly_target">Chapitres par semaine</string>
+    <string name="notifications_weekly_progress">%1$d chapitres lus cette semaine</string>
+</resources>

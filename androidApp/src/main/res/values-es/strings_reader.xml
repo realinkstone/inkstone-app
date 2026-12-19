@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_mode_paged_ltr">Por páginas (izquierda a derecha)</string>
+    <string name="reader_mode_paged_rtl">Por páginas (derecha a izquierda)</string>
+    <string name="reader_mode_paged_vertical">Por páginas (vertical)</string>
+    <string name="reader_mode_long_strip">Tira larga</string>
+    <string name="reader_mode_long_strip_gaps">Tira larga con espacios</string>
+    <string name="reader_novel_mode_scroll">Desplazamiento</string>
+    <string name="reader_novel_mode_paged_ltr">Por páginas (izquierda a derecha)</string>
+    <string name="reader_novel_mode_paged_rtl">Por páginas (derecha a izquierda)</string>
+    <string name="reader_rotation_automatic">Automático</string>
+    <string name="reader_rotation_portrait">Vertical</string>
+    <string name="reader_rotation_landscape">Horizontal</string>
+    <string name="reader_rotation_portrait_up">Vertical hacia arriba</string>
+    <string name="reader_navigation_buttons">Botones</string>
+    <string name="reader_navigation_pull">Deslizar</string>
+    <string name="reader_navigation_auto_advance">Avance automático</string>
+    <string name="reader_navigation_infinite_scroll">Desplazamiento infinito</string>
+    <string name="reader_pull_sensitivity_light">Ligera</string>
+    <string name="reader_pull_sensitivity_normal">Normal</string>
+    <string name="reader_pull_sensitivity_firm">Firme</string>
+    <string name="reader_network_always">Siempre</string>
+    <string name="reader_network_wifi_only">Solo Wi-Fi</string>
+    <string name="reader_network_never">Nunca</string>
+    <string name="reader_cache_ahead_minimal">Mínima (3 páginas)</string>
+    <string name="reader_cache_ahead_standard">Estándar (8 páginas)</string>
+    <string name="reader_cache_ahead_generous">Amplia (20 páginas)</string>
+    <string name="reader_cache_ahead_whole_chapter">Capítulo completo</string>
+    <string name="reader_floating_rotate_screen">Girar pantalla</string>
+    <string name="reader_floating_auto_scroll">Desplazamiento automático</string>
+    <string name="reader_floating_share_page">Compartir página</string>
+    <string name="reader_floating_download_chapter">Descargar capítulo</string>
+    <string name="reader_floating_jump_to_page">Ir a la página</string>
+    <string name="reader_floating_reader_settings">Ajustes del lector</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_done">Selesai</string>
+    <string name="settings_cancel">Batal</string>
+    <string name="settings_save">Simpan</string>
+    <string name="settings_delete">Hapus</string>
+    <string name="settings_remove">Hapus</string>
+    <string name="settings_on">Aktif</string>
+    <string name="settings_off">Nonaktif</string>
+    <string name="settings_choose">Pilih</string>
+</resources>

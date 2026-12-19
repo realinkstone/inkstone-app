@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_updates">Updates</string>
+    <string name="nav_upcoming">Upcoming</string>
+    <string name="nav_stats">Stats</string>
+    <string name="tabs_back">Back</string>
+
+    <!-- Updates -->
+    <string name="updates_title">Updates</string>
+    <string name="updates_subtitle_none">All caught up</string>
+    <plurals name="updates_subtitle">
+        <item quantity="one">%d title with new chapters</item>
+        <item quantity="other">%d titles with new chapters</item>
+    </plurals>
+    <string name="updates_check">Check for updates</string>
+    <string name="updates_options">Updates options</string>
+    <string name="updates_options_title">Recent Updates</string>
+    <string name="updates_options_limit">Updates Feed Limit</string>
+    <string name="updates_options_group">Group Updates by Date</string>
+    <string name="updates_options_group_note">Head each day with Today, Yesterday and so on.</string>
+    <string name="updates_options_clear">Clear Updates Feed</string>
+    <string name="updates_options_clear_note">Empty the feed, and optionally the new chapter badges.</string>
+    <string name="updates_clear_title">Clear the Updates Feed?</string>
+    <string name="updates_clear_message">The feed empties. Your titles stay, and new chapters that arrive later are listed again. You can also clear the New badges on your Library.</string>
+    <string name="updates_clear_feed">Clear Feed</string>
+    <string name="updates_clear_badges">Clear Feed and Badges</string>
+    <string name="updates_clear_cancel">Cancel</string>
+    <string name="updates_checking">Checking your library</string>
+    <string name="updates_day_today">Today</string>
+    <string name="updates_day_yesterday">Yesterday</string>
+    <string name="updates_day_week">This week</string>
+    <string name="updates_day_earlier">Earlier</string>
+    <plurals name="updates_new_chapters">
+        <item quantity="one">%d new chapter</item>
+        <item quantity="other">%d new chapters</item>
+    </plurals>
+    <string name="updates_empty_title">You are all caught up</string>
+    <string name="updates_empty_body">New chapters from your library show up here, newest first.</string>
+    <string name="updates_empty_action">Check now</string>
+
+    <!-- Upcoming -->
+    <string name="upcoming_title">Upcoming</string>
+    <string name="upcoming_subtitle_none">Nothing predicted</string>
+    <plurals name="upcoming_subtitle">
+        <item quantity="one">%d title expected</item>
+        <item quantity="other">%d titles expected</item>
+    </plurals>
+    <string name="upcoming_settings">Upcoming settings</string>
+    <string name="upcoming_late">Late</string>
+    <string name="upcoming_stalled">Stalled</string>
+    <string name="upcoming_today">Today</string>
+    <string name="upcoming_tomorrow">Tomorrow</string>
+    <string name="upcoming_chip_today">Today</string>
+    <string name="upcoming_chip_in">in %dd</string>
+    <string name="upcoming_chip_late">%dd late</string>
+    <string name="upcoming_every_day">Every day</string>
+    <string name="upcoming_every_week">Every week</string>
+    <string name="upcoming_every_weekday">Every %1$s</string>
+    <string name="upcoming_every_other_weekday">Every other %1$s</string>
+    <string name="upcoming_every_two_weeks">Every 2 weeks</string>
+    <string name="upcoming_every_days">Every %d days</string>
+    <string name="upcoming_hiatus">On hiatus</string>
+    <string name="upcoming_confidence_high">Very reliable</string>
+    <string name="upcoming_confidence_medium">Steady</string>
+    <string name="upcoming_confidence_low">A guess</string>
+    <plurals name="upcoming_unread">
+        <item quantity="one">%d unread</item>
+        <item quantity="other">%d unread</item>
+    </plurals>
+    <plurals name="upcoming_hidden_note">
+        <item quantity="one">%d title is hidden by your settings</item>
+        <item quantity="other">%d titles are hidden by your settings</item>
+    </plurals>
+    <string name="upcoming_hidden_adjust">Adjust</string>
+    <string name="upcoming_menu_open">Open title</string>
+    <string name="upcoming_menu_hide">Stop predicting this title</string>
+    <string name="upcoming_hidden_message">%s will not be predicted</string>
+    <string name="upcoming_undo">Undo</string>
+    <string name="upcoming_empty_nothing_title">Nothing predicted yet</string>
+    <string name="upcoming_empty_nothing_body">Predictions appear once a title has a few dated chapters.</string>
+    <string name="upcoming_empty_hidden_title">Your settings hide everything</string>
+    <string name="upcoming_empty_hidden_body">Titles have predictions, but the rules you set leave all of them out.</string>
+    <string name="upcoming_empty_soon_title">Nothing is due soon</string>
+    <string name="upcoming_empty_soon_body">The predictions are all further off than you asked to see.</string>
+    <string name="upcoming_empty_adjust">Adjust settings</string>
+
+    <!-- Upcoming settings -->
+    <string name="upcoming_settings_title">Upcoming</string>
+    <string name="upcoming_settings_predict">What to predict</string>
+    <string name="upcoming_settings_horizon">Look ahead</string>
+    <string name="upcoming_settings_horizon_days">%dd</string>
+    <string name="upcoming_settings_horizon_caption">Titles expected within %d days</string>
+    <string name="upcoming_settings_quality">Prediction quality</string>
+    <string name="upcoming_settings_quality_any">Any</string>
+    <string name="upcoming_settings_quality_steady">Steady</string>
+    <string name="upcoming_settings_quality_clockwork">Clockwork</string>
+    <string name="upcoming_settings_quality_any_caption">Every estimate, guesses included</string>
+    <string name="upcoming_settings_quality_steady_caption">Titles with a regular rhythm</string>
+    <string name="upcoming_settings_quality_clockwork_caption">Only titles that never miss</string>
+    <string name="upcoming_settings_sections">Sections</string>
+    <string name="upcoming_settings_late">Show late titles</string>
+    <string name="upcoming_settings_late_on">Titles past their day are listed as Late</string>
+    <string name="upcoming_settings_late_off">Titles past their day are left out</string>
+    <string name="upcoming_settings_stalled">Show stalled and hiatus titles</string>
+    <string name="upcoming_settings_stalled_on">Titles far past their rhythm or on hiatus get a section</string>
+    <string name="upcoming_settings_stalled_off">Titles far past their rhythm or on hiatus are left out</string>
+    <string name="upcoming_settings_titles">Which titles</string>
+    <string name="upcoming_settings_started">Only titles I have started</string>
+    <string name="upcoming_settings_started_on">Titles you never opened are left out</string>
+    <string name="upcoming_settings_started_off">Titles you never opened are listed too</string>
+    <string name="upcoming_settings_backlog">Backlog limit</string>
+    <string name="upcoming_settings_backlog_off">Off</string>
+    <string name="upcoming_settings_backlog_value">%d</string>
+    <string name="upcoming_settings_backlog_caption_off">Titles are listed however much is unread</string>
+    <string name="upcoming_settings_backlog_caption">Titles with more than %d unread chapters are left out</string>
+    <string name="upcoming_settings_pinned">Pinned titles only</string>
+    <string name="upcoming_settings_pinned_on">Only the titles you pinned are listed</string>
+    <string name="upcoming_settings_pinned_off">Pinned and unpinned titles are listed</string>
+    <string name="upcoming_settings_filters">Leave out</string>
+    <string name="upcoming_settings_shelves">Shelves</string>
+    <string name="upcoming_settings_shelves_all">All listed</string>
+    <string name="upcoming_settings_shelves_some">%1$d of %2$d listed</string>
+    <string name="upcoming_settings_shelves_note">A title is left out when every shelf it is on is switched off</string>
+    <string name="upcoming_settings_shelves_help">Switch off a shelf to keep its titles out of Upcoming, such as a shelf of series you read in bulk.</string>
+    <string name="upcoming_settings_uncategorized">Titles on no shelf</string>
+    <string name="upcoming_settings_sources">Sources</string>
+    <string name="upcoming_settings_sources_all">All listed</string>
+    <string name="upcoming_settings_sources_some">%1$d of %2$d listed</string>
+    <string name="upcoming_settings_sources_note">For a source whose upload times do not say when a chapter really came out</string>
+    <string name="upcoming_settings_sources_help">Switch off a source to keep its titles out of Upcoming.</string>
+    <string name="upcoming_settings_hidden">Hidden titles</string>
+    <string name="upcoming_settings_hidden_none">None. Hold a title in Upcoming to stop predicting it</string>
+    <plurals name="upcoming_settings_hidden_count">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
+    <string name="upcoming_settings_hidden_help">These titles are not predicted. Show one again to bring it back.</string>
+    <string name="upcoming_settings_hidden_show">Show again</string>
+    <string name="upcoming_settings_hidden_show_all">Show all again</string>
+    <string name="upcoming_settings_reset">Reset to defaults</string>
+    <string name="upcoming_settings_reset_note">Puts every setting back, the hidden titles included</string>
+    <string name="upcoming_settings_how">Next chapters are predicted from the release dates of each title. Shelves with update checks off get none.</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Stats</string>
+    <string name="stats_time_read">Time read</string>
+    <string name="stats_streak">Day streak</string>
+    <string name="stats_longest">Longest streak</string>
+    <string name="stats_chapters">Chapters read</string>
+    <string name="stats_library">In your library</string>
+    <string name="stats_week">Last two weeks</string>
+    <string name="stats_year">Last year</string>
+    <string name="stats_today">Today</string>
+    <plurals name="stats_year_days">
+        <item quantity="one">%1$d day read</item>
+        <item quantity="other">%1$d days read</item>
+    </plurals>
+    <string name="stats_this_week">This week</string>
+    <string name="stats_vs_last_week">vs last week · %1$s this week</string>
+    <string name="stats_this_week_only">%1$s this week</string>
+    <string name="stats_last_week">Last week</string>
+    <string name="stats_habits">Habits</string>
+    <string name="stats_busiest_day">Busiest day</string>
+    <string name="stats_average_day">On a reading day</string>
+    <string name="stats_days_read">Days read</string>
+    <string name="stats_split">Comics and novels</string>
+    <string name="stats_comics">Comics</string>
+    <string name="stats_novels">Novels</string>
+    <string name="stats_top">Most read</string>
+    <string name="stats_period">Period</string>
+    <string name="stats_period_week">Week</string>
+    <string name="stats_period_month">Month</string>
+    <string name="stats_period_3months">3 Months</string>
+    <string name="stats_period_all">All Time</string>
+    <string name="stats_type">Type</string>
+    <string name="stats_type_all">All</string>
+    <string name="stats_collect_off">Statistics are off.</string>
+    <string name="stats_time_of_day">Time of Day</string>
+    <string name="stats_most_active">Most active around %1$s</string>
+    <string name="stats_time_of_day_description">Reading by hour of day, busiest at %1$s</string>
+    <string name="stats_time_of_day_none">No reading logged for this period yet.</string>
+    <string name="stats_collect">Reading statistics</string>
+    <string name="stats_collect_note">Log time as you read.</string>
+    <string name="stats_estimate">Time left estimate</string>
+    <string name="stats_estimate_note">Time left on a title.</string>
+    <string name="stats_empty_title">Nothing read yet</string>
+    <string name="stats_empty_body">Read a chapter and your time, streaks and favorites show up here.</string>
+    <plurals name="stats_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+</resources>

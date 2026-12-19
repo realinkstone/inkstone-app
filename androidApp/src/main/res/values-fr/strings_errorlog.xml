@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_share_title">Partager le journal d’erreurs</string>
+    <string name="errorlog_share_subject">Journal d’erreurs de Reader</string>
+    <string name="settings_row_error_log">Journal d’erreurs</string>
+    <string name="settings_row_error_log_summary">Les problèmes rencontrés par l’app, à partager avec l’assistance.</string>
+</resources>

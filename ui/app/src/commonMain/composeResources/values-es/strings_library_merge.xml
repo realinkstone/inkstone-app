@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_title">Combinar duplicados</string>
+    <string name="merge_intro">Cada título que entra pasa a ser una fuente vinculada del título que se conserva. Sus capítulos, historial y trackers se quedan donde están y no se elimina nada.</string>
+    <string name="merge_failed">No se pudo comparar tu biblioteca.</string>
+    <string name="merge_retry">Reintentar</string>
+    <string name="merge_empty_title">Sin duplicados</string>
+    <string name="merge_empty_body">Cada título de tu biblioteca es un libro distinto.</string>
+    <plurals name="merge_found">
+        <item quantity="one">%d libro está guardado más de una vez</item>
+        <item quantity="many">%d libros están guardados más de una vez</item>
+        <item quantity="other">%d libros están guardados más de una vez</item>
+    </plurals>
+    <string name="merge_select_all">Seleccionar todo</string>
+    <string name="merge_select_none">No seleccionar nada</string>
+    <string name="merge_kept">Conservado</string>
+    <string name="merge_local">Archivo</string>
+    <plurals name="merge_read">
+        <item quantity="one">%d capítulo leído</item>
+        <item quantity="many">%d capítulos leídos</item>
+        <item quantity="other">%d capítulos leídos</item>
+    </plurals>
+    <string name="merge_merge_none">Nada que combinar</string>
+    <plurals name="merge_merge">
+        <item quantity="one">Combinar %d título</item>
+        <item quantity="many">Combinar %d títulos</item>
+        <item quantity="other">Combinar %d títulos</item>
+    </plurals>
+    <string name="merge_merging">Combinando</string>
+    <string name="merge_group_on">Combinar este libro</string>
+    <string name="merge_group_off">Dejar este libro como está</string>
+    <string name="merge_title_on">Combinar este título</string>
+    <string name="merge_title_off">Mantener este título aparte</string>
+    <plurals name="merge_confirm_title">
+        <item quantity="one">¿Combinar %d título?</item>
+        <item quantity="many">¿Combinar %d títulos?</item>
+        <item quantity="other">¿Combinar %d títulos?</item>
+    </plurals>
+    <string name="merge_confirm_message">Cada uno pasa a ser una fuente vinculada del título que se conserva, con sus estantes, fijado y fecha de adición. Deshacer lo devuelve.</string>
+    <string name="merge_confirm_ok">Combinar</string>
+    <string name="merge_cancel">Cancelar</string>
+    <plurals name="merge_done">
+        <item quantity="one">Se combinó %d título.</item>
+        <item quantity="many">Se combinaron %d títulos.</item>
+        <item quantity="other">Se combinaron %d títulos.</item>
+    </plurals>
+    <plurals name="merge_restored">
+        <item quantity="one">Volvió %d título.</item>
+        <item quantity="many">Volvieron %d títulos.</item>
+        <item quantity="other">Volvieron %d títulos.</item>
+    </plurals>
+    <plurals name="merge_undo">
+        <item quantity="one">Deshacer última combinación (%d título)</item>
+        <item quantity="many">Deshacer última combinación (%d títulos)</item>
+        <item quantity="other">Deshacer última combinación (%d títulos)</item>
+    </plurals>
+</resources>

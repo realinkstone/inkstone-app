@@ -1,0 +1,63 @@
+-- The queries of the library half of a backup (backup design 5 and 6.3). No table lives here: they read and write the library
+-- tables of 3.sqm. Pages go by primary key with the portable keyset form (see KeysetForm in data/library), which every SQLite
+-- version turns into one index range; a row value comparison is not relied on.
+
+-- The first page of an export, 500 titles at most, in primary key order. The key is also an index, so nothing sorts.
+firstTitlePage:
+SELECT *
+FROM libraryEntryEntity
+ORDER BY sourceId ASC, mangaId ASC
+LIMIT :limit;
+
+-- The page after the title (afterSourceId, afterMangaId).
+titlePageAfter:
+SELECT *
+FROM libraryEntryEntity
+WHERE sourceId >= :afterSourceId AND (sourceId > :afterSourceId OR mangaId > :afterMangaId)
+ORDER BY sourceId ASC, mangaId ASC
+LIMIT :limit;
+
+-- The shelves of every title of the first page, in one query: all memberships up to the last title of the page. The title index
+-- of the memberships turns it into a range.
+firstPageShelves:
+SELECT categoryId, sourceId, mangaId
+FROM libraryEntryCategoryEntity
+WHERE sourceId <= :lastSourceId AND (sourceId < :lastSourceId OR mangaId <= :lastMangaId);
+
+-- The shelves of every title of a later page: the memberships after the last title of the page before, up to the last of this one.
+pageShelvesAfter:
+SELECT categoryId, sourceId, mangaId
+FROM libraryEntryCategoryEntity
+WHERE sourceId >= :afterSourceId AND sourceId <= :lastSourceId
+  AND (sourceId > :afterSourceId OR mangaId > :afterMangaId)
+  AND (sourceId < :lastSourceId OR mangaId <= :lastMangaId);
+
+-- The members a reader placed, shelf by shelf in the shelf's own order: the `manualOrder` lists of an export, in one pass over
+-- the position index.
+selectPlacedMembers:
+SELECT categoryId, sourceId, mangaId
+FROM libraryEntryCategoryEntity
+WHERE position IS NOT NULL
+ORDER BY categoryId ASC, position ASC, sourceId ASC, mangaId ASC;
+
+-- Whether a title is on a shelf: a probe of the primary key, to place the members of a shelf a restore created.
+isMember:
+SELECT COUNT(*)
+FROM libraryEntryCategoryEntity
+WHERE categoryId = ? AND sourceId = ? AND mangaId = ?;
+
+countCategories:
+SELECT COUNT(*)
+FROM libraryCategoryEntity;
+
+-- The medium fill up after the sources are restored. Only a title with no medium is filled, so a medium the reader or an
+-- earlier restore settled is never overwritten. `updatedAtEpochMillis` stays: this is a passive refresh like a chapter count.
+fillTitleMedium:
+UPDATE libraryEntryEntity
+SET medium = ?
+WHERE sourceId = ? AND mangaId = ? AND medium IS NULL;
+
+fillSourceMedium:
+UPDATE libraryEntryEntity
+SET medium = ?
+WHERE sourceId = ? AND medium IS NULL;

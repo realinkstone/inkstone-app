@@ -1,0 +1,13 @@
+-- No row exists until the first time is banked (see the migration), so a read treats a missing row as zero and a write
+-- creates it. SQLite 3.18 on Android 8 has no UPSERT, so the add is one INSERT OR REPLACE that reads the old value.
+selectBank:
+SELECT COALESCE(SUM(bankedTimeMs), 0)
+FROM historyBankEntity;
+
+addToBank:
+INSERT OR REPLACE INTO historyBankEntity (id, bankedTimeMs)
+VALUES (0, COALESCE((SELECT bankedTimeMs FROM historyBankEntity WHERE id = 0), 0) + ?);
+
+setBank:
+INSERT OR REPLACE INTO historyBankEntity (id, bankedTimeMs)
+VALUES (0, ?);

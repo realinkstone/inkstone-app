@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_network">Rede</string>
+    <string name="settings_row_network_summary">Teste a conexão e sincronize só no Wi-Fi.</string>
+    <string name="settings_group_network">Rede</string>
+</resources>

@@ -1,0 +1,178 @@
+-- Version 3: the library, its categories, read marks, reading history and the state of library update checks.
+-- Never edit a shipped migration: add the next number instead.
+--
+-- Keys are exactly the Flutter app's: a title is `sourceId` plus `mangaId` (its `extensionId` and `mangaId`), a chapter
+-- adds `chapterId`, a category is a uuid. Nothing is renumbered or normalized, so the importer of the backup slice maps
+-- one backup record to one row. The design is docs/design/library-history.md and ADR 0013.
+--
+-- Booleans are 0 or 1 and times are epoch milliseconds: the built-in mappings do not work in a migration file.
+-- Foreign keys are declared so a platform that turns them on (PRAGMA foreign_keys) catches a bug, but no code relies on
+-- a cascade: every delete removes the children first, in the same transaction.
+
+-- One row per saved title. `titleKey` is the lower case title, the key of the title sort and of the search.
+-- A column an index sorts on is never NULL, because a comparison with NULL is never true and would end a keyset page: the
+-- chapter total is -1 until a source reports one, the tracker score is -1 for none, a time is 0 for none. The domain maps
+-- those three sentinels to null.
+-- `contentRating` holds the lower case name the Flutter backup writes (`unknown`, `mature`, `restricted`) and `medium` the lower
+-- case name of the source medium (`comics`, `novel`, `both`); the Type filter reads `medium` as text.
+-- The last block of columns is maintained by the code that writes the facts it comes from, in the same transaction:
+-- readCount and unreadCount by read marks, lastReadAt and progressPermille by reading history. They exist so every
+-- sort and filter of the Library tab is an indexed column and no list query ever counts read marks.
+CREATE TABLE libraryEntryEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    sourceLabel TEXT NOT NULL,
+    title TEXT NOT NULL,
+    titleKey TEXT NOT NULL,
+    subtitle TEXT,
+    coverUrl TEXT,
+    imageHeadersJson TEXT,
+    genresJson TEXT NOT NULL DEFAULT '[]',
+    contentRating TEXT,
+    status TEXT,
+    medium TEXT,
+    knownChapterCount INTEGER NOT NULL DEFAULT -1,
+    newChapterCount INTEGER NOT NULL DEFAULT 0,
+    pinned INTEGER NOT NULL DEFAULT 0,
+    trackerScore REAL NOT NULL DEFAULT -1,
+    latestChapterAtEpochMillis INTEGER NOT NULL DEFAULT 0,
+    addedAtEpochMillis INTEGER NOT NULL,
+    updatedAtEpochMillis INTEGER NOT NULL,
+    readCount INTEGER NOT NULL DEFAULT 0,
+    unreadCount INTEGER NOT NULL DEFAULT 0,
+    lastReadAtEpochMillis INTEGER NOT NULL DEFAULT 0,
+    progressPermille INTEGER,
+    lastCheckedAtEpochMillis INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (sourceId, mangaId)
+);
+
+-- One index per sort of the Library tab. Each ends in the tie break (title, then ids), so a keyset page is one range
+-- scan and one index serves both directions. A sort that is not here (random, reading progress, a category's own
+-- order) is ordered in memory from a light key list, see the design.
+CREATE INDEX libraryByTitle ON libraryEntryEntity (titleKey, sourceId, mangaId);
+CREATE INDEX libraryByAdded ON libraryEntryEntity (addedAtEpochMillis, titleKey, sourceId, mangaId);
+CREATE INDEX libraryByLastRead ON libraryEntryEntity (lastReadAtEpochMillis, titleKey, sourceId, mangaId);
+CREATE INDEX libraryByUpdated ON libraryEntryEntity (latestChapterAtEpochMillis, titleKey, sourceId, mangaId);
+CREATE INDEX libraryByUnread ON libraryEntryEntity (unreadCount, titleKey, sourceId, mangaId);
+CREATE INDEX libraryByNew ON libraryEntryEntity (newChapterCount, titleKey, sourceId, mangaId);
+CREATE INDEX libraryByChapters ON libraryEntryEntity (knownChapterCount, titleKey, sourceId, mangaId);
+CREATE INDEX libraryByScore ON libraryEntryEntity (trackerScore, titleKey, sourceId, mangaId);
+
+-- The pinned titles are few and always lead the list, so they are read from this partial index and ordered in memory.
+CREATE INDEX libraryPinnedOnly ON libraryEntryEntity (sourceId, mangaId) WHERE pinned = 1;
+
+-- The source filter, its counts, and "remove everything from this source", without touching the table.
+CREATE INDEX libraryBySource ON libraryEntryEntity (sourceId, sourceLabel);
+
+-- Update checks go through the titles that were checked longest ago first, so a sweep cut short by its deadline
+-- continues where it stopped instead of asking the same first titles again.
+CREATE INDEX libraryByChecked ON libraryEntryEntity (lastCheckedAtEpochMillis, sourceId, mangaId);
+
+-- A shelf. `nameKey` is the lower case name: two categories never share one, as in the Flutter store.
+-- `sortMode` holds the Flutter strings (libraryDefault, customOrder or a sort name) so a backup record maps one to one.
+-- Deleting a category is a hard delete here: tombstones for account sync arrive with that slice.
+CREATE TABLE libraryCategoryEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    nameKey TEXT NOT NULL,
+    sortOrder INTEGER NOT NULL,
+    updatedAtEpochMillis INTEGER NOT NULL,
+    trackUpdates INTEGER NOT NULL DEFAULT 1,
+    sortMode TEXT NOT NULL DEFAULT 'libraryDefault',
+    sortDescending INTEGER NOT NULL DEFAULT 0,
+    showInLibrary INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE UNIQUE INDEX libraryCategoryByName ON libraryCategoryEntity (nameKey);
+CREATE INDEX libraryCategoryByOrder ON libraryCategoryEntity (sortOrder, id);
+
+-- Which titles are on which shelf. `position` is the title's place in the category's own order (the Flutter
+-- `manualOrder` list, one index per title), NULL for a title the reader never placed.
+CREATE TABLE libraryEntryCategoryEntity (
+    categoryId TEXT NOT NULL,
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    position INTEGER,
+    PRIMARY KEY (categoryId, sourceId, mangaId),
+    FOREIGN KEY (categoryId) REFERENCES libraryCategoryEntity (id) ON DELETE CASCADE,
+    FOREIGN KEY (sourceId, mangaId) REFERENCES libraryEntryEntity (sourceId, mangaId) ON DELETE CASCADE
+) WITHOUT ROWID;
+
+CREATE INDEX libraryMembershipByTitle ON libraryEntryCategoryEntity (sourceId, mangaId);
+CREATE INDEX libraryMembershipByPosition ON libraryEntryCategoryEntity (categoryId, position, sourceId, mangaId);
+
+-- One row per chapter the reader finished, for any title, saved or not (the Flutter `readChapters`, one list per
+-- `extensionId|mangaId`). `readAtEpochMillis` is 0 for a mark that was imported or backfilled rather than read, so
+-- the statistics slice never counts it toward a goal.
+CREATE TABLE readChapterEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    chapterId TEXT NOT NULL,
+    readAtEpochMillis INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (sourceId, mangaId, chapterId)
+) WITHOUT ROWID;
+
+-- One row per chapter the reader opened (the Flutter `HistoryEntry`, same fields). The title, source label and cover are
+-- copied here because a title that is not in the library has nowhere else to keep them. The table is capped at 3000 rows
+-- by the code that writes it, as the Flutter store is, so the History tab reads all of it in one query.
+-- `contentRating` is not in the Flutter record: the reader hands over the rating of the title it opened, so the History tab
+-- can hide a mature title for a signed out reader as the Library does. It holds the lower case name (`unknown`, `mature`,
+-- `restricted`) or NULL, and an imported row has NULL and is judged by its source's floor alone.
+CREATE TABLE readingHistoryEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    chapterId TEXT NOT NULL,
+    sourceLabel TEXT NOT NULL,
+    title TEXT NOT NULL,
+    subtitle TEXT NOT NULL,
+    chapterIndex INTEGER NOT NULL DEFAULT 0,
+    chapterNumber REAL,
+    progressFraction REAL NOT NULL DEFAULT 0,
+    timeReadMs INTEGER NOT NULL DEFAULT 0,
+    isNovel INTEGER NOT NULL DEFAULT 0,
+    timestampEpochMillis INTEGER NOT NULL,
+    updatedAtEpochMillis INTEGER NOT NULL,
+    coverUrl TEXT,
+    contentRating TEXT,
+    PRIMARY KEY (sourceId, mangaId, chapterId)
+) WITHOUT ROWID;
+
+CREATE INDEX readingHistoryRecent ON readingHistoryEntity (timestampEpochMillis DESC, sourceId, mangaId, chapterId);
+CREATE INDEX readingHistoryBySeries ON readingHistoryEntity (sourceId, mangaId, timestampEpochMillis DESC);
+
+-- Reading time of rows that were removed or trimmed away, so the total of the statistics never drops when history does.
+-- One row at most. There is no seed row: the generated schema of a fresh install holds no INSERT of a migration, so a seed
+-- would exist only on an upgraded install. The queries create the row when they first need it.
+CREATE TABLE historyBankEntity (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 0),
+    bankedTimeMs INTEGER NOT NULL DEFAULT 0
+);
+
+-- When a saved title's next chapter is expected, from the spacing of its past releases. Written by update checks, read by
+-- Smart Skip now and by the upcoming releases slice later.
+CREATE TABLE releaseEstimateEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    intervalMs INTEGER NOT NULL,
+    nextExpectedAtEpochMillis INTEGER NOT NULL,
+    sampleSize INTEGER NOT NULL,
+    confidence TEXT NOT NULL,
+    PRIMARY KEY (sourceId, mangaId),
+    FOREIGN KEY (sourceId, mangaId) REFERENCES libraryEntryEntity (sourceId, mangaId) ON DELETE CASCADE
+) WITHOUT ROWID;
+
+-- What the last library update check did. One row, device local, never part of a backup.
+CREATE TABLE libraryUpdateStatusEntity (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 0),
+    atEpochMillis INTEGER NOT NULL,
+    triggerName TEXT NOT NULL,
+    checked INTEGER NOT NULL,
+    skipped INTEGER NOT NULL,
+    updated INTEGER NOT NULL,
+    failed INTEGER NOT NULL,
+    skippedMissing INTEGER NOT NULL DEFAULT 0,
+    skippedDisabled INTEGER NOT NULL DEFAULT 0,
+    skippedUnreachable INTEGER NOT NULL DEFAULT 0,
+    durationMs INTEGER,
+    sourcesJson TEXT NOT NULL DEFAULT '{}'
+);

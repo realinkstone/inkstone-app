@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Error log</string>
+    <string name="errorlog_share">Share</string>
+    <string name="errorlog_copy">Copy</string>
+    <string name="errorlog_copy_message">Copy this message</string>
+    <string name="errorlog_message_copied">Copied the message.</string>
+    <string name="errorlog_clear">Clear</string>
+    <string name="errorlog_empty_title">No errors logged.</string>
+    <string name="errorlog_empty_body">Real errors and warnings will appear here as they happen, and stick around across relaunches.</string>
+    <string name="errorlog_confirm_title">Clear error log?</string>
+    <string name="errorlog_confirm_body">This removes everything captured so far. It cannot be undone.</string>
+    <string name="errorlog_cancel">Cancel</string>
+    <string name="errorlog_source_tag">Source %1$s</string>
+    <string name="errorlog_source_note">This came from the source, not from Reader. Report it to the source’s author or try another source.</string>
+    <string name="errorlog_entry_one">1 entry · kept %1$d days</string>
+    <string name="errorlog_entry_many">%1$d entries · kept %2$d days</string>
+    <string name="errorlog_level_warning">Warning</string>
+    <string name="errorlog_level_crash">Crash</string>
+    <string name="errorlog_level_info">Info</string>
+    <string name="errorlog_level_error">Error</string>
+    <string name="errorlog_expand">Show all</string>
+    <string name="errorlog_collapse">Show less</string>
+</resources>

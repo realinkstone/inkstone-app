@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="localfiles_title">File Lokal</string>
+    <string name="localfiles_import">Impor</string>
+    <string name="localfiles_import_note">Baca komik dan buku yang Anda bawa sebagai file atau folder: CBZ, EPUB, MOBI, PDF, teks, dan gambar. Semuanya tetap di perangkat ini.</string>
+    <string name="localfiles_import_files">Impor File</string>
+    <string name="localfiles_import_files_note">Pilih satu file atau lebih</string>
+    <string name="localfiles_import_folder">Impor Folder</string>
+    <string name="localfiles_import_folder_note">Pilih folder berisi chapter</string>
+    <string name="localfiles_titles">Judul yang diimpor</string>
+    <string name="localfiles_titles_empty">Belum ada yang diimpor</string>
+    <string name="localfiles_titles_empty_body">Impor file dan file itu muncul di sini, dan di Pustaka Anda setelah ditambahkan.</string>
+    <string name="localfiles_kind_comic">Komik</string>
+    <string name="localfiles_kind_novel">Novel</string>
+    <string name="localfiles_detail">%1$s · %2$s</string>
+    <plurals name="localfiles_chapters">
+        <item quantity="other">%1$d chapter</item>
+    </plurals>
+    <string name="localfiles_rename">Ganti Nama</string>
+    <string name="localfiles_rename_title">Ganti nama judul</string>
+    <string name="localfiles_storage">Penyimpanan</string>
+    <string name="localfiles_storage_used">File yang diimpor</string>
+    <string name="localfiles_storage_none">Belum ada yang diimpor</string>
+    <string name="localfiles_choice_name">Judul</string>
+    <string name="localfiles_choice_new">Impor sebagai judul baru</string>
+    <string name="localfiles_choice_separate">Setiap buku ditambahkan sebagai judul tersendiri.</string>
+    <string name="localfiles_choice_import">Impor</string>
+    <string name="localfiles_choice_existing">Atau tambahkan ke judul yang Anda miliki</string>
+    <string name="localfiles_choice_files">Impor %1$d file</string>
+    <string name="localfiles_choice_folder">Impor folder, %1$d chapter</string>
+    <string name="localfiles_choice_more">dan %1$d lainnya</string>
+    <string name="localfiles_add_to">Tambah ke %1$s</string>
+    <string name="localfiles_running">Mengimpor %1$d dari %2$d</string>
+    <string name="localfiles_preparing">Menyiapkan file</string>
+    <string name="localfiles_result_title">Impor selesai</string>
+    <string name="localfiles_result_failed_title">Tidak ada yang diimpor</string>
+    <string name="localfiles_result_skipped">Dikecualikan</string>
+    <string name="localfiles_result_open">Buka judul</string>
+    <string name="localfiles_imported">%1$d file diimpor.</string>
+    <string name="localfiles_titles_added">Ditambahkan sebagai %1$d judul.</string>
+    <string name="localfiles_delete_title">Hapus %1$s?</string>
+    <string name="localfiles_delete_body">Judul dan file yang diimpornya dihapus dari perangkat ini. File asli Anda tidak disentuh.</string>
+    <string name="localfiles_pick_failed">File itu tidak dapat dibaca.</string>
+    <string name="localfiles_no_space">Ruang kosong tidak cukup untuk menyalin folder ini. Kosongkan ruang lalu coba lagi.</string>
+    <string name="localfiles_folder_pick_failed">Folder itu tidak dapat ditambahkan.</string>
+    <string name="localfiles_folders">Folder Pustaka</string>
+    <string name="localfiles_folders_empty">Tambahkan folder dan folder itu tetap sinkron. Setiap subfolder menjadi judul, dibaca sebagai halaman komik.</string>
+    <string name="localfiles_folders_add">Tambah Folder Pustaka</string>
+    <string name="localfiles_folders_add_note">Pantau folder dan jaga judulnya tetap selaras.</string>
+    <string name="localfiles_rescan_all">Pindai Ulang Semua</string>
+    <string name="localfiles_scanning_all">Memindai...</string>
+    <string name="localfiles_rescan">Pindai ulang sekarang</string>
+    <string name="localfiles_details">Detail</string>
+    <string name="localfiles_remove">Hapus</string>
+    <string name="localfiles_banner_reauth">Akses ke folder ini dicabut. Judul yang Anda impor masih ada.</string>
+    <string name="localfiles_banner_missing">Folder tidak ditemukan. Mungkin sudah dipindahkan, atau drive-nya terputus. Judul yang Anda impor masih ada.</string>
+    <string name="localfiles_banner_unreadable">Folder ini tidak dapat dibaca.</string>
+    <string name="localfiles_banner_failed">%1$d file tidak dapat diimpor. Buka Detail untuk melihat alasannya.</string>
+    <string name="localfiles_reconnect">Hubungkan Ulang</string>
+    <string name="localfiles_retry">Coba Lagi</string>
+    <string name="localfiles_locate">Cari Lokasi</string>
+    <string name="localfiles_opening">Membuka...</string>
+    <string name="localfiles_listing">Mencari file...</string>
+    <string name="localfiles_importing">Mengimpor %1$d dari %2$d...</string>
+    <string name="localfiles_finishing">Menyelesaikan...</string>
+    <plurals name="localfiles_title_count">
+        <item quantity="other">%1$d judul</item>
+    </plurals>
+    <string name="localfiles_missing">%1$d hilang</string>
+    <string name="localfiles_not_scanned">Belum dipindai</string>
+    <string name="localfiles_scanned">Dipindai %1$s</string>
+    <string name="localfiles_last_scan">Pemindaian terakhir %1$s</string>
+    <string name="localfiles_just_now">baru saja</string>
+    <plurals name="localfiles_minutes_ago">
+        <item quantity="other">%1$d menit lalu</item>
+    </plurals>
+    <plurals name="localfiles_hours_ago">
+        <item quantity="other">%1$d jam lalu</item>
+    </plurals>
+    <plurals name="localfiles_days_ago">
+        <item quantity="other">%1$d hari lalu</item>
+    </plurals>
+    <string name="localfiles_link_title">Tautkan folder lain?</string>
+    <string name="localfiles_link_body">Ini tampak seperti folder yang berbeda dari “%1$s”. Tetap tautkan? Judul dicocokkan menurut path file, jadi path yang sama mempertahankan progres.</string>
+    <string name="localfiles_link_confirm">Tautkan</string>
+    <string name="localfiles_remove_title">Hapus “%1$s”?</string>
+    <string name="localfiles_remove_body">File asli Anda tidak pernah disentuh. Folder ini tidak akan dipindai lagi. %1$s dapat tetap di perangkat ini atau dihapus bersamanya.</string>
+    <string name="localfiles_remove_delete">Hapus dan hapus salinan</string>
+    <string name="localfiles_remove_keep">Hapus, pertahankan judul</string>
+    <string name="localfiles_auto_scan">Pindai otomatis</string>
+    <string name="localfiles_auto_scan_note">Saat dibuka dan saat app kembali.</string>
+    <string name="localfiles_report">%1$d ditambahkan, %2$d diperbarui, %3$d hilang, %4$d dipulihkan, %5$d gagal</string>
+    <string name="localfiles_remove_missing">Hapus chapter yang filenya sudah hilang</string>
+    <string name="localfiles_remove_missing_title">Hapus chapter ini?</string>
+    <string name="localfiles_remove_missing_body">File asli sudah tidak ada di folder, jadi salinan app ini mungkin satu-satunya yang tersisa. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="localfiles_restore_ignored">Pulihkan judul yang dihapus</string>
+</resources>

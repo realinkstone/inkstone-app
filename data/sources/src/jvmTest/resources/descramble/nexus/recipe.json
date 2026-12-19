@@ -1,0 +1,51 @@
+{
+ "width": 403,
+ "height": 301,
+ "descramble": {
+  "tiles": {
+   "cols": 4,
+   "rows": 3,
+   "order": [
+    5,
+    0,
+    11,
+    3,
+    8,
+    2,
+    9,
+    1,
+    4,
+    10,
+    6,
+    7
+   ],
+   "flips": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "crop": true
+  }
+ },
+ "expect": {
+  "crop": "expected-crop.png",
+  "noCrop": "expected-full.png",
+  "cropSize": [
+   400,
+   300
+  ],
+  "fullSize": [
+   403,
+   301
+  ]
+ }
+}

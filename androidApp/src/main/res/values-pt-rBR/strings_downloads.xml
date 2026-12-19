@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_channel_name">Downloads</string>
+    <string name="downloads_channel_description">Mostra o capítulo que está sendo baixado e o progresso.</string>
+    <string name="downloads_notification_title">Baixando capítulos</string>
+    <string name="downloads_notification_generic">Baixando</string>
+    <string name="downloads_notification_chapter">%1$s, %2$s</string>
+    <string name="downloads_notification_pause">Pausar tudo</string>
+    <string name="downloads_notification_more">Mais %1$d na espera</string>
+    <plurals name="downloads_notification_waiting">
+        <item quantity="one">%d capítulo em andamento</item>
+        <item quantity="many">%d capítulos em andamento</item>
+        <item quantity="other">%d capítulos em andamento</item>
+    </plurals>
+    <string name="settings_row_downloads">Downloads</string>
+    <string name="settings_row_downloads_summary">Capítulos offline, fila e armazenamento</string>
+</resources>

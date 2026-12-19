@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Entre em boundless.moe para usar isto.</string>
+    <string name="cx_err_forbidden">Você não tem permissão para fazer isso.</string>
+    <string name="cx_err_not_found">Não foi possível encontrar isso.</string>
+    <string name="cx_err_cooldown">Você saiu de uma guilda há pouco. Em breve poderá entrar em outra.</string>
+    <string name="cx_err_banned">Esta guilda não está aberta para você.</string>
+    <string name="cx_err_bars">Você ainda não cumpre o que esta guilda pede.</string>
+    <string name="cx_err_full">Esta guilda está cheia.</string>
+    <string name="cx_err_pending">Seu pedido já está aguardando.</string>
+    <string name="cx_err_leader">Passe a guilda para outra pessoa antes de sair.</string>
+    <string name="cx_err_limit">Muitas tentativas agora. Tente de novo daqui a pouco.</string>
+    <string name="cx_err_filtered">Esse texto não é permitido. Altere e tente de novo.</string>
+    <string name="cx_err_invalid">Algo nisso não é válido.</string>
+    <string name="cx_err_rank_limit">Esta guilda já tem todos os cargos possíveis.</string>
+    <string name="cx_err_not_accepting">Este leitor não aceita pedidos de amizade.</string>
+    <string name="cx_err_nudge_today">Você já cutucou esta pessoa hoje.</string>
+    <string name="cx_err_offline">Sem conexão. Verifique sua rede e tente de novo.</string>
+    <string name="cx_err_other">Algo deu errado. Tente de novo.</string>
+    <string name="cx_err_restricted">Um título Restrito não pode ser compartilhado.</string>
+    <string name="cx_mode_open">Abrir</string>
+    <string name="cx_mode_request">Por pedido</string>
+    <string name="cx_mode_invite">Somente por convite</string>
+    <string name="cx_mode_closed">Fechado</string>
+    <string name="cx_season_chip">Temporada n.º %1$d</string>
+    <string name="cx_failed_title">Não foi possível carregar isto</string>
+    <string name="cx_retry">Tentar de novo</string>
+</resources>

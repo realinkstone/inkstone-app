@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metadata_loading">Bu başlık aranıyor…</string>
+    <string name="metadata_retry">Veritabanları okunamadı. Yeniden denemek için dokunun.</string>
+    <string name="metadata_find_hint">Kaynaklarınızda aramak için bir başlığa dokunun</string>
+    <string name="metadata_shared_readers">%1$d okuyucu</string>
+    <string name="metadata_show_spoilers">Spoiler etiketlerini göster</string>
+    <string name="metadata_hide_spoilers">Spoiler etiketlerini gizle</string>
+    <string name="metadata_scores">Puanlar</string>
+    <string name="metadata_breakdown">Döküm</string>
+    <plurals name="metadata_more_sites">
+        <item quantity="one">%1$d site daha</item>
+        <item quantity="other">%1$d site daha</item>
+    </plurals>
+    <string name="metadata_more_scores">Daha fazla puan</string>
+    <string name="metadata_score_histogram">Okuyucuların puanı</string>
+    <string name="metadata_score_histogram_of">%1$s puanları</string>
+    <string name="metadata_list_shares">Okuyucular bununla ne yapıyor</string>
+    <string name="metadata_list_shares_of">%1$s listeleri</string>
+    <string name="metadata_see_all_characters">Tümünü gör (%1$d)</string>
+    <string name="metadata_staff_title">Ekip</string>
+    <string name="metadata_related">İlgili</string>
+    <string name="metadata_also_like">Okuyucuların beğendikleri</string>
+    <string name="metadata_links">Başka yerde bul</string>
+    <string name="metadata_open_page">%1$s üzerinde aç</string>
+    <string name="metadata_details">Ayrıntılar</string>
+    <string name="metadata_alt_titles">Diğer adlar</string>
+    <string name="metadata_genres_tags">Türler ve etiketler</string>
+    <string name="metadata_credits">%1$s ayrıntıları</string>
+    <string name="metadata_more">Daha fazla (%1$d)</string>
+    <string name="metadata_less">Daha az</string>
+    <string name="metadata_show_more">Daha fazla göster</string>
+    <string name="metadata_show_less">Daha az göster</string>
+</resources>

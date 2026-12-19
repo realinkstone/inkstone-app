@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="missing_title">Fontes ausentes</string>
+    <string name="missing_intro">Estas fontes têm títulos na sua biblioteca e não estão instaladas neste dispositivo. O Reader busca em cada uma nos repositórios que você adicionou.</string>
+    <string name="missing_failed">Não foi possível ler sua biblioteca.</string>
+    <string name="missing_empty_title">Nada está faltando</string>
+    <string name="missing_empty_body">Todas as fontes que sua biblioteca usa estão instaladas.</string>
+    <string name="missing_no_repos">Você não adicionou um repositório neste dispositivo, então não há onde buscar. Adicione um e busque de novo.</string>
+    <string name="missing_add_repo">Adicionar um repositório</string>
+    <string name="missing_rescan">Buscar de novo</string>
+    <plurals name="missing_unreachable">
+        <item quantity="one">%d repositório não respondeu.</item>
+        <item quantity="many">%d repositórios não responderam.</item>
+        <item quantity="other">%d repositórios não responderam.</item>
+    </plurals>
+    <plurals name="missing_titles">
+        <item quantity="one">%d título</item>
+        <item quantity="many">%d títulos</item>
+        <item quantity="other">%d títulos</item>
+    </plurals>
+    <string name="missing_found_in">Encontrado em %1$s</string>
+    <string name="missing_replacement">%1$s em %2$s é um substituto. Instale-o e depois mova seus títulos para ele.</string>
+    <string name="missing_replacement_installed">%1$s está instalado. Mova seus títulos para ele.</string>
+    <string name="missing_not_found">Não encontrado nos seus repositórios</string>
+    <string name="missing_install">Instalar</string>
+    <string name="missing_installing">Instalando</string>
+    <string name="missing_migrate">Migrar</string>
+    <plurals name="missing_install_all">
+        <item quantity="one">Instalar %d fonte</item>
+        <item quantity="many">Instalar %d fontes</item>
+        <item quantity="other">Instalar %d fontes</item>
+    </plurals>
+    <string name="missing_install_none">Nada para instalar</string>
+</resources>

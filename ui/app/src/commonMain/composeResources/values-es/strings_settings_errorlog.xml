@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Registro de errores</string>
+    <string name="errorlog_share">Compartir</string>
+    <string name="errorlog_copy">Copiar</string>
+    <string name="errorlog_copy_message">Copiar este mensaje</string>
+    <string name="errorlog_message_copied">Mensaje copiado.</string>
+    <string name="errorlog_clear">Quitar</string>
+    <string name="errorlog_empty_title">No hay errores registrados.</string>
+    <string name="errorlog_empty_body">Los errores y avisos reales aparecerán aquí a medida que ocurran y se conservarán entre reinicios.</string>
+    <string name="errorlog_confirm_title">¿Borrar el registro de errores?</string>
+    <string name="errorlog_confirm_body">Esto quita todo lo capturado hasta ahora. No se puede deshacer.</string>
+    <string name="errorlog_cancel">Cancelar</string>
+    <string name="errorlog_source_tag">Fuente %1$s</string>
+    <string name="errorlog_source_note">Esto vino de la fuente, no de Reader. Repórtalo al autor de la fuente o prueba otra fuente.</string>
+    <string name="errorlog_entry_one">1 entrada · se conserva %1$d días</string>
+    <string name="errorlog_entry_many">%1$d entradas · se conservan %2$d días</string>
+    <string name="errorlog_level_warning">Aviso</string>
+    <string name="errorlog_level_crash">Fallo</string>
+    <string name="errorlog_level_info">Info</string>
+    <string name="errorlog_level_error">Error</string>
+    <string name="errorlog_expand">Mostrar todo</string>
+    <string name="errorlog_collapse">Mostrar menos</string>
+</resources>

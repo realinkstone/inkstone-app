@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sourceprefs_title">Preferencias de fuentes</string>
+    <string name="sourceprefs_update">Actualizar fuentes al abrir</string>
+    <string name="sourceprefs_note">Si está activado, las fuentes instaladas se revisan en busca de actualizaciones unos segundos después de que arranque la app.</string>
+    <string name="sourceprefs_clear">Borrar sesiones guardadas y datos del navegador</string>
+    <string name="sourceprefs_clearing">Borrando</string>
+    <string name="sourceprefs_confirm_title">¿Borrar sesiones guardadas?</string>
+    <string name="sourceprefs_confirm_message">¿Olvidar todas las sesiones guardadas y borrar los datos del navegador que usan las fuentes? Tendrás que iniciar sesión de nuevo.</string>
+    <string name="sourceprefs_confirm_clear">Quitar</string>
+    <string name="sourceprefs_confirm_cancel">Cancelar</string>
+</resources>

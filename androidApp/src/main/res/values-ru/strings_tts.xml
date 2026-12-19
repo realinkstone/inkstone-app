@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_read_aloud">Чтение вслух</string>
+    <string name="read_aloud_channel">Чтение вслух</string>
+    <string name="read_aloud_previous">Предыдущий абзац</string>
+    <string name="read_aloud_next">Следующий абзац</string>
+    <string name="read_aloud_play">Воспроизвести</string>
+    <string name="read_aloud_pause">Пауза</string>
+    <string name="read_aloud_stop">Остановить</string>
+</resources>

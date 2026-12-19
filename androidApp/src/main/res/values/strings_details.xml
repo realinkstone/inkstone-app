@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_title">Edit Details</string>
+    <string name="details_cancel">Cancel</string>
+    <string name="details_save">Save</string>
+    <string name="details_clear">Clear</string>
+    <string name="details_display_title">Display Title</string>
+    <string name="details_title_note">Shown in your Library, History and on the series page. Clear it to go back to the original title. Searching still finds the original too.</string>
+    <string name="details_content_rating">Content Rating</string>
+    <string name="details_rating_default">Default</string>
+    <string name="details_rating_mature">Mature</string>
+    <string name="details_rating_unrestricted">Unrestricted</string>
+    <string name="details_rating_note">Raise the rating to have this title follow your Content settings as a Mature or Unrestricted one does. It can only go up: it never lifts a Content setting or a Parental Controls block. These choices stay on this device.</string>
+
+    <string name="cover_title">Cover</string>
+    <string name="cover_replace">Replace Cover</string>
+    <string name="cover_choose_photo">Choose Photo</string>
+    <string name="cover_take_photo">Take Photo</string>
+    <string name="cover_choose_file">Choose File</string>
+    <string name="cover_reset">Reset to Original Cover</string>
+    <string name="cover_needs_library">Add this title to your library to replace its cover.</string>
+    <string name="cover_failed">That picture could not be used as the cover.</string>
+</resources>

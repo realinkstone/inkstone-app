@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_browse">Parcourir</string>
+    <string name="nav_search">Rechercher</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_more">Plus</string>
+    <string name="nav_sidebar">Barre latérale</string>
+    <string name="nav_show_sidebar">Afficher la barre latérale</string>
+    <string name="nav_pin_sidebar">Garder la barre latérale ouverte</string>
+    <string name="nav_collapse_sidebar">Masquer la barre latérale</string>
+    <string name="nav_press_back_again">Appuyez de nouveau sur retour pour quitter</string>
+    <string name="nav_sidebar_hidden">Barre latérale masquée. Balayez depuis le bord gauche ou maintenez la barre d’onglets.</string>
+    <string name="nav_sidebar_hidden_action">Réglages</string>
+    <string name="nav_continue_reading">Reprendre la lecture de %1$s, %2$s</string>
+</resources>

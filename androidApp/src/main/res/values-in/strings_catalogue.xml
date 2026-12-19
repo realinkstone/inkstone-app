@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalogue_copies_count">Juga tersedia di (%1$d)</string>
+    <string name="catalogue_copy_chapters">%1$d ch</string>
+    <string name="catalogue_copy_unavailable">Sumber tidak tersedia</string>
+    <string name="catalogue_copy_open">Buka di %1$s</string>
+    <string name="catalogue_find">Cari di sumber lain</string>
+    <string name="catalogue_find_again">Cari lagi</string>
+    <string name="catalogue_finding">Mencari di sumber lain</string>
+    <string name="catalogue_find_none">Tidak ditemukan di sumber lain</string>
+    <string name="catalogue_scope_this">Sumber ini</string>
+    <string name="catalogue_scope_all">Semua sumber</string>
+    <plurals name="catalogue_extra_chapters">
+        <item quantity="other">%1$d chapter lagi dari sumber lain</item>
+    </plurals>
+    <string name="catalogue_lists_loading">Memuat daftar chapter dari sumber lain</string>
+    <plurals name="catalogue_lists_failed">
+        <item quantity="other">%1$d sumber tidak bisa dibaca</item>
+    </plurals>
+    <string name="catalogue_row_also_on">juga di %1$s</string>
+    <string name="catalogue_rows_empty">Tidak ada chapter di sumber mana pun</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_tracking">Отслеживание</string>
+    <string name="settings_row_tracking_summary">Синхронизация прогресса и оценок с AniList, MyAnimeList и другими</string>
+    <string name="tracking_no_browser">Ни один браузер не смог открыть страницу входа. Установите браузер и попробуйте снова.</string>
+</resources>

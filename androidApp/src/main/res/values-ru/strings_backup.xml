@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_share_title">Сохранить или отправить резервную копию</string>
+    <string name="backup_import_failed">Не удалось скопировать этот файл.</string>
+    <string name="backup_share_missing">Ни одно приложение не может принять файл резервной копии.</string>
+</resources>

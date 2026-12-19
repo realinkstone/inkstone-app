@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parental_title">Родительский контроль</string>
+    <string name="parental_setup_note">Ограничьте каталог, поиск и чтение заданными часами и блокируйте тайтлы по ключевым словам жанров. Библиотека и история остаются открытыми. Блокировка приложения работает отдельно.</string>
+    <string name="parental_setup_action">Настроить родительский контроль</string>
+    <string name="parental_enter_pin">Введите родительский PIN</string>
+    <string name="parental_reset">Сбросить родительский контроль</string>
+    <string name="parental_create_title">Создать родительский PIN</string>
+    <string name="parental_change_title">Сменить родительский PIN</string>
+    <string name="parental_pin_hint">Введите 4-значный PIN-код</string>
+    <string name="parental_pin_confirm">Подтвердите PIN-код</string>
+    <string name="parental_hours">Часы чтения</string>
+    <string name="parental_starts">Начинается</string>
+    <string name="parental_ends">Заканчивается</string>
+    <string name="parental_hours_note">Вне этого окна каталог и поиск заблокированы, а главы не открываются. Библиотека и история остаются доступными.</string>
+    <string name="parental_keyword_hint">Новое ключевое слово</string>
+    <string name="parental_keyword_add">Добавить</string>
+    <string name="parental_keyword_note">Сопоставляет теги жанров каждого тайтла как подстроку, поэтому ловит очевидные случаи, но не все привычки тегирования.</string>
+    <string name="parental_blocked_genres">Заблокированные жанры</string>
+    <string name="parental_remove">Удалить</string>
+    <string name="parental_change_pin">Сменить PIN-код</string>
+    <string name="parental_disable">Отключить родительский контроль</string>
+    <string name="parental_disable_note">Это полностью отключает часы чтения и чёрный список жанров.</string>
+    <string name="parental_disable_title">Отключить родительский контроль?</string>
+    <string name="parental_reset_title">Сбросить родительский контроль?</string>
+    <string name="parental_reset_body">Это очистит PIN-код, часы чтения и чёрный список жанров. Сначала запрашивается код-пароль устройства.</string>
+    <string name="parental_confirm_disable">Отключить</string>
+    <string name="parental_confirm_reset">Сбросить</string>
+    <string name="parental_cancel">Отмена</string>
+    <string name="parental_delete">Удалить</string>
+</resources>

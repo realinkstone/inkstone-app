@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_wiring_group">Membaca</string>
+    <string name="reader_wiring_row">Pengaturan Baca</string>
+    <string name="reader_wiring_row_summary">Komik dan novel: mode, kontrol, dan gestur</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_info_button">Mais informações</string>
+    <string name="look_rating_safe">Seguro</string>
+    <string name="look_badge_pinned">Fixado</string>
+    <string name="look_badge_in_library">Na biblioteca</string>
+</resources>

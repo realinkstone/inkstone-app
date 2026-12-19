@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_streak_title">Serini kaybetme</string>
+    <string name="reminder_streak_body">Bugün henüz bir şey okumadın. Sürdürmek için bir bölüm aç.</string>
+    <string name="reminder_weekly_title">Okuma hedefinin gerisindesin</string>
+    <plurals name="reminder_weekly_body">
+        <item quantity="one">Bu hafta %2$d bölümün %1$d tanesini okudun. Hâlâ vakit var.</item>
+        <item quantity="other">Bu hafta %2$d bölümün %1$d tanesini okudun. Hâlâ vakit var.</item>
+    </plurals>
+</resources>

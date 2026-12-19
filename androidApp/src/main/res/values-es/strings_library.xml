@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_tab_all">Todo</string>
+    <string name="library_tab_uncategorized">Sin categoría</string>
+    <string name="library_chip_all">Todo</string>
+    <string name="library_chip_unread">No leído</string>
+    <string name="library_chip_started">Iniciado</string>
+    <string name="library_chip_completed">Completado</string>
+    <string name="library_chip_downloaded">Descargado</string>
+    <string name="library_chip_tracked">Con seguimiento</string>
+    <string name="library_cover_hidden">Portada oculta por tus ajustes de contenido</string>
+    <string name="library_pinned">Fijado</string>
+    <plurals name="library_badge_new">
+        <item quantity="one">%d capítulo nuevo</item>
+        <item quantity="many">%d capítulos nuevos</item>
+        <item quantity="other">%d capítulos nuevos</item>
+    </plurals>
+    <plurals name="library_badge_unread">
+        <item quantity="one">%d capítulo sin leer</item>
+        <item quantity="many">%d capítulos sin leer</item>
+        <item quantity="other">%d capítulos sin leer</item>
+    </plurals>
+    <string name="library_badge_score">Puntuación %1$s</string>
+    <string name="library_card_info_chapters">%1$d cap</string>
+    <plurals name="library_badge_downloaded">
+        <item quantity="one">%d capítulo descargado</item>
+        <item quantity="many">%d capítulos descargados</item>
+        <item quantity="other">%d capítulos descargados</item>
+    </plurals>
+    <string name="library_readout_percent_left">Queda el %1$d%%</string>
+    <string name="library_readout_chapters_read">%1$d/%2$d</string>
+    <string name="library_readout_chapters_left">Quedan %1$d</string>
+    <string name="library_sort_title">Título</string>
+    <string name="library_sort_date_added">Fecha de adición</string>
+    <string name="library_sort_last_read">Última lectura</string>
+    <string name="library_sort_chapter_count">Número de capítulos</string>
+    <string name="library_sort_tracker_score">Puntuación del tracker</string>
+    <string name="library_sort_latest_updated">Actualizado más recientemente</string>
+    <string name="library_sort_new_chapters">Capítulos nuevos</string>
+    <string name="library_sort_unread_count">Número de sin leer</string>
+    <string name="library_sort_reading_progress">Progreso de lectura</string>
+    <string name="library_sort_random">Aleatorio</string>
+    <string name="library_display_grid">Cuadrícula</string>
+    <string name="library_display_compact_grid">Cuadrícula compacta</string>
+    <string name="library_display_list">Lista</string>
+    <string name="library_display_detailed_list">Lista detallada</string>
+    <string name="library_density_compact">Pequeña</string>
+    <string name="library_density_medium">Medio</string>
+    <string name="library_density_large">Grande</string>
+    <string name="library_readout_name_off">Desactivado</string>
+    <string name="library_readout_name_percent_read">Porcentaje leído</string>
+    <string name="library_readout_name_percent_left">Porcentaje restante</string>
+    <string name="library_readout_name_chapters_read">Capítulos leídos</string>
+    <string name="library_readout_name_chapters_left">Capítulos restantes</string>
+    <string name="library_status_ongoing">En curso</string>
+    <string name="library_status_completed">Completado</string>
+    <string name="library_status_hiatus">En pausa</string>
+    <string name="library_status_cancelled">Cancelado</string>
+    <string name="library_status_unknown">Desconocido</string>
+    <string name="library_type_all">Todo</string>
+    <string name="library_type_comics">Cómics</string>
+    <string name="library_type_novels">Novelas</string>
+    <string name="library_categories_sort_default">Predeterminado de la biblioteca</string>
+    <string name="library_categories_sort_custom">Orden personalizado</string>
+    <string name="library_assign_state_on">En esta categoría</string>
+    <string name="library_assign_state_some">Algunos títulos están en esta categoría</string>
+    <string name="library_assign_state_off">No está en esta categoría</string>
+</resources>

@@ -1,0 +1,16 @@
+-- Version 14: the details and chapter list of every title a reader opened, kept so opening a title from the library paints at once
+-- from this device and asks the source behind it (design docs/design/reading-cache.md). Never edit a shipped migration.
+--
+-- One row per title. `detailsJson` and `chaptersJson` are what the source answered, as it gave them, and each is written alone, so a
+-- chapter list that arrives after the details fills in its own column. `lastUsedEpochMillis` is what the least recently used go by.
+CREATE TABLE seriesSnapshotEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    detailsJson TEXT,
+    chaptersJson TEXT,
+    storedAtEpochMillis INTEGER NOT NULL,
+    lastUsedEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId)
+);
+
+CREATE INDEX seriesSnapshotLastUsed ON seriesSnapshotEntity (lastUsedEpochMillis);

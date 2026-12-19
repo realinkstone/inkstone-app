@@ -1,0 +1,5 @@
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun moe.boundless.kmp.library.ShelfRow(
+  stable title: String
+  unstable books: List<Book>
+  stable modifier: Modifier? = @static <expression>
+): Unit

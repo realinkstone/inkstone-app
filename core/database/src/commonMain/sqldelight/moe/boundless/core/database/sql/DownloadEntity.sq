@@ -1,0 +1,186 @@
+-- The download queue and the chapters on disk. SQLite 3.18 on Android 8 has no UPSERT, so a whole record is written with
+-- INSERT OR REPLACE and the partial updates are plain UPDATEs of one primary key.
+selectAll:
+SELECT *
+FROM downloadEntity
+ORDER BY sourceId ASC, mangaId ASC, chapterId ASC;
+
+selectOne:
+SELECT *
+FROM downloadEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+-- Queued, downloading and paused chapters in processing order.
+selectQueue:
+SELECT *
+FROM downloadEntity
+WHERE queuePosition IS NOT NULL
+ORDER BY queuePosition ASC;
+
+selectFailed:
+SELECT *
+FROM downloadEntity
+WHERE status = 'failed'
+ORDER BY queuedAtEpochMillis ASC;
+
+selectCompleted:
+SELECT *
+FROM downloadEntity
+WHERE status = 'completed'
+ORDER BY sourceId ASC, mangaId ASC, chapterId ASC;
+
+selectForSeries:
+SELECT *
+FROM downloadEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY chapterId ASC;
+
+-- Per title with a completed chapter: how many chapters are completed, how many bytes every row of the title takes (the partial files of a
+-- failed or paused chapter are on disk too), and the newest finish, for the Downloaded Titles list.
+selectTitleTotals:
+SELECT sourceId, mangaId, mangaTitle, coverUrl, COUNT(CASE WHEN status = 'completed' THEN 1 END) AS chapters, SUM(byteSize) AS bytes,
+       MAX(completedAtEpochMillis) AS lastAt
+FROM downloadEntity
+GROUP BY sourceId, mangaId
+HAVING chapters > 0
+ORDER BY lastAt DESC;
+
+-- For the Library badge and the Downloaded chip.
+selectCompletedCounts:
+SELECT sourceId, mangaId, COUNT(*) AS chapters
+FROM downloadEntity
+WHERE status = 'completed'
+GROUP BY sourceId, mangaId;
+
+countCompleted:
+SELECT COUNT(*)
+FROM downloadEntity
+WHERE status = 'completed';
+
+-- Every row: the partial files of chapters that are not completed take room on the device too.
+totalBytes:
+SELECT COALESCE(SUM(byteSize), 0)
+FROM downloadEntity;
+
+queueLength:
+SELECT COUNT(*)
+FROM downloadEntity
+WHERE queuePosition IS NOT NULL;
+
+maxQueuePosition:
+SELECT COALESCE(MAX(queuePosition), 0)
+FROM downloadEntity;
+
+insertRecord:
+INSERT OR REPLACE INTO downloadEntity (
+    sourceId, mangaId, chapterId, mangaTitle, chapterLabel, coverUrl, triggerKind, status, pageCount, downloadedPageCount,
+    byteSize, errorMessage, queuedAtEpochMillis, completedAtEpochMillis, scrambled, queuePosition
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- A record that is not there yet is added; one that is there is left as it is.
+insertRecordIfMissing:
+INSERT OR IGNORE INTO downloadEntity (
+    sourceId, mangaId, chapterId, mangaTitle, chapterLabel, coverUrl, triggerKind, status, pageCount, downloadedPageCount,
+    byteSize, errorMessage, queuedAtEpochMillis, completedAtEpochMillis, scrambled, queuePosition
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateStatus:
+UPDATE downloadEntity
+SET status = ?, errorMessage = ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+updatePageCount:
+UPDATE downloadEntity
+SET pageCount = ?, scrambled = ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+updateProgress:
+UPDATE downloadEntity
+SET downloadedPageCount = ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+-- A finished chapter forgets how its failures went.
+markCompleted:
+UPDATE downloadEntity
+SET status = 'completed', byteSize = ?, completedAtEpochMillis = ?, errorMessage = NULL, queuePosition = NULL,
+    failureKind = NULL, attemptCount = 0, nextRetryAtEpochMillis = NULL
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+-- The failure is written with what the queue needs to try again: its kind, the automatic retry waiting (or the retries spent) and when
+-- that retry is due. A failure with no kind is NULL, 0 and NULL.
+markFailed:
+UPDATE downloadEntity
+SET status = 'failed', byteSize = ?, errorMessage = ?, queuePosition = NULL,
+    failureKind = ?, attemptCount = ?, nextRetryAtEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+setQueuePosition:
+UPDATE downloadEntity
+SET queuePosition = ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+clearQueuePosition:
+UPDATE downloadEntity
+SET queuePosition = NULL
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+-- Re-arms a failed chapter at the back of the queue on the reader's word; the caller gives it its position.
+-- Its automatic retries start over.
+requeueFailed:
+UPDATE downloadEntity
+SET status = 'queued', errorMessage = NULL, queuePosition = ?, failureKind = NULL, attemptCount = 0, nextRetryAtEpochMillis = NULL
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ? AND status = 'failed';
+
+-- Re-arms a failed chapter whose automatic retry came due. The retries it has spent stay counted.
+requeueForRetry:
+UPDATE downloadEntity
+SET status = 'queued', errorMessage = NULL, queuePosition = ?, nextRetryAtEpochMillis = NULL
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ? AND status = 'failed';
+
+-- Takes the automatic retry state off a failed chapter, which then reads as a plain failure (the setting was turned off).
+forgetRetry:
+UPDATE downloadEntity
+SET failureKind = NULL, attemptCount = 0, nextRetryAtEpochMillis = NULL
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ? AND status = 'failed';
+
+-- Relaunch repair: a chapter stuck downloading or paused was interrupted, so it queues again.
+demoteInterrupted:
+UPDATE downloadEntity
+SET status = 'queued'
+WHERE status IN ('downloading', 'paused');
+
+deleteOne:
+DELETE FROM downloadEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+deleteForSeries:
+DELETE FROM downloadEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+deleteAll:
+DELETE FROM downloadEntity;
+
+selectEver:
+SELECT sourceId, mangaId
+FROM downloadEverEntity;
+
+isEver:
+SELECT COUNT(*)
+FROM downloadEverEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+insertEver:
+INSERT OR IGNORE INTO downloadEverEntity (sourceId, mangaId)
+VALUES (?, ?);
+
+deleteAllEver:
+DELETE FROM downloadEverEntity;
+
+selectPaused:
+SELECT COALESCE((SELECT paused FROM downloadQueueStateEntity WHERE id = 1), 0);
+
+setPaused:
+INSERT OR REPLACE INTO downloadQueueStateEntity (id, paused)
+VALUES (1, ?);

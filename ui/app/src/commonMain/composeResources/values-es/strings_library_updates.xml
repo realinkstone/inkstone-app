@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="libupd_title">Actualizaciones de la biblioteca</string>
+    <string name="libupd_update_all">Actualizar todo</string>
+    <string name="libupd_update_all_hint">Comprobar ahora todos los títulos</string>
+    <string name="libupd_checking">Comprobando %1$d de %2$d</string>
+    <string name="libupd_auto">Buscar actualizaciones automáticamente</string>
+    <string name="libupd_auto_on">Comprueba al abrir y en segundo plano</string>
+    <string name="libupd_auto_off">Desactivado. Actualizar todo sigue comprobando a mano</string>
+    <string name="libupd_interval">Comprobar cada</string>
+    <string name="libupd_interval_hours">%1$d h</string>
+    <plurals name="libupd_interval_caption">
+        <item quantity="one">Como máximo una vez por hora</item>
+        <item quantity="many">Como máximo una vez cada %d horas</item>
+        <item quantity="other">Como máximo una vez cada %d horas</item>
+    </plurals>
+    <plurals name="libupd_interval_choice">
+        <item quantity="one">Cada hora</item>
+        <item quantity="many">Cada %d horas</item>
+        <item quantity="other">Cada %d horas</item>
+    </plurals>
+    <string name="libupd_notify">Notificar capítulos nuevos</string>
+    <string name="libupd_per_title">Una notificación por título</string>
+    <string name="libupd_per_title_on">Un banner por título actualizado, hasta 5</string>
+    <string name="libupd_per_title_off">Un resumen agrupado por comprobación</string>
+    <string name="libupd_notice">Las notificaciones están desactivadas para esta app, así que no se anunciarán los capítulos nuevos. Las comprobaciones se siguen haciendo.</string>
+    <string name="libupd_notice_settings">Ajustes de notificaciones</string>
+    <string name="libupd_skip_completed">Omitir títulos completados</string>
+    <string name="libupd_skip_completed_on">Los títulos completados no se comprueban</string>
+    <string name="libupd_skip_completed_off">Los títulos completados también se comprueban</string>
+    <string name="libupd_skip_unread">Omitir títulos sin leer</string>
+    <string name="libupd_skip_unread_on">No se comprueban los títulos que nunca abriste</string>
+    <string name="libupd_skip_unread_off">También se comprueban los títulos que nunca abriste</string>
+    <string name="libupd_shelves">Categorías a comprobar</string>
+    <string name="libupd_shelves_note">Se aplica solo a las comprobaciones en segundo plano</string>
+    <string name="libupd_shelves_help">Una comprobación en segundo plano omite un título solo si todas las categorías en las que está están desactivadas. Un título sin categoría sigue a Sin categoría.</string>
+    <string name="libupd_shelves_all">Todo</string>
+    <string name="libupd_shelves_some">%1$d de %2$d</string>
+    <string name="libupd_wifi_only">Solo con Wi-Fi</string>
+    <string name="libupd_wifi_only_on">Las comprobaciones automáticas esperan a tener Wi-Fi</string>
+    <string name="libupd_wifi_only_off">Las comprobaciones automáticas pueden usar datos móviles</string>
+    <string name="libupd_unmetered_only">Solo redes sin límite de datos</string>
+    <string name="libupd_unmetered_only_on">Las comprobaciones automáticas omiten las redes de uso medido</string>
+    <string name="libupd_unmetered_only_off">Se permiten redes de uso medido</string>
+    <string name="libupd_smart_skip">Omisión inteligente</string>
+    <string name="libupd_smart_skip_on">Se omiten los títulos a los que no les toca capítulo</string>
+    <string name="libupd_smart_skip_off">Se comprueban todos los títulos cada vez</string>
+    <string name="libupd_hide_content">Ocultar contenido de la notificación</string>
+    <string name="libupd_hide_content_on">Las notificaciones muestran un texto genérico</string>
+    <string name="libupd_hide_content_off">Las notificaciones muestran los nombres de los títulos</string>
+    <string name="libupd_last_check">Última comprobación</string>
+    <string name="libupd_never_checked">Aún no se ha hecho ninguna comprobación en este dispositivo.</string>
+    <string name="libupd_when">Cuándo</string>
+    <string name="libupd_started_by">Iniciado por</string>
+    <string name="libupd_trigger_background">Fondo</string>
+    <string name="libupd_trigger_launch">Cuando se abrió la app</string>
+    <string name="libupd_trigger_manual">Actualizar todo o deslizar para recargar</string>
+    <string name="libupd_checked">Comprobado</string>
+    <string name="libupd_skipped">Omitido</string>
+    <string name="libupd_updated">Capítulos nuevos en</string>
+    <string name="libupd_failed">Fallido</string>
+    <string name="libupd_took">Tardó</string>
+    <string name="libupd_duration_ms">%1$d ms</string>
+    <string name="libupd_duration_s">%1$s s</string>
+    <string name="libupd_duration_min">%1$d min %2$d s</string>
+    <plurals name="libupd_skip_missing">
+        <item quantity="one">%d título está en una fuente que no está instalada.</item>
+        <item quantity="many">%d títulos están en fuentes que no están instaladas.</item>
+        <item quantity="other">%d títulos están en fuentes que no están instaladas.</item>
+    </plurals>
+    <plurals name="libupd_skip_disabled">
+        <item quantity="one">%d título está en una fuente que desactivaste.</item>
+        <item quantity="many">%d títulos están en fuentes que desactivaste.</item>
+        <item quantity="other">%d títulos están en fuentes que desactivaste.</item>
+    </plurals>
+    <plurals name="libupd_skip_unreachable">
+        <item quantity="one">Se omitió %d título porque su fuente dejó de responder.</item>
+        <item quantity="many">Se omitieron %d títulos porque sus fuentes dejaron de responder.</item>
+        <item quantity="other">Se omitieron %d títulos porque sus fuentes dejaron de responder.</item>
+    </plurals>
+    <string name="libupd_by_source">Por fuente</string>
+    <string name="libupd_source_failed">%1$d fallidos</string>
+    <string name="libupd_source_stopped">se detuvo antes de tiempo</string>
+    <string name="libupd_footnote">El intervalo es un mínimo, no una promesa. El sistema puede hacer una comprobación más tarde, por ejemplo cuando el dispositivo descansa o ahorra batería.</string>
+    <plurals name="libupd_source_titles">
+        <item quantity="one">%d título</item>
+        <item quantity="many">%d títulos</item>
+        <item quantity="other">%d títulos</item>
+    </plurals>
+    <string name="libupd_section_checks">Comprobaciones</string>
+    <string name="libupd_section_skip">Qué omite una comprobación</string>
+    <string name="libupd_section_notifications">Notificaciones</string>
+    <string name="libupd_cancel">Listo</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_captcha_title">İnsan olduğunuzu doğrulayın</string>
+    <string name="settings_group_account">Senkronizasyon</string>
+    <string name="settings_row_account_sync">Hesap senkronizasyonu</string>
+    <string name="settings_row_account_sync_summary">boundless.moe hesabına giriş yap</string>
+</resources>

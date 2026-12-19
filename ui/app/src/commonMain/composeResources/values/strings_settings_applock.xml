@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="applock_title">App lock</string>
+    <string name="applock_main_note">Ask for %1$s or a PIN when Reader opens. Separate from Parental Controls, which filters content.</string>
+    <string name="applock_use_biometric">Use %1$s</string>
+    <string name="applock_change_pin">Change PIN</string>
+    <string name="applock_lock_after">Lock after</string>
+    <string name="applock_grace_never">Never</string>
+    <string name="applock_grace_always">Always</string>
+    <string name="applock_grace_minutes">%1$dm</string>
+    <string name="applock_grace_note_always">Every return from the background asks again, however brief.</string>
+    <string name="applock_grace_note_never">Once unlocked, stays unlocked until Reader fully closes or restarts.</string>
+    <string name="applock_grace_note_one">A quick trip to another app within 1 minute of leaving skips the lock screen, longer than that asks again.</string>
+    <string name="applock_grace_note_many">A quick trip to another app within %1$d minutes of leaving skips the lock screen, longer than that asks again.</string>
+    <string name="applock_screenshots">Screenshots</string>
+    <string name="applock_screenshots_allow">Allow</string>
+    <string name="applock_screenshots_safety">Mature and Incognito</string>
+    <string name="applock_screenshots_always">Block Always</string>
+    <string name="applock_screenshots_note_allow">Screenshots and screen recording work everywhere.</string>
+    <string name="applock_screenshots_note_safety">Blocks screenshots and screen recording while incognito is on or a Mature or Unrestricted title is open.</string>
+    <string name="applock_screenshots_note_always">Blocks screenshots and screen recording everywhere in Reader.</string>
+    <string name="applock_hide_switcher">Hide in app switcher</string>
+    <string name="applock_hide_switcher_note">Covers Reader with a plain screen when you switch away. Works without App Lock. It cannot block screenshots or screen recording; iOS has no setting for that.</string>
+    <string name="applock_create_title">Create App Lock PIN</string>
+    <string name="applock_change_title">Change PIN</string>
+    <string name="applock_confirm_title">Confirm your PIN</string>
+    <string name="applock_cancel">Cancel</string>
+    <string name="applock_delete">Delete</string>
+</resources>

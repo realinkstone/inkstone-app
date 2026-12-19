@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Selos nos cards</string>
+    <string name="cardbadges_show">Mostrar nas capas</string>
+    <string name="cardbadges_corners">Cantos</string>
+    <string name="cardbadges_corners_note">Selos que dividem um canto se empilham a partir da borda. Novos capítulos têm prioridade sobre Não lidos enquanto um título tem novos capítulos.</string>
+    <string name="cardbadges_reset">Redefinir cantos</string>
+    <string name="cardbadges_text">Texto do card</string>
+    <string name="cardbadges_extra">Mostrar mais informações nos cards</string>
+    <string name="cardbadges_extra_note">Uma linha sob cada título da Biblioteca com o status, a contagem de capítulos e a nota do rastreador. Capas compactas não mostram nada.</string>
+    <string name="cardbadges_kind_content_rating">Classificação de conteúdo</string>
+    <string name="cardbadges_kind_reading_status">Status de leitura</string>
+    <string name="cardbadges_kind_new_chapters">Novos capítulos</string>
+    <string name="cardbadges_kind_unread_count">Não lidos</string>
+    <string name="cardbadges_kind_downloaded_count">Baixados</string>
+    <string name="cardbadges_kind_pinned">Fixado</string>
+    <string name="cardbadges_kind_tracker_score">Nota do rastreador</string>
+    <string name="cardbadges_kind_source">Nome da fonte</string>
+    <string name="cardbadges_kind_in_library">Na biblioteca</string>
+    <string name="cardbadges_switch_in_library">Na Biblioteca no Explorar e na Busca</string>
+    <string name="cardbadges_note_tracker_score">A nota do seu rastreador, quando um título tem uma.</string>
+    <string name="cardbadges_note_source">O nome da fonte de onde vem um título da Biblioteca.</string>
+    <string name="cardbadges_note_in_library">Marca as capas do Explorar e da Busca que você já salvou.</string>
+    <string name="cardbadges_corner_top_left">Superior esquerdo</string>
+    <string name="cardbadges_corner_top_right">Superior direito</string>
+    <string name="cardbadges_corner_bottom_left">Inferior esquerdo</string>
+    <string name="cardbadges_corner_bottom_right">Inferior direito</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_title">Живой перевод</string>
+    <string name="translation_intro">Переводит страницы комиксов и главы романов на этом устройстве. Нажмите кнопку перевода в читалке или включите «Действия по долгому нажатию» и долго нажмите на странице.</string>
+    <string name="translation_unsupported">Живой перевод недоступен на этом устройстве.</string>
+    <string name="translation_languages">Языки</string>
+    <string name="translation_translate_into">Переводить на</string>
+    <string name="translation_phone_language">Язык телефона (%1$s)</string>
+    <string name="translation_page_language">Язык страницы</string>
+    <string name="translation_detect">Определять автоматически</string>
+    <string name="translation_languages_note">Страницы комиксов на арабском, кириллице, греческом, иврите, тайском и индийских письменностях пока не читаются. Романы работают на любом языке.</string>
+    <string name="translation_novels">Романы</string>
+    <string name="translation_novel_language">Язык новеллы</string>
+    <string name="translation_show_as">Показывать перевод как</string>
+    <string name="translation_translated">Переведено</string>
+    <string name="translation_bilingual">Двуязычный</string>
+    <string name="translation_stop_auto">Остановить перевод всех тайтлов</string>
+    <string name="translation_auto_titles">Тайтлов, открывающихся с переводом: %1$d.</string>
+    <string name="translation_novels_note">В двуязычном режиме оригинал показывается над каждым абзацем. «Всегда переводить этот тайтл» находится в настройках читалки романа.</string>
+    <string name="translation_packs">Языковые пакеты</string>
+    <string name="translation_wifi_only">Скачивать только по Wi-Fi</string>
+    <string name="translation_wifi_only_note">Каждый пакет весит около 30 МБ и скачивается один раз.</string>
+    <string name="translation_checking">Проверка этого устройства</string>
+    <string name="translation_built_in">Встроенный</string>
+    <string name="translation_on_device">На этом устройстве</string>
+    <string name="translation_download">Скачать язык</string>
+    <string name="translation_downloading">Скачивание</string>
+    <string name="translation_storage">Хранилище</string>
+    <string name="translation_clear">Очистить сохранённые переводы</string>
+    <string name="translation_clear_action">Сбросить</string>
+    <string name="translation_clear_note">%1$s сохраняется, чтобы переведённые страницы и главы снова открывались с переводом.</string>
+    <string name="translation_credit_apple">Переводы автоматические и могут быть неточными. Перевод от Apple работает на этом устройстве, а языковые пакеты хранит система. Ваш текст остаётся здесь.</string>
+    <string name="translation_credit_google">Переводы автоматические и могут быть неточными. Google Translate работает на этом устройстве; Google может видеть анонимную статистику использования, когда скачиваются пакеты. Ваш текст остаётся здесь.</string>
+</resources>

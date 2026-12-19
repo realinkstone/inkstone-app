@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_biometric_name">Biyometri</string>
+    <string name="parental_hours_closed_title">Okuma saatleri dışında</string>
+    <string name="parental_hours_closed_body">Gözat ve Ara yalnızca Ebeveyn Denetimleri’nde ayarlanan okuma saatleri aralığında kullanılabilir. Ayarlardan düzenlemesi için bir ebeveyne söyleyin.</string>
+    <string name="safety_title">Kaynak güvenliği</string>
+    <string name="safety_back">Geri</string>
+    <string name="safety_intro_title">Başlıkları kendinize saklayın</string>
+    <string name="safety_intro_body">%1$s başlıklarının nerede gizleneceğini seçin: uygulamanın dışında ve Kitaplığınızda. Neyin sayılacağına kaynak, derecelendirme ve Ebeveyn Denetimleri anahtar sözcükleri karar verir.</string>
+    <string name="safety_intro_note">Bu yalnızca öğeleri görünümden gizler. Ebeveyn Denetimleri engelini asla kaldırmaz, İçerik ayarını değiştirmez ve hiçbir şey silinmez.</string>
+    <string name="safety_categories_unlocked">Yetişkin veya kısıtlanmamış</string>
+    <string name="safety_categories_locked">Yetişkin</string>
+    <string name="safety_hide_on">Gizleme yeri</string>
+    <string name="safety_surface_notifications">Güncelleme bildirimleri</string>
+    <string name="safety_surface_history">Geçmiş ve devam</string>
+    <string name="safety_surface_updates">Güncellemeler akışı</string>
+    <string name="safety_note_notifications">Gizli bir başlık genel bir metin alır ve bildirimi Android kilit ekranında görünmez. Kapalı’da hiçbir şey gizlenmez.</string>
+    <string name="safety_note_history">Gizlenen başlık Geçmiş’te ve Okumaya Devam Et’te gösterilmez ama yine de kaydedilir, böylece kaldığınız yerden devam edersiniz.</string>
+    <string name="safety_note_updates">Gizlenen başlık Son Güncellemeler’de gösterilmez. Güncelleme denetimleri yeni bölümlerini yine de bulur.</string>
+    <string name="safety_level_off">Kapalı</string>
+    <string name="safety_level_unrestricted">Kısıtlanmamış</string>
+    <string name="safety_level_mature_up">Yetişkin ve üstü</string>
+    <string name="safety_level_mature">Yetişkin</string>
+    <string name="safety_library">Kitaplıktan gizle</string>
+    <string name="safety_hide_mature">Yetişkin başlıkları gizle</string>
+    <string name="safety_hide_mature_unlocked">Kısıtlanmamış başlıkları da gizler.</string>
+    <string name="safety_hide_unrestricted">Kısıtlanmamış başlıkları gizle</string>
+    <string name="safety_hide_sources">Kaynakları gizle</string>
+    <string name="safety_sources_none">Seçilmedi</string>
+    <plurals name="safety_sources_chosen">
+        <item quantity="one">%d kaynak seçildi</item>
+        <item quantity="other">%d kaynak seçildi</item>
+    </plurals>
+    <string name="safety_library_note">Gizli başlıklar Kitaplık ızgarasından ve sayılardan çıkar ve güncelleme bildirimi göndermez. Kayıtlı, senkronize ve yedeklerde kalır; Gözat ve Geçmiş’ten açılır.</string>
+    <string name="safety_sources_note">Burada açık olan bir kaynaktaki her başlık, derecelendirmesi ne olursa olsun Kitaplığınızdan gizlenir.</string>
+    <string name="safety_sources_empty">Kurulu kaynak yok.</string>
+    <string name="safety_incognito">Gizli mod</string>
+    <string name="safety_incognito_mode">Gizli mod</string>
+    <string name="safety_incognito_mode_note">Geçmişi bu oturum için duraklatır. Uygulamayı bir sonraki açışınızda yeniden kapanır.</string>
+    <string name="safety_incognito_mode_note_kept">Geçmişi duraklatır. Her açılışta açık başlar.</string>
+    <string name="safety_keep_incognito">Açılışta gizli modu açık tut</string>
+    <string name="safety_keep_incognito_note">Her açılışı gizli modla başlat. Açıkken bir rozet görünür.</string>
+    <string name="safety_incognito_for">%1$s başlıkları için gizli mod</string>
+    <string name="safety_rule_never">Hiçbir zaman</string>
+    <string name="safety_rule_ask">Sor</string>
+    <string name="safety_rule_always">Her zaman</string>
+    <string name="safety_applies_to">Uygulandığı yer</string>
+    <string name="safety_min_mature">Yetişkin ve üstü</string>
+    <string name="safety_min_unrestricted">Kısıtlanmamış</string>
+    <string name="safety_rule_note_never">Siz kendiniz açmadıkça gizli mod kapalı kalır.</string>
+    <string name="safety_rule_note_ask">Her oturumda başlık başına bir kez sorulur. Gizli moddaki başlıklar Geçmiş’e eklenmez, bu yüzden Devam konumları olmaz.</string>
+    <string name="safety_rule_note_always">Bu başlıklar gizli modda açılır: Geçmiş girişi olmaz, yani Devam konumu da olmaz. Başlık başına okuyucu ayarlarından kapatın.</string>
+    <string name="safety_pause_trackers">Takipçi ve bulut ilerlemesini duraklat</string>
+    <string name="safety_pause_trackers_note">Gizli mod açıkken</string>
+    <string name="safety_pause_trackers_footer">Varsayılan olarak kapalı: gizli mod yalnızca Geçmiş’i duraklatır. Açıkken gizli modda bitirilen bölümler takipçilerinize veya bulut ilerlemesine asla gönderilmez. Burada yine okundu görünürler.</string>
+</resources>

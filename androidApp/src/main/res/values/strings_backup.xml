@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup and Restore</string>
+    <string name="backup_back">Back</string>
+    <string name="backup_section_backup">Backup</string>
+    <string name="backup_export">Export Backup</string>
+    <string name="backup_export_summary">Everything, or only what you choose</string>
+    <string name="backup_import">Import Backup</string>
+    <string name="backup_import_summary">Boundless, Mihon or Paperback</string>
+    <string name="backup_now">Back Up Now</string>
+    <string name="backup_now_summary">Writes a snapshot to this device</string>
+    <string name="backup_section_auto">Automatic Backups</string>
+    <string name="backup_auto">Auto Backup</string>
+    <string name="backup_auto_on">A snapshot is kept on this device, and the oldest are removed</string>
+    <string name="backup_auto_off">Off. Back Up Now still works by hand</string>
+    <string name="backup_interval">Back Up Every</string>
+    <string name="backup_interval_hours">%d h</string>
+    <string name="backup_interval_days">%d d</string>
+    <plurals name="backup_interval_caption">
+        <item quantity="one">At least every hour</item>
+        <item quantity="other">At least every %d hours</item>
+    </plurals>
+    <string name="backup_keep">Backups Kept</string>
+    <string name="backup_keep_unlimited">All</string>
+    <string name="backup_keep_caption_unlimited">Nothing is removed</string>
+    <string name="backup_keep_caption">The newest %d are kept</string>
+    <string name="backup_last">Last Backup</string>
+    <string name="backup_last_never">Never</string>
+    <string name="backup_safety">Safety Snapshot Before Restore</string>
+    <string name="backup_safety_on">A snapshot is written first, so a restore can be looked at again</string>
+    <string name="backup_safety_off">A restore starts at once</string>
+    <string name="backup_section_history">Snapshot History</string>
+    <string name="backup_history_empty">No snapshots yet</string>
+    <string name="backup_history_hint">Tap a snapshot to restore it</string>
+    <string name="backup_snapshot_delete">Delete</string>
+    <string name="backup_snapshot_delete_title">Delete this snapshot?</string>
+    <string name="backup_snapshot_delete_body">The file is removed from this device. This cannot be undone.</string>
+    <string name="backup_notes">A backup holds your library, shelves, history and settings, never passwords, logins or tracker accounts. Restoring merges: nothing here is removed.</string>
+    <string name="backup_cancel">Cancel</string>
+    <string name="backup_continue">Continue</string>
+    <string name="backup_done">Done</string>
+
+    <string name="backup_export_title">Export Backup</string>
+    <string name="backup_export_everything">Everything</string>
+    <string name="backup_export_unavailable">Not available yet</string>
+    <string name="backup_password_title">Password Protect This Backup?</string>
+    <string name="backup_password_hint">Leave empty for no password</string>
+    <string name="backup_password_label">Password</string>
+    <string name="backup_password_body">A password encrypts the file. Nobody can recover it, so keep it somewhere safe.</string>
+    <string name="backup_exporting">Writing the backup</string>
+    <string name="backup_opening">Reading the backup</string>
+    <string name="backup_unlock_title">Enter Backup Password</string>
+    <string name="backup_unlock">Unlock</string>
+    <string name="backup_unlocking">Unlocking</string>
+    <string name="backup_wrong_password">Wrong password, or this backup file is corrupted.</string>
+    <string name="backup_share_title">Save or share the backup</string>
+
+    <string name="backup_restore_title">Restore Backup</string>
+    <string name="backup_restore_title_import">Import from %s</string>
+    <string name="backup_restore_action">Restore</string>
+    <string name="backup_restore_action_import">Import</string>
+    <string name="backup_restore_everything">Everything in this file</string>
+    <string name="backup_restore_not_in_file">Not in this file</string>
+    <string name="backup_restore_unavailable">Not available yet</string>
+    <string name="backup_restore_reading">Counting what is in the file</string>
+    <string name="backup_restore_merge">Restoring merges the file into what is here. Nothing is removed.</string>
+    <string name="backup_restore_snapshot">A safety snapshot is written first.</string>
+    <plurals name="backup_restore_fetch">
+        <item quantity="one">%d repository or source will be fetched from the network.</item>
+        <item quantity="other">%d repositories and sources will be fetched from the network.</item>
+    </plurals>
+    <string name="backup_restore_nothing">Nothing to add</string>
+    <string name="backup_origin_boundless">Boundless</string>
+    <string name="backup_origin_mihon">Mihon</string>
+    <string name="backup_origin_paperback">Paperback</string>
+    <string name="backup_origin_boundless2">Boundless 2</string>
+    <string name="backup_written_at">Written %s</string>
+
+    <string name="backup_snapshot_failed_title">The safety snapshot could not be written</string>
+    <string name="backup_snapshot_failed_body">You can restore anyway, or cancel and make room first.</string>
+    <string name="backup_restore_anyway">Restore Anyway</string>
+
+    <string name="backup_running_title">Restoring</string>
+    <string name="backup_running_cancel">Stop</string>
+    <string name="backup_stopping">Stopping</string>
+    <string name="backup_result_title">Restore finished</string>
+    <string name="backup_result_cancelled">Restore stopped</string>
+    <string name="backup_result_failed_title">Some parts could not be restored</string>
+    <string name="backup_result_summary_added">%d added</string>
+    <string name="backup_result_summary_updated">%d changed</string>
+    <string name="backup_result_summary_skipped">%d skipped</string>
+    <string name="backup_phase_waiting">Waiting</string>
+    <string name="backup_phase_skipped">Skipped</string>
+    <string name="backup_phase_cancelled">Not done</string>
+    <string name="backup_result_notes_title">Left out</string>
+    <string name="backup_preview_adds">Adds %s</string>
+    <string name="backup_preview_updates">Updates %s</string>
+    <string name="backup_preview_replaces">Replaces %s</string>
+    <string name="backup_preview_unreadable">%d could not be read</string>
+    <plurals name="backup_count_titles">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
+    <plurals name="backup_count_shelves">
+        <item quantity="one">%d shelf</item>
+        <item quantity="other">%d shelves</item>
+    </plurals>
+    <plurals name="backup_count_history">
+        <item quantity="one">%d history entry</item>
+        <item quantity="other">%d history entries</item>
+    </plurals>
+    <plurals name="backup_count_sources">
+        <item quantity="one">%d source</item>
+        <item quantity="other">%d sources</item>
+    </plurals>
+    <plurals name="backup_count_repos">
+        <item quantity="one">%d repository</item>
+        <item quantity="other">%d repositories</item>
+    </plurals>
+    <plurals name="backup_count_links">
+        <item quantity="one">%d tracker link</item>
+        <item quantity="other">%d tracker links</item>
+    </plurals>
+    <plurals name="backup_count_settings">
+        <item quantity="one">%d setting</item>
+        <item quantity="other">%d settings</item>
+    </plurals>
+    <string name="backup_origin_legacy">Boundless</string>
+    <string name="backup_import_failed">That file could not be copied.</string>
+    <string name="backup_share_missing">No app can take the backup file.</string>
+    <string name="backup_snapshot_restore_hint">Restore this snapshot</string>
+</resources>

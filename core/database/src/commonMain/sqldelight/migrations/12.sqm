@@ -1,0 +1,10 @@
+-- Version 12: the last Merge Duplicates, kept so one tap can put it back (design docs/design/merge-duplicates.md).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- One row, `id` 1: only the newest merge can be undone. `snapshotJson` holds the titles the merge replaced with their shelves and
+-- links, read and written whole with the merge.
+CREATE TABLE libraryMergeLedgerEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    mergedAtEpochMillis INTEGER NOT NULL,
+    snapshotJson TEXT NOT NULL
+);

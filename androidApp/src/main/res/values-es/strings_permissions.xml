@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_row_permissions">Permisos</string>
+    <string name="settings_row_permissions_summary">Revisa qué puede hacer Reader en este dispositivo.</string>
+</resources>

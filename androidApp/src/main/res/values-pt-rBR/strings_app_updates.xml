@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_banner_title">Atualização disponível</string>
+    <string name="updates_banner_body">O Reader %1$s já está disponível.</string>
+    <string name="updates_banner_update">Atualizar</string>
+    <string name="updates_banner_retry">Tentar de novo</string>
+    <string name="updates_banner_downloading">Baixando %1$d%%</string>
+    <string name="updates_banner_allow">Permita instalações pelo Reader e toque em Atualizar.</string>
+    <string name="updates_banner_installing">Abrindo o instalador.</string>
+    <string name="updates_banner_failed">A atualização não terminou. Tente de novo.</string>
+    <string name="updates_banner_dismiss">Dispensar</string>
+    <string name="updates_row">Verificar atualizações</string>
+    <string name="updates_row_summary">Procura uma versão mais recente.</string>
+    <string name="updates_row_checking">Procurando atualizações</string>
+    <string name="updates_row_available">%1$s disponível</string>
+    <string name="updates_dialog_available_title">Atualização disponível</string>
+    <string name="updates_dialog_available_body">O Reader %1$s já está disponível.</string>
+    <string name="updates_dialog_view">Atualizar</string>
+    <string name="updates_dialog_later">Mais tarde</string>
+    <string name="updates_dialog_up_to_date">Você está atualizado.</string>
+    <string name="updates_dialog_failed">Não foi possível procurar atualizações. Tente de novo em instantes.</string>
+    <string name="updates_dialog_ok">OK</string>
+</resources>

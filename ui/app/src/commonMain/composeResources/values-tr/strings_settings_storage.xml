@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Depolama</string>
+    <string name="storage_cache">Okuma önbelleği</string>
+    <string name="storage_cache_note">Bölüm resimleri, ağ olmadan yeniden açılsın diye saklanır. Sınırda en eskiler önce silinir. Yeni sınır, bir okuyucu bir sonraki açıldığında uygulanır.</string>
+    <string name="storage_limit">Sınır</string>
+    <string name="storage_cache_used">Şu an önbellekte</string>
+    <string name="storage_cache_empty">Önbellekte bir şey yok</string>
+    <string name="storage_clear">Temizle</string>
+    <string name="storage_clearing">Temizleniyor</string>
+    <string name="storage_clear_note">Resimler okuduğunuzda yeniden getirilir.</string>
+    <string name="storage_catalogue">Birleşik katalog</string>
+    <string name="storage_catalogue_build">Tüm kataloğu oluştur</string>
+    <string name="storage_catalogue_build_note">Uygulama açıkken kaynaklarının listelerinin her sayfasını okur, böylece Tüm kaynaklar daha fazlasını tutar.</string>
+    <string name="storage_catalogue_held">Tutulan başlıklar</string>
+    <string name="storage_catalogue_count">%1$d başlık. Göz attıkça yeniden dolar.</string>
+    <string name="storage_catalogue_empty">Boş</string>
+    <string name="storage_breakdown">Bu cihazda</string>
+    <string name="storage_breakdown_empty">Henüz saklanan bir şey yok.</string>
+    <string name="storage_total">Toplam</string>
+    <string name="storage_bucket_downloads">İndirilen bölümler</string>
+    <string name="storage_bucket_imports">İçe aktarılan başlıklar</string>
+    <string name="storage_bucket_images">Sayfa ve kapak görselleri</string>
+    <string name="storage_bucket_chapters">Bölüm metni ve sayfa listeleri</string>
+    <string name="storage_bucket_other">Diğer</string>
+</resources>

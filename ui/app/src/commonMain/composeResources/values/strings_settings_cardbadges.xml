@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Card badges</string>
+    <string name="cardbadges_show">Show on covers</string>
+    <string name="cardbadges_corners">Corners</string>
+    <string name="cardbadges_corners_note">Badges sharing a corner stack from the edge. New chapters wins over Unread count while a title has new chapters.</string>
+    <string name="cardbadges_reset">Reset corners</string>
+    <string name="cardbadges_text">Card text</string>
+    <string name="cardbadges_extra">Show extra info on cards</string>
+    <string name="cardbadges_extra_note">A line under each Library title with its status, chapter count and tracker score. Compact covers show none.</string>
+    <string name="cardbadges_kind_content_rating">Content rating</string>
+    <string name="cardbadges_kind_reading_status">Reading status</string>
+    <string name="cardbadges_kind_new_chapters">New chapters</string>
+    <string name="cardbadges_kind_unread_count">Unread count</string>
+    <string name="cardbadges_kind_downloaded_count">Downloaded count</string>
+    <string name="cardbadges_kind_pinned">Pinned</string>
+    <string name="cardbadges_kind_tracker_score">Tracker score</string>
+    <string name="cardbadges_kind_source">Source name</string>
+    <string name="cardbadges_kind_in_library">In Library</string>
+    <string name="cardbadges_switch_in_library">In Library on Browse and Search</string>
+    <string name="cardbadges_note_tracker_score">The score from your tracker, when a title has one.</string>
+    <string name="cardbadges_note_source">The name of the source a Library title comes from.</string>
+    <string name="cardbadges_note_in_library">Marks Browse and Search covers you already saved.</string>
+    <string name="cardbadges_corner_top_left">Top left</string>
+    <string name="cardbadges_corner_top_right">Top right</string>
+    <string name="cardbadges_corner_bottom_left">Bottom left</string>
+    <string name="cardbadges_corner_bottom_right">Bottom right</string>
+</resources>

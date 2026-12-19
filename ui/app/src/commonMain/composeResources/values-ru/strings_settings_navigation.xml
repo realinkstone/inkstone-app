@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Навигация</string>
+    <string name="navigation_tabs">Вкладки</string>
+    <string name="navigation_tabs_footer">Перемещайте вкладку стрелками. «Библиотека» и «Ещё» видны всегда, приложение по-прежнему открывается на «Библиотеке».</string>
+    <string name="navigation_tabs_capacity">Панель вкладок вмещает вкладок: %1$d, поэтому показ вкладки заменяет одну из показанных.</string>
+    <string name="navigation_tabs_layers">Панель вкладок показывает вкладок: %1$d. Остальные открываются двойным нажатием на вкладку панели, которую вы выберете ниже.</string>
+    <string name="navigation_layer">Пара для двойного нажатия</string>
+    <string name="navigation_always_shown">Всегда показывается</string>
+    <string name="navigation_left_out">Не показано, потому что панель заполнена</string>
+    <string name="navigation_restore">Вернуть вкладки по умолчанию</string>
+    <string name="navigation_replace_title">Заменить вкладку на %1$s</string>
+    <string name="navigation_replace_message">%1$s занимает место выбранной вкладки, а эта вкладка отключается.</string>
+    <string name="navigation_replace_message_capacity">В панели вкладок помещается вкладок: %2$d. %1$s займёт место выбранной вами вкладки, а она отключится.</string>
+    <string name="navigation_replace_choice">Заменить %1$s</string>
+    <string name="navigation_cancel">Отмена</string>
+    <string name="navigation_move_up">Вверх</string>
+    <string name="navigation_move_down">Вниз</string>
+    <string name="navigation_tab_bar">Панель вкладок</string>
+    <string name="navigation_hide_bar">Скрывать панель вкладок при прокрутке</string>
+    <string name="navigation_hide_bar_note">Панель уходит при прокрутке вниз.</string>
+    <string name="navigation_compact">Компактная панель вкладок</string>
+    <string name="navigation_compact_note">Круглые кнопки только со значками, чтобы панель занимала мало места. Если выключить, вернётся полная панель с названиями.</string>
+    <string name="navigation_pairs">Двойное нажатие</string>
+    <string name="navigation_pairs_footer">Одно нажатие сразу открывает вкладку. Второе нажатие на то же место вскоре после первого открывает её пару, а ещё одно возвращает основную вкладку.</string>
+    <string name="navigation_pair_note">Двойное нажатие открывает: %1$s</string>
+    <string name="navigation_pair_none">Без двойного нажатия</string>
+    <string name="navigation_pair_title">Двойное нажатие на «%1$s»</string>
+    <string name="navigation_pair_message">Выберите вкладку, которую откроет второе нажатие на «%1$s».</string>
+    <string name="navigation_pair_choice_none">Нет</string>
+    <string name="navigation_library">Библиотека</string>
+    <string name="navigation_continue">Кнопка «Продолжить чтение»</string>
+    <string name="navigation_continue_note">Кнопка в библиотеке открывает тайтл, который вы читали последним.</string>
+    <string name="navigation_bar_footer_hide">Применяется, пока в окне есть панель вкладок. У боковой панели нечего скрывать.</string>
+    <string name="navigation_bar_footer">Применяется, пока в окне есть панель вкладок. В окне iPad с боковой панелью вместо этого показывается боковая панель.</string>
+    <string name="navigation_sidebar">Боковая панель</string>
+    <string name="navigation_sidebar_auto">Автоматически</string>
+    <string name="navigation_sidebar_always">Всегда</string>
+    <string name="navigation_sidebar_never">Никогда</string>
+    <string name="navigation_sidebar_footer">«Автоматически» закрепляет боковую панель в широком окне. «Всегда» закрепляет её везде, где хватает места. «Никогда» держит её скрытой, пока вы не вызовете её сами.</string>
+    <string name="navigation_sidebar_style">Стиль боковой панели</string>
+</resources>

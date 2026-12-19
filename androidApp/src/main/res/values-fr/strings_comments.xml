@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="series_tab_info">Infos</string>
+    <string name="series_tab_read">Lu</string>
+    <string name="series_tab_comments">Commentaires</string>
+    <string name="series_tabs_description">Parties de ce titre</string>
+</resources>

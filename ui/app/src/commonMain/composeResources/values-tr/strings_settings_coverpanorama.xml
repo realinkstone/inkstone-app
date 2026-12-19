@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Kapak panoraması</string>
+    <string name="panorama_background">Kapak arka planı</string>
+    <string name="panorama_standard">Standart</string>
+    <string name="panorama_panorama">Panorama</string>
+    <string name="panorama_note_on">Seri sayfalarının üstünde, kendi kendine yavaşça kayabilen büyük, hafif bulanık bir kapak.</string>
+    <string name="panorama_note_off">Seri sayfaları her zamanki kapak görünümünü korur.</string>
+    <string name="panorama_turn_on">Görünüm ve hareket seçmek için Panorama’yı açın.</string>
+    <string name="panorama_look">Görünüm</string>
+    <string name="panorama_look_crisp">Net</string>
+    <string name="panorama_look_smooth">Yumuşak</string>
+    <string name="panorama_look_hazy">Puslu</string>
+    <string name="panorama_look_crisp_note">En çok ayrıntıyı korur. Kapak kolay tanınır kalır.</string>
+    <string name="panorama_look_smooth_note">Yumuşatılmış, şekiller hâlâ görünür.</string>
+    <string name="panorama_look_hazy_note">Kapağın renklerinin bir lekesi gibi görünen yoğun bir bulanıklık.</string>
+    <string name="panorama_motion">Hareket</string>
+    <string name="panorama_moving">Hareketli kapak</string>
+    <string name="panorama_moving_note">Kapak yavaşça yakınlaşıp kayar. Kapalıyken sabit durur.</string>
+    <string name="panorama_moving_reduced">Hareketi azalt açık olduğu için duraklatıldı. Seçiminiz korunur.</string>
+    <string name="panorama_speed">Hız</string>
+    <string name="panorama_speed_note">Kapağın ne kadar hızlı yakınlaşıp kaydığı.</string>
+    <string name="panorama_speed_slow">Yavaş</string>
+    <string name="panorama_speed_normal">Normal</string>
+    <string name="panorama_speed_fast">Hızlı</string>
+    <string name="panorama_footer">İçerik kurallarınızın bulanıklaştırdığı veya gizlediği başlıklar asla panorama göstermez. Kapak görünümden çıkınca, örtülünce veya boşta kalınca duraklar.</string>
+</resources>

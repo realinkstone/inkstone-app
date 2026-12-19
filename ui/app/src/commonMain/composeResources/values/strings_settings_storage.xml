@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Storage</string>
+    <string name="storage_cache">Reading cache</string>
+    <string name="storage_cache_note">Chapter pictures are kept so they reopen without the network. At the limit, the oldest go first. A new limit applies next time a reader opens.</string>
+    <string name="storage_limit">Limit</string>
+    <string name="storage_cache_used">Cached now</string>
+    <string name="storage_cache_empty">Nothing cached</string>
+    <string name="storage_clear">Clear</string>
+    <string name="storage_clearing">Clearing</string>
+    <string name="storage_clear_note">Pictures are fetched again when you read them.</string>
+    <string name="storage_catalogue">Merged catalogue</string>
+    <string name="storage_catalogue_build">Build whole catalogue</string>
+    <string name="storage_catalogue_build_note">Reads every page of your sources’ lists while the app is open, so All Sources holds more.</string>
+    <string name="storage_catalogue_held">Titles held</string>
+    <string name="storage_catalogue_count">%1$d titles. It fills again as you browse.</string>
+    <string name="storage_catalogue_empty">Empty</string>
+    <string name="storage_breakdown">On this device</string>
+    <string name="storage_breakdown_empty">Nothing is stored yet.</string>
+    <string name="storage_total">Total</string>
+    <string name="storage_bucket_downloads">Downloaded chapters</string>
+    <string name="storage_bucket_imports">Imported titles</string>
+    <string name="storage_bucket_images">Page and cover images</string>
+    <string name="storage_bucket_chapters">Chapter text and page lists</string>
+    <string name="storage_bucket_other">Other</string>
+</resources>

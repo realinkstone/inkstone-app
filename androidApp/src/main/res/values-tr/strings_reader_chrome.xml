@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_chrome_action_comments">Yorumlar</string>
+    <string name="reader_chrome_action_direction">Okuma yönünü değiştir</string>
+    <string name="reader_chrome_action_reading_mode">Okuma modunu aç/kapat</string>
+    <string name="reader_chrome_action_quick_settings">Okuma ayarları</string>
+    <string name="reader_chrome_action_font_smaller">Yazı boyutunu küçült</string>
+    <string name="reader_chrome_action_font_larger">Yazı boyutunu büyüt</string>
+    <string name="reader_chrome_action_layout">Kaydırma ve sayfa arasında geçiş yap</string>
+    <string name="reader_chrome_action_find">Bölümde bul</string>
+    <string name="reader_chrome_action_bookmark">Bu sayfayı yer imine ekle</string>
+    <string name="reader_chrome_action_marks">İşaretler ve yer imleri</string>
+    <string name="reader_chrome_action_translate">Bu bölümü çevir</string>
+    <string name="reader_chrome_loading">Bölüm yükleniyor</string>
+</resources>

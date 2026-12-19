@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">Konten</string>
+    <string name="content_covers">Sampul, sesuai keinginan Anda</string>
+    <string name="content_covers_show">Tampilkan</string>
+    <string name="content_covers_blur">Blur</string>
+    <string name="content_covers_hide">Sembunyikan</string>
+    <string name="content_note">Sampul yang diburamkan dapat diketuk untuk ditampilkan. Judul tanpa peringkat tetap Tidak Diketahui.</string>
+    <string name="content_ratings_eyebrow">Cara setiap peringkat ditampilkan</string>
+    <string name="content_ratings">Peringkat</string>
+    <string name="content_rating_unknown">Tidak diketahui</string>
+    <string name="content_rating_mature">Dewasa</string>
+    <string name="content_rating_restricted">Dibatasi</string>
+    <string name="content_lock_mature">Judul dewasa tetap tersembunyi sampai Anda masuk. Masuk untuk mengubahnya.</string>
+    <string name="content_lock_restricted">Konten terbatas terkunci. Judul dan sumber terbatas tetap tersembunyi sampai dibuka kuncinya.</string>
+    <string name="content_adult_sources">Tampilkan sumber terbatas di repositori</string>
+</resources>

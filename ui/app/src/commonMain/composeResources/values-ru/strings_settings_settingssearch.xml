@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settingssearch_title">Поиск по настройкам</string>
+    <string name="settingssearch_hint">Поиск по настройкам</string>
+    <string name="settingssearch_clear">Сбросить</string>
+    <string name="settingssearch_prompt_title">Поиск по всем настройкам</string>
+    <string name="settingssearch_prompt_body">Введите название, например «оттенки серого» или «часы чтения», чтобы сразу перейти к нему.</string>
+    <string name="settingssearch_none_title">Нет подходящих настроек</string>
+    <string name="settingssearch_none_body">По запросу «%1$s» ничего не найдено.</string>
+    <string name="settingssearch_count">Настроек: %1$d</string>
+</resources>

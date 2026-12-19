@@ -1,0 +1,232 @@
+package moe.boundless.kmp.inkstone
+
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
+import moe.boundless.feature.reader.settings.ReadingSettingsKind
+import moe.boundless.ui.app.LocalCoverPixels
+import app.inkstone.ui.ink.face.LocalCoverPixels as InkCoverPixels
+import androidx.compose.runtime.CompositionLocalProvider
+import org.koin.compose.koinInject
+import moe.boundless.kmp.player.engine.PlayerHub
+import moe.boundless.kmp.player.AndroidInkVideo
+import app.inkstone.ui.app.watch.InkVideo
+import androidx.media3.ui.PlayerView
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowCompat
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.DisposableEffect
+import androidx.activity.compose.LocalActivity
+import android.view.WindowManager
+import android.content.pm.ActivityInfo
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.SavedStateHandle
+import android.content.ClipData
+import android.os.Environment
+import androidx.core.content.FileProvider
+import app.inkstone.ui.app.DownloadPlace
+import app.inkstone.ui.app.InkstoneHost
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import moe.boundless.core.images.ImageRef
+import moe.boundless.core.model.ChapterRef
+import moe.boundless.kmp.reader.ReaderRoute
+import moe.boundless.kmp.reader.wiring.ReaderNavigation
+import moe.boundless.kmp.reader.wiring.ReaderSavedChapter
+import moe.boundless.kmp.ui.MintHost
+import moe.boundless.kmp.ui.images.CoverImage
+
+/** Android's pieces for the Inkstone screens: the cover loader, the system back, the reading engine and the browser. */
+internal class AndroidInkstoneHost(
+    private val context: Context,
+) : InkstoneHost {
+    @Composable
+    override fun Image(
+        ref: ImageRef?,
+        blurred: Boolean,
+        modifier: Modifier,
+    ) {
+        // The loader reports the pixels it decoded to the old local; Inkstone's face finder listens on its own.
+        val report = InkCoverPixels.current
+        CompositionLocalProvider(LocalCoverPixels provides report) {
+            CoverImage(ref = ref, blurred = blurred, modifier = modifier)
+        }
+    }
+
+    @Composable
+    override fun Logo(
+        ref: ImageRef,
+        modifier: Modifier,
+    ) {
+        AsyncImage(model = ref, contentDescription = null, modifier = modifier, contentScale = ContentScale.Fit, alignment = Alignment.CenterStart)
+    }
+
+    @Composable
+    override fun BackHandler(
+        enabled: Boolean,
+        onBack: () -> Unit,
+    ) {
+        androidx.activity.compose.BackHandler(enabled, onBack)
+    }
+
+    @Composable
+    override fun rememberVideo(): InkVideo {
+        val hub = koinInject<PlayerHub>()
+        val scope = rememberCoroutineScope()
+        return remember(hub) { AndroidInkVideo(hub, scope) }
+    }
+
+    @Composable
+    override fun VideoSurface(
+        video: InkVideo,
+        modifier: Modifier,
+    ) {
+        val hub = koinInject<PlayerHub>()
+        val activity = LocalActivity.current
+        // Video wants the whole screen: sideways (either way round), no system bars, and the screen kept awake.
+        DisposableEffect(activity) {
+            val window = activity?.window
+            val bars = window?.let { WindowCompat.getInsetsController(it, it.decorView) }
+            val orientation = activity?.requestedOrientation
+            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            bars?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            bars?.hide(WindowInsetsCompat.Type.systemBars())
+            window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            onDispose {
+                bars?.show(WindowInsetsCompat.Type.systemBars())
+                window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                // Upright first, so a phone lying flat does not stay sideways, then rotation is the phone's again.
+                val before = orientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                if (before != ActivityInfo.SCREEN_ORIENTATION_PORTRAIT) {
+                    window?.decorView?.postDelayed({ activity.requestedOrientation = before }, ROTATION_HANDBACK_MS)
+                }
+            }
+        }
+        AndroidView(
+            factory = { context ->
+                PlayerView(context).apply {
+                    useController = false
+                    setShutterBackgroundColor(android.graphics.Color.BLACK)
+                    player = hub.player
+                }
+            },
+            modifier = modifier,
+            onRelease = { it.player = null },
+        )
+    }
+
+    @Composable
+    override fun Reader(
+        chapter: ChapterRef,
+        onClose: () -> Unit,
+        onSettings: (ReadingSettingsKind) -> Unit,
+    ) {
+        // The page and text renderers are the engine's; their settings open in Inkstone's Settings.
+        val saved = remember(chapter) { ReaderSavedChapter(SavedStateHandle()) }
+        val navigation =
+            remember(onClose, onSettings) {
+                ReaderNavigation(
+                    close = onClose,
+                    openComments = {},
+                    openSeries = { onClose() },
+                    openReadingSettings = onSettings,
+                    openTextReplace = { onSettings(ReadingSettingsKind.Novels) },
+                )
+            }
+        BackHandler(true, onClose)
+        MintHost { ReaderRoute(chapter = chapter, saved = saved, navigation = navigation) }
+    }
+
+    override fun openUrl(url: String) {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    @Composable
+    override fun rememberFileChooser(onPicked: (String) -> Unit): () -> Unit {
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val launcher =
+            androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+            ) { uri ->
+                if (uri != null) {
+                    scope.launch {
+                        val copy = copyToCache(uri)
+                        if (copy != null) onPicked(copy.absolutePath)
+                    }
+                }
+            }
+        return { launcher.launch(arrayOf("*/*")) }
+    }
+
+    override fun shareFile(
+        path: String,
+        name: String,
+    ) {
+        val uri =
+            runCatching { FileProvider.getUriForFile(context, "${context.packageName}.reader.share", File(path), name) }.getOrNull() ?: return
+        val send =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "application/octet-stream"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                clipData = ClipData.newRawUri(name, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        context.startActivity(
+            Intent.createChooser(send, "Save or share the backup").apply {
+                clipData = send.clipData
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+        )
+    }
+
+    override fun downloadPlaces(): List<DownloadPlace> {
+        val list = mutableListOf(DownloadPlace(File(context.filesDir, "downloads").absolutePath, "Inside Inkstone", "Private to the app, removed with it"))
+        var cards = 0
+        context.getExternalFilesDirs(null).filterNotNull().forEachIndexed { index, dir ->
+            val removable = runCatching { Environment.isExternalStorageRemovable(dir) }.getOrDefault(index > 0)
+            val path = File(dir, "downloads").absolutePath
+            list +=
+                if (removable) {
+                    cards += 1
+                    DownloadPlace(path, if (cards == 1) "SD card" else "SD card $cards", "Frees space on the phone; files managers can see it")
+                } else {
+                    DownloadPlace(path, "Phone storage", "Visible to file managers under Android/data")
+                }
+        }
+        return list
+    }
+
+    // Copies a chosen document into the cache, where the backup engine reads it and later deletes it.
+    private suspend fun copyToCache(uri: Uri): File? =
+        withContext(Dispatchers.IO) {
+            val directory = File(context.cacheDir, "backup-import").apply { mkdirs() }
+            val target = File(directory, "${UUID.randomUUID()}.tmp")
+            try {
+                val input = context.contentResolver.openInputStream(uri) ?: return@withContext null
+                input.use { source -> target.outputStream().use { sink -> source.copyTo(sink) } }
+                target
+            } catch (e: IOException) {
+                target.delete()
+                null
+            } catch (e: SecurityException) {
+                target.delete()
+                null
+            }
+        }
+}
+
+/** How long the screen stays upright after the player closes before the phone's own rotation applies again. */
+private const val ROTATION_HANDBACK_MS = 800L

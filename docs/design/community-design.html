@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community design</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#0A0B11;--surface:#14161F;--surface2:#1b1e29;--text:#E9EBF5;--muted:#868DA5;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+--b0:#4B3AED;--b1:#3D6FE0;--b2:#17AACB;--ink:#8F86FF;--ok:#4DDBAB;--warn:#F2B34D;--bad:#FF6B6B;
+--gold0:#E8732A;--gold1:#F2954A;--gold2:#FFC66D;--silver0:#C7C7CF;--silver1:#E8E8ED;--silver2:#A3A3AD;--bronze0:#8A4B22;--bronze1:#C97B45;--bronze2:#E9B07D;
+--pill:17px;--btn:20px;--tile:26px;--card:32px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--text);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.4;padding:48px 24px 120px}
+.wrap{max-width:1180px;margin:0 auto}
+.caps{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink)}
+h1{font-size:32px;font-weight:500;margin:6px 0 8px}
+h2{font-size:25px;font-weight:600;margin:72px 0 6px}
+.lede{color:var(--muted);font-size:16px;max-width:66ch}
+.meta{color:var(--muted);font-size:13px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:34px 28px;margin-top:28px;justify-items:center}
+.shot{width:330px}
+.cap{margin:12px 6px 0;font-size:13px;color:var(--muted)}.cap b{color:var(--text);font-size:15px;display:block;margin-bottom:2px}
+/* phone */
+.phone{width:330px;height:680px;border-radius:44px;background:var(--ground);border:1px solid var(--line2);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.phone::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 30% at 0% 0%,rgba(75,58,237,.22),transparent 70%),radial-gradient(60% 24% at 100% 0%,rgba(23,170,203,.12),transparent 70%);pointer-events:none}
+.sb{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 4px;font-size:13px;font-weight:600;position:relative}
+.scr{flex:1;overflow:hidden;padding:6px 16px 0;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.nav h3{font-size:25px;font-weight:600;letter-spacing:-.01em}
+.nav .back{color:var(--ink);font-size:15px;font-weight:600}
+.ib{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:15px}
+.tabs{flex:none;margin:0 14px 12px;height:58px;border-radius:30px;background:rgba(30,33,44,.92);border:1px solid var(--line2);display:flex;justify-content:space-around;align-items:center;font-size:11px;font-weight:600;color:var(--muted);position:relative}
+.tabs i{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs i b{width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.12)}
+.tabs i.on{color:var(--text)}.tabs i.on b{background:linear-gradient(135deg,var(--b0),var(--b2))}
+/* parts */
+.seg{display:flex;gap:6px;overflow:hidden;margin:2px 0 12px}
+.seg span{font-size:13px;font-weight:600;padding:7px 13px;border-radius:var(--pill);background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}
+.seg span.on{background:rgba(75,58,237,.30);color:var(--text)}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:var(--tile);padding:14px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.pane .row:first-child{padding-top:2px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c0,#4B3AED),var(--c1,#17AACB));position:relative}
+.av.lg{width:64px;height:64px;font-size:26px}
+.av .dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--surface)}
+.grow{flex:1;min-width:0}
+.t{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v{font-weight:700;font-size:15px}
+.rk{width:26px;text-align:center;font-weight:700;color:var(--muted)}
+.rk.g{color:var(--gold2)}.rk.s2{color:var(--silver0)}.rk.b{color:var(--bronze1)}
+.chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(75,58,237,.22);white-space:nowrap}
+.mode{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);white-space:nowrap}
+.mode.open{color:var(--ok);border-color:rgba(77,219,171,.4)}.mode.req{color:var(--warn);border-color:rgba(242,179,77,.4)}.mode.inv{color:var(--muted)}
+.rp{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(138,63,232,.24)}
+.btn{font:inherit;font-size:14px;font-weight:600;color:#fff;border:0;padding:9px 16px;border-radius:var(--btn);background:linear-gradient(135deg,var(--b0),var(--b1));white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text)}
+.btn.bad{background:rgba(255,107,107,.16);color:var(--bad)}
+.btn.sm{padding:6px 12px;font-size:13px}.btn.full{width:100%;padding:13px;font-size:16px}
+.btn.off{background:rgba(255,255,255,.08);color:var(--muted)}
+.me{background:rgba(75,58,237,.16);border-radius:16px;padding-left:8px;padding-right:8px;margin:2px -6px;border-top-color:transparent!important}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--b0),var(--b2))}
+.hero{border-radius:var(--card);overflow:hidden;background:var(--surface);border:1px solid var(--line);margin-bottom:10px}
+.ban{height:74px;position:relative;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),linear-gradient(120deg,var(--c0),var(--c1))}
+.ban.dots{background:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px) 0 0/16px 16px,linear-gradient(120deg,var(--c0),var(--c1))}
+.tag{position:absolute;left:16px;bottom:-14px;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 11px;border-radius:var(--pill);background:var(--ground);border:1px solid var(--line2)}
+.hb{padding:24px 16px 14px}
+.hb .n{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.stats{display:flex;gap:16px;margin:10px 0}.stats b{display:block;font-size:17px}.stats span{font-size:12px;color:var(--muted)}
+.field{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:11px 13px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.field.f{color:var(--text)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);margin:14px 2px 8px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;padding:7px 0}
+.chk b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.chk .y{background:rgba(77,219,171,.2);color:var(--ok)}.chk .n{background:rgba(255,107,107,.2);color:var(--bad)}
+.tog{width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;flex:none}.tog::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tog.on{background:linear-gradient(135deg,var(--b0),var(--b2))}.tog.on::after{left:21px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface2);border-top:1px solid var(--line2);border-radius:32px 32px 0 0;padding:10px 18px 24px}
+.sheet::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 12px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fr{aspect-ratio:1;border-radius:18px;position:relative;background:var(--surface);border:1.5px solid transparent;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted)}
+.fr.sel{outline:2px solid var(--b2);outline-offset:2px}
+.fr .lk{position:absolute;right:6px;top:6px;font-size:10px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.1);padding:1px 6px;border-radius:99px}
+.fr.e{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--b0),var(--b1) 55%,var(--b2)) border-box}
+.fr.d{border-color:var(--line2);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px rgba(75,58,237,.55)}
+.fr.a{background:radial-gradient(70% 90% at 0 0,rgba(75,58,237,.45),transparent 65%),radial-gradient(60% 90% at 100% 100%,rgba(23,170,203,.35),transparent 60%),var(--surface)}
+.fr.g{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--gold0),var(--gold2) 50%,var(--gold1)) border-box}
+.fr.p{border-color:var(--line)}
+.sw{display:flex;gap:8px}.sw i{width:28px;height:28px;border-radius:50%;border:2px solid var(--ground)}.sw i.sel{outline:2px solid var(--text);outline-offset:1px}
+.pat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pat i{height:42px;border-radius:14px}
+.empty{text-align:center;padding:70px 20px 0;color:var(--muted);font-size:14px}.empty b{display:block;color:var(--text);font-size:19px;margin:14px 0 6px}
+.ring{width:54px;height:54px}.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+/* season end */
+.big{font-size:150px;font-weight:700;line-height:.9;letter-spacing:-.05em;background:linear-gradient(135deg,var(--gold0),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;margin-top:60px}
+/* discord */
+.dc{width:100%;max-width:520px;background:#1b1d26;border-radius:14px;padding:16px;border:1px solid var(--line)}
+.dc .bt{font-size:13px;color:var(--muted);margin-bottom:8px}.dc .bt b{color:var(--text)}
+.emb{border-left:4px solid var(--b1);background:#14161F;border-radius:6px;padding:12px 14px}
+.emb h5{font-size:15px;margin-bottom:4px}.emb p{font-size:13.5px;color:#c8cbe0}
+.emb dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px;font-size:13px}.emb dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.bts{display:flex;gap:8px;margin-top:12px}.bts span{font-size:13px;font-weight:600;padding:6px 14px;border-radius:6px;background:#2b2f3d}.bts .ok{background:#2d7d5b}.bts .no{background:#8c3b3b}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:14px}th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);padding:8px 10px}td{padding:10px;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700;white-space:nowrap}
+.notes li{margin:8px 0 8px 18px;color:var(--muted);font-size:15px}.notes b{color:var(--text)}
+.dcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="caps">Community, full design, draft 2</div>
+<h1>Boards, friends and guilds</h1>
+<p class="lede">Every screen, sheet and state, plus the Discord side. Real tokens throughout. The tab bar is drawn flat here; in the app it is the system bar (iOS 26) or the floating capsule. Sample data only.</p>
+
+<h2>Boards</h2>
+<p class="lede">One Community tab, three segments (Boards, Friends, Guilds). Boards has a scope picker; your own row stays pinned at the bottom of the list.</p>
+<div class="shots">
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><h3>Community</h3><span class="ib">+</span></div>
+  <div class="seg"><span class="on">Boards</span><span>Friends</span><span>Guilds</span></div>
+  <div class="seg"><span class="on">Global</span><span>Friends</span><span>My guild</span><span>Guilds</span></div>
+  <div class="seg"><span class="on">Chapters</span><span>Time</span><span>Streak</span></div>
+  <div class="pane">
+   <div class="row"><span class="rk g">1</span><span class="av" style="--c0:#E8732A;--c1:#FFC66D">M</span><div class="grow"><div class="t">Mika</div><div class="s">Ember Court</div></div><span class="v">4,120</span></div>
+   <div class="row"><span class="rk s2">2</span><span class="av">R</span><div class="grow"><div class="t">Ren</div><div class="s">Kaze Readers</div></div><span class="v">3,988</span></div>
+   <div class="row"><span class="rk b">3</span><span class="av" style="--c0:#12A37E;--c1:#4DDBAB">S</span><div class="grow"><div class="t">Sora</div><div class="s">No guild</div></div><span class="v">3,640</span></div>
+   <div class="row"><span class="rk">4</span><span class="av" style="--c0:#E0447B;--c1:#FFD6E8">A</span><div class="grow"><div class="t">Aiko</div><div class="s">Mint Grove</div></div><span class="v">3,502</span></div>
+      <div class="row me"><span class="rk">38</span><span class="av">W</span><div class="grow"><div class="t">You</div><div class="s">Mint Grove</div></div><span class="v">1,206</span></div>
+  </div></div>
+  <div class="tabs"><i><b></b>Library</i><i><b></b>Browse</i><i class="on"><b></b>Community</i><i><b></b>More</i></div></div>
+  <div class="cap"><b>Global board</b>Today, 7 days, 30 days and all time sit under a window menu in the nav. The rest is the existing screen.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><h3>Community</h3><span class="ib">+</span></div>
+  <div class="seg"><span>Boards</span><span>Friends</span><span class="on">Guilds</span></div>
+  <div class="pane" style="background:transparent;border:0;padding:0">
+   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:4px 2px 10px"><div><div class="caps">Season, November</div><div style="font-size:21px;font-weight:600">Guild board</div></div><span class="meta">6 days left</span></div>
+   <div class="bar" style="margin-bottom:14px"><i style="width:80%"></i></div>
+   <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px">
+    <div class="pane" style="padding:12px"><div style="font-size:54px;font-weight:700;line-height:.9;background:linear-gradient(135deg,var(--gold0),var(--gold2));-webkit-background-clip:text;color:transparent">1</div><div class="t" style="margin-top:6px">Ember Court</div><div class="s">54.9 per member</div></div>
+    <div class="pane" style="padding:12px"><div style="font-size:54px;font-weight:700;line-height:.9;-webkit-text-stroke:1.6px var(--silver0);color:transparent">2</div><div class="t" style="margin-top:6px">Wave Archive</div><div class="s">51.2</div></div>
+    <div class="pane" style="padding:12px"><div style="font-size:54px;font-weight:700;line-height:.9;-webkit-text-stroke:1.6px var(--bronze1);color:transparent">3</div><div class="t" style="margin-top:6px">Kaze Readers</div><div class="s">47.8</div></div>
+   </div>
+   <div class="pane" style="margin-top:8px">
+    <div class="row"><span class="rk">4</span><div class="grow"><div class="t">Nova Press</div><div class="s">NOVA, 61 members</div></div><span class="v">44.1</span></div>
+    <div class="row"><span class="rk">5</span><div class="grow"><div class="t">Royal Pages</div><div class="s">ROYL, 40 members</div></div><span class="v">41.6</span></div>
+    <div class="row me"><span class="rk">6</span><div class="grow"><div class="t">Mint Grove</div><div class="s">Your guild</div></div><span class="v">39.3</span></div>
+   </div></div></div>
+  <div class="tabs"><i><b></b>Library</i><i><b></b>Browse</i><i class="on"><b></b>Community</i><i><b></b>More</i></div></div>
+  <div class="cap"><b>Guild season board</b>Points per active member, so a small guild can win. Top three get the metal numerals and next month's frame.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr" style="text-align:center">
+  <div class="caps" style="margin-top:20px">November season</div>
+  <div class="big">1</div>
+  <div style="font-size:24px;font-weight:700;margin-top:14px">Ember Court</div>
+  <div class="s" style="white-space:normal;margin:6px 24px 18px">Finished first on 54.9 points per active member. Your gold frame and Season chip are on for December.</div>
+  <div class="pane" style="text-align:left"><div class="lab" style="margin-top:0">Your part</div><div class="stats"><div><b>212</b><span>chapters</span></div><div><b>26 d</b><span>active</span></div><div><b>9.1%</b><span>of guild points</span></div></div></div>
+  <button class="btn full" style="margin-top:14px">Show my new frame</button></div></div>
+  <div class="cap"><b>Season ended</b>Opens once on the first launch of a month. The numeral fills in once; nothing loops.</div></div>
+</div>
+
+<h2>Friends</h2>
+<div class="shots">
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><h3>Community</h3><span class="ib">+</span></div>
+  <div class="seg"><span>Boards</span><span class="on">Friends</span><span>Guilds</span></div>
+  <div class="pane" style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div class="grow"><div class="t">2 friend requests</div><div class="s">Aiko and Tomo</div></div><button class="btn sm">Review</button></div>
+  <div class="lab" style="margin-top:6px">Reading now</div>
+  <div class="pane"><div class="row"><span class="av">R<i class="dot"></i></span><div class="grow"><div class="t">Ren</div><div class="s">Chapter 42, Blue Period</div></div><button class="btn ghost sm">Nudge</button></div>
+   <div class="row"><span class="av" style="--c0:#12A37E;--c1:#4DDBAB">S<i class="dot"></i></span><div class="grow"><div class="t">Sora</div><div class="s">Chapter 8, Dungeon Meshi</div></div><button class="btn ghost sm">Nudge</button></div></div>
+  <div class="lab">Friends, 14</div>
+  <div class="pane"><div class="row"><span class="av" style="--c0:#E0447B;--c1:#FFD6E8">A</span><div class="grow"><div class="t">Aiko</div><div class="s">Streak 61 days, active 2 h ago</div></div></div>
+   <div class="row"><span class="av">T</span><div class="grow"><div class="t">Tomo</div><div class="s">Streak 12 days</div></div></div></div></div>
+  <div class="tabs"><i><b></b>Library</i><i><b></b>Browse</i><i class="on"><b></b>Community</i><i><b></b>More</i></div></div>
+  <div class="cap"><b>Friends list</b>Reading now first, with a one tap nudge (once a day each). Search and Add sit behind the plus.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><span class="ib">...</span></div>
+  <div class="hero" style="border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--b0),var(--b1),var(--b2)) border-box"><div class="hb" style="padding-top:18px;display:flex;gap:14px;align-items:center"><span class="av lg">R</span><div><div class="n">Ren</div><div class="s">@ren</div><div style="display:flex;gap:6px;margin-top:6px"><span class="chip">Level 88</span><span class="chip">Verified</span></div></div></div></div>
+  <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn" style="flex:1">Add friend</button><button class="btn ghost">Follow</button></div>
+  <div class="pane"><div class="stats" style="margin:0"><div><b>3,988</b><span>chapters</span></div><div><b>74 d</b><span>streak</span></div><div><b>5</b><span>mutual</span></div></div></div>
+  <div class="lab">Guild</div>
+  <div class="pane"><div class="row" style="padding:0"><span class="av" style="--c0:#4B3AED;--c1:#17AACB;border-radius:14px">K</span><div class="grow"><div class="t">Kaze Readers</div><div class="s">Officer, since March</div></div><span class="mode open">Open</span></div></div>
+  <div class="lab">Reading</div>
+  <div class="pane"><div class="row" style="padding:0"><div class="grow"><div class="t">Blue Period</div><div class="s">Chapter 42</div></div></div></div></div></div>
+  <div class="cap"><b>Another reader's profile</b>The card wears their frame. Add friend or Follow, Block behind the menu. What shows depends on their privacy.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Privacy</h3><span></span></div>
+  <div class="lab" style="margin-top:2px">Friend requests from</div>
+  <div class="pane"><div class="row"><div class="grow t">Everyone</div><b style="color:var(--b2)">&#10003;</b></div><div class="row"><div class="grow t">Friends of friends</div></div><div class="row"><div class="grow t">Guild members</div></div><div class="row"><div class="grow t">Nobody</div></div></div>
+  <div class="lab">Friends can see</div>
+  <div class="pane"><div class="row"><div class="grow t">Currently reading</div><span class="tog on"></span></div><div class="row"><div class="grow t">Streak</div><span class="tog on"></span></div><div class="row"><div class="grow t">Library</div><span class="tog"></span></div></div>
+  <div class="lab">Title pages</div>
+  <div class="pane"><div class="row"><div class="grow"><div class="t">Show me in friends reading</div><div class="s">Friends see your avatar under a title you read</div></div><span class="tog on"></span></div></div></div></div>
+  <div class="cap"><b>Friend privacy</b>Defaults: requests from everyone, friends see reading and streak, library hidden.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Blue Period</h3><span></span></div>
+  <div class="pane" style="height:150px;display:grid;place-items:center" ><span class="meta">Title header, as today</span></div>
+  <div class="lab">Friends reading</div>
+  <div class="pane" style="display:flex;align-items:center;gap:12px"><div style="display:flex"><span class="av" style="width:34px;height:34px;font-size:13px;border:2px solid var(--surface)">R</span><span class="av" style="width:34px;height:34px;font-size:13px;margin-left:-10px;border:2px solid var(--surface);--c0:#12A37E;--c1:#4DDBAB">S</span><span class="av" style="width:34px;height:34px;font-size:13px;margin-left:-10px;border:2px solid var(--surface);--c0:#E0447B;--c1:#FFD6E8">A</span></div><div class="grow"><div class="t">Ren, Sora and 1 more</div><div class="s">Ren is on chapter 42</div></div><span class="meta">&#8250;</span></div></div></div>
+  <div class="cap"><b>Title page strip</b>Only friends who allow it. Tapping opens the list with each friend's chapter.</div></div>
+</div>
+
+<h2>Guilds</h2>
+<div class="shots">
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><h3>Discover</h3><span class="ib">&#8981;</span></div>
+  <div class="field">Search guilds or a tag</div>
+  <div class="seg"><span class="on">All</span><span>Open</span><span>Request</span><span>Roleplay</span><span>English</span></div>
+  <div class="pane">
+   <div class="row" style="--c0:#4B3AED;--c1:#17AACB"><span class="av" style="border-radius:14px">K</span><div class="grow"><div class="t">Kaze Readers</div><div class="s">42 members, 31 active</div></div><span class="mode open">Open</span></div>
+   <div class="row"><span class="av" style="--c0:#D62828;--c1:#FFC93F;border-radius:14px">E</span><div class="grow"><div class="t">Ember Court</div><div class="s">88 members, Roleplay</div></div><span class="mode req">Request</span></div>
+   <div class="row"><span class="av" style="--c0:#8A3FE8;--c1:#F0C674;border-radius:14px">R</span><div class="grow"><div class="t">Royal Pages</div><div class="s">40 members</div></div><span class="mode req">Request</span></div>
+   <div class="row"><span class="av" style="--c0:#E8732A;--c1:#FFC66D;border-radius:14px">N</span><div class="grow"><div class="t">Nova Press</div><div class="s">61 members, full</div></div><span class="mode req">Waitlist</span></div></div></div>
+  <div class="tabs"><i><b></b>Library</i><i><b></b>Browse</i><i class="on"><b></b>Community</i><i><b></b>More</i></div></div>
+  <div class="cap"><b>Discover</b>Only public guilds. Invite only and closed guilds never appear. A full open guild reads as Waitlist.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><span class="ib">...</span></div>
+  <div class="hero" style="--c0:#D62828;--c1:#FFC93F;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--gold0),var(--gold2) 50%,var(--gold1)) border-box"><div class="ban dots"><span class="tag">EMBR</span></div><div class="hb"><div class="n">Ember Court</div><div class="s" style="white-space:normal;margin:3px 0 8px">A reading court with ranks, titles and a story we tell as we go.</div><div style="display:flex;gap:6px"><span class="mode req">Request</span><span class="rp">Roleplay</span><span class="chip" style="background:rgba(242,149,74,.25)">Season No. 1</span></div><div class="stats"><div><b>88</b><span>members</span></div><div><b>71</b><span>active</span></div><div><b>3,902</b><span>chapters</span></div></div></div></div>
+  <button class="btn full">Apply to join</button>
+  <div class="lab">Leadership</div>
+  <div class="pane"><div class="row"><span class="av" style="width:34px;height:34px;font-size:13px">M</span><div class="grow"><div class="t">Mika</div></div><span class="chip">Empress</span></div><div class="row"><span class="av" style="width:34px;height:34px;font-size:13px">K</span><div class="grow"><div class="t">Kei</div></div><span class="chip">Chancellor</span></div></div></div></div>
+  <div class="cap"><b>Guild page, not a member</b>Rank names are whatever the leader chose, so a roleplay guild reads in its own voice.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><span class="ib">...</span></div>
+  <div class="hero" style="--c0:#4B3AED;--c1:#17AACB"><div class="ban"><span class="tag">KAZE</span></div><div class="hb"><div class="n">Kaze Readers</div><div class="stats" style="margin-bottom:0"><div><b>42</b><span>members</span></div><div><b>No. 3</b><span>this month</span></div></div></div></div>
+  <div class="pane" style="display:flex;align-items:center;gap:14px"><svg class="ring" viewBox="0 0 56 56" style="transform:rotate(-90deg)"><circle cx="28" cy="28" r="22" stroke="rgba(255,255,255,.1)"/><circle cx="28" cy="28" r="22" stroke="#17AACB" stroke-dasharray="138" stroke-dashoffset="44"/></svg><div class="grow"><div class="t">Weekly goal</div><div class="s">680 of 1,000 chapters</div></div></div>
+  <div class="lab">Shared shelf</div>
+  <div class="pane"><div class="row"><div class="grow"><div class="t">Blue Period</div><div class="s">9 reading</div></div></div></div>
+  <div class="lab">Activity</div>
+  <div class="pane"><div class="row"><div class="grow s">Sora joined</div></div></div></div></div>
+  <div class="cap"><b>Guild page, member</b>Goal ring, shelf and a short activity feed. Members, Requests and Settings sit behind the menu by rank.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span></div>
+  <div class="hero" style="--c0:#D62828;--c1:#FFC93F"><div class="ban dots"><span class="tag">EMBR</span></div><div class="hb"><div class="n">Ember Court</div></div></div>
+  <div class="dim" style="top:150px"></div>
+  <div class="sheet" style="top:170px">
+   <div style="font-size:21px;font-weight:700;margin-bottom:10px">Apply to Ember Court</div>
+   <div class="lab" style="margin-top:0">They ask</div>
+   <div class="field">Which character would you play, and why?</div>
+   <div class="field f" style="min-height:62px">A wandering archivist who...</div>
+   <div class="chk"><b class="y">&#10003;</b>Account older than 14 days</div>
+   <div class="chk"><b class="y">&#10003;</b>At least 200 chapters read</div>
+   <div class="chk"><b class="n">&#10007;</b>Streak of 7 days<span class="s" style="margin-left:auto">you have 4</span></div>
+   <button class="btn full off" style="margin-top:8px">Not yet</button></div></div></div>
+  <div class="cap"><b>Apply sheet</b>Each bar line says met or not, with your own number. Other members' numbers are never shown.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Requests</h3><span></span></div>
+  <div class="seg"><span class="on">Pending 3</span><span>Invites</span><span>History</span></div>
+  <div class="pane">
+   <div class="row" style="flex-wrap:wrap"><span class="av">K</span><div class="grow"><div class="t">Kuro</div><div class="s">Level 41, 380 chapters, 12 day streak</div></div><div style="width:100%;font-size:13px;color:#c8cbe0;padding:6px 0 4px">"An archivist who keeps the court's records."</div><div style="display:flex;gap:8px;width:100%"><button class="btn sm" style="flex:1">Approve</button><button class="btn ghost sm" style="flex:1">Decline</button><button class="btn bad sm">Ban</button></div></div>
+   <div class="row" style="flex-wrap:wrap"><span class="av" style="--c0:#12A37E;--c1:#4DDBAB">L</span><div class="grow"><div class="t">Lin</div><div class="s">Level 12, 90 chapters, 3 day streak</div></div><div style="display:flex;gap:8px;width:100%;margin-top:6px"><button class="btn sm" style="flex:1">Approve</button><button class="btn ghost sm" style="flex:1">Decline</button><button class="btn bad sm">Ban</button></div></div></div></div></div>
+  <div class="cap"><b>Requests queue</b>Needs the manage requests flag. Approve, Decline with an optional reason, or Ban. History keeps 30 days.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Ranks</h3><span class="ib">+</span></div>
+  <div class="pane"><div class="row"><span class="chip" style="background:rgba(242,149,74,.28)">Leader</span><div class="grow t">Empress</div><span class="s">1</span></div><div class="row"><span class="chip">Rank 2</span><div class="grow t">Chancellor</div><span class="s">2</span></div><div class="row"><span class="chip">Rank 3</span><div class="grow t">Archivist</div><span class="s">5</span></div><div class="row"><span class="chip">Rank 4</span><div class="grow t">Courtier</div><span class="s">70</span></div></div>
+  <div class="lab">Archivist can</div>
+  <div class="pane"><div class="row"><div class="grow t">Approve requests</div><span class="tog on"></span></div><div class="row"><div class="grow t">Invite members</div><span class="tog on"></span></div><div class="row"><div class="grow t">Remove members</div><span class="tog"></span></div><div class="row"><div class="grow t">Edit goals and shelf</div><span class="tog on"></span></div><div class="row"><div class="grow t">Edit guild info</div><span class="tog"></span></div></div></div></div>
+  <div class="cap"><b>Ranks editor</b>Rename, reorder, set permissions. Leader only actions (delete, transfer) are never delegable. A member only acts on ranks below their own.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Guild settings</h3><span></span></div>
+  <div class="lab" style="margin-top:2px">Who can join</div>
+  <div class="seg" style="flex-wrap:wrap"><span>Open</span><span class="on">Request</span><span>Invite only</span><span>Closed</span></div>
+  <div class="pane"><div class="row"><div class="grow t">Question for applicants</div><span class="meta">On</span></div><div class="row"><div class="grow t">Account age</div><span class="meta">14 days</span></div><div class="row"><div class="grow t">Chapters read</div><span class="meta">200</span></div><div class="row"><div class="grow t">Streak</div><span class="meta">7 days</span></div><div class="row"><div class="grow t">Roleplay guild</div><span class="tog on"></span></div><div class="row"><div class="grow t">Listed in Discover</div><span class="tog on"></span></div></div>
+  <div class="lab">Language</div><div class="pane"><div class="row"><div class="grow t">English</div><span class="meta">&#8250;</span></div></div></div></div>
+  <div class="cap"><b>Join settings</b>Mode, the bars, Roleplay and Discover listing. A mode change never removes anyone.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Look</h3><span></span></div>
+  <div class="hero" style="--c0:#D62828;--c1:#FFC93F;margin-bottom:8px"><div class="ban dots"><span class="tag">EMBR</span></div><div class="hb" style="padding-bottom:10px"><div class="n">Ember Court</div></div></div>
+  <div class="lab" style="margin-top:6px">Pattern</div>
+  <div class="pat"><i style="background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 2px,transparent 2px 12px),#222634"></i><i style="background:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.6px) 0 0/14px 14px,#222634;outline:2px solid var(--b2);outline-offset:2px"></i><i style="background:repeating-radial-gradient(circle at 100% 140%,rgba(255,255,255,.12) 0 2px,transparent 2px 14px),#222634"></i></div>
+  <div class="lab">Colours</div>
+  <div class="sw"><i style="background:#4B3AED"></i><i style="background:#D62828" class="sel"></i><i style="background:#12A37E"></i><i style="background:#E0447B"></i><i style="background:#8A3FE8"></i><i style="background:#E8732A"></i></div>
+  <div class="lab">Frame</div>
+  <div class="fgrid"><div class="fr p sel">Plain</div><div class="fr e">Edge</div><div class="fr d">Duo</div><div class="fr a"><span class="lk">Patreon</span>Aurora</div><div class="fr e" style="opacity:.8"><span class="lk">Patreon</span>Sheen</div><div class="fr g"><span class="lk">Earned</span>Gold</div></div></div></div>
+  <div class="cap"><b>Look editor</b>Pattern, two colours from the palette set, and a frame. The preview updates live. Contrast is checked on save.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Members</h3><span></span></div>
+  <div class="field">Search members</div>
+  <div class="pane"><div class="row"><span class="av">M</span><div class="grow"><div class="t">Mika</div><div class="s">Active today</div></div><span class="chip" style="background:rgba(242,149,74,.28)">Empress</span></div>
+   <div class="row"><span class="av" style="--c0:#12A37E;--c1:#4DDBAB">K</span><div class="grow"><div class="t">Kei</div><div class="s">Active today</div></div><span class="chip">Chancellor</span></div>
+   <div class="row"><span class="av" style="--c0:#E0447B;--c1:#FFD6E8">A</span><div class="grow"><div class="t">Aiko</div><div class="s">Active 2 days ago</div></div><span class="chip">Archivist</span></div>
+   <div class="row"><span class="av">T</span><div class="grow"><div class="t">Tomo</div><div class="s">Inactive 9 days</div></div><span class="chip">Courtier</span></div></div></div>
+  <div class="sheet" style="padding-top:10px"><div style="font-size:17px;font-weight:700;margin-bottom:6px">Tomo</div><div class="chk" style="padding:10px 0;border-top:1px solid var(--line)">Change rank</div><div class="chk" style="padding:10px 0;border-top:1px solid var(--line)">Remove from guild</div><div class="chk" style="padding:10px 0;border-top:1px solid var(--line);color:var(--bad)">Ban from guild</div></div></div></div>
+  <div class="cap"><b>Member actions</b>Shown only for ranks below yours. Remove starts the 7 day cooldown for that member.</div></div>
+
+ <div class="shot"><div class="phone"><div class="sb"><span>9:41</span><span></span></div><div class="scr">
+  <div class="nav"><span class="back">Back</span><h3 style="font-size:19px">Mint Grove</h3><span></span></div>
+  <div class="empty"><div style="width:64px;height:64px;border-radius:20px;margin:0 auto;background:rgba(255,255,255,.07)"></div><b>You are in a cooldown</b>You left a guild 3 days ago. You can join another in 4 days. Friends and boards are still open.<br><button class="btn ghost" style="margin-top:18px">Back to Discover</button></div></div></div>
+  <div class="cap"><b>States: cooldown</b>Also drawn the same way: guild full (Waitlist), request pending (Withdraw), banned (no reason shown), closed.</div></div>
+</div>
+
+<h2>Discord</h2>
+<p class="lede">Creation and applications also live in Discord; the app and the bot call the same server functions. Embeds use the accent colour, no role pings.</p>
+<div class="dcs">
+ <div class="dc"><div class="bt"><b>Boundless</b> BOT</div><div class="emb"><h5>Guild created</h5><p>Ember Court is live. Link it with your Boundless account, then finish its look in the app.</p><dl><div><dt>Tag</dt>EMBR</div><div><dt>Mode</dt>Request</div><div><dt>Level</dt>Champion</div><div><dt>Members</dt>1 of 20</div></dl><div class="bts"><span>Open in app</span><span>Settings</span></div></div></div>
+ <div class="dc"><div class="bt"><b>Boundless</b> BOT, in the guild's channel</div><div class="emb"><h5>New application</h5><p>Kuro applied to Ember Court. "An archivist who keeps the court's records."</p><dl><div><dt>Level</dt>41</div><div><dt>Chapters</dt>380</div><div><dt>Streak</dt>12 days</div><div><dt>Account age</dt>96 days</div></dl><div class="bts"><span class="ok">Approve</span><span class="no">Decline</span><span>Open</span></div></div></div>
+ <div class="dc"><div class="bt"><b>Boundless</b> BOT, direct message</div><div class="emb"><h5>You are in Ember Court</h5><p>Mika approved your application. Your guild is on your profile.</p></div></div>
+ <div class="dc"><div class="bt"><b>Boundless</b> BOT, staff only</div><div class="emb"><h5>Guild grant</h5><p>Founder level Champion for Sora, 90 days.</p><dl><div><dt>By</dt>staff</div><div><dt>Reason</dt>community help</div></dl></div></div>
+</div>
+<table><tr><th>Command</th><th>Who</th><th>Does</th></tr>
+<tr><td>/guild create</td><td>Guild Founder role</td><td>name, tag, mode; makes the guild and a link back to the app</td></tr>
+<tr><td>/guild info, /guild list</td><td>anyone</td><td>public guilds only</td></tr>
+<tr><td>/guild apply</td><td>anyone linked</td><td>same request as the app</td></tr>
+<tr><td>/guild requests</td><td>rank with the flag</td><td>queue with Approve and Decline buttons</td></tr>
+<tr><td>/guild rank</td><td>rank with the flag</td><td>set a member's rank</td></tr>
+<tr><td>/guild grant</td><td>staff</td><td>founder level without Patreon, optional expiry, audit logged</td></tr></table>
+
+<h2>What unlocks what</h2>
+<table><tr><th>Item</th><th>How</th></tr>
+<tr><td>Plain, Accent Edge, Hairline Duo</td><td>everyone</td></tr>
+<tr><td>Aurora, Sheen, banner patterns beyond lines, tag styles</td><td>Patreon tier or a staff grant</td></tr>
+<tr><td>Season Gold, Silver, Bronze, Season chip</td><td>earned by a guild finish, lasts next month, never granted</td></tr>
+<tr><td>Guild founder</td><td>Patreon tier or staff grant, the Guild Founder role in Discord</td></tr></table>
+
+<h2>Notes</h2>
+<ul class="notes">
+ <li><b>Notifications</b>, each opt in: request answered, invited, friend request, nudge, goal reached, season ended.</li>
+ <li><b>Entry points.</b> Community tab, a profile's guild row, and a deep link from the Discord embeds.</li>
+ <li><b>Errors</b> use the Messages table (translated); empty states have one line and one action.</li>
+ <li><b>Accessibility.</b> Every colour state also has a word (Open, Request, Earned), the metals are not the only rank cue, targets are at least 44 pt.</li>
+ <li><b>Kinds of card.</b> Profile card, guild card and board row all read one frame spec in <code>core/model</code>.</li>
+</ul>
+</div>
+</body>
+</html>

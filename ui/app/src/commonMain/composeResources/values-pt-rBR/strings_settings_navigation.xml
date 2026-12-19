@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Navegação</string>
+    <string name="navigation_tabs">Abas</string>
+    <string name="navigation_tabs_footer">Mova uma aba com as setas. Biblioteca e Mais ficam sempre visíveis, e a Biblioteca continua sendo onde o app abre.</string>
+    <string name="navigation_tabs_capacity">A barra de abas comporta %1$d abas, então mostrar uma aba substitui uma que já aparece.</string>
+    <string name="navigation_tabs_layers">A barra de abas mostra %1$d abas. As demais que você exibir abrem com um toque duplo em uma aba da barra, que você escolhe abaixo.</string>
+    <string name="navigation_layer">Par do toque duplo</string>
+    <string name="navigation_always_shown">Sempre visível</string>
+    <string name="navigation_left_out">Não exibido porque a barra está cheia</string>
+    <string name="navigation_restore">Restaurar abas padrão</string>
+    <string name="navigation_replace_title">Substituir uma aba por %1$s</string>
+    <string name="navigation_replace_message">%1$s toma o lugar da aba que você escolher, e essa aba é desativada.</string>
+    <string name="navigation_replace_message_capacity">A barra de abas comporta %2$d abas. %1$s toma o lugar da aba que você escolher, e essa aba é desativada.</string>
+    <string name="navigation_replace_choice">Substituir %1$s</string>
+    <string name="navigation_cancel">Cancelar</string>
+    <string name="navigation_move_up">Mover para cima</string>
+    <string name="navigation_move_down">Mover para baixo</string>
+    <string name="navigation_tab_bar">Barra de abas</string>
+    <string name="navigation_hide_bar">Ocultar barra de abas ao rolar</string>
+    <string name="navigation_hide_bar_note">A barra desliza para fora ao rolar para baixo.</string>
+    <string name="navigation_compact">Barra de abas compacta</string>
+    <string name="navigation_compact_note">Botões redondos só com os ícones, para a barra ocupar pouco da página. Desativado, a barra completa com nomes volta.</string>
+    <string name="navigation_pairs">Toque duplo</string>
+    <string name="navigation_pairs_footer">Um toque abre a aba na hora. Um segundo toque no mesmo lugar em instantes abre o par dela, e um toque traz de volta a aba principal.</string>
+    <string name="navigation_pair_note">Toque duplo abre %1$s</string>
+    <string name="navigation_pair_none">Sem toque duplo</string>
+    <string name="navigation_pair_title">Toque duplo em %1$s</string>
+    <string name="navigation_pair_message">Escolha a aba que um segundo toque em %1$s abre.</string>
+    <string name="navigation_pair_choice_none">Nenhum</string>
+    <string name="navigation_library">Biblioteca</string>
+    <string name="navigation_continue">Botão Continuar lendo</string>
+    <string name="navigation_continue_note">Um botão na Biblioteca abre o título que você leu por último.</string>
+    <string name="navigation_bar_footer_hide">Isto vale enquanto a janela mostra uma barra de abas. Uma barra lateral não tem barra para ocultar.</string>
+    <string name="navigation_bar_footer">Isto vale enquanto a janela mostra uma barra de abas. Uma janela de iPad com a barra lateral mostra a barra lateral.</string>
+    <string name="navigation_sidebar">Barra lateral</string>
+    <string name="navigation_sidebar_auto">Automático</string>
+    <string name="navigation_sidebar_always">Sempre</string>
+    <string name="navigation_sidebar_never">Nunca</string>
+    <string name="navigation_sidebar_footer">Automático fixa a barra lateral em janelas largas. Sempre a fixa onde houver espaço. Nunca a mantém oculta até você trazê-la.</string>
+    <string name="navigation_sidebar_style">Estilo da barra lateral</string>
+</resources>

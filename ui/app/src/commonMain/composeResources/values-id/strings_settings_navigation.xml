@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Navigasi</string>
+    <string name="navigation_tabs">Tab</string>
+    <string name="navigation_tabs_footer">Pindahkan tab dengan panah. Pustaka dan Lainnya selalu tampil, dan Pustaka tetap menjadi tempat aplikasi terbuka.</string>
+    <string name="navigation_tabs_capacity">Bilah tab memuat %1$d tab, jadi menampilkan tab menggantikan salah satu yang tampil.</string>
+    <string name="navigation_tabs_layers">Bilah tab menampilkan %1$d tab. Tab lain yang kamu tampilkan terbuka dengan ketuk dua kali pada tab di bilah, yang kamu pilih di bawah.</string>
+    <string name="navigation_layer">Pasangan ketuk dua kali</string>
+    <string name="navigation_always_shown">Selalu ditampilkan</string>
+    <string name="navigation_left_out">Tidak ditampilkan karena bilah penuh</string>
+    <string name="navigation_restore">Pulihkan tab default</string>
+    <string name="navigation_replace_title">Ganti tab dengan %1$s</string>
+    <string name="navigation_replace_message">%1$s menggantikan tab yang Anda pilih, dan tab itu dinonaktifkan.</string>
+    <string name="navigation_replace_message_capacity">Bilah tab memuat %2$d tab. %1$s menggantikan tab yang kamu pilih, dan tab itu dinonaktifkan.</string>
+    <string name="navigation_replace_choice">Ganti %1$s</string>
+    <string name="navigation_cancel">Batal</string>
+    <string name="navigation_move_up">Naikkan</string>
+    <string name="navigation_move_down">Turunkan</string>
+    <string name="navigation_tab_bar">Bilah tab</string>
+    <string name="navigation_hide_bar">Sembunyikan bilah tab saat menggulir</string>
+    <string name="navigation_hide_bar_note">Bilah menghilang saat Anda menggulir ke bawah.</string>
+    <string name="navigation_compact">Bilah tab ringkas</string>
+    <string name="navigation_compact_note">Tombol bulat dengan ikon saja, agar bilah memakai sedikit ruang halaman. Jika mati, bilah penuh dengan nama kembali.</string>
+    <string name="navigation_pairs">Ketuk dua kali</string>
+    <string name="navigation_pairs_footer">Satu ketukan langsung membuka tab. Ketukan kedua di tempat yang sama dalam sekejap membuka pasangannya, dan satu ketukan mengembalikan tab utama.</string>
+    <string name="navigation_pair_note">Ketuk dua kali membuka %1$s</string>
+    <string name="navigation_pair_none">Tanpa ketuk dua kali</string>
+    <string name="navigation_pair_title">Ketuk dua kali pada %1$s</string>
+    <string name="navigation_pair_message">Pilih tab yang dibuka ketukan kedua pada %1$s.</string>
+    <string name="navigation_pair_choice_none">Tidak Ada</string>
+    <string name="navigation_library">Pustaka</string>
+    <string name="navigation_continue">Tombol Lanjutkan membaca</string>
+    <string name="navigation_continue_note">Tombol di Pustaka membuka judul yang terakhir Anda baca.</string>
+    <string name="navigation_bar_footer_hide">Ini berlaku saat jendela menampilkan bilah tab. Sidebar tidak punya bilah untuk disembunyikan.</string>
+    <string name="navigation_bar_footer">Ini berlaku saat jendela menampilkan bilah tab. Jendela iPad dengan sidebar menampilkan sidebar sebagai gantinya.</string>
+    <string name="navigation_sidebar">Sidebar</string>
+    <string name="navigation_sidebar_auto">Otomatis</string>
+    <string name="navigation_sidebar_always">Selalu</string>
+    <string name="navigation_sidebar_never">Tidak Pernah</string>
+    <string name="navigation_sidebar_footer">Otomatis memasang sidebar pada jendela lebar. Selalu memasangnya di mana pun ada ruang. Tidak Pernah menyembunyikannya sampai Anda memunculkannya.</string>
+    <string name="navigation_sidebar_style">Gaya sidebar</string>
+</resources>

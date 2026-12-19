@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metadata_loading">Mencari judul ini…</string>
+    <string name="metadata_retry">Tidak dapat membaca database. Ketuk untuk mencoba lagi.</string>
+    <string name="metadata_find_hint">Ketuk judul untuk mencarinya di sumber Anda</string>
+    <string name="metadata_shared_readers">%1$d pembaca</string>
+    <string name="metadata_show_spoilers">Tampilkan tag spoiler</string>
+    <string name="metadata_hide_spoilers">Sembunyikan tag spoiler</string>
+    <string name="metadata_scores">Skor</string>
+    <string name="metadata_breakdown">Rincian</string>
+    <plurals name="metadata_more_sites">
+        <item quantity="other">%1$d situs lagi</item>
+    </plurals>
+    <string name="metadata_more_scores">Skor lainnya</string>
+    <string name="metadata_score_histogram">Bagaimana pembaca menilainya</string>
+    <string name="metadata_score_histogram_of">Skor %1$s</string>
+    <string name="metadata_list_shares">Apa yang pembaca lakukan dengannya</string>
+    <string name="metadata_list_shares_of">Daftar %1$s</string>
+    <string name="metadata_see_all_characters">Lihat semua (%1$d)</string>
+    <string name="metadata_staff_title">Staf</string>
+    <string name="metadata_related">Terkait</string>
+    <string name="metadata_also_like">Pembaca juga menyukai</string>
+    <string name="metadata_links">Cari di tempat lain</string>
+    <string name="metadata_open_page">Buka di %1$s</string>
+    <string name="metadata_details">Detail</string>
+    <string name="metadata_alt_titles">Juga dikenal sebagai</string>
+    <string name="metadata_genres_tags">Genre dan tag</string>
+    <string name="metadata_credits">Detail dari %1$s</string>
+    <string name="metadata_more">Lainnya (%1$d)</string>
+    <string name="metadata_less">Lebih sedikit</string>
+    <string name="metadata_show_more">Tampilkan lebih banyak</string>
+    <string name="metadata_show_less">Tampilkan lebih sedikit</string>
+</resources>

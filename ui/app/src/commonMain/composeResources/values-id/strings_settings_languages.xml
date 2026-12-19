@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="languages_title">Bahasa</string>
+    <string name="languages_section">Bahasa</string>
+    <string name="languages_note">Nama judul, bab, dan apa pun yang ditulis sumber tetap seperti yang ditulis sumber.</string>
+    <string name="languages_device">Bahasa perangkat</string>
+</resources>

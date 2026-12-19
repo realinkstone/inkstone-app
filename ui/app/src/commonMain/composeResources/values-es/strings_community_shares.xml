@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Compartido contigo</string>
+    <string name="cs_received">Recibidos</string>
+    <string name="cs_sent">Enviados</string>
+    <string name="cs_new">Nuevo</string>
+    <string name="cs_from">De %1$s</string>
+    <string name="cs_to">Para %1$s</string>
+    <string name="cs_menu">Opciones de este envío</string>
+    <string name="cs_remove">Quitar</string>
+    <string name="cs_take_back">Retirar</string>
+    <string name="cs_empty_in_title">Aún nada compartido contigo</string>
+    <string name="cs_empty_in_body">Cuando un amigo te envíe un título, aparecerá aquí durante 7 días.</string>
+    <string name="cs_empty_out_title">No has compartido ningún título</string>
+    <string name="cs_empty_out_body">Abre un título y elige Compartir con un amigo.</string>
+    <string name="cs_card_title">Un título para ti</string>
+    <string name="cs_card_title_sent">Tu envío</string>
+    <string name="cs_card_from">%1$s te envió</string>
+    <string name="cs_card_to">Enviaste esto a %1$s</string>
+    <string name="cs_card_on">en %1$s</string>
+    <string name="cs_card_start">Empezar a leer</string>
+    <string name="cs_card_add">Añadir a la biblioteca</string>
+    <string name="cs_card_in_library">En la biblioteca</string>
+    <string name="cs_card_open">Abrir título</string>
+    <string name="cs_card_find">Buscar en mis fuentes</string>
+    <string name="cs_card_missing">%1$s no es una de tus fuentes. Busca este título en las fuentes que tienes.</string>
+    <string name="cs_card_reveal">Toca para mostrar</string>
+    <string name="cs_card_hidden">Tus reglas de contenido ocultan este título.</string>
+    <string name="cs_card_more">Leer más</string>
+    <string name="cs_card_less">Mostrar menos</string>
+    <string name="cs_card_no_synopsis">Sin sinopsis.</string>
+    <string name="cs_card_covered">La portada y la sinopsis siguen ocultas hasta que las muestres.</string>
+    <string name="cs_remove_title">¿Quitar este envío?</string>
+    <string name="cs_remove_body">Sale de tu lista de Compartido contigo.</string>
+    <string name="cs_take_back_title">¿Retirar este envío?</string>
+    <string name="cs_take_back_body">Sale de tu lista de Enviados y tu amigo ya no lo ve.</string>
+    <string name="cs_card_save_failed">No se pudo añadir a tu biblioteca. Inténtalo de nuevo.</string>
+    <string name="cs_kind_comic">Cómic</string>
+    <string name="cs_kind_novel">Novela</string>
+    <string name="cs_cancel">Cancelar</string>
+    <plurals name="cs_chapters">
+        <item quantity="one">%1$d capítulo</item>
+        <item quantity="many">%1$d capítulos</item>
+        <item quantity="other">%1$d capítulos</item>
+    </plurals>
+    <plurals name="cs_days_left">
+        <item quantity="one">Queda %1$d día</item>
+        <item quantity="many">Quedan %1$d días</item>
+        <item quantity="other">Quedan %1$d días</item>
+    </plurals>
+</resources>

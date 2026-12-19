@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_retry">Coba Lagi</string>
+    <string name="common_verify_check">Verifikasi di Browser</string>
+    <string name="common_loading">Memuat</string>
+    <string name="common_rating_mature">Dewasa</string>
+    <string name="common_rating_restricted">Dibatasi</string>
+    <string name="common_status_ongoing">Berjalan</string>
+    <string name="common_status_completed">Selesai</string>
+    <string name="common_status_hiatus">Hiatus</string>
+    <string name="common_status_cancelled">Dibatalkan</string>
+</resources>

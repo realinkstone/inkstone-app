@@ -1,0 +1,80 @@
+-- The details and chapters a reader opened (migration 14). A title is read by its key and each column is written alone.
+
+selectOne:
+SELECT detailsJson, chaptersJson, lastUsedEpochMillis
+FROM seriesSnapshotEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+insertRow:
+INSERT OR IGNORE INTO seriesSnapshotEntity (sourceId, mangaId, detailsJson, chaptersJson, storedAtEpochMillis, lastUsedEpochMillis)
+VALUES (?, ?, NULL, NULL, ?, ?);
+
+setDetails:
+UPDATE seriesSnapshotEntity
+SET detailsJson = ?, storedAtEpochMillis = ?, lastUsedEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+setChapters:
+UPDATE seriesSnapshotEntity
+SET chaptersJson = ?, storedAtEpochMillis = ?, lastUsedEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+touch:
+UPDATE seriesSnapshotEntity
+SET lastUsedEpochMillis = ?
+WHERE sourceId = ? AND mangaId = ?;
+
+deleteForSource:
+DELETE FROM seriesSnapshotEntity
+WHERE sourceId = ?;
+
+deleteAll:
+DELETE FROM seriesSnapshotEntity;
+
+rowCount:
+SELECT COUNT(*) FROM seriesSnapshotEntity;
+
+-- The least recently used first, for a trim to the cap. A title the library saves is never offered: its details and chapter list are the
+-- library's copy, which opens the title with no connection, and not a cache.
+selectLeastUsed:
+SELECT s.sourceId, s.mangaId
+FROM seriesSnapshotEntity s
+WHERE NOT EXISTS (SELECT 1 FROM libraryEntryEntity l WHERE l.sourceId = s.sourceId AND l.mangaId = s.mangaId)
+ORDER BY s.lastUsedEpochMillis ASC
+LIMIT ?;
+
+-- Whether the library saves the title, so that its kept copy outlives the unused period.
+inLibrary:
+SELECT EXISTS (SELECT 1 FROM libraryEntryEntity WHERE sourceId = ? AND mangaId = ?);
+
+-- What a removed source leaves is only what the library does not save.
+deleteForSourceNotInLibrary:
+DELETE FROM seriesSnapshotEntity
+WHERE sourceId = ?
+  AND NOT EXISTS (
+    SELECT 1 FROM libraryEntryEntity l
+    WHERE l.sourceId = seriesSnapshotEntity.sourceId AND l.mangaId = seriesSnapshotEntity.mangaId
+  );
+
+-- Clear Reading Cache empties everything but the copies of the titles the library saves.
+deleteAllNotInLibrary:
+DELETE FROM seriesSnapshotEntity
+WHERE NOT EXISTS (
+  SELECT 1 FROM libraryEntryEntity l
+  WHERE l.sourceId = seriesSnapshotEntity.sourceId AND l.mangaId = seriesSnapshotEntity.mangaId
+);
+
+deleteOne:
+DELETE FROM seriesSnapshotEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+deleteNotUsedSince:
+DELETE FROM seriesSnapshotEntity
+WHERE lastUsedEpochMillis < ?;
+
+-- The titles whose chapter list is kept, as library keys. A saved title not among them is asked by the next update check whatever
+-- the skip rules say. Only the null marker of the column is read, never the list.
+selectKeptListKeys:
+SELECT sourceId || ':' || mangaId AS libraryKey
+FROM seriesSnapshotEntity
+WHERE chaptersJson IS NOT NULL;

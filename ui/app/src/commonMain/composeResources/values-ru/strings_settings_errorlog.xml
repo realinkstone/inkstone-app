@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Журнал ошибок</string>
+    <string name="errorlog_share">Поделиться</string>
+    <string name="errorlog_copy">Копировать</string>
+    <string name="errorlog_copy_message">Копировать это сообщение</string>
+    <string name="errorlog_message_copied">Сообщение скопировано.</string>
+    <string name="errorlog_clear">Сбросить</string>
+    <string name="errorlog_empty_title">Ошибок в журнале нет.</string>
+    <string name="errorlog_empty_body">Настоящие ошибки и предупреждения появятся здесь по мере возникновения и сохранятся после перезапусков.</string>
+    <string name="errorlog_confirm_title">Очистить журнал ошибок?</string>
+    <string name="errorlog_confirm_body">Это удалит всё, что записано к этому моменту. Это нельзя отменить.</string>
+    <string name="errorlog_cancel">Отмена</string>
+    <string name="errorlog_source_tag">Источник %1$s</string>
+    <string name="errorlog_source_note">Это пришло от источника, а не от Reader. Сообщите автору источника или попробуйте другой.</string>
+    <string name="errorlog_entry_one">1 запись · хранится дней: %1$d</string>
+    <string name="errorlog_entry_many">Записей: %1$d · хранятся дней: %2$d</string>
+    <string name="errorlog_level_warning">Предупреждение</string>
+    <string name="errorlog_level_crash">Сбой</string>
+    <string name="errorlog_level_info">Информация</string>
+    <string name="errorlog_level_error">Ошибка</string>
+    <string name="errorlog_expand">Показать все</string>
+    <string name="errorlog_collapse">Свернуть</string>
+</resources>

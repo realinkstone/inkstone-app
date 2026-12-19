@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_title">Canlı çeviri</string>
+    <string name="translation_intro">Çizgi roman sayfalarını ve roman bölümlerini bu cihazda çevirir. Okuyucudaki çeviri düğmesine dokunun veya Uzun Dokunuşta Eylemleri Göster’i açıp bir sayfaya uzun basın.</string>
+    <string name="translation_unsupported">Canlı çeviri bu cihazda kullanılamıyor.</string>
+    <string name="translation_languages">Diller</string>
+    <string name="translation_translate_into">Şu dile çevir</string>
+    <string name="translation_phone_language">Telefon dili (%1$s)</string>
+    <string name="translation_page_language">Sayfa dili</string>
+    <string name="translation_detect">Otomatik algıla</string>
+    <string name="translation_languages_note">Arapça, Kiril, Yunan, İbrani, Tay ve Hint yazılarındaki çizgi roman sayfaları henüz okunamıyor. Romanlar her dilde çalışır.</string>
+    <string name="translation_novels">Romanlar</string>
+    <string name="translation_novel_language">Roman dili</string>
+    <string name="translation_show_as">Çeviriyi şöyle göster</string>
+    <string name="translation_translated">Çevrildi</string>
+    <string name="translation_bilingual">İki dilli</string>
+    <string name="translation_stop_auto">Tüm başlıkları çevirmeyi durdur</string>
+    <string name="translation_auto_titles">%1$d başlık çevrilmiş olarak açılır.</string>
+    <string name="translation_novels_note">İki dilli, her paragrafın üstünde özgün metni gösterir. Bu Başlığı Her Zaman Çevir, bir romanın okuyucu ayarlarındadır.</string>
+    <string name="translation_packs">Dil paketleri</string>
+    <string name="translation_wifi_only">Yalnızca Wi-Fi’da indir</string>
+    <string name="translation_wifi_only_note">Her paket yaklaşık 30 MB, bir kez indirilir.</string>
+    <string name="translation_checking">Bu cihaz denetleniyor</string>
+    <string name="translation_built_in">Yerleşik</string>
+    <string name="translation_on_device">Bu cihazda</string>
+    <string name="translation_download">Bir dil indir</string>
+    <string name="translation_downloading">İndiriliyor</string>
+    <string name="translation_storage">Depolama</string>
+    <string name="translation_clear">Kayıtlı çevirileri temizle</string>
+    <string name="translation_clear_action">Temizle</string>
+    <string name="translation_clear_note">%1$s saklanır; böylece çevirdiğiniz sayfalar ve bölümler yeniden çevrilmiş açılır.</string>
+    <string name="translation_credit_apple">Çeviriler otomatiktir ve yanlış olabilir. Apple’ın çevirisi bu cihazda çalışır ve sistem dil paketlerini saklar. Metniniz burada kalır.</string>
+    <string name="translation_credit_google">Çeviriler otomatiktir ve yanlış olabilir. Google Translate bu cihazda çalışır; paketler indirilirken Google anonim kullanım istatistiklerini görebilir. Metniniz burada kalır.</string>
+</resources>

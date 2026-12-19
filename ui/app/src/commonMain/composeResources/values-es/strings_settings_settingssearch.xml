@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settingssearch_title">Buscar ajustes</string>
+    <string name="settingssearch_hint">Buscar ajustes</string>
+    <string name="settingssearch_clear">Quitar</string>
+    <string name="settingssearch_prompt_title">Buscar en todos los ajustes</string>
+    <string name="settingssearch_prompt_body">Escribe un nombre como “escala de grises” u “horario de lectura” para ir directo.</string>
+    <string name="settingssearch_none_title">No hay ajustes que coincidan</string>
+    <string name="settingssearch_none_body">No se encontró nada para “%1$s”.</string>
+    <string name="settingssearch_count">%1$d ajustes</string>
+</resources>

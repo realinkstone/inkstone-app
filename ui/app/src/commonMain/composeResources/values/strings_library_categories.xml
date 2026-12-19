@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Manage categories</string>
+    <string name="categories_section_new">New category</string>
+    <string name="categories_add_hint">New category name</string>
+    <string name="categories_create">Create</string>
+    <string name="categories_create_description">Create category</string>
+    <string name="categories_section_shelves">Categories</string>
+    <string name="categories_empty">No categories yet</string>
+    <string name="categories_all_tab">Show the All tab</string>
+    <string name="categories_all_tab_note">Shown while no category is.</string>
+    <plurals name="categories_title_count">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
+    <string name="categories_hidden">Hidden</string>
+    <string name="categories_not_checked">Not checked</string>
+    <string name="categories_uncategorized_note">Every title that is on no category.</string>
+    <string name="categories_rename">Rename</string>
+    <string name="categories_move_up">Move up</string>
+    <string name="categories_move_down">Move down</string>
+    <string name="categories_delete">Delete</string>
+    <string name="categories_expand">Show the options of this category</string>
+    <string name="categories_collapse">Hide the options of this category</string>
+    <string name="categories_track">Check for updates</string>
+    <string name="categories_show">Show in the Library</string>
+    <string name="categories_sort">Sort</string>
+    <string name="categories_sort_value">%1$s, %2$s</string>
+    <string name="categories_sort_default">Library default</string>
+    <string name="categories_sort_custom">Custom order</string>
+    <string name="categories_sort_title">Sort %1$s by</string>
+    <string name="categories_ascending">ascending</string>
+    <string name="categories_descending">descending</string>
+    <string name="categories_rename_title">Rename category</string>
+    <string name="categories_name_label">Category name</string>
+    <string name="categories_cancel">Cancel</string>
+    <string name="categories_done">Done</string>
+    <string name="categories_delete_title">Delete category?</string>
+    <string name="categories_delete_message">Titles in “%1$s” will not be removed from your library.</string>
+</resources>

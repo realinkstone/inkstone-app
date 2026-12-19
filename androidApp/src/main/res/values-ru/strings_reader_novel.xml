@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_novel_menu_highlight">Выделить</string>
+    <string name="reader_novel_menu_note">Заметка</string>
+    <string name="reader_novel_menu_copy">Копировать</string>
+    <string name="reader_novel_menu_share_card">Поделиться карточкой</string>
+    <string name="reader_novel_share_chooser">Поделиться карточкой</string>
+    <string name="reader_novel_break_end">Конец главы</string>
+    <string name="reader_novel_break_auto">Открываем: %1$s</string>
+    <string name="reader_novel_break_up_next">Далее: %1$s</string>
+    <string name="reader_novel_break_last">Это была последняя глава</string>
+    <string name="reader_novel_break_previous">Назад</string>
+    <string name="reader_novel_break_next">Далее</string>
+    <string name="reader_novel_break_open_description">Открыть: %1$s</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Kapat</string>
+    <string name="web_done">Bitti</string>
+    <string name="web_check_title">%1$s için güvenlik denetimi</string>
+    <string name="web_check_instruction">Aşağıdaki denetimi tamamlayın. Bitirdiğinizde bu kendiliğinden kapanır.</string>
+    <string name="web_login_title">%1$s hesabına giriş yap</string>
+    <string name="web_login_instruction">Aşağıdaki sayfada giriş yapın, ardından Bitti’ye dokunun.</string>
+    <string name="web_login_missing">Henüz giriş bulunamadı. Aşağıdaki sayfada giriş yapın, ardından Bitti’ye yeniden dokunun.</string>
+</resources>

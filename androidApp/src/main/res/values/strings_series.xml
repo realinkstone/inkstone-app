@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="series_back">Back</string>
+
+    <string name="series_blocked">This title is hidden by your content settings.</string>
+    <string name="series_unavailable">This source is not available.</string>
+    <string name="series_back_action">Go back</string>
+    <string name="series_load_failed">Could not load this title.</string>
+
+    <string name="series_cover_hidden">Cover hidden</string>
+    <string name="series_reveal_cover">Show cover</string>
+
+    <string name="series_by_author">By %1$s</string>
+    <string name="series_published_by">Published by %1$s</string>
+    <string name="series_source_line">%1$s · %2$s</string>
+    <string name="series_medium_comics">Comics</string>
+    <string name="series_medium_novel">Novel</string>
+    <string name="series_medium_both">Comics and novels</string>
+    <string name="series_medium_video">Video</string>
+    <string name="series_score_description">Score from the source: %1$s</string>
+
+    <string name="series_synopsis_more">More</string>
+    <string name="series_synopsis_less">Less</string>
+
+    <string name="series_continue_title">Continue</string>
+    <string name="series_continue_title_percent">Continue, %1$d%%</string>
+    <string name="series_start_title">Start reading</string>
+    <string name="series_loading_chapters">Loading chapters</string>
+
+    <string name="series_facts_chapters">%1$d CH</string>
+    <plurals name="series_chapter_count">
+        <item quantity="one">%d chapter</item>
+        <item quantity="other">%d chapters</item>
+    </plurals>
+    <string name="series_tags_more">+%1$d more</string>
+    <string name="series_tags_less">Show less</string>
+
+    <string name="series_continue_with">Continue · %1$s</string>
+    <string name="series_continue_with_percent">Continue, %2$d%% · %1$s</string>
+    <string name="series_start_with">Start reading · %1$s</string>
+
+    <string name="series_heart_add">Add to library</string>
+    <string name="series_heart_remove">Remove from library</string>
+    <string name="series_heart_busy">Updating the library</string>
+
+    <string name="series_more">More actions</string>
+    <string name="series_menu_categories">Categories</string>
+    <string name="series_menu_mark_all_read">Mark all read</string>
+    <string name="series_menu_mark_all_unread">Mark all unread</string>
+    <string name="series_menu_export">Create Artifact</string>
+    <string name="series_menu_edit_details">Edit details</string>
+    <string name="series_menu_cover">Cover</string>
+    <string name="series_menu_migrate">Migrate</string>
+    <string name="series_menu_sources">Sources</string>
+
+    <string name="series_bulk_read_title">Mark every chapter read?</string>
+    <string name="series_bulk_read_message">Every chapter of this title will be marked as read.</string>
+    <string name="series_bulk_read_confirm">Mark all read</string>
+    <string name="series_bulk_unread_title">Mark every chapter unread?</string>
+    <string name="series_bulk_unread_message">Every chapter of this title will be marked as unread.</string>
+    <string name="series_bulk_unread_confirm">Mark all unread</string>
+    <string name="series_cancel">Cancel</string>
+
+    <string name="series_chapters_title">Chapters</string>
+    <string name="series_chapters_count">Chapters · %1$d</string>
+    <string name="series_chapters_count_filtered">Chapters · %1$d of %2$d</string>
+    <string name="series_loading_dates">Loading release dates</string>
+    <string name="series_volumes_chapters">Chapters</string>
+    <string name="series_volumes_volumes">Volumes</string>
+    <string name="series_volumes_title">Volumes</string>
+    <string name="series_volumes_count">Volumes · %1$d</string>
+    <string name="series_volumes_failed_title">Couldn\'t load the volumes</string>
+    <string name="series_volumes_failed_body">Check your connection and try again.</string>
+    <string name="series_volumes_retry">Try Again</string>
+    <string name="series_volumes_none_title">No volumes yet</string>
+    <string name="series_volumes_none_body">This source has not published any volumes for this title.</string>
+
+    <string name="series_sort_to_oldest">Newest first. Show oldest first</string>
+    <string name="series_sort_to_newest">Oldest first. Show newest first</string>
+    <string name="series_search_open">Search chapters</string>
+    <string name="series_search_close">Close chapter search</string>
+    <string name="series_search_clear">Clear search</string>
+    <string name="series_search_hint">Search by name or number</string>
+    <string name="series_filter_open">Filter chapters</string>
+    <string name="series_filter_active">Filter chapters, a filter is on</string>
+
+    <string name="series_filter_title">Filter chapters</string>
+    <string name="series_group_title">Group</string>
+    <string name="series_group_all">All groups</string>
+    <string name="series_hide_read">Hide read chapters</string>
+    <string name="series_merge_duplicates">Merge duplicate chapters</string>
+    <string name="series_newest_first">Newest first</string>
+
+    <string name="series_no_chapters">No chapters yet.</string>
+    <string name="series_no_match_title">No chapters match</string>
+    <plurals name="series_no_match_count">
+        <item quantity="one">Showing 0 of %d chapter</item>
+        <item quantity="other">Showing 0 of %d chapters</item>
+    </plurals>
+    <string name="series_clear_filters">Clear filters</string>
+    <string name="series_chapters_failed">Could not load the chapters.</string>
+
+    <string name="series_chapter_number">Ch. %1$s</string>
+    <string name="series_chapter_volume">Vol. %1$s</string>
+    <string name="series_chapter_read">Read</string>
+    <string name="series_chapter_resume">Continue from here</string>
+    <string name="series_chapter_locked">Locked</string>
+    <string name="series_unlocks_in">Unlocks in %1$s</string>
+    <string name="series_open_chapter">Open chapter</string>
+    <string name="series_chapter_grid_on">Show as a grid</string>
+    <string name="series_chapter_grid_off">Show as a list</string>
+    <string name="series_chapter_actions">Chapter actions</string>
+    <string name="series_chapter_mark_read">Mark as read</string>
+    <string name="series_chapter_mark_unread">Mark as unread</string>
+    <string name="series_chapter_mark_up_to">Mark read up to here</string>
+    <string name="series_chapter_star">Star chapter</string>
+    <string name="series_chapter_unstar">Remove star</string>
+    <string name="series_chapter_starred">Starred</string>
+    <string name="series_chapter_progress">%1$d%% read</string>
+    <string name="series_chapter_download">Download</string>
+    <string name="series_chapter_cancel_download">Cancel download</string>
+    <string name="series_chapter_delete_download">Delete download</string>
+    <string name="series_download_completed">Downloaded</string>
+    <string name="series_download_queued">Download queued</string>
+    <string name="series_download_running">Downloading</string>
+    <string name="series_download_running_percent">Downloading, %1$d%%</string>
+    <string name="series_download_paused">Download paused</string>
+    <string name="series_download_failed">Download failed</string>
+    <string name="series_download_menu">Downloads</string>
+    <string name="series_download_next_5">Next 5 chapters</string>
+    <string name="series_download_next_10">Next 10 chapters</string>
+    <string name="series_download_unread">Unread chapters</string>
+    <string name="series_download_all">All chapters</string>
+    <string name="series_download_delete_all">Delete downloads</string>
+
+    <string name="series_question_title">Which chapter?</string>
+    <string name="series_question_ambiguous">\"%1$s\" matches more than one chapter of %2$s. Pick the one to continue at.</string>
+    <string name="series_question_missing">%2$s no longer lists \"%1$s\". Pick a chapter to continue at.</string>
+    <string name="series_question_closest">Closest match</string>
+</resources>

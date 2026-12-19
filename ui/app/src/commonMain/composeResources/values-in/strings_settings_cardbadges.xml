@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cardbadges_title">Lencana kartu</string>
+    <string name="cardbadges_show">Tampilkan di sampul</string>
+    <string name="cardbadges_corners">Sudut</string>
+    <string name="cardbadges_corners_note">Lencana yang berbagi sudut ditumpuk dari tepi. Chapter baru didahulukan dari Jumlah belum dibaca selama judul punya chapter baru.</string>
+    <string name="cardbadges_reset">Setel ulang sudut</string>
+    <string name="cardbadges_text">Teks kartu</string>
+    <string name="cardbadges_extra">Tampilkan info tambahan di kartu</string>
+    <string name="cardbadges_extra_note">Satu baris di bawah setiap judul Pustaka berisi status, jumlah chapter, dan skor pelacak. Sampul ringkas tidak menampilkannya.</string>
+    <string name="cardbadges_kind_content_rating">Peringkat konten</string>
+    <string name="cardbadges_kind_reading_status">Status membaca</string>
+    <string name="cardbadges_kind_new_chapters">Chapter baru</string>
+    <string name="cardbadges_kind_unread_count">Jumlah belum dibaca</string>
+    <string name="cardbadges_kind_downloaded_count">Jumlah diunduh</string>
+    <string name="cardbadges_kind_pinned">Disematkan</string>
+    <string name="cardbadges_kind_tracker_score">Skor pelacak</string>
+    <string name="cardbadges_kind_source">Nama sumber</string>
+    <string name="cardbadges_kind_in_library">Ada di Pustaka</string>
+    <string name="cardbadges_switch_in_library">Di Pustaka pada Jelajah dan Cari</string>
+    <string name="cardbadges_note_tracker_score">Skor dari pelacak Anda, jika judul memilikinya.</string>
+    <string name="cardbadges_note_source">Nama sumber asal judul Pustaka.</string>
+    <string name="cardbadges_note_in_library">Menandai sampul di Jelajah dan Cari yang sudah Anda simpan.</string>
+    <string name="cardbadges_corner_top_left">Kiri atas</string>
+    <string name="cardbadges_corner_top_right">Kanan atas</string>
+    <string name="cardbadges_corner_bottom_left">Kiri bawah</string>
+    <string name="cardbadges_corner_bottom_right">Kanan bawah</string>
+</resources>

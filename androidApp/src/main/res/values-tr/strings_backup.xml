@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_share_title">Yedeği kaydet veya paylaş</string>
+    <string name="backup_import_failed">Bu dosya kopyalanamadı.</string>
+    <string name="backup_share_missing">Hiçbir uygulama yedek dosyasını alamıyor.</string>
+</resources>

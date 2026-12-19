@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="recap_hours">
+        <item quantity="one">saatlik okuma</item>
+        <item quantity="other">saatlik okuma</item>
+    </plurals>
+    <plurals name="recap_days_read">
+        <item quantity="one">Bölüm okunan %1$d gün</item>
+        <item quantity="other">Bölüm okunan %1$d gün</item>
+    </plurals>
+</resources>

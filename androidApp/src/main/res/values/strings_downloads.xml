@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_channel_name">Downloads</string>
+    <string name="downloads_channel_description">Shows the chapter that is downloading and its progress.</string>
+    <string name="downloads_notification_title">Downloading chapters</string>
+    <string name="downloads_notification_generic">Downloading</string>
+    <string name="downloads_notification_chapter">%1$s, %2$s</string>
+    <string name="downloads_notification_pause">Pause all</string>
+    <string name="downloads_notification_more">%1$d more waiting</string>
+    <plurals name="downloads_notification_waiting">
+        <item quantity="one">%d chapter in progress</item>
+        <item quantity="other">%d chapters in progress</item>
+    </plurals>
+
+    <string name="settings_row_downloads">Downloads</string>
+    <string name="settings_row_downloads_summary">Offline chapters, queue and storage</string>
+
+
+
+
+
+
+
+
+</resources>

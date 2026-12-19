@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_close">Close</string>
+    <string name="web_done">Done</string>
+    <string name="web_check_title">Security check for %1$s</string>
+    <string name="web_check_instruction">Finish the check below. This closes by itself when you\'re done.</string>
+    <string name="web_login_title">Log in to %1$s</string>
+    <string name="web_login_instruction">Log in on the page below, then tap Done.</string>
+    <string name="web_login_missing">No login found yet. Log in on the page below, then tap Done again.</string>
+</resources>

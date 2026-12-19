@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_wiring_group">Чтение</string>
+    <string name="reader_wiring_row">Настройки чтения</string>
+    <string name="reader_wiring_row_summary">Комиксы и романы: режимы, управление и жесты</string>
+</resources>

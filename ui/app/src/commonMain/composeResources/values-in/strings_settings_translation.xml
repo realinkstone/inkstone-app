@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_title">Terjemahan langsung</string>
+    <string name="translation_intro">Menerjemahkan halaman komik dan chapter novel di perangkat ini. Ketuk tombol terjemahan di reader, atau aktifkan Tampilkan Tindakan saat Ketuk Lama dan tekan lama sebuah halaman.</string>
+    <string name="translation_unsupported">Terjemahan langsung tidak tersedia di perangkat ini.</string>
+    <string name="translation_languages">Bahasa</string>
+    <string name="translation_translate_into">Terjemahkan ke</string>
+    <string name="translation_phone_language">Bahasa ponsel (%1$s)</string>
+    <string name="translation_page_language">Bahasa halaman</string>
+    <string name="translation_detect">Deteksi otomatis</string>
+    <string name="translation_languages_note">Halaman komik dalam aksara Arab, Sirilik, Yunani, Ibrani, Thai, dan India belum dapat dibaca. Novel berfungsi dalam bahasa apa pun.</string>
+    <string name="translation_novels">Novel</string>
+    <string name="translation_novel_language">Bahasa novel</string>
+    <string name="translation_show_as">Tampilkan terjemahan sebagai</string>
+    <string name="translation_translated">Diterjemahkan</string>
+    <string name="translation_bilingual">Dwibahasa</string>
+    <string name="translation_stop_auto">Berhenti menerjemahkan semua judul</string>
+    <string name="translation_auto_titles">%1$d judul dibuka dalam terjemahan.</string>
+    <string name="translation_novels_note">Dwibahasa menampilkan teks asli di atas setiap paragraf. Selalu Terjemahkan Judul Ini ada di pengaturan reader novel.</string>
+    <string name="translation_packs">Paket bahasa</string>
+    <string name="translation_wifi_only">Unduh hanya di Wi-Fi</string>
+    <string name="translation_wifi_only_note">Setiap paket berukuran sekitar 30 MB, diunduh sekali.</string>
+    <string name="translation_checking">Memeriksa perangkat ini</string>
+    <string name="translation_built_in">Bawaan</string>
+    <string name="translation_on_device">Di perangkat ini</string>
+    <string name="translation_download">Unduh bahasa</string>
+    <string name="translation_downloading">Mengunduh</string>
+    <string name="translation_storage">Penyimpanan</string>
+    <string name="translation_clear">Hapus terjemahan tersimpan</string>
+    <string name="translation_clear_action">Hapus</string>
+    <string name="translation_clear_note">%1$s disimpan agar halaman dan chapter yang sudah Anda terjemahkan terbuka dalam bentuk terjemahan lagi.</string>
+    <string name="translation_credit_apple">Terjemahan bersifat otomatis dan dapat keliru. Terjemahan oleh Apple berjalan di perangkat ini, dan sistem menyimpan paket bahasanya. Teks Anda tetap di sini.</string>
+    <string name="translation_credit_google">Terjemahan bersifat otomatis dan dapat keliru. Google Translate berjalan di perangkat ini; Google mungkin melihat statistik penggunaan anonim saat paket diunduh. Teks Anda tetap di sini.</string>
+</resources>

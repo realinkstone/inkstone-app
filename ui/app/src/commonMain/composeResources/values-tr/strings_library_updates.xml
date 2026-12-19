@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="libupd_title">Kitaplık güncellemeleri</string>
+    <string name="libupd_update_all">Tümünü güncelle</string>
+    <string name="libupd_update_all_hint">Her başlığı şimdi denetle</string>
+    <string name="libupd_checking">Denetleniyor: %1$d / %2$d</string>
+    <string name="libupd_auto">Güncellemeleri otomatik denetle</string>
+    <string name="libupd_auto_on">Açılışta ve arka planda denetler</string>
+    <string name="libupd_auto_off">Kapalı. Tümünü Güncelle yine elle denetler</string>
+    <string name="libupd_interval">Denetleme sıklığı</string>
+    <string name="libupd_interval_hours">%1$d sa</string>
+    <plurals name="libupd_interval_caption">
+        <item quantity="one">Saatte en fazla bir kez</item>
+        <item quantity="other">En fazla %d saatte bir</item>
+    </plurals>
+    <plurals name="libupd_interval_choice">
+        <item quantity="one">Her saat</item>
+        <item quantity="other">Her %d saatte bir</item>
+    </plurals>
+    <string name="libupd_notify">Yeni bölümlerde bildir</string>
+    <string name="libupd_per_title">Başlık başına tek bildirim</string>
+    <string name="libupd_per_title_on">Güncellenen her başlık için bir afiş, en fazla 5</string>
+    <string name="libupd_per_title_off">Denetim başına tek gruplanmış özet</string>
+    <string name="libupd_notice">Bu uygulama için bildirimler kapalı, bu yüzden yeni bölümler duyurulmaz. Denetimler yine çalışır.</string>
+    <string name="libupd_notice_settings">Bildirim ayarları</string>
+    <string name="libupd_skip_completed">Tamamlanan başlıkları atla</string>
+    <string name="libupd_skip_completed_on">Tamamlanan başlıklar denetlenmez</string>
+    <string name="libupd_skip_completed_off">Tamamlanan başlıklar da denetlenir</string>
+    <string name="libupd_skip_unread">Okunmamış başlıkları atla</string>
+    <string name="libupd_skip_unread_on">Hiç açmadığınız başlıklar denetlenmez</string>
+    <string name="libupd_skip_unread_off">Hiç açmadığınız başlıklar da denetlenir</string>
+    <string name="libupd_shelves">Denetlenecek kategoriler</string>
+    <string name="libupd_shelves_note">Yalnızca arka plan denetimlerine uygulanır</string>
+    <string name="libupd_shelves_help">Arka plan denetimi, bir başlığı yalnızca bulunduğu her kategori kapalıysa atlar. Hiçbir kategoride olmayan başlık Kategorisiz’i izler.</string>
+    <string name="libupd_shelves_all">Tümü</string>
+    <string name="libupd_shelves_some">%1$d / %2$d</string>
+    <string name="libupd_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="libupd_wifi_only_on">Otomatik denetimler Wi-Fi’ı bekler</string>
+    <string name="libupd_wifi_only_off">Otomatik denetimler mobil veri kullanabilir</string>
+    <string name="libupd_unmetered_only">Yalnızca sınırsız bağlantı</string>
+    <string name="libupd_unmetered_only_on">Otomatik denetimler kotalı ağları atlar</string>
+    <string name="libupd_unmetered_only_off">Kotalı ağlara izin verilir</string>
+    <string name="libupd_smart_skip">Akıllı atlama</string>
+    <string name="libupd_smart_skip_on">Bölümü beklenmeyen başlıklar atlanır</string>
+    <string name="libupd_smart_skip_off">Her başlık her seferinde denetlenir</string>
+    <string name="libupd_hide_content">Bildirim içeriğini gizle</string>
+    <string name="libupd_hide_content_on">Bildirimler genel metin gösterir</string>
+    <string name="libupd_hide_content_off">Bildirimler başlık adlarını gösterir</string>
+    <string name="libupd_last_check">Son denetleme</string>
+    <string name="libupd_never_checked">Bu cihazda henüz denetim çalışmadı.</string>
+    <string name="libupd_when">Ne zaman</string>
+    <string name="libupd_started_by">Başlatan</string>
+    <string name="libupd_trigger_background">Arka plan</string>
+    <string name="libupd_trigger_launch">Uygulama açıldığında</string>
+    <string name="libupd_trigger_manual">Tümünü güncelle veya yenilemek için çekin</string>
+    <string name="libupd_checked">Denetlendi</string>
+    <string name="libupd_skipped">Atlandı</string>
+    <string name="libupd_updated">Yeni bölümler:</string>
+    <string name="libupd_failed">Başarısız</string>
+    <string name="libupd_took">Sürdü</string>
+    <string name="libupd_duration_ms">%1$d ms</string>
+    <string name="libupd_duration_s">%1$s sn</string>
+    <string name="libupd_duration_min">%1$d dk %2$d sn</string>
+    <plurals name="libupd_skip_missing">
+        <item quantity="one">%d başlık kurulu olmayan bir kaynakta.</item>
+        <item quantity="other">%d başlık kurulu olmayan kaynaklarda.</item>
+    </plurals>
+    <plurals name="libupd_skip_disabled">
+        <item quantity="one">%d başlık kapattığın bir kaynakta.</item>
+        <item quantity="other">%d başlık kapattığın kaynaklarda.</item>
+    </plurals>
+    <plurals name="libupd_skip_unreachable">
+        <item quantity="one">%d başlık, kaynağı yanıt vermeyi bıraktığı için atlandı.</item>
+        <item quantity="other">%d başlık, kaynakları yanıt vermeyi bıraktığı için atlandı.</item>
+    </plurals>
+    <string name="libupd_by_source">Kaynağa göre</string>
+    <string name="libupd_source_failed">%1$d başarısız</string>
+    <string name="libupd_source_stopped">erken durduruldu</string>
+    <string name="libupd_footnote">Aralık bir asgari değerdir, söz değil. Sistem denetimi daha sonra çalıştırabilir, örneğin cihaz beklerken veya pil tasarrufundayken.</string>
+    <plurals name="libupd_source_titles">
+        <item quantity="one">%d başlık</item>
+        <item quantity="other">%d başlık</item>
+    </plurals>
+    <string name="libupd_section_checks">Denetimler</string>
+    <string name="libupd_section_skip">Denetimin atladıkları</string>
+    <string name="libupd_section_notifications">Bildirimler</string>
+    <string name="libupd_cancel">Bitti</string>
+</resources>

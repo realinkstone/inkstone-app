@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_library_cards">Kartu Pustaka</string>
+    <string name="appearance_library_cards_summary">Grid ringkas, daftar rinci, ukuran grid, dan progres membaca.</string>
+    <string name="appearance_series_page">Halaman Seri</string>
+    <string name="appearance_series_page_summary">Banner sampul, sinopsis, dan halaman yang dibuka sebuah seri.</string>
+    <string name="appearance_card_badges">Lencana Kartu</string>
+    <string name="appearance_card_badges_summary">Lencana apa yang dibawa sampul dan di sudut mana masing-masing berada.</string>
+</resources>

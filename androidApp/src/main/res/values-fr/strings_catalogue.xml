@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalogue_copies_count">Aussi disponible sur (%1$d)</string>
+    <string name="catalogue_copy_chapters">%1$d ch</string>
+    <string name="catalogue_copy_unavailable">Source indisponible</string>
+    <string name="catalogue_copy_open">Ouvrir sur %1$s</string>
+    <string name="catalogue_find">Chercher sur d’autres sources</string>
+    <string name="catalogue_find_again">Rechercher à nouveau</string>
+    <string name="catalogue_finding">Recherche sur d’autres sources</string>
+    <string name="catalogue_find_none">Introuvable sur d’autres sources</string>
+    <string name="catalogue_scope_this">Cette source</string>
+    <string name="catalogue_scope_all">Toutes les sources</string>
+    <plurals name="catalogue_extra_chapters">
+        <item quantity="one">%1$d chapitre de plus d’autres sources</item>
+        <item quantity="many">%1$d chapitres de plus d’autres sources</item>
+        <item quantity="other">%1$d chapitres de plus d’autres sources</item>
+    </plurals>
+    <string name="catalogue_lists_loading">Chargement des listes de chapitres d’autres sources</string>
+    <plurals name="catalogue_lists_failed">
+        <item quantity="one">%1$d source n’a pas pu être lue</item>
+        <item quantity="many">%1$d sources n’ont pas pu être lues</item>
+        <item quantity="other">%1$d sources n’ont pas pu être lues</item>
+    </plurals>
+    <string name="catalogue_row_also_on">aussi sur %1$s</string>
+    <string name="catalogue_rows_empty">Aucun chapitre trouvé sur aucune source</string>
+</resources>

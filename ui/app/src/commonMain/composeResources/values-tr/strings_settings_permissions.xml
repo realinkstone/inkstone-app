@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">İzinler</string>
+    <string name="permissions_summary_set">Her şey hazır</string>
+    <string name="permissions_summary_attention">%1$d dikkat gerektiriyor</string>
+    <string name="permissions_name_notifications">Bildirimler</string>
+    <string name="permissions_name_liveupdates">Canlı Etkinlikler</string>
+    <string name="permissions_name_background">Arka Planda Uygulama Yenileme</string>
+    <string name="permissions_name_installupdates">Güncellemeleri kur</string>
+    <string name="permissions_name_mobiledata">Mobil veri</string>
+    <string name="permissions_name_downloadfolder">İndirme konumu</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID veya Touch ID</string>
+    <string name="permissions_name_photos">Fotoğraflar</string>
+    <string name="permissions_name_camera">Kamera</string>
+    <string name="permissions_body_notifications">Yeni bölüm bildirimleri ve okuma hatırlatıcıları. Kapalıyken hiçbiri gösterilmez.</string>
+    <string name="permissions_body_liveupdates">İndirme ilerlemesi kilit ekranında ve Dynamic Island’da görünür. Kapalıyken gösterilmez.</string>
+    <string name="permissions_body_background">Uygulama kapalıyken güncelleme denetimi. Kapalıyken uygulamayı açana kadar beklenir.</string>
+    <string name="permissions_body_installupdates">Uygulamanın içinden yeni sürüm kurma.</string>
+    <string name="permissions_body_mobiledata">Wi-Fi dışında indirmeler ve güncellemeler. Kapalıyken Wi-Fi bağlantısını bekler.</string>
+    <string name="permissions_body_downloadfolder">Kayıtlı bölümler için seçtiğin klasör. Açılamazsa uygulamanın kendi klasörü kullanılır.</string>
+    <string name="permissions_body_icloud">iCloud Senkronizasyonu ve yedekler dosyaları iCloud Drive’ınızda tutar. Oturum kapalıyken çalışamazlar.</string>
+    <string name="permissions_body_biometrics">Uygulama Kilidi’ni PIN olmadan açar. Sistem ilk kullanımda onay isteyebilir.</string>
+    <string name="permissions_body_photos">Görseli Kaydet, bir sayfayı fotoğraflarınıza ekler. Kapalıyken kaydedemez.</string>
+    <string name="permissions_body_camera">Bir başlığın kapağı olarak kullanmak için fotoğraf çek. Kapalıyken yine de fotoğraflarından seçebilirsin.</string>
+    <string name="permissions_status_not_asked">Henüz sorulmadı</string>
+    <string name="permissions_status_off">Kapalı</string>
+    <string name="permissions_status_limited">Sınırlı</string>
+    <string name="permissions_status_restricted">Kısıtlı</string>
+    <string name="permissions_status_on">Açık</string>
+    <string name="permissions_status_ready">Hazır</string>
+    <string name="permissions_status_signed_in">Giriş yapıldı</string>
+    <string name="permissions_status_allowed">İzin verildi</string>
+    <string name="permissions_status_not_set_up">Kurulmadı</string>
+    <string name="permissions_status_cant_open">Açılamıyor</string>
+    <string name="permissions_status_not_signed_in">Giriş yapılmadı</string>
+    <string name="permissions_status_not_ready">Hazır değil</string>
+    <string name="permissions_action_allow">İzin ver</string>
+    <string name="permissions_action_open_settings">Ayarları aç</string>
+    <string name="permissions_action_choose_folder">Klasör seç</string>
+</resources>

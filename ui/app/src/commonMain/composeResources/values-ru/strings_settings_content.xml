@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">Контент</string>
+    <string name="content_covers">Обложки на ваших условиях</string>
+    <string name="content_covers_show">Показать</string>
+    <string name="content_covers_blur">Размытие</string>
+    <string name="content_covers_hide">Скрыть</string>
+    <string name="content_note">Размытые обложки можно открыть нажатием. Тайтлы без рейтинга остаются «Неизвестными».</string>
+    <string name="content_ratings_eyebrow">Как показывается каждый рейтинг</string>
+    <string name="content_ratings">Рейтинги</string>
+    <string name="content_rating_unknown">Неизвестно</string>
+    <string name="content_rating_mature">Для взрослых</string>
+    <string name="content_rating_restricted">Ограничено</string>
+    <string name="content_lock_mature">Тайтлы для взрослых скрыты, пока вы не войдёте. Войдите, чтобы изменить это.</string>
+    <string name="content_lock_restricted">Ограниченный контент заблокирован. Ограниченные тайтлы и источники остаются скрытыми, пока он не разблокирован.</string>
+    <string name="content_adult_sources">Показывать ограниченные источники в репозиториях</string>
+</resources>

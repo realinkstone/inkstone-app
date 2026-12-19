@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linked_title">Sources</string>
+    <string name="linked_note">The places this title is read from. Switch to another when one stalls or goes down.</string>
+    <string name="linked_current">Reading from this one</string>
+    <string name="linked_origin">Saved from this source</string>
+    <string name="linked_linked">Linked source</string>
+    <string name="linked_unavailable">No longer installed</string>
+    <string name="linked_unlink">Unlink %1$s</string>
+    <string name="linked_link_row">Link Another Source</string>
+    <string name="linked_link_row_note">Bind another source\'s copy of this title.</string>
+
+    <string name="linked_unlink_title">Unlink %1$s?</string>
+    <string name="linked_unlink_message">This only removes the link between the two sources. Nothing is deleted from either source or from your reading history.</string>
+    <string name="linked_unlink_confirm">Unlink</string>
+
+    <string name="linked_link_title">Link Another Source</string>
+    <string name="linked_link_note">Bind another installed source\'s copy of this title, so you can switch to it if this one stalls or goes down.</string>
+    <string name="linked_link_none">No other installed sources are available to link.</string>
+    <string name="linked_link_source">Source</string>
+    <string name="linked_link_source_pick">Choose a source</string>
+    <string name="linked_link_query">Search title</string>
+    <string name="linked_link_search">Search</string>
+    <string name="linked_link_searching">Searching</string>
+    <string name="linked_link_nothing">That source has nothing for this search.</string>
+    <string name="linked_link_back">Back to sources</string>
+    <string name="linked_link_result_note">Tap the one that is the same work.</string>
+
+    <string name="duplicate_title">Already in your Library</string>
+    <string name="duplicate_message">\"%1$s\" is already saved from %2$s. Add it as a separate entry, or link this source to the one you already have?</string>
+    <string name="duplicate_separate">Add as a Separate Entry</string>
+    <string name="duplicate_link">Link as Another Source Instead</string>
+</resources>

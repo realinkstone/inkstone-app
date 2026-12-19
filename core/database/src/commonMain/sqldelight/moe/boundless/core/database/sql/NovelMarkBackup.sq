@@ -1,0 +1,55 @@
+-- The queries of the novel marks half of a backup (backup design 4.2 and 6.3). No table lives here: they read and write
+-- novelMarkEntity of 4.sqm. SQLite 3.18 on Android 8 has no UPSERT, so a write is INSERT OR IGNORE or a plain UPDATE, and a
+-- page goes by primary key in the portable keyset form (see LibraryBackup.sq), which every SQLite version turns into one index range.
+
+countAll:
+SELECT COUNT(*)
+FROM novelMarkEntity;
+
+-- The first page of an export, in primary key order.
+firstPage:
+SELECT *
+FROM novelMarkEntity
+ORDER BY sourceId ASC, mangaId ASC, id ASC
+LIMIT :limit;
+
+-- The page after the mark (afterSourceId, afterMangaId, afterId).
+pageAfter:
+SELECT *
+FROM novelMarkEntity
+WHERE sourceId >= :afterSourceId
+  AND (sourceId > :afterSourceId OR mangaId >= :afterMangaId)
+  AND (sourceId > :afterSourceId OR mangaId > :afterMangaId OR id > :afterId)
+ORDER BY sourceId ASC, mangaId ASC, id ASC
+LIMIT :limit;
+
+-- When the mark with this id was last changed here, or no row when there is none. An id is looked up alone, as the reader does.
+updatedAtOf:
+SELECT updatedAtEpochMillis
+FROM novelMarkEntity
+WHERE id = ?
+LIMIT 1;
+
+insertFromFile:
+INSERT OR IGNORE INTO novelMarkEntity (
+    sourceId, mangaId, id, chapterId, kind, quote, prefix, occurrence, paragraph, progress, color, style, note,
+    createdAtEpochMillis, updatedAtEpochMillis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- A mark the file has a newer version of. Its content and both times come from the file; the title it belongs to stays.
+replaceFromFile:
+UPDATE novelMarkEntity
+SET chapterId = :chapterId,
+    kind = :kind,
+    quote = :quote,
+    prefix = :prefix,
+    occurrence = :occurrence,
+    paragraph = :paragraph,
+    progress = :progress,
+    color = :color,
+    style = :style,
+    note = :note,
+    createdAtEpochMillis = :createdAt,
+    updatedAtEpochMillis = :updatedAt
+WHERE id = :id;

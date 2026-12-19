@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Panorama sampul</string>
+    <string name="panorama_background">Latar sampul</string>
+    <string name="panorama_standard">Standar</string>
+    <string name="panorama_panorama">Panorama</string>
+    <string name="panorama_note_on">Sampul besar yang diburamkan lembut di balik bagian atas halaman seri, yang dapat bergeser perlahan sendiri.</string>
+    <string name="panorama_note_off">Halaman seri mempertahankan tampilan sampul biasanya.</string>
+    <string name="panorama_turn_on">Aktifkan Panorama untuk memilih tampilan dan gerakan.</string>
+    <string name="panorama_look">Tampilan</string>
+    <string name="panorama_look_crisp">Tajam</string>
+    <string name="panorama_look_smooth">Halus</string>
+    <string name="panorama_look_hazy">Berkabut</string>
+    <string name="panorama_look_crisp_note">Mempertahankan detail terbanyak. Sampul tetap mudah dikenali.</string>
+    <string name="panorama_look_smooth_note">Dilembutkan, bentuknya masih terlihat.</string>
+    <string name="panorama_look_hazy_note">Blur tebal yang tampak seperti sapuan warna sampul.</string>
+    <string name="panorama_motion">Gerakan</string>
+    <string name="panorama_moving">Sampul bergerak</string>
+    <string name="panorama_moving_note">Sampul perlahan memperbesar dan bergeser. Nonaktif menahannya diam.</string>
+    <string name="panorama_moving_reduced">Dijeda karena gerakan dikurangi aktif. Pilihan Anda tetap tersimpan.</string>
+    <string name="panorama_speed">Kecepatan</string>
+    <string name="panorama_speed_note">Seberapa cepat sampul memperbesar dan bergeser.</string>
+    <string name="panorama_speed_slow">Lambat</string>
+    <string name="panorama_speed_normal">Normal</string>
+    <string name="panorama_speed_fast">Cepat</string>
+    <string name="panorama_footer">Judul yang diburamkan atau disembunyikan aturan konten Anda tidak pernah menampilkan panorama. Sampul berhenti saat di luar tampilan, tertutup, atau diam.</string>
+</resources>

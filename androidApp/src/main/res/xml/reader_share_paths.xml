@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="reader_share" path="reader_share/" />
+    <cache-path name="backup_share" path="backup-share/" />
+    <cache-path name="error_log_share" path="error-log-share/" />
+    <cache-path name="export_share" path="boundless_export/" />
+    <cache-path name="text_replace_share" path="text-replace-share/" />
+    <cache-path name="cover_capture" path="cover-capture/" />
+</paths>

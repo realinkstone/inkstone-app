@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settingssearch_title">Search settings</string>
+    <string name="settingssearch_hint">Search settings</string>
+    <string name="settingssearch_clear">Clear</string>
+    <string name="settingssearch_prompt_title">Search across every setting</string>
+    <string name="settingssearch_prompt_body">Type a name like “grayscale” or “reading hours” to jump straight to it.</string>
+    <string name="settingssearch_none_title">No matching settings</string>
+    <string name="settingssearch_none_body">Nothing found for “%1$s”.</string>
+    <string name="settingssearch_count">%1$d settings</string>
+</resources>

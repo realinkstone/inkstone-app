@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_title">Log error</string>
+    <string name="errorlog_share">Bagikan</string>
+    <string name="errorlog_copy">Salin</string>
+    <string name="errorlog_copy_message">Salin pesan ini</string>
+    <string name="errorlog_message_copied">Pesan disalin.</string>
+    <string name="errorlog_clear">Hapus</string>
+    <string name="errorlog_empty_title">Tidak ada kesalahan yang dicatat.</string>
+    <string name="errorlog_empty_body">Kesalahan dan peringatan nyata akan muncul di sini saat terjadi, dan tetap ada setelah dibuka ulang.</string>
+    <string name="errorlog_confirm_title">Hapus log error?</string>
+    <string name="errorlog_confirm_body">Ini menghapus semua yang ditangkap sejauh ini. Tidak dapat dibatalkan.</string>
+    <string name="errorlog_cancel">Batal</string>
+    <string name="errorlog_source_tag">Sumber %1$s</string>
+    <string name="errorlog_source_note">Ini berasal dari sumber, bukan dari Reader. Laporkan ke pembuat sumber atau coba sumber lain.</string>
+    <string name="errorlog_entry_one">1 entri · disimpan %1$d hari</string>
+    <string name="errorlog_entry_many">%1$d entri · disimpan %2$d hari</string>
+    <string name="errorlog_level_warning">Peringatan</string>
+    <string name="errorlog_level_crash">Crash</string>
+    <string name="errorlog_level_info">Info</string>
+    <string name="errorlog_level_error">Kesalahan</string>
+    <string name="errorlog_expand">Tampilkan semua</string>
+    <string name="errorlog_collapse">Tampilkan lebih sedikit</string>
+</resources>

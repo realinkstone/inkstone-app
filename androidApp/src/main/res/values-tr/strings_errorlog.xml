@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="errorlog_share_title">Hata günlüğünü paylaş</string>
+    <string name="errorlog_share_subject">Reader Hata Günlüğü</string>
+    <string name="settings_row_error_log">Hata günlüğü</string>
+    <string name="settings_row_error_log_summary">Uygulamanın karşılaştığı sorunlar, destekle paylaşmak için.</string>
+</resources>

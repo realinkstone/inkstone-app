@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panorama_title">Panorama de portadas</string>
+    <string name="panorama_background">Fondo de portada</string>
+    <string name="panorama_standard">Estándar</string>
+    <string name="panorama_panorama">Panorama</string>
+    <string name="panorama_note_on">Una portada grande y suavemente desenfocada detrás de la parte superior de las páginas de series, que puede moverse lentamente por sí sola.</string>
+    <string name="panorama_note_off">Las páginas de series mantienen el aspecto habitual de su portada.</string>
+    <string name="panorama_turn_on">Activa Panorama para elegir un aspecto y un movimiento.</string>
+    <string name="panorama_look">Aspecto</string>
+    <string name="panorama_look_crisp">Nítido</string>
+    <string name="panorama_look_smooth">Suave</string>
+    <string name="panorama_look_hazy">Difuso</string>
+    <string name="panorama_look_crisp_note">Conserva el máximo detalle. La portada sigue siendo fácil de reconocer.</string>
+    <string name="panorama_look_smooth_note">Suavizado, con las formas aún visibles.</string>
+    <string name="panorama_look_hazy_note">Un desenfoque fuerte que se lee como una mancha de los colores de la portada.</string>
+    <string name="panorama_motion">Movimiento</string>
+    <string name="panorama_moving">Portada en movimiento</string>
+    <string name="panorama_moving_note">La portada se acerca y se desplaza lentamente. Desactivado la mantiene quieta.</string>
+    <string name="panorama_moving_reduced">En pausa porque el movimiento reducido está activado. Se conserva tu elección.</string>
+    <string name="panorama_speed">Velocidad</string>
+    <string name="panorama_speed_note">Qué tan rápido se acerca y se desplaza la portada.</string>
+    <string name="panorama_speed_slow">Lento</string>
+    <string name="panorama_speed_normal">Normal</string>
+    <string name="panorama_speed_fast">Rápido</string>
+    <string name="panorama_footer">Los títulos que tus reglas de contenido desenfocan u ocultan nunca muestran un panorama. La portada se pausa cuando no se ve, está tapada o inactiva.</string>
+</resources>

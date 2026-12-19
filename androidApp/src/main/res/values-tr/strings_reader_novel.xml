@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_novel_menu_highlight">Vurgula</string>
+    <string name="reader_novel_menu_note">Not</string>
+    <string name="reader_novel_menu_copy">Kopyala</string>
+    <string name="reader_novel_menu_share_card">Kart olarak paylaş</string>
+    <string name="reader_novel_share_chooser">Kartı paylaş</string>
+    <string name="reader_novel_break_end">Bölümün sonu</string>
+    <string name="reader_novel_break_auto">%1$s açılıyor</string>
+    <string name="reader_novel_break_up_next">Sırada: %1$s</string>
+    <string name="reader_novel_break_last">Son bölümdü</string>
+    <string name="reader_novel_break_previous">Önceki</string>
+    <string name="reader_novel_break_next">Sonraki</string>
+    <string name="reader_novel_break_open_description">%1$s aç</string>
+</resources>

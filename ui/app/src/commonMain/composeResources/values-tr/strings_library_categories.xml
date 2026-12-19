@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Kategorileri yönet</string>
+    <string name="categories_section_new">Yeni kategori</string>
+    <string name="categories_add_hint">Yeni kategori adı</string>
+    <string name="categories_create">Oluştur</string>
+    <string name="categories_create_description">Kategori oluştur</string>
+    <string name="categories_section_shelves">Kategoriler</string>
+    <string name="categories_empty">Henüz kategori yok</string>
+    <string name="categories_all_tab">Tümü sekmesini göster</string>
+    <string name="categories_all_tab_note">Hiçbir kategori gösterilmiyorken gösterilir.</string>
+    <plurals name="categories_title_count">
+        <item quantity="one">%d başlık</item>
+        <item quantity="other">%d başlık</item>
+    </plurals>
+    <string name="categories_hidden">Gizli</string>
+    <string name="categories_not_checked">İşaretlenmedi</string>
+    <string name="categories_uncategorized_note">Hiçbir kategoride olmayan her başlık.</string>
+    <string name="categories_rename">Yeniden adlandır</string>
+    <string name="categories_move_up">Yukarı taşı</string>
+    <string name="categories_move_down">Aşağı taşı</string>
+    <string name="categories_delete">Sil</string>
+    <string name="categories_expand">Bu kategorinin seçeneklerini göster</string>
+    <string name="categories_collapse">Bu kategorinin seçeneklerini gizle</string>
+    <string name="categories_track">Güncellemeleri denetle</string>
+    <string name="categories_show">Kitaplıkta göster</string>
+    <string name="categories_sort">Sırala</string>
+    <string name="categories_sort_value">%1$s, %2$s</string>
+    <string name="categories_sort_default">Kitaplık varsayılanı</string>
+    <string name="categories_sort_custom">Özel sıra</string>
+    <string name="categories_sort_title">%1$s sıralama ölçütü</string>
+    <string name="categories_ascending">artan</string>
+    <string name="categories_descending">azalan</string>
+    <string name="categories_rename_title">Kategoriyi yeniden adlandır</string>
+    <string name="categories_name_label">Kategori adı</string>
+    <string name="categories_cancel">İptal</string>
+    <string name="categories_done">Bitti</string>
+    <string name="categories_delete_title">Kategori silinsin mi?</string>
+    <string name="categories_delete_message">“%1$s” içindeki başlıklar kitaplığından kaldırılmaz.</string>
+</resources>

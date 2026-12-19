@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where the two pages are reached: the More group of Appearance -->
+    <string name="appearance_more_title">More</string>
+    <string name="appearance_library_cards">Library Cards</string>
+    <string name="appearance_library_cards_summary">Compact grid, detailed list, grid size and reading progress.</string>
+    <string name="appearance_series_page">Series Page</string>
+    <string name="appearance_series_page_summary">Cover banner, synopsis and which page a series opens on.</string>
+    <string name="appearance_card_badges">Card Badges</string>
+    <string name="appearance_card_badges_summary">Which badges covers carry and which corner each one sits in.</string>
+
+    <!-- Card Badges -->
+    <string name="badges_title">Card Badges</string>
+    <string name="badges_back">Back</string>
+    <string name="badges_show_title">Show on Covers</string>
+    <string name="badges_corners_title">Corners</string>
+    <string name="badges_corners_note">Badges sharing a corner stack from the edge. New Chapters wins over Unread Count while a title has new chapters.</string>
+    <string name="badges_reset_corners">Reset Corners</string>
+    <string name="badges_text_title">Card Text</string>
+    <string name="badges_extra_info">Show Extra Info on Cards</string>
+    <string name="badges_extra_info_summary">A line under each Library title with its status, chapter count and tracker score. Compact covers show none.</string>
+    <string name="badges_preview">Preview of a cover with its badges</string>
+    <string name="badges_preview_title">Sample Title</string>
+    <string name="badges_preview_source">Sample Source</string>
+
+    <string name="badges_kind_content_rating">Content Rating</string>
+    <string name="badges_kind_reading_status">Reading Status</string>
+    <string name="badges_kind_new_chapters">New Chapters</string>
+    <string name="badges_kind_unread_count">Unread Count</string>
+    <string name="badges_kind_downloaded_count">Downloaded Count</string>
+    <string name="badges_kind_pinned">Pinned</string>
+    <string name="badges_kind_tracker_score">Tracker Score</string>
+    <string name="badges_kind_source">Source Name</string>
+    <string name="badges_kind_in_library">In Library</string>
+    <string name="badges_kind_in_library_switch">In Library on Browse and Search</string>
+    <string name="badges_kind_tracker_score_summary">The score from your tracker, when a title has one.</string>
+    <string name="badges_kind_source_summary">The name of the source a Library title comes from.</string>
+    <string name="badges_kind_in_library_summary">Marks Browse and Search covers you already saved.</string>
+
+    <string name="badges_corner_top_left">Top Left</string>
+    <string name="badges_corner_top_right">Top Right</string>
+    <string name="badges_corner_bottom_left">Bottom Left</string>
+    <string name="badges_corner_bottom_right">Bottom Right</string>
+
+    <!-- Library Cards -->
+    <string name="cards_title">Library Cards</string>
+    <string name="cards_back">Back</string>
+    <string name="cards_layout_title">Layout</string>
+    <string name="cards_display">Display</string>
+    <string name="cards_density">Grid Density</string>
+    <string name="cards_density_summary">How large the covers of the grid are.</string>
+    <string name="cards_progress_title">Progress</string>
+    <string name="cards_readout">Progress Readout</string>
+    <string name="cards_progress_style">Progress Style</string>
+    <string name="cards_progress_style_summary">A bar along the foot of the cover, or a round badge.</string>
+    <string name="cards_progress_style_bar">Bottom Bar</string>
+    <string name="cards_progress_style_ring">Circular Badge</string>
+    <string name="cards_progress_note">Progress counts chapters plus your place in the open one. Unknown chapter counts show nothing. The Detailed list always shows a bar.</string>
+    <string name="cards_rail_title">Continue Reading</string>
+    <string name="cards_rail_style">Style</string>
+    <string name="cards_rail_cards">Cards</string>
+    <string name="cards_rail_covers">Covers</string>
+    <string name="cards_rail_compact">Compact</string>
+    <string name="cards_rail_off">Off</string>
+    <string name="cards_rail_summary_cards">Cards with the chapter, progress and a resume button.</string>
+    <string name="cards_rail_summary_covers">Large covers with progress along the foot.</string>
+    <string name="cards_rail_summary_compact">The original row of small covers.</string>
+    <string name="cards_rail_summary_off">No row of unfinished titles above your Library.</string>
+    <string name="cards_rail_note">Unfinished titles above your Library. A tap picks up where you left off; a long press opens the title.</string>
+    <string name="cards_browse_title">Browse and Search</string>
+    <string name="cards_browse_size">Grid Size</string>
+    <string name="cards_browse_size_value">%1$d%%</string>
+    <string name="cards_saving_title">Saving</string>
+    <string name="cards_warn_duplicates">Warn About Duplicates When Adding</string>
+    <string name="cards_upscale_title">AI Upscaling</string>
+    <string name="cards_upscale_note">Runs entirely on this device with the Real-ESRGAN anime model. Nothing is uploaded.</string>
+    <string name="cards_upscale_covers">Upscale Covers</string>
+    <string name="cards_upscale_covers_summary">Sharpens low-resolution cover art in the background. Each cover is done once and kept.</string>
+    <string name="cards_warn_duplicates_summary">Ask before saving a title you already have from another source.</string>
+    <string name="cards_open_downloaded_offline">Open Downloaded When Offline</string>
+    <string name="cards_open_downloaded_offline_summary">Start the Library on Downloaded when you have no connection.</string>
+</resources>

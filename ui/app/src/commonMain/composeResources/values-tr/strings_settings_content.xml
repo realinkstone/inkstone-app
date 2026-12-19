@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">İçerik</string>
+    <string name="content_covers">Kapaklar, sizin kurallarınızla</string>
+    <string name="content_covers_show">Göster</string>
+    <string name="content_covers_blur">Bulanıklık</string>
+    <string name="content_covers_hide">Gizle</string>
+    <string name="content_note">Bulanık kapaklara dokunarak gösterebilirsiniz. Derecelendirilmemiş başlıklar Bilinmeyen kalır.</string>
+    <string name="content_ratings_eyebrow">Her derecelendirmenin nasıl göründüğü</string>
+    <string name="content_ratings">Derecelendirmeler</string>
+    <string name="content_rating_unknown">Bilinmiyor</string>
+    <string name="content_rating_mature">Yetişkin</string>
+    <string name="content_rating_restricted">Kısıtlı</string>
+    <string name="content_lock_mature">Yetişkin başlıklar siz giriş yapana kadar gizli kalır. Bunu değiştirmek için giriş yapın.</string>
+    <string name="content_lock_restricted">Kısıtlı içerik kilitli. Kısıtlı başlıklar ve kaynaklar kilit açılana kadar gizli kalır.</string>
+    <string name="content_adult_sources">Depolardaki kısıtlı kaynakları göster</string>
+</resources>

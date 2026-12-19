@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_title">Объединить дубликаты</string>
+    <string name="merge_intro">Каждый добавленный тайтл становится связанным источником сохраняемого тайтла. Его главы, история и трекеры остаются на месте, ничего не удаляется.</string>
+    <string name="merge_failed">Не удалось сравнить вашу библиотеку.</string>
+    <string name="merge_retry">Повторить</string>
+    <string name="merge_empty_title">Дубликатов нет</string>
+    <string name="merge_empty_body">Каждый тайтл в вашей библиотеке это отдельная книга.</string>
+    <plurals name="merge_found">
+        <item quantity="one">%d тайтл сохранён несколько раз</item>
+        <item quantity="few">%d тайтла сохранены несколько раз</item>
+        <item quantity="many">%d тайтлов сохранены несколько раз</item>
+        <item quantity="other">%d тайтла сохранены несколько раз</item>
+    </plurals>
+    <string name="merge_select_all">Выбрать все</string>
+    <string name="merge_select_none">Снять выбор</string>
+    <string name="merge_kept">Сохранено</string>
+    <string name="merge_local">Файл</string>
+    <plurals name="merge_read">
+        <item quantity="one">%d глава прочитана</item>
+        <item quantity="few">%d главы прочитаны</item>
+        <item quantity="many">%d глав прочитано</item>
+        <item quantity="other">%d главы прочитано</item>
+    </plurals>
+    <string name="merge_merge_none">Нечего объединять</string>
+    <plurals name="merge_merge">
+        <item quantity="one">Объединить %d тайтл</item>
+        <item quantity="few">Объединить %d тайтла</item>
+        <item quantity="many">Объединить %d тайтлов</item>
+        <item quantity="other">Объединить %d тайтла</item>
+    </plurals>
+    <string name="merge_merging">Объединение</string>
+    <string name="merge_group_on">Объединить эту книгу</string>
+    <string name="merge_group_off">Не трогать эту книгу</string>
+    <string name="merge_title_on">Объединить этот тайтл</string>
+    <string name="merge_title_off">Оставить этот тайтл отдельно</string>
+    <plurals name="merge_confirm_title">
+        <item quantity="one">Объединить %d тайтл?</item>
+        <item quantity="few">Объединить %d тайтла?</item>
+        <item quantity="many">Объединить %d тайтлов?</item>
+        <item quantity="other">Объединить %d тайтла?</item>
+    </plurals>
+    <string name="merge_confirm_message">Каждый становится связанным источником сохраняемого тайтла вместе с его полками, закреплением и датой добавления. «Отменить» вернёт всё назад.</string>
+    <string name="merge_confirm_ok">Объединить</string>
+    <string name="merge_cancel">Отмена</string>
+    <plurals name="merge_done">
+        <item quantity="one">Объединён %d тайтл.</item>
+        <item quantity="few">Объединено %d тайтла.</item>
+        <item quantity="many">Объединено %d тайтлов.</item>
+        <item quantity="other">Объединено %d тайтла.</item>
+    </plurals>
+    <plurals name="merge_restored">
+        <item quantity="one">Вернулся %d тайтл.</item>
+        <item quantity="few">Вернулись %d тайтла.</item>
+        <item quantity="many">Вернулись %d тайтлов.</item>
+        <item quantity="other">Вернулись %d тайтла.</item>
+    </plurals>
+    <plurals name="merge_undo">
+        <item quantity="one">Отменить последнее объединение (%d тайтл)</item>
+        <item quantity="few">Отменить последнее объединение (%d тайтла)</item>
+        <item quantity="many">Отменить последнее объединение (%d тайтлов)</item>
+        <item quantity="other">Отменить последнее объединение (%d тайтла)</item>
+    </plurals>
+</resources>

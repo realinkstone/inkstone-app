@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_title">Kopyaları birleştir</string>
+    <string name="merge_intro">Giren her başlık, saklanan başlığın bağlı kaynağı olur. Bölümleri, geçmişi ve takipçileri olduğu yerde kalır ve hiçbir şey silinmez.</string>
+    <string name="merge_failed">Kitaplığınız karşılaştırılamadı.</string>
+    <string name="merge_retry">Tekrar dene</string>
+    <string name="merge_empty_title">Kopya yok</string>
+    <string name="merge_empty_body">Kitaplığınızdaki her başlık farklı bir kitap.</string>
+    <plurals name="merge_found">
+        <item quantity="one">%d kitap birden fazla kez kayıtlı</item>
+        <item quantity="other">%d kitap birden fazla kez kayıtlı</item>
+    </plurals>
+    <string name="merge_select_all">Tümünü seç</string>
+    <string name="merge_select_none">Hiçbirini seçme</string>
+    <string name="merge_kept">Saklandı</string>
+    <string name="merge_local">Dosya</string>
+    <plurals name="merge_read">
+        <item quantity="one">%d bölüm okundu</item>
+        <item quantity="other">%d bölüm okundu</item>
+    </plurals>
+    <string name="merge_merge_none">Birleştirilecek bir şey yok</string>
+    <plurals name="merge_merge">
+        <item quantity="one">%d başlığı birleştir</item>
+        <item quantity="other">%d başlığı birleştir</item>
+    </plurals>
+    <string name="merge_merging">Birleştiriliyor</string>
+    <string name="merge_group_on">Bu kitabı birleştir</string>
+    <string name="merge_group_off">Bu kitaba dokunma</string>
+    <string name="merge_title_on">Bu başlığı birleştir</string>
+    <string name="merge_title_off">Bu başlığı ayrı tut</string>
+    <plurals name="merge_confirm_title">
+        <item quantity="one">%d başlık birleştirilsin mi?</item>
+        <item quantity="other">%d başlık birleştirilsin mi?</item>
+    </plurals>
+    <string name="merge_confirm_message">Her biri, saklanan başlığın raflarıyla, sabitlemesiyle ve eklenme tarihiyle bağlı bir kaynağı olur. Geri al, onu yerine koyar.</string>
+    <string name="merge_confirm_ok">Birleştir</string>
+    <string name="merge_cancel">İptal</string>
+    <plurals name="merge_done">
+        <item quantity="one">%d başlık birleştirildi.</item>
+        <item quantity="other">%d başlık birleştirildi.</item>
+    </plurals>
+    <plurals name="merge_restored">
+        <item quantity="one">%d başlık geri geldi.</item>
+        <item quantity="other">%d başlık geri geldi.</item>
+    </plurals>
+    <plurals name="merge_undo">
+        <item quantity="one">Son birleştirmeyi geri al (%d başlık)</item>
+        <item quantity="other">Son birleştirmeyi geri al (%d başlık)</item>
+    </plurals>
+</resources>

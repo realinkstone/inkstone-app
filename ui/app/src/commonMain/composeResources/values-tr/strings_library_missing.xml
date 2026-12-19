@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="missing_title">Eksik kaynaklar</string>
+    <string name="missing_intro">Bu kaynakların kitaplığında başlıkları var ve bu cihazda kurulu değiller. Reader, her biri için eklediğin depolarda arar.</string>
+    <string name="missing_failed">Kitaplığınız okunamadı.</string>
+    <string name="missing_empty_title">Eksik bir şey yok</string>
+    <string name="missing_empty_body">Kitaplığınızın kullandığı her kaynak kurulu.</string>
+    <string name="missing_no_repos">Bu cihazda depo eklemediniz, bu yüzden aranacak bir yer yok. Bir tane ekleyin ve yeniden arayın.</string>
+    <string name="missing_add_repo">Depo ekle</string>
+    <string name="missing_rescan">Tekrar ara</string>
+    <plurals name="missing_unreachable">
+        <item quantity="one">%d depo yanıt vermedi.</item>
+        <item quantity="other">%d depo yanıt vermedi.</item>
+    </plurals>
+    <plurals name="missing_titles">
+        <item quantity="one">%d başlık</item>
+        <item quantity="other">%d başlık</item>
+    </plurals>
+    <string name="missing_found_in">%1$s içinde bulundu</string>
+    <string name="missing_replacement">%1$s (%2$s içinde) bir yedek kaynaktır. Kurun, ardından başlıklarınızı ona taşıyın.</string>
+    <string name="missing_replacement_installed">%1$s kurulu. Başlıklarınızı ona taşıyın.</string>
+    <string name="missing_not_found">Depolarınızda bulunamadı</string>
+    <string name="missing_install">Kur</string>
+    <string name="missing_installing">Kuruluyor</string>
+    <string name="missing_migrate">Taşı</string>
+    <plurals name="missing_install_all">
+        <item quantity="one">%d kaynağı kur</item>
+        <item quantity="other">%d kaynağı kur</item>
+    </plurals>
+    <string name="missing_install_none">Kurulacak bir şey yok</string>
+</resources>

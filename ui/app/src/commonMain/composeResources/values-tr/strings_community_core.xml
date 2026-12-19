@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_err_unauthorized">Bunu kullanmak için boundless.moe’ye giriş yap.</string>
+    <string name="cx_err_forbidden">Buna iznin yok.</string>
+    <string name="cx_err_not_found">Bulunamadı.</string>
+    <string name="cx_err_cooldown">Yakın zamanda bir loncadan ayrıldın. Yakında başkasına katılabilirsin.</string>
+    <string name="cx_err_banned">Bu lonca sana kapalı.</string>
+    <string name="cx_err_bars">Bu loncanın istediklerini henüz karşılamıyorsun.</string>
+    <string name="cx_err_full">Bu lonca dolu.</string>
+    <string name="cx_err_pending">İsteğin zaten bekliyor.</string>
+    <string name="cx_err_leader">Ayrılmadan önce loncayı başkasına devret.</string>
+    <string name="cx_err_limit">Şu an çok fazla. Biraz sonra tekrar dene.</string>
+    <string name="cx_err_filtered">Bu metne izin verilmiyor. Değiştirip tekrar dene.</string>
+    <string name="cx_err_invalid">Bunun içinde geçersiz bir şey var.</string>
+    <string name="cx_err_rank_limit">Bu lonca sahip olabileceği tüm rütbelere sahip.</string>
+    <string name="cx_err_not_accepting">Bu okur arkadaşlık isteği kabul etmiyor.</string>
+    <string name="cx_err_nudge_today">Onu bugün zaten dürttün.</string>
+    <string name="cx_err_offline">Bağlantı yok. Ağını kontrol edip tekrar dene.</string>
+    <string name="cx_err_other">Bir şeyler ters gitti. Tekrar dene.</string>
+    <string name="cx_err_restricted">Kısıtlı bir başlık paylaşılamaz.</string>
+    <string name="cx_mode_open">Aç</string>
+    <string name="cx_mode_request">İstekle</string>
+    <string name="cx_mode_invite">Yalnızca davetle</string>
+    <string name="cx_mode_closed">Kapalı</string>
+    <string name="cx_season_chip">%1$d. sezon</string>
+    <string name="cx_failed_title">Bu yüklenemedi</string>
+    <string name="cx_retry">Tekrar dene</string>
+</resources>

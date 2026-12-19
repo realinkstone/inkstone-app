@@ -1,0 +1,32 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+captures/
+*.hprof
+# Xcode
+apple/**/*.xcodeproj
+apple/**/xcuserdata/
+apple/**/DerivedData/
+apple/build/
+# Output of the design workflow, not part of the design
+docs/design/.*-result.json
+apple/build-mac/
+build-direct/
+
+# Xcode Cloud projects: generated from apple/project.yml by ios/project.yml and macos/project.yml, and committed because the
+# workflows open them
+ios/**/xcuserdata/
+ios/**/DerivedData/
+macos/**/xcuserdata/
+macos/**/DerivedData/
+apple/Vendor/
+
+# sherpa-onnx for the Android neural voices: scripts/fetch-sherpa-android.sh
+androidApp/libs/
+
+# Installers built for hand off (MSI and setup program), made by packageMsi and packageExe
+dist/

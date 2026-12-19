@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Bildirimler</string>
+    <string name="notifications_status">Durum</string>
+    <string name="notifications_status_available">Kullanılabilir</string>
+    <string name="notifications_status_unavailable">Henüz kurulmadı</string>
+    <string name="notifications_status_unavailable_body">Bu sürümde anlık bildirimler henüz yapılandırılmamış.</string>
+    <string name="notifications_device">Cihaz</string>
+    <string name="notifications_open">Aç</string>
+    <string name="notifications_guide">Arka plan denetimleri gelmiyor</string>
+    <string name="notifications_guide_summary">Bazı telefonlar arka plan işlerini durdurur. Çözüme bak.</string>
+    <string name="notifications_device_settings">Bildirim ayarları</string>
+    <string name="notifications_permission_allowed">İzin verildi</string>
+    <string name="notifications_permission_denied">Sistem ayarlarında kapatıldı</string>
+    <string name="notifications_permission_unknown">Henüz sorulmadı</string>
+    <string name="notifications_push">Anlık bildirimler</string>
+    <string name="notifications_push_note">Uygulama kapalıyken bile Reader’ın hesabında olanlar hakkında, örneğin yorumuna bir yanıt gibi, sana bildirim göndermesini sağlar.</string>
+    <string name="notifications_streak">Seri hatırlatıcısı</string>
+    <string name="notifications_streak_label">Serini kaybetme</string>
+    <string name="notifications_streak_note">O gün henüz hiçbir şey okumadıysan her akşam bir hatırlatma. Tamamen yerel, hesap veya sunucu gerekmez.</string>
+    <string name="notifications_weekly">Haftalık hedef</string>
+    <string name="notifications_weekly_label">Geride kalırsam hatırlat</string>
+    <string name="notifications_weekly_note">Bu haftaki hızın hedefinin gerisine düştüyse akşam bir hatırlatma. Tamamen yerel, hesap veya sunucu gerekmez.</string>
+    <string name="notifications_weekly_target">Haftalık bölüm</string>
+    <string name="notifications_weekly_progress">Bu hafta %1$d bölüm okundu</string>
+</resources>

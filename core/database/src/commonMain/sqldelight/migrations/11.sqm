@@ -1,0 +1,18 @@
+-- Version 11: the other sources bound to a saved title (design docs/design/linked-sources.md).
+-- Never edit a shipped migration: add the next number instead.
+--
+-- One row per link: `sourceId` and `mangaId` name the saved title that owns it, `linkedSourceId` and `linkedMangaId` the copy another
+-- source holds of the same work, `linkedLabel` the source's name when it was linked so a removed source still reads. `position` keeps
+-- the order the reader linked them in. A link is a bare pointer: the linked copy has its own chapter ids and read marks.
+CREATE TABLE libraryLinkedSourceEntity (
+    sourceId TEXT NOT NULL,
+    mangaId TEXT NOT NULL,
+    linkedSourceId TEXT NOT NULL,
+    linkedMangaId TEXT NOT NULL,
+    linkedLabel TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    PRIMARY KEY (sourceId, mangaId, linkedSourceId, linkedMangaId)
+);
+
+-- The owner of a linked copy, so a series page opened on a linked source can name the title it belongs to.
+CREATE INDEX libraryLinkedByCopy ON libraryLinkedSourceEntity (linkedSourceId, linkedMangaId);

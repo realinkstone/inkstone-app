@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The quick menu of the auto play button. -->
+    <string name="reader_autoplay_title_strip">Auto scroll</string>
+    <string name="reader_autoplay_title_pages">Auto page turn</string>
+    <string name="reader_autoplay_speed">Speed %1$d</string>
+    <string name="reader_autoplay_every">Every %1$d s</string>
+    <string name="reader_autoplay_off">Off</string>
+    <string name="reader_autoplay_slow">Slow</string>
+    <string name="reader_autoplay_medium">Medium</string>
+    <string name="reader_autoplay_fast">Fast</string>
+    <string name="reader_autoplay_play">Start</string>
+    <string name="reader_autoplay_pause">Pause</string>
+    <string name="reader_autoplay_speed_label">Auto play speed</string>
+    <string name="reader_autoplay_faster">Faster</string>
+    <string name="reader_autoplay_slower">Slower</string>
+
+    <!-- The quick menu of the translation button and its progress. -->
+    <string name="reader_translation_menu_title">Live Translation</string>
+    <string name="reader_translation_menu_off">Not translating this chapter</string>
+    <string name="reader_translation_menu_working">Translating, %1$d of %2$d pages</string>
+    <string name="reader_translation_menu_done">%1$d of %2$d pages translated</string>
+    <string name="reader_translation_menu_all_done">All %1$d pages translated</string>
+    <string name="reader_translation_menu_whole">Whole chapter</string>
+    <string name="reader_translation_menu_now">Translate all %1$d pages now</string>
+    <string name="reader_translation_menu_into">Translate into</string>
+    <string name="reader_translation_menu_needs_pack">Needs a language pack</string>
+    <string name="reader_translation_menu_more">More languages</string>
+    <string name="reader_translation_menu_fewer">Fewer languages</string>
+    <string name="reader_translation_pill_working">Translating %1$d of %2$d</string>
+    <string name="reader_translation_pill_done">Translated %1$d pages</string>
+    <string name="reader_translation_ring">Translation progress</string>
+</resources>

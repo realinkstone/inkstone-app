@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Local Files page -->
+    <string name="localfiles_title">Local Files</string>
+    <string name="localfiles_back">Back</string>
+    <string name="localfiles_import_title">Import</string>
+    <string name="localfiles_import_note">Read comics and books you bring as files or folders: CBZ, EPUB, MOBI, PDF, text and pictures. They stay on this device.</string>
+    <string name="localfiles_import_files">Import Files</string>
+    <string name="localfiles_import_files_summary">Choose one or more files</string>
+    <string name="localfiles_import_folder">Import Folder</string>
+    <string name="localfiles_import_folder_summary">Choose a folder of chapters</string>
+    <string name="localfiles_titles">Imported titles</string>
+    <string name="localfiles_titles_empty">Nothing imported yet</string>
+    <string name="localfiles_titles_empty_body">Import a file and it appears here, and in your Library once you add it.</string>
+    <plurals name="localfiles_chapters">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <string name="localfiles_kind_comic">Comic</string>
+    <string name="localfiles_kind_novel">Novel</string>
+    <string name="localfiles_title_detail">%1$s · %2$s</string>
+    <string name="localfiles_menu">More for %1$s</string>
+    <string name="localfiles_rename">Rename</string>
+    <string name="localfiles_delete">Delete</string>
+    <string name="localfiles_storage">Storage</string>
+    <string name="localfiles_storage_used">Imported files</string>
+    <string name="localfiles_storage_none">Nothing imported yet</string>
+    <string name="localfiles_cancel">Cancel</string>
+
+    <!-- Choosing where the picked files go -->
+    <plurals name="localfiles_choice_title">
+        <item quantity="one">Import %1$d file</item>
+        <item quantity="other">Import %1$d files</item>
+    </plurals>
+    <plurals name="localfiles_choice_folder_title">
+        <item quantity="one">Import folder, %1$d chapter</item>
+        <item quantity="other">Import folder, %1$d chapters</item>
+    </plurals>
+    <string name="localfiles_choice_more">and %1$d more</string>
+    <string name="localfiles_choice_name">Title</string>
+    <string name="localfiles_choice_new">Import as a new title</string>
+    <string name="localfiles_choice_separate">Each book is added as its own title.</string>
+    <string name="localfiles_choice_import">Import</string>
+    <string name="localfiles_choice_existing">Or add to a title you have</string>
+    <string name="localfiles_choice_add_to">Add to %1$s</string>
+
+    <!-- Running and the result -->
+    <string name="localfiles_running">Importing %1$d of %2$d</string>
+    <string name="localfiles_result_title">Import finished</string>
+    <plurals name="localfiles_result_imported">
+        <item quantity="one">%1$d file imported.</item>
+        <item quantity="other">%1$d files imported.</item>
+    </plurals>
+    <plurals name="localfiles_result_titles">
+        <item quantity="one">Added as %1$d title.</item>
+        <item quantity="other">Added as %1$d titles.</item>
+    </plurals>
+    <string name="localfiles_result_skipped">Left out</string>
+    <string name="localfiles_result_failed_title">Nothing was imported</string>
+    <string name="localfiles_result_open">Open title</string>
+    <string name="localfiles_result_done">Done</string>
+    <string name="localfiles_pick_failed">Those files could not be read.</string>
+
+    <!-- Deleting and renaming -->
+    <string name="localfiles_delete_title">Delete %1$s?</string>
+    <string name="localfiles_delete_body">The title and its imported files are removed from this device. Your original files are not touched.</string>
+    <string name="localfiles_rename_title">Rename title</string>
+
+    <!-- The Library group of the More hub -->
+    <string name="settings_row_local_files">Local Files</string>
+    <string name="settings_row_local_files_summary">Read comics and books you bring as files.</string>
+</resources>

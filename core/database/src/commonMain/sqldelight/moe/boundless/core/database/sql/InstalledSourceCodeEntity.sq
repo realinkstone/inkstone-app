@@ -1,0 +1,11 @@
+selectCode:
+SELECT code
+FROM installedSourceCodeEntity
+WHERE sourceId = ?;
+
+upsertCode:
+INSERT OR REPLACE INTO installedSourceCodeEntity (sourceId, code)
+VALUES (?, ?);
+
+deleteCode:
+DELETE FROM installedSourceCodeEntity WHERE sourceId = ?;

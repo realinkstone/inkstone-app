@@ -1,0 +1,22 @@
+-- The titles the reader removed, kept so account sync can carry the removal (migration 6 creates the table).
+upsert:
+INSERT OR REPLACE INTO libraryTombstoneEntity (sourceId, mangaId, deletedAtEpochMillis)
+VALUES (?, ?, ?);
+
+selectAll:
+SELECT sourceId, mangaId, deletedAtEpochMillis
+FROM libraryTombstoneEntity;
+
+-- What the cloud knows about a title that is already saved here, applied only when the cloud's row is newer. The counts, the shelves,
+-- the pin and the read state stay as they are: they belong to this device. The cloud keeps no cover a device had only as a file and
+-- no image header but the Referer, so a row without a cover keeps this one, and the same cover keeps the headers it loads with here.
+applyCloud:
+UPDATE libraryEntryEntity
+SET title = :title, titleKey = :titleKey, subtitle = :subtitle, coverUrl = COALESCE(:coverUrl, coverUrl),
+    imageHeadersJson = CASE WHEN :coverUrl IS NULL OR :coverUrl = coverUrl THEN imageHeadersJson ELSE :imageHeadersJson END,
+    genresJson = :genresJson, status = :status, updatedAtEpochMillis = :updatedAt
+WHERE sourceId = :sourceId AND mangaId = :mangaId AND updatedAtEpochMillis < :updatedAt;
+
+-- How many rows the last write changed, to count the titles applyCloud really updated.
+changed:
+SELECT changes();

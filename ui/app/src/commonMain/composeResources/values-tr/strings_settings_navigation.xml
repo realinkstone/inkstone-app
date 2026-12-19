@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigation_title">Gezinme</string>
+    <string name="navigation_tabs">Sekmeler</string>
+    <string name="navigation_tabs_footer">Bir sekmeyi oklarla taşı. Kitaplık ve Daha fazla her zaman görünür, uygulama yine Kitaplık’ta açılır.</string>
+    <string name="navigation_tabs_capacity">Sekme çubuğu %1$d sekme alır, bu yüzden bir sekme göstermek gösterilen birinin yerini alır.</string>
+    <string name="navigation_tabs_layers">Sekme çubuğu %1$d sekme çizer. Gösterdiğin diğerleri, aşağıdan seçtiğin bir çubuk sekmesine çift dokunuşla açılır.</string>
+    <string name="navigation_layer">Çift dokunuş eşi</string>
+    <string name="navigation_always_shown">Her zaman gösterilir</string>
+    <string name="navigation_left_out">Çubuk dolu olduğu için gösterilmiyor</string>
+    <string name="navigation_restore">Varsayılan sekmeleri geri yükle</string>
+    <string name="navigation_replace_title">Bir sekmeyi %1$s ile değiştir</string>
+    <string name="navigation_replace_message">%1$s, seçtiğiniz sekmenin yerini alır ve o sekme kapanır.</string>
+    <string name="navigation_replace_message_capacity">Sekme çubuğu %2$d sekme alır. %1$s, seçtiğin sekmenin yerini alır ve o sekme kapanır.</string>
+    <string name="navigation_replace_choice">%1$s öğesini değiştir</string>
+    <string name="navigation_cancel">İptal</string>
+    <string name="navigation_move_up">Yukarı taşı</string>
+    <string name="navigation_move_down">Aşağı taşı</string>
+    <string name="navigation_tab_bar">Sekme çubuğu</string>
+    <string name="navigation_hide_bar">Kaydırırken sekme çubuğunu gizle</string>
+    <string name="navigation_hide_bar_note">Aşağı kaydırdıkça çubuk kayarak gider.</string>
+    <string name="navigation_compact">Kompakt sekme çubuğu</string>
+    <string name="navigation_compact_note">Yalnızca simgelerden oluşan yuvarlak düğmeler; çubuk sayfadan az yer kaplar. Kapalıyken adlı tam çubuk geri gelir.</string>
+    <string name="navigation_pairs">Çift dokunuş</string>
+    <string name="navigation_pairs_footer">Bir dokunuş sekmeyi hemen açar. Aynı yere kısa süre içinde ikinci dokunuş eşini açar, bir dokunuş ana sekmeyi geri getirir.</string>
+    <string name="navigation_pair_note">Çift dokunuş %1$s açar</string>
+    <string name="navigation_pair_none">Çift dokunuş yok</string>
+    <string name="navigation_pair_title">%1$s üzerinde çift dokunuş</string>
+    <string name="navigation_pair_message">%1$s üzerinde ikinci dokunuşun açacağı sekmeyi seç.</string>
+    <string name="navigation_pair_choice_none">Yok</string>
+    <string name="navigation_library">Kitaplık</string>
+    <string name="navigation_continue">Okumaya devam et düğmesi</string>
+    <string name="navigation_continue_note">Kitaplıktaki bir düğme en son okuduğunuz başlığı açar.</string>
+    <string name="navigation_bar_footer_hide">Pencerede sekme çubuğu varken uygulanır. Kenar çubuğunun gizlenecek çubuğu yoktur.</string>
+    <string name="navigation_bar_footer">Pencerede sekme çubuğu varken uygulanır. Kenar çubuklu bir iPad penceresi bunun yerine kenar çubuğunu gösterir.</string>
+    <string name="navigation_sidebar">Kenar çubuğu</string>
+    <string name="navigation_sidebar_auto">Otomatik</string>
+    <string name="navigation_sidebar_always">Her zaman</string>
+    <string name="navigation_sidebar_never">Hiçbir zaman</string>
+    <string name="navigation_sidebar_footer">Otomatik, geniş pencerede kenar çubuğunu sabitler. Her zaman, yer olan her yerde sabitler. Hiçbir zaman, siz getirene kadar gizli tutar.</string>
+    <string name="navigation_sidebar_style">Kenar çubuğu stili</string>
+</resources>

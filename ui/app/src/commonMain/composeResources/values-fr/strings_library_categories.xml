@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Gérer les catégories</string>
+    <string name="categories_section_new">Nouvelle catégorie</string>
+    <string name="categories_add_hint">Nom de la nouvelle catégorie</string>
+    <string name="categories_create">Créer</string>
+    <string name="categories_create_description">Créer la catégorie</string>
+    <string name="categories_section_shelves">Catégories</string>
+    <string name="categories_empty">Aucune catégorie pour l’instant</string>
+    <string name="categories_all_tab">Afficher l’onglet Tout</string>
+    <string name="categories_all_tab_note">Affiché quand aucune catégorie ne l’est.</string>
+    <plurals name="categories_title_count">
+        <item quantity="one">%d titre</item>
+        <item quantity="many">%d titres</item>
+        <item quantity="other">%d titres</item>
+    </plurals>
+    <string name="categories_hidden">Masquée</string>
+    <string name="categories_not_checked">Non vérifiée</string>
+    <string name="categories_uncategorized_note">Tous les titres qui ne sont dans aucune catégorie.</string>
+    <string name="categories_rename">Renommer</string>
+    <string name="categories_move_up">Monter</string>
+    <string name="categories_move_down">Descendre</string>
+    <string name="categories_delete">Supprimer</string>
+    <string name="categories_expand">Afficher les options de cette catégorie</string>
+    <string name="categories_collapse">Masquer les options de cette catégorie</string>
+    <string name="categories_track">Rechercher les mises à jour</string>
+    <string name="categories_show">Afficher dans la bibliothèque</string>
+    <string name="categories_sort">Trier</string>
+    <string name="categories_sort_value">%1$s, %2$s</string>
+    <string name="categories_sort_default">Réglage de la bibliothèque</string>
+    <string name="categories_sort_custom">Ordre personnalisé</string>
+    <string name="categories_sort_title">Trier %1$s par</string>
+    <string name="categories_ascending">croissant</string>
+    <string name="categories_descending">décroissant</string>
+    <string name="categories_rename_title">Renommer la catégorie</string>
+    <string name="categories_name_label">Nom de la catégorie</string>
+    <string name="categories_cancel">Annuler</string>
+    <string name="categories_done">OK</string>
+    <string name="categories_delete_title">Supprimer la catégorie ?</string>
+    <string name="categories_delete_message">Les titres de « %1$s » ne seront pas retirés de votre bibliothèque.</string>
+</resources>

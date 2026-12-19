@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_title">Sinkronisasi iCloud</string>
+    <string name="icloud_status">Status</string>
+    <string name="icloud_drive">iCloud Drive</string>
+    <string name="icloud_checking">Mengecek</string>
+    <string name="icloud_available">Tersedia</string>
+    <string name="icloud_unavailable">Tidak tersedia</string>
+    <string name="icloud_sign_in">Masuk ke iCloud di app Pengaturan untuk memakai ini.</string>
+    <string name="icloud_sync_section">Sinkronisasi</string>
+    <string name="icloud_sync">Sinkronisasi iCloud</string>
+    <string name="icloud_sync_note">Menyimpan pustaka, kategori, dan riwayat bacaan Anda di iCloud Drive Anda sendiri. Tanpa akun. Terpisah dari Sinkronisasi Akun.</string>
+    <string name="icloud_auto">Sinkronisasi otomatis</string>
+    <string name="icloud_auto_note">Diperbarui di latar belakang dan saat Anda membaca, biasanya dalam hitungan detik.</string>
+    <string name="icloud_wifi_only">Sinkronkan hanya di Wi-Fi</string>
+    <string name="icloud_wifi_only_note">Sinkronkan sekarang menunggu Wi-Fi, bukan memakai data seluler. VPN atau Hotspot Pribadi bisa menyembunyikannya.</string>
+    <string name="icloud_last_synced">Terakhir disinkronkan</string>
+    <string name="icloud_never">Tidak Pernah</string>
+    <string name="icloud_sync_now">Sinkronkan sekarang</string>
+    <string name="icloud_syncing">Menyinkronkan</string>
+    <string name="icloud_handoff_section">Handoff</string>
+    <string name="icloud_handoff">Handoff</string>
+    <string name="icloud_handoff_note">Lanjutkan chapter yang sedang Anda baca di perangkat Apple lain.</string>
+    <string name="icloud_devices">Perangkat</string>
+    <string name="icloud_this_device">%1$s (perangkat ini)</string>
+    <string name="icloud_devices_empty">Buka Reader di perangkat lain dengan Apple ID yang sama dan Sinkronisasi iCloud aktif, lalu perangkat itu muncul di sini. Ketuk untuk melanjutkan membaca.</string>
+    <string name="icloud_nothing_read">Belum ada yang dibaca</string>
+    <string name="icloud_device_name">Nama perangkat</string>
+    <string name="icloud_device_name_note">Ditampilkan di perangkat Anda yang lain.</string>
+    <string name="icloud_not_named">Tanpa nama</string>
+    <string name="icloud_data">Data iCloud</string>
+    <string name="icloud_snapshot">Di snapshot-mu</string>
+    <string name="icloud_no_snapshot">Belum ada snapshot</string>
+    <string name="icloud_no_snapshot_note">Belum ada yang disinkronkan ke iCloud dari perangkat Anda mana pun.</string>
+    <string name="icloud_retry">Ketuk untuk mencoba lagi.</string>
+    <string name="icloud_titles">%1$d judul</string>
+    <string name="icloud_categories">%1$d kategori</string>
+    <string name="icloud_history">%1$d baris riwayat</string>
+    <string name="icloud_updated">Snapshot diperbarui</string>
+    <string name="icloud_delete">Hapus snapshot iCloud</string>
+    <string name="icloud_deleting">Menghapus</string>
+    <string name="icloud_delete_title">Hapus snapshot iCloud?</string>
+    <string name="icloud_delete_body">Ini menghapus pustaka, kategori, dan riwayat yang disimpan Reader di iCloud Drive-mu. Pustakamu di perangkat ini tetap ada.</string>
+    <string name="icloud_data_note">Menghapus snapshot hanya menghapus salinan tersinkron Reader di iCloud. Tidak menyentuh apa pun di perangkat ini.</string>
+</resources>

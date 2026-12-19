@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Permissions</string>
+    <string name="permissions_summary_set">Everything is set</string>
+    <string name="permissions_summary_attention">%1$d need attention</string>
+    <string name="permissions_name_notifications">Notifications</string>
+    <string name="permissions_name_liveupdates">Live Activities</string>
+    <string name="permissions_name_background">Background App Refresh</string>
+    <string name="permissions_name_installupdates">Install updates</string>
+    <string name="permissions_name_mobiledata">Mobile data</string>
+    <string name="permissions_name_downloadfolder">Download location</string>
+    <string name="permissions_name_icloud">iCloud</string>
+    <string name="permissions_name_biometrics">Face ID or Touch ID</string>
+    <string name="permissions_name_photos">Photos</string>
+    <string name="permissions_name_camera">Camera</string>
+    <string name="permissions_body_notifications">New chapter alerts and reading reminders. Off, none are shown.</string>
+    <string name="permissions_body_liveupdates">Download progress on the lock screen and in the Dynamic Island. Off, it is not shown.</string>
+    <string name="permissions_body_background">Update checks while the app is closed. Off, they wait until you open the app.</string>
+    <string name="permissions_body_installupdates">Installing a new version from inside the app.</string>
+    <string name="permissions_body_mobiledata">Downloads and updates away from Wi-Fi. Off, they wait for Wi-Fi.</string>
+    <string name="permissions_body_downloadfolder">The folder you chose for saved chapters. If it can’t be opened, the app’s own folder is used.</string>
+    <string name="permissions_body_icloud">iCloud Sync and backups keep files in your iCloud Drive. Signed out, they cannot run.</string>
+    <string name="permissions_body_biometrics">Opens App Lock without the PIN. The system may ask the first time it is used.</string>
+    <string name="permissions_body_photos">Save Image adds a page to your photos. Off, it cannot save.</string>
+    <string name="permissions_body_camera">Take a photo to use as a title’s cover. Off, you can still pick one from your photos.</string>
+    <string name="permissions_status_not_asked">Not asked yet</string>
+    <string name="permissions_status_off">Off</string>
+    <string name="permissions_status_limited">Limited</string>
+    <string name="permissions_status_restricted">Restricted</string>
+    <string name="permissions_status_on">On</string>
+    <string name="permissions_status_ready">Ready</string>
+    <string name="permissions_status_signed_in">Signed in</string>
+    <string name="permissions_status_allowed">Allowed</string>
+    <string name="permissions_status_not_set_up">Not set up</string>
+    <string name="permissions_status_cant_open">Can’t open</string>
+    <string name="permissions_status_not_signed_in">Not signed in</string>
+    <string name="permissions_status_not_ready">Not ready</string>
+    <string name="permissions_action_allow">Allow</string>
+    <string name="permissions_action_open_settings">Open settings</string>
+    <string name="permissions_action_choose_folder">Choose folder</string>
+</resources>

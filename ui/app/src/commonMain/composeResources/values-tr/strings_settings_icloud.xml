@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_title">iCloud eşitleme</string>
+    <string name="icloud_status">Durum</string>
+    <string name="icloud_drive">iCloud Drive</string>
+    <string name="icloud_checking">Denetleniyor</string>
+    <string name="icloud_available">Kullanılabilir</string>
+    <string name="icloud_unavailable">Kullanılamıyor</string>
+    <string name="icloud_sign_in">Bunu kullanmak için Ayarlar uygulamasında iCloud’a giriş yapın.</string>
+    <string name="icloud_sync_section">Senkronizasyon</string>
+    <string name="icloud_sync">iCloud eşitleme</string>
+    <string name="icloud_sync_note">Kitaplığınızı, kategorilerinizi ve okuma geçmişinizi kendi iCloud Drive’ınızda tutar. Hesap gerekmez. Hesap senkronizasyonundan ayrıdır.</string>
+    <string name="icloud_auto">Otomatik eşitleme</string>
+    <string name="icloud_auto_note">Arka planda ve okurken, genellikle birkaç saniye içinde güncellenir.</string>
+    <string name="icloud_wifi_only">Yalnızca Wi-Fi’da eşitle</string>
+    <string name="icloud_wifi_only_note">Şimdi eşitle, mobil veri yerine Wi-Fi’ı bekler. VPN veya Kişisel Erişim Noktası bunu gizleyebilir.</string>
+    <string name="icloud_last_synced">Son eşitleme</string>
+    <string name="icloud_never">Hiçbir zaman</string>
+    <string name="icloud_sync_now">Şimdi eşitle</string>
+    <string name="icloud_syncing">Eşitleniyor</string>
+    <string name="icloud_handoff_section">Handoff</string>
+    <string name="icloud_handoff">Handoff</string>
+    <string name="icloud_handoff_note">Okuduğunuz bölüme başka bir Apple cihazında devam edin.</string>
+    <string name="icloud_devices">Cihazlar</string>
+    <string name="icloud_this_device">%1$s (bu cihaz)</string>
+    <string name="icloud_devices_empty">Reader’ı aynı Apple Kimliği ve açık iCloud eşitleme ile başka bir cihazda aç, burada görünür. Okumaya devam etmek için ona dokun.</string>
+    <string name="icloud_nothing_read">Henüz okunan yok</string>
+    <string name="icloud_device_name">Cihaz adı</string>
+    <string name="icloud_device_name_note">Diğer cihazlarınızda gösterilir.</string>
+    <string name="icloud_not_named">Adlandırılmadı</string>
+    <string name="icloud_data">iCloud verileri</string>
+    <string name="icloud_snapshot">Anlık görüntünde</string>
+    <string name="icloud_no_snapshot">Henüz anlık görüntü yok</string>
+    <string name="icloud_no_snapshot_note">Henüz hiçbir cihazınızdan iCloud’a senkronize edilen bir şey yok.</string>
+    <string name="icloud_retry">Yeniden denemek için dokunun.</string>
+    <string name="icloud_titles">%1$d başlık</string>
+    <string name="icloud_categories">%1$d kategori</string>
+    <string name="icloud_history">%1$d geçmiş satırı</string>
+    <string name="icloud_updated">Anlık görüntü güncellendi</string>
+    <string name="icloud_delete">iCloud anlık görüntüsünü sil</string>
+    <string name="icloud_deleting">Siliniyor</string>
+    <string name="icloud_delete_title">iCloud anlık görüntüsü silinsin mi?</string>
+    <string name="icloud_delete_body">Reader’ın iCloud Drive’ında sakladığı kitaplık, kategoriler ve geçmiş kaldırılır. Bu cihazdaki kitaplığın kalır.</string>
+    <string name="icloud_data_note">Anlık görüntüyü silmek yalnızca Reader’ın iCloud’daki eşitlenmiş kopyasını kaldırır. Bu cihazdaki hiçbir şeye dokunmaz.</string>
+</resources>

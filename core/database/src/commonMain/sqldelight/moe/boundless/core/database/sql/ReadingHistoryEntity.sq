@@ -1,0 +1,108 @@
+selectAllRecent:
+SELECT *
+FROM readingHistoryEntity
+ORDER BY timestampEpochMillis DESC, sourceId ASC, mangaId ASC, chapterId ASC;
+
+countAll:
+SELECT COUNT(*)
+FROM readingHistoryEntity;
+
+-- The first row of selectAllRecent alone, for a watcher of the newest row that needs no other.
+selectNewest:
+SELECT *
+FROM readingHistoryEntity
+ORDER BY timestampEpochMillis DESC, sourceId ASC, mangaId ASC, chapterId ASC
+LIMIT 1;
+
+selectForSeries:
+SELECT *
+FROM readingHistoryEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY timestampEpochMillis DESC, chapterId ASC;
+
+selectOne:
+SELECT *
+FROM readingHistoryEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+-- The row the reader touched last: the library's last read sort and the open chapter's share of the progress.
+selectNewestForSeries:
+SELECT *
+FROM readingHistoryEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY timestampEpochMillis DESC, chapterId ASC
+LIMIT 1;
+
+-- The row the Continue button resumes from: the highest chapter number, the newest of equals, and a row with no number
+-- only when no row has one. This is the Flutter `furthestForSeries`.
+selectFurthestForSeries:
+SELECT *
+FROM readingHistoryEntity
+WHERE sourceId = ? AND mangaId = ?
+ORDER BY chapterNumber IS NULL ASC, chapterNumber DESC, timestampEpochMillis DESC, chapterId ASC
+LIMIT 1;
+
+insertEntry:
+INSERT OR REPLACE INTO readingHistoryEntity (
+    sourceId, mangaId, chapterId, sourceLabel, title, subtitle, chapterIndex, chapterNumber, progressFraction,
+    timeReadMs, isNovel, timestampEpochMillis, updatedAtEpochMillis, coverUrl, contentRating
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+addReadingTime:
+UPDATE readingHistoryEntity
+SET timeReadMs = timeReadMs + ?
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+deleteOne:
+DELETE FROM readingHistoryEntity
+WHERE sourceId = ? AND mangaId = ? AND chapterId = ?;
+
+deleteForSeries:
+DELETE FROM readingHistoryEntity
+WHERE sourceId = ? AND mangaId = ?;
+
+-- Rows past the cap, oldest first. The caller banks their reading time before it deletes them.
+selectOldestBeyond:
+SELECT *
+FROM readingHistoryEntity
+ORDER BY timestampEpochMillis DESC, sourceId ASC, mangaId ASC, chapterId ASC
+LIMIT -1 OFFSET ?;
+
+-- Reading time of every row, for the total of the statistics. The caller adds the bank.
+sumTimeRead:
+SELECT COALESCE(SUM(timeReadMs), 0)
+FROM readingHistoryEntity;
+
+-- Rows read at or after a cutoff, newest first: the last two hours and today. A range of the recent index.
+selectSince:
+SELECT *
+FROM readingHistoryEntity
+WHERE timestampEpochMillis >= ?
+ORDER BY timestampEpochMillis DESC, sourceId ASC, mangaId ASC, chapterId ASC;
+
+deleteSince:
+DELETE FROM readingHistoryEntity
+WHERE timestampEpochMillis >= ?;
+
+-- Rows of titles with no saved entry. The entry is looked up by its primary key, once per history row.
+selectNotInLibrary:
+SELECT h.*
+FROM readingHistoryEntity AS h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM libraryEntryEntity AS e
+    WHERE e.sourceId = h.sourceId AND e.mangaId = h.mangaId
+)
+ORDER BY h.timestampEpochMillis DESC, h.sourceId ASC, h.mangaId ASC, h.chapterId ASC;
+
+deleteNotInLibrary:
+DELETE FROM readingHistoryEntity
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM libraryEntryEntity AS e
+    WHERE e.sourceId = readingHistoryEntity.sourceId AND e.mangaId = readingHistoryEntity.mangaId
+);
+
+deleteAll:
+DELETE FROM readingHistoryEntity;
