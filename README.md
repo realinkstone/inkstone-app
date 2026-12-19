@@ -60,7 +60,8 @@ app with its own look, and it runs the same extensions with the same contract.
 ## Download
 
 Builds are published on the [Releases](https://github.com/realinkstone/inkstone-app/releases) page:
-an APK for Android 8.0 and newer, a DMG for macOS, an MSI or EXE for Windows and a DEB for Linux.
+a DMG for macOS 14 and newer on Apple silicon (signed and notarised by Apple), an MSI or setup EXE
+for Windows 10 and 11, a DEB for Linux, and an APK for Android 8.0 and newer.
 The desktop app checks this page for a newer release and offers it, checked against the release's
 `SHA256SUMS.txt`.
 
@@ -72,24 +73,12 @@ The desktop app checks this page for a newer release and offers it, checked agai
    [inkstone.web.app](https://inkstone.web.app).
 3. Install the sources you want, then open **Browse**.
 
+On the desktop, sites that need a real browser open in the Chrome or Edge already on your
+computer. Where neither is installed, Inkstone downloads a Chromium component the first time it
+needs one.
+
 Inkstone does not include, endorse or host any content. What a source shows comes from the site it
 reads. The app's Disclaimer, Copyright, Terms and Privacy pages are under **You**.
-
-## Build from source
-
-You need JDK 17, and for Android the Android SDK (`local.properties` with `sdk.dir`).
-
-```bash
-./gradlew :desktopApp:run              # run the desktop app
-./gradlew :androidApp:assembleDebug    # Android debug build, installs as app.web.inkstone.debug
-./gradlew :desktopApp:packageDmg       # or packageMsi, packageExe, packageDeb
-```
-
-Desktop data lives in an `Inkstone` folder in your system's app data place. Set
-`BOUNDLESS_DATA_DIR` to use another folder while testing, so a test run never touches your library.
-
-On the desktop, sites that need a real browser use the Chrome or Edge already on your computer.
-Where neither is installed, Inkstone downloads a Chromium component the first time it needs one.
 
 ## How it is built
 
