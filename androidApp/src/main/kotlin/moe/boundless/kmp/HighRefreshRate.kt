@@ -1,13 +1,13 @@
 package moe.boundless.kmp
 
 import android.app.Activity
+import android.hardware.display.DisplayManager
 import android.os.Build
+import android.view.Display
 import android.view.Surface
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.ViewGroup
-import android.hardware.display.DisplayManager
-import android.view.Display
 import kotlin.math.abs
 
 /**

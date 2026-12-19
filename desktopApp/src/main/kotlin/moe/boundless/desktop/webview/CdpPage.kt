@@ -493,6 +493,7 @@ internal class CdpPage(
 
         /** The blank page, or the little page a window starts on: neither is a page the source asked for. */
         fun isStart(url: String): Boolean = url == BLANK || url.startsWith("data:")
+
         const val ERROR_PAGE = "chrome-error:"
         const val ABORTED = "net::ERR_ABORTED"
         const val LANGUAGES = "en-US,en"

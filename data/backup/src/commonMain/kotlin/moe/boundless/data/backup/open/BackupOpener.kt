@@ -103,7 +103,14 @@ public class BackupOpener(
                     }
 
                     ContainerKind.Zip -> {
-                        convert(payload, ImportContainerKind.Zip, ImportProbe(ImportContainerKind.Zip, zipEntries = zipEntriesOf(payload)), workDir, temps, isActive)
+                        convert(
+                            payload,
+                            ImportContainerKind.Zip,
+                            ImportProbe(ImportContainerKind.Zip, zipEntries = zipEntriesOf(payload)),
+                            workDir,
+                            temps,
+                            isActive,
+                        )
                     }
 
                     ContainerKind.Gzip, ContainerKind.Protobuf -> {
@@ -123,7 +130,11 @@ public class BackupOpener(
         try {
             val zip = fileSystem.openZip(payload)
             try {
-                zip.listRecursively("/".toPath()).map { it.name }.take(MAX_ZIP_NAMES).toList()
+                zip
+                    .listRecursively("/".toPath())
+                    .map { it.name }
+                    .take(MAX_ZIP_NAMES)
+                    .toList()
             } finally {
                 zip.close()
             }
@@ -296,6 +307,7 @@ public class BackupOpener(
 }
 
 internal object OpenMessages {
-    const val NOT_A_KNOWN_BACKUP: String = "That file is not a backup Inkstone reads: Inkstone, Boundless, Sumizuri, Mihon, Tachiyomi, Mangayomi or Paperback."
+    const val NOT_A_KNOWN_BACKUP: String =
+        "That file is not a backup Inkstone reads: Inkstone, Boundless, Sumizuri, Mihon, Tachiyomi, Mangayomi or Paperback."
     const val NO_CIPHER: String = "This device cannot open encrypted backups."
 }

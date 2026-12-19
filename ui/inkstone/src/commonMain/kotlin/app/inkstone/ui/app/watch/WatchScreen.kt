@@ -18,6 +18,7 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -56,6 +57,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -63,16 +66,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.foundation.focusable
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -352,7 +352,11 @@ private fun Player(
 
         upNext?.let { left ->
             UpNextCard(
-                label = ui.episodes.getOrNull(ui.current + 1)?.label.orEmpty(),
+                label =
+                    ui.episodes
+                        .getOrNull(ui.current + 1)
+                        ?.label
+                        .orEmpty(),
                 secondsLeft = left,
                 onPlay = {
                     upNext = null
@@ -439,7 +443,15 @@ private fun Controls(
             if (video.canSendElsewhere) {
                 Spacer(Modifier.width(10.dp))
                 val cast = if (video.screens != null) "Play on a TV" else "AirPlay"
-                Disc(InkIcons.AirPlay, cast, { if (video.screens != null) onPanel(WatchPanel.Screens) else video.pickScreen() }, on = vs.elsewhere)
+                Disc(InkIcons.AirPlay, cast, {
+                    if (video.screens !=
+                        null
+                    ) {
+                        onPanel(WatchPanel.Screens)
+                    } else {
+                        video.pickScreen()
+                    }
+                }, on = vs.elsewhere)
             }
         }
 
@@ -474,7 +486,11 @@ private fun Controls(
                         remaining -> "-" + clock(vs.durationMs - vs.positionMs)
                         else -> clock(vs.durationMs)
                     },
-                    Modifier.clip(CircleShape).clickable(role = Role.Button) { remaining = !remaining }.padding(horizontal = 6.dp, vertical = 2.dp),
+                    Modifier
+                        .clip(
+                            CircleShape,
+                        ).clickable(role = Role.Button) { remaining = !remaining }
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
                     style = InkText.kicker().copy(color = Ash),
                 )
             }
@@ -526,6 +542,7 @@ private fun Scrubber(
         contentAlignment = Alignment.CenterStart,
     ) {
         val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+
         fun at(x: Float): Float = (x / width).coerceIn(0f, 1f)
         Box(
             Modifier
@@ -536,9 +553,20 @@ private fun Scrubber(
                         while (true) {
                             val event = awaitPointerEvent()
                             when (event.type) {
-                                PointerEventType.Move, PointerEventType.Enter -> hover = at(event.changes.first().position.x)
-                                PointerEventType.Exit -> hover = null
-                                else -> Unit
+                                PointerEventType.Move, PointerEventType.Enter -> {
+                                    hover =
+                                        at(
+                                            event.changes
+                                                .first()
+                                                .position.x,
+                                        )
+                                }
+
+                                PointerEventType.Exit -> {
+                                    hover = null
+                                }
+
+                                else -> {}
                             }
                         }
                     }
@@ -554,9 +582,27 @@ private fun Scrubber(
                     ) { change, _ -> dragging = at(change.position.x) }
                 },
         )
-        Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)))
-        Box(Modifier.fillMaxWidth(buffered).height(3.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.38f)))
-        Box(Modifier.fillMaxWidth(shown).height(3.dp).clip(CircleShape).background(seal))
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.18f)),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth(buffered)
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.38f)),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth(shown)
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(seal),
+        )
         val knob = if (dragging != null || hover != null) 18.dp else 13.dp
         Box(
             Modifier
@@ -593,6 +639,7 @@ private fun VolumeBar(
         contentAlignment = Alignment.CenterStart,
     ) {
         val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+
         fun at(x: Float): Float = (x / width).coerceIn(0f, 1f)
         Box(
             Modifier
@@ -600,8 +647,20 @@ private fun VolumeBar(
                 .pointerInput(width) { detectTapGestures { onVolume(at(it.x)) } }
                 .pointerInput(width) { detectHorizontalDragGestures { change, _ -> onVolume(at(change.position.x)) } },
         )
-        Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)))
-        Box(Modifier.fillMaxWidth(volume.coerceIn(0f, 1f)).height(3.dp).clip(CircleShape).background(Chalk))
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.22f)),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth(volume.coerceIn(0f, 1f))
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(Chalk),
+        )
     }
 }
 
@@ -611,7 +670,11 @@ private fun Elsewhere(
     title: String,
     screen: String?,
 ) {
-    Column(Modifier.fillMaxSize().background(Night), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        Modifier.fillMaxSize().background(Night),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         InkIcon(InkIcons.AirPlay, tint = Ink.colors.seal, size = 56.dp)
         Spacer(Modifier.height(14.dp))
         BasicText("Playing on ${screen ?: "AirPlay"}", style = InkText.heading(24).copy(color = Chalk))
@@ -747,7 +810,14 @@ private fun SkipPill(
         enter = fadeIn(InkMotion.standard()) + slideInHorizontally { it / 3 },
         exit = fadeOut(InkMotion.standard()) + slideOutHorizontally { it / 3 },
     ) {
-        val word = if (intro != null) "Skip intro" else if (ui.hasNext) "Next episode" else "Skip ending"
+        val word =
+            if (intro != null) {
+                "Skip intro"
+            } else if (ui.hasNext) {
+                "Next episode"
+            } else {
+                "Skip ending"
+            }
         Pill(word, seal = true) {
             when {
                 intro != null -> video.seekTo((intro.end * 1000).toLong())
@@ -860,9 +930,11 @@ private fun Panels(
                 )
                 Spacer(Modifier.height(12.dp))
                 when (which) {
-                    WatchPanel.Episodes -> EpisodeList(ui) { index ->
-                        onDismiss()
-                        model.chooseEpisode(index)
+                    WatchPanel.Episodes -> {
+                        EpisodeList(ui) { index ->
+                            onDismiss()
+                            model.chooseEpisode(index)
+                        }
                     }
 
                     WatchPanel.Servers -> {
@@ -882,7 +954,9 @@ private fun Panels(
                         }
                     }
 
-                    WatchPanel.Screens -> ScreenList(video, vs, onDismiss)
+                    WatchPanel.Screens -> {
+                        ScreenList(video, vs, onDismiss)
+                    }
 
                     WatchPanel.Speed -> {
                         val chosen = SPEEDS.indexOfFirst { it == vs.speed }
@@ -907,18 +981,23 @@ private fun ScreenList(
     val flow = video.screens ?: return
     val found by flow.collectAsState()
     LaunchedEffect(Unit) { video.findScreens() }
-    val rows = buildList<Pair<Pair<String, String?>, () -> Unit>> {
-        if (vs.elsewhere && !vs.needsScreen) add(("This computer" to "Play here again") to { video.sendTo(null) })
-        if (video.hasSystemPicker) add(("AirPlay" to "Apple TV and AirPlay speakers") to { video.pickScreen() })
-        found.forEach { s -> add((s.name to null) to { video.sendTo(s) }) }
-    }
+    val rows =
+        buildList<Pair<Pair<String, String?>, () -> Unit>> {
+            if (vs.elsewhere && !vs.needsScreen) add(("This computer" to "Play here again") to { video.sendTo(null) })
+            if (video.hasSystemPicker) add(("AirPlay" to "Apple TV and AirPlay speakers") to { video.pickScreen() })
+            found.forEach { s -> add((s.name to null) to { video.sendTo(s) }) }
+        }
     val chosen = if (vs.elsewhere) rows.indexOfFirst { it.first.first == vs.elsewhereName } else -1
     Choices(rows.map { it.first }, chosen) { index ->
         rows[index].second()
         onDismiss()
     }
     BasicText(
-        if (found.isEmpty()) "Looking on your network. The TV must be on and on the same Wi-Fi." else "Not here? Turn the TV on, then open this again.",
+        if (found.isEmpty()) {
+            "Looking on your network. The TV must be on and on the same Wi-Fi."
+        } else {
+            "Not here? Turn the TV on, then open this again."
+        },
         Modifier.padding(horizontal = 22.dp, vertical = 14.dp),
         style = InkText.small().copy(color = Ash),
     )
@@ -980,7 +1059,13 @@ private fun EpisodeList(
                     .padding(horizontal = 22.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.width(3.dp).height(26.dp).clip(CircleShape).background(if (now) Ink.colors.seal else Color.Transparent))
+                Box(
+                    Modifier
+                        .width(3.dp)
+                        .height(26.dp)
+                        .clip(CircleShape)
+                        .background(if (now) Ink.colors.seal else Color.Transparent),
+                )
                 Spacer(Modifier.width(12.dp))
                 BasicText(
                     episode.label,
@@ -1002,7 +1087,11 @@ private const val MAX_SEASON_CHIPS = 12
 
 @Composable
 private fun Unavailable(onClose: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        Modifier.fillMaxSize().padding(32.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         BasicText("Video plays on Android for now", style = InkText.heading(24).copy(color = Chalk))
         Spacer(Modifier.height(8.dp))
         BasicText("The desktop player is on its way. Open this title on your phone to watch it.", style = InkText.body().copy(color = Ash))

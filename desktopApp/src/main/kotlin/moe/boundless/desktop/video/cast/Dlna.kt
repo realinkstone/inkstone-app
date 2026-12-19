@@ -66,7 +66,12 @@ internal object DlnaDiscovery {
         text: String,
         name: String,
     ): String? =
-        text.lineSequence().firstOrNull { it.startsWith("$name:", ignoreCase = true) }?.substringAfter(':')?.trim()?.takeIf { it.isNotEmpty() }
+        text
+            .lineSequence()
+            .firstOrNull { it.startsWith("$name:", ignoreCase = true) }
+            ?.substringAfter(':')
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
 
     /** Reads a device description: its name, its id and where its AVTransport takes commands. Null when it has none. */
     private fun describe(
@@ -74,7 +79,12 @@ internal object DlnaDiscovery {
         location: String,
     ): Renderer? =
         runCatching {
-            val request = HttpRequest.newBuilder(URI(location)).timeout(Duration.ofSeconds(3)).GET().build()
+            val request =
+                HttpRequest
+                    .newBuilder(URI(location))
+                    .timeout(Duration.ofSeconds(3))
+                    .GET()
+                    .build()
             val body = http.send(request, HttpResponse.BodyHandlers.ofByteArray()).body()
             val doc = xml().parse(ByteArrayInputStream(body))
             val device = doc.getElementsByTagName("device").item(0) as? Element ?: return null
@@ -107,7 +117,15 @@ internal object DlnaDiscovery {
         tag: String,
     ): String? {
         val nodes = parent.getElementsByTagName(tag)
-        return if (nodes.length > 0) nodes.item(0).textContent?.trim()?.takeIf { it.isNotEmpty() } else null
+        return if (nodes.length > 0) {
+            nodes
+                .item(0)
+                .textContent
+                ?.trim()
+                ?.takeIf { it.isNotEmpty() }
+        } else {
+            null
+        }
     }
 }
 
@@ -161,7 +179,8 @@ internal class DlnaRenderer(
     ): String {
         val envelope =
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
-                "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\">" +
+                "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" " +
+                "s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\">" +
                 "<s:Body><u:$action xmlns:u=\"$SERVICE\"><InstanceID>0</InstanceID>$args</u:$action></s:Body></s:Envelope>"
         val request =
             HttpRequest
@@ -185,10 +204,19 @@ internal class DlnaRenderer(
         fun tag(
             xml: String,
             name: String,
-        ): String? = Regex("<(?:\\w+:)?$name>([^<]*)</(?:\\w+:)?$name>").find(xml)?.groupValues?.get(1)?.trim()
+        ): String? =
+            Regex("<(?:\\w+:)?$name>([^<]*)</(?:\\w+:)?$name>")
+                .find(xml)
+                ?.groupValues
+                ?.get(1)
+                ?.trim()
 
         fun escape(text: String): String =
-            text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+            text
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
 
         fun clock(ms: Long): String {
             val s = (ms / 1000).coerceAtLeast(0)

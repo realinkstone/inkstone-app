@@ -1,9 +1,9 @@
 package moe.boundless.data.sources.integration
 
-import moe.boundless.core.common.Outcome
 import kotlinx.coroutines.flow.first
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.LogLevel
+import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.SourceSearchQuery
 import moe.boundless.core.testing.FakeHttpTransport
 import kotlin.test.Test

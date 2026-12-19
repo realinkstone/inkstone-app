@@ -32,8 +32,8 @@ import app.inkstone.ui.app.NavEffect
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
 import app.inkstone.ui.ink.InkEmpty
-import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkIconButton
+import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
 import app.inkstone.ui.ink.InkPageHead
 import app.inkstone.ui.ink.InkPillTabs
@@ -72,7 +72,10 @@ private fun LibraryBody(
     val grid = rememberLazyGridState()
     val nearEnd by remember {
         derivedStateOf {
-            val last = grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            val last =
+                grid.layoutInfo.visibleItemsInfo
+                    .lastOrNull()
+                    ?.index ?: 0
             last >= grid.layoutInfo.totalItemsCount - 8
         }
     }

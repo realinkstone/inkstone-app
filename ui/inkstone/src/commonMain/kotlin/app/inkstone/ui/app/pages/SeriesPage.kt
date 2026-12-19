@@ -1,14 +1,10 @@
 package app.inkstone.ui.app.pages
 
-import moe.boundless.core.model.SourceMedium
-import androidx.compose.runtime.remember
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.LocalIndication
-import app.inkstone.ui.ink.inkClickable
-import app.inkstone.ui.ink.inkPressScale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +27,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,14 +42,17 @@ import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
 import app.inkstone.ui.ink.InkEmpty
-import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkIconButton
+import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
 import app.inkstone.ui.ink.InkRule
 import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkSpace
 import app.inkstone.ui.ink.InkText
+import app.inkstone.ui.ink.inkClickable
+import app.inkstone.ui.ink.inkPressScale
 import moe.boundless.core.model.SeriesRef
+import moe.boundless.core.model.SourceMedium
 import moe.boundless.feature.series.ChapterRow
 import moe.boundless.feature.series.SeriesDestination
 import moe.boundless.feature.series.SeriesEvent
@@ -107,7 +107,10 @@ private fun SeriesBody(
                             onAction = pass ?: { onEvent(SeriesEvent.Retry) },
                         )
                     }
-                    else -> BasicText("Opening…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter))
+
+                    else -> {
+                        BasicText("Opening…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter))
+                    }
                 }
             }
             return@LazyColumn
@@ -183,7 +186,12 @@ private fun SeriesBody(
                     header.tags.take(14).forEach { tag ->
                         BasicText(
                             tag,
-                            Modifier.clip(InkShapes.Pill).background(c.tile).border(1.dp, c.hairline, InkShapes.Pill).padding(horizontal = 10.dp, vertical = 5.dp),
+                            Modifier
+                                .clip(
+                                    InkShapes.Pill,
+                                ).background(c.tile)
+                                .border(1.dp, c.hairline, InkShapes.Pill)
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
                             style = InkText.small().copy(color = c.text),
                         )
                     }
@@ -203,7 +211,19 @@ private fun SeriesBody(
             }
         }
         if (state.chapters.isLoading && state.chapters.rows.isEmpty()) {
-            item { BasicText(if (state.header?.medium == SourceMedium.Video) "Reading the episode list…" else "Reading the chapter list…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter)) }
+            item {
+                BasicText(
+                    if (state.header?.medium ==
+                        SourceMedium.Video
+                    ) {
+                        "Reading the episode list…"
+                    } else {
+                        "Reading the chapter list…"
+                    },
+                    style = InkText.small(),
+                    modifier = Modifier.padding(InkSpace.Gutter),
+                )
+            }
         }
         val video = state.header?.medium == SourceMedium.Video
         items(state.chapters.rows, key = { it.id }) { row -> Chapter(row, video, onEvent) }

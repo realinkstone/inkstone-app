@@ -1,12 +1,12 @@
 package app.inkstone.ui.app
 
-import app.inkstone.ui.ink.face.InkFaceCover
-import app.inkstone.ui.app.watch.InkVideo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import app.inkstone.ui.app.watch.InkVideo
+import app.inkstone.ui.ink.face.InkFaceCover
 import moe.boundless.core.common.NavRequest
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ChapterRef

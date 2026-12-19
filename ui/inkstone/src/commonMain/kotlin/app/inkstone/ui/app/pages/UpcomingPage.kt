@@ -60,6 +60,7 @@ internal fun UpcomingPage(nav: InkNavigator) {
     NavEffect(state.navRequest, { vm.onEvent(UpcomingEvent.NavHandled(it)) }) { d ->
         when (d) {
             is UpcomingDestination.OpenSeries -> nav.push(InkPage.Series(d.series))
+
             // The engine's Upcoming options are not part of Inkstone's Settings.
             UpcomingDestination.OpenSettings -> Unit
         }
@@ -158,11 +159,22 @@ private fun EmptyUpcoming(
 ) {
     val (title, body) =
         when (empty) {
-            UpcomingEmpty.NothingPredicted ->
-                "No guesses yet" to "Save titles and let Inkstone check them for a while. Once a title has a few dated chapters, its next one shows here."
-            UpcomingEmpty.AllHidden -> "Everything is hidden" to "Every title with a guess was hidden from this list."
-            UpcomingEmpty.NothingSoon -> "Nothing soon" to "No saved title is expected in the next few weeks."
-            UpcomingEmpty.None -> return
+            UpcomingEmpty.NothingPredicted -> {
+                "No guesses yet" to
+                    "Save titles and let Inkstone check them for a while. Once a title has a few dated chapters, its next one shows here."
+            }
+
+            UpcomingEmpty.AllHidden -> {
+                "Everything is hidden" to "Every title with a guess was hidden from this list."
+            }
+
+            UpcomingEmpty.NothingSoon -> {
+                "Nothing soon" to "No saved title is expected in the next few weeks."
+            }
+
+            UpcomingEmpty.None -> {
+                return
+            }
         }
     Column(Modifier.padding(top = 32.dp)) {
         InkEmpty(title, body, action = if (empty == UpcomingEmpty.NothingPredicted) "Open the library" else null, onAction = onLibrary)
@@ -181,7 +193,14 @@ private fun whenLine(row: UpcomingRow): String {
             else -> "In $d days"
         }
     val spread = if (row.windowDays > 0 && !row.onHiatus) ", give or take ${row.windowDays} d" else ""
-    val rhythm = if (row.intervalDays == 1) "daily" else if (row.intervalDays == 7) "weekly" else "every ${row.intervalDays} days"
+    val rhythm =
+        if (row.intervalDays == 1) {
+            "daily"
+        } else if (row.intervalDays == 7) {
+            "weekly"
+        } else {
+            "every ${row.intervalDays} days"
+        }
     return "$day$spread · $rhythm"
 }
 

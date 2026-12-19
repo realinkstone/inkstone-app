@@ -70,7 +70,9 @@ internal class SumizuriImporter(
     private fun titleOf(e: JsonObject): PlainTitle? {
         if (e.text("inLibrary") == "false") return null
         val id = e.text("externalId") ?: return null
-        val sourceId = e.text("sourceId") ?: e.text("sourceName")?.let { "sumizuri-" + it.lowercase().replace(Regex("[^a-z0-9]+"), "_") } ?: return null
+        val sourceId =
+            e.text("sourceId") ?: e.text("sourceName")?.let { "sumizuri-" + it.lowercase().replace(Regex("[^a-z0-9]+"), "_") }
+                ?: return null
         val sittings = HashMap<String, Long>()
         for (s in e.list("sessions")) {
             val url = s.text("url") ?: continue

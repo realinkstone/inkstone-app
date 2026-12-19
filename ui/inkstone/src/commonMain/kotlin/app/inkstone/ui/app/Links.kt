@@ -47,10 +47,20 @@ internal fun LinkInbox(nav: InkNavigator) {
                     PendingRepoLink.offer(link.url)
                     nav.select(InkTab.Extensions)
                 }
-                is AppLink.Search -> nav.select(InkTab.Search)
-                is AppLink.OpenSeries -> nav.push(InkPage.Series(link.series))
-                AppLink.ContinueReading -> nav.select(InkTab.Library)
-                else -> Unit
+
+                is AppLink.Search -> {
+                    nav.select(InkTab.Search)
+                }
+
+                is AppLink.OpenSeries -> {
+                    nav.push(InkPage.Series(link.series))
+                }
+
+                AppLink.ContinueReading -> {
+                    nav.select(InkTab.Library)
+                }
+
+                else -> {}
             }
         }
     }

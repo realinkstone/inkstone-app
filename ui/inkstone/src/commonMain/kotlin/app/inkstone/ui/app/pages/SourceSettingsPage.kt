@@ -106,7 +106,13 @@ internal fun SourceSettingsPage(
             group.fields.forEach { field -> item(key = "f:${field.key}") { Field(field, send) } }
         }
         if (state.groups.isEmpty()) {
-            item { BasicText("This extension has no options of its own.", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter)) }
+            item {
+                BasicText(
+                    "This extension has no options of its own.",
+                    style = InkText.small(),
+                    modifier = Modifier.padding(InkSpace.Gutter),
+                )
+            }
         }
         inkstoneChoices(state, send)
     }
@@ -122,7 +128,11 @@ private fun LazyListScope.inkstoneChoices(
     send: (SourceSettingsEvent) -> Unit,
 ) {
     group("In Inkstone")
-    item { Toggle("Show in Discover", "Off keeps it installed but out of Discover and Search", state.enabled) { send(SourceSettingsEvent.SetEnabled(it)) } }
+    item {
+        Toggle("Show in Discover", "Off keeps it installed but out of Discover and Search", state.enabled) {
+            send(SourceSettingsEvent.SetEnabled(it))
+        }
+    }
     item {
         Toggle("Always private", "Nothing read here goes into your history", state.alwaysIncognito) {
             send(SourceSettingsEvent.SetAlwaysIncognito(it))
@@ -132,7 +142,12 @@ private fun LazyListScope.inkstoneChoices(
         val declared = state.header?.declaredRating
         val picks = listOf(null, SourceContentRating.Safe, SourceContentRating.Mature, SourceContentRating.Restricted)
         val names = listOf("As declared" + (declared?.let { " (${ratingWord(it)})" } ?: ""), "Safe", "Mature", "Restricted")
-        Choice("Content rating", "How Inkstone treats this extension's titles", names, picks.indexOf(state.ratingOverride).coerceAtLeast(0)) {
+        Choice(
+            "Content rating",
+            "How Inkstone treats this extension's titles",
+            names,
+            picks.indexOf(state.ratingOverride).coerceAtLeast(0),
+        ) {
             send(SourceSettingsEvent.SetRatingOverride(picks[it]))
         }
     }
@@ -148,9 +163,18 @@ private fun LazyListScope.inkstoneChoices(
                 subtitle = account.website,
                 trailing = {
                     when {
-                        account.busy -> BasicText("Working…", style = InkText.small())
-                        account.loggedIn -> InkButton("Forget", { send(SourceSettingsEvent.ClearSavedLogin) }, kind = InkButtonKind.Ghost)
-                        account.canLogIn -> InkButton("Sign in", { send(SourceSettingsEvent.LogIn) })
+                        account.busy -> {
+                            BasicText("Working…", style = InkText.small())
+                        }
+
+                        account.loggedIn -> {
+                            InkButton("Forget", { send(SourceSettingsEvent.ClearSavedLogin) }, kind = InkButtonKind.Ghost)
+                        }
+
+                        account.canLogIn -> {
+                            InkButton("Sign in", { send(SourceSettingsEvent.LogIn) })
+                        }
+
                         else -> {}
                     }
                 },
@@ -161,14 +185,20 @@ private fun LazyListScope.inkstoneChoices(
         var asking by remember { mutableStateOf(false) }
         Row(Modifier.padding(horizontal = InkSpace.Gutter).padding(top = 28.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
-                state.isRemoving -> BasicText("Removing…", style = InkText.small())
+                state.isRemoving -> {
+                    BasicText("Removing…", style = InkText.small())
+                }
+
                 asking -> {
                     BasicText("Remove it and its settings?", style = InkText.small(), modifier = Modifier.weight(1f))
                     InkButton("Cancel", { asking = false }, kind = InkButtonKind.Quiet)
                     Spacer(Modifier.width(6.dp))
                     InkButton("Remove", { send(SourceSettingsEvent.Remove) })
                 }
-                else -> InkButton("Remove extension", { asking = true }, kind = InkButtonKind.Ghost, icon = InkIcons.Close)
+
+                else -> {
+                    InkButton("Remove extension", { asking = true }, kind = InkButtonKind.Ghost, icon = InkIcons.Close)
+                }
             }
         }
     }
@@ -181,26 +211,45 @@ private fun Field(
     send: (SourceSettingsEvent) -> Unit,
 ) {
     when (field) {
-        is SettingsFieldUi.Toggle -> Toggle(field.label, null, field.checked) { send(SourceSettingsEvent.SetToggle(field.key, it)) }
+        is SettingsFieldUi.Toggle -> {
+            Toggle(field.label, null, field.checked) { send(SourceSettingsEvent.SetToggle(field.key, it)) }
+        }
+
         is SettingsFieldUi.Select -> {
             val index = field.options.indexOfFirst { it.value == field.selected }
-            Choice(field.label, null, field.options.map { it.label }, index) { send(SourceSettingsEvent.SetSelect(field.key, field.options[it].value)) }
+            Choice(
+                field.label,
+                null,
+                field.options.map { it.label },
+                index,
+            ) { send(SourceSettingsEvent.SetSelect(field.key, field.options[it].value)) }
         }
-        is SettingsFieldUi.MultiSelect ->
+
+        is SettingsFieldUi.MultiSelect -> {
             Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
                 BasicText(field.label, style = InkText.title(), modifier = Modifier.padding(horizontal = InkSpace.Gutter))
                 Spacer(Modifier.height(8.dp))
                 FlowRow(
                     Modifier.padding(horizontal = InkSpace.Gutter),
-                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
-                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+                    horizontalArrangement =
+                        androidx.compose.foundation.layout.Arrangement
+                            .spacedBy(6.dp),
+                    verticalArrangement =
+                        androidx.compose.foundation.layout.Arrangement
+                            .spacedBy(6.dp),
                 ) {
                     field.options.forEach { option ->
-                        InkChip(option.label, selected = option.value in field.selected, onClick = { send(SourceSettingsEvent.ToggleMulti(field.key, option.value)) })
+                        InkChip(option.label, selected = option.value in field.selected, onClick = {
+                            send(SourceSettingsEvent.ToggleMulti(field.key, option.value))
+                        })
                     }
                 }
             }
-        is SettingsFieldUi.Text -> TextField(field, send)
+        }
+
+        is SettingsFieldUi.Text -> {
+            TextField(field, send)
+        }
     }
 }
 

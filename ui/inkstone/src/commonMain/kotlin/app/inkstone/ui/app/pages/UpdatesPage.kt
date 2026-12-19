@@ -110,7 +110,9 @@ internal fun UpdatesPage(nav: InkNavigator) {
             }
             state.groups.forEach { group ->
                 group.day?.let { day ->
-                    item(key = "day-$day") { InkKicker(dayName(day), Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 4.dp)) }
+                    item(
+                        key = "day-$day",
+                    ) { InkKicker(dayName(day), Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 4.dp)) }
                 }
                 items(group.rows, key = { "row-${it.key}" }) { row ->
                     UpdateRow(row) { vm.onEvent(UpdatesEvent.OpenTitle(row.series)) }
@@ -158,7 +160,13 @@ internal fun RowCover(
 
 @Composable
 private fun NewDot() {
-    Box(Modifier.padding(end = 8.dp).size(8.dp).clip(CircleShape).background(Ink.colors.seal))
+    Box(
+        Modifier
+            .padding(end = 8.dp)
+            .size(8.dp)
+            .clip(CircleShape)
+            .background(Ink.colors.seal),
+    )
 }
 
 /** A message from the page at its foot, in a pill, gone after a few seconds. */

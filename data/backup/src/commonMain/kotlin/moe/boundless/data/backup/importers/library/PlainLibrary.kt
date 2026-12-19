@@ -58,12 +58,19 @@ internal object PlainLibrary {
         now: Long,
     ): Outcome<Unit> {
         val shelfIds = LinkedHashMap<String, String>()
-        for (t in titles) for (s in t.shelves) {
-            val name = s.trim()
-            if (name.isNotEmpty() && name !in shelfIds) shelfIds[name] = "import-shelf-${shelfIds.size}"
+        for (t in titles) {
+            for (s in t.shelves) {
+                val name = s.trim()
+                if (name.isNotEmpty() && name !in shelfIds) shelfIds[name] = "import-shelf-${shelfIds.size}"
+            }
         }
         val categories =
-            shelfIds.entries.mapIndexed { i, (name, id) -> BackupCategory(Category(id = id, name = name, sortOrder = i, updatedAtEpochMillis = 0L)) }
+            shelfIds.entries.mapIndexed {
+                i,
+                (name, id),
+                ->
+                BackupCategory(Category(id = id, name = name, sortOrder = i, updatedAtEpochMillis = 0L))
+            }
         val seen = HashSet<SeriesRef>()
         val library = ArrayList<BackupLibraryRecord>()
         val history = ArrayList<HistoryRecord>()
@@ -141,9 +148,11 @@ internal object PlainLibrary {
 }
 
 // Small readers over a parsed JSON tree that never throw: a missing or odd value is null.
-internal fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString || it.content != "null" }?.content?.takeIf { it.isNotBlank() }
+internal fun JsonObject.text(key: String): String? =
+    (this[key] as? JsonPrimitive)?.takeIf { it.isString || it.content != "null" }?.content?.takeIf { it.isNotBlank() }
 
-internal fun JsonObject.flag(key: String): Boolean = (this[key] as? JsonPrimitive)?.let { it.booleanOrNull ?: (it.longOrNull == 1L) } ?: false
+internal fun JsonObject.flag(key: String): Boolean =
+    (this[key] as? JsonPrimitive)?.let { it.booleanOrNull ?: (it.longOrNull == 1L) } ?: false
 
 internal fun JsonObject.number(key: String): Double? = (this[key] as? JsonPrimitive)?.let { it.doubleOrNull ?: it.content.toDoubleOrNull() }
 
@@ -162,7 +171,18 @@ internal fun JsonObject.list(key: String): List<JsonObject> = (this[key] as? Jso
 
 internal fun JsonObject.strings(key: String): List<String> =
     when (val v: JsonElement? = this[key]) {
-        is JsonArray -> v.mapNotNull { (it as? JsonPrimitive)?.content?.trim()?.takeIf { s -> s.isNotEmpty() } }
-        is JsonPrimitive -> v.content.split(',').map { it.trim() }.filter { it.isNotEmpty() && it != "null" }
-        else -> emptyList()
+        is JsonArray -> {
+            v.mapNotNull { (it as? JsonPrimitive)?.content?.trim()?.takeIf { s -> s.isNotEmpty() } }
+        }
+
+        is JsonPrimitive -> {
+            v.content
+                .split(',')
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && it != "null" }
+        }
+
+        else -> {
+            emptyList()
+        }
     }

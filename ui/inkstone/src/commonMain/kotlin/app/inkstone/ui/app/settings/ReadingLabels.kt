@@ -39,7 +39,8 @@ internal val READING_LABELS: Map<String, String> =
         "chapterNavigation_buttons" to "Buttons",
         "chapterNavigation_infiniteScroll" to "Infinite Scroll",
         "chapterNavigation_pull" to "Pull",
-        "chapterNavigation_summary" to "How the next chapter opens at the end of one, in comics and novels. Infinite Scroll joins chapters into one scroll.",
+        "chapterNavigation_summary" to
+            "How the next chapter opens at the end of one, in comics and novels. Infinite Scroll joins chapters into one scroll.",
         "chapterOrder" to "Chapter Order",
         "chapterOrder_newestFirst" to "Newest First",
         "chapterOrder_oldestFirst" to "Oldest First",
@@ -48,7 +49,8 @@ internal val READING_LABELS: Map<String, String> =
         "chapterTitleCard_summary" to "Briefly names the chapter you move into, in comics and novels.",
         "clearTitleFilters" to "Clear All Title Filters",
         "clearTitleFilters_confirm_action" to "Clear",
-        "clearTitleFilters_confirm_message" to "Titles with a color filter of their own go back to the color filter above. Nothing else about them changes.",
+        "clearTitleFilters_confirm_message" to
+            "Titles with a color filter of their own go back to the color filter above. Nothing else about them changes.",
         "clearTitleFilters_confirm_title" to "Clear All Title Filters?",
         "clearTitleFilters_count_one" to "%lld title has a color filter of its own.",
         "clearTitleFilters_count_other" to "%lld titles have a color filter of their own.",
@@ -453,7 +455,8 @@ internal val READING_LABELS: Map<String, String> =
         "ui_grid_presets_title" to "Use Preset Layouts?",
         "ui_grid_reset" to "Reset to Defaults",
         "ui_grid_reset_action" to "Reset",
-        "ui_grid_reset_message_comics" to "Rebuilds the grid from your Tap Zones preset and Show Actions on Long Tap setting. Your changes to the grid are lost.",
+        "ui_grid_reset_message_comics" to
+            "Rebuilds the grid from your Tap Zones preset and Show Actions on Long Tap setting. Your changes to the grid are lost.",
         "ui_grid_reset_message_novels" to "Rebuilds the grid from your Tap Zones preset. Your changes to the grid are lost.",
         "ui_grid_reset_title" to "Reset to Defaults?",
         "ui_grid_title" to "Customize Tap Grid",
@@ -476,7 +479,8 @@ internal val READING_LABELS: Map<String, String> =
         "ui_value_points" to "%1\$spt",
         "ui_value_seconds" to "%1\$s s",
         "upscaleWebtoonPages" to "Upscale Webtoon Pages",
-        "upscaleWebtoonPages_summary" to "Sharpens long-strip pages as you read with the on-device Real-ESRGAN anime model. Uses more battery.",
+        "upscaleWebtoonPages_summary" to
+            "Sharpens long-strip pages as you read with the on-device Real-ESRGAN anime model. Uses more battery.",
         "volumeKeyScrollPercent" to "Volume Key Scroll Distance",
         "volumeKeyScrollPercent_summary" to "How far a volume key scrolls a long strip.",
         "volumeKeysPageTurn" to "Volume Keys",

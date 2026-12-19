@@ -30,7 +30,16 @@ internal object SumizuriContainer {
         file: Path,
         target: () -> Path,
     ): Outcome<Path?> {
-        val head = fileSystem.source(file).buffer().use { s -> s.peek().let { p -> if (p.request(MAGIC.size + 3L)) p.readByteArray(MAGIC.size + 3L) else ByteArray(0) } }
+        val head =
+            fileSystem.source(file).buffer().use { s ->
+                s.peek().let { p ->
+                    if (p.request(MAGIC.size + 3L)) {
+                        p.readByteArray(MAGIC.size + 3L)
+                    } else {
+                        ByteArray(0)
+                    }
+                }
+            }
         if (head.size < MAGIC.size + 3 || !head.copyOf(MAGIC.size).contentEquals(MAGIC)) return Outcome.Success(null)
         val version = head[MAGIC.size].toInt()
         val compression = head[MAGIC.size + 1].toInt()

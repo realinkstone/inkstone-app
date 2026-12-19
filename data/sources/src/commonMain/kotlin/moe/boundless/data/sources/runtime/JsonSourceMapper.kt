@@ -1,8 +1,5 @@
 package moe.boundless.data.sources.runtime
 
-import kotlin.math.roundToInt
-import kotlin.math.floor
-import kotlin.math.abs
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -17,6 +14,9 @@ import moe.boundless.core.model.contentRatingFromGenres
 import moe.boundless.core.model.contentRatingFromMinimumAge
 import moe.boundless.core.model.raisedContentRating
 import moe.boundless.data.sources.descramble.DescrambleRecipe
+import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.roundToInt
 
 /**
  * Turns the plain JSON a source returns into domain types, a port of the `fromJson` factories of the Flutter models.

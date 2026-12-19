@@ -37,6 +37,7 @@ import moe.boundless.desktop.resilience.Resilience
 import moe.boundless.desktop.ui.common.BlurSettingStore
 import moe.boundless.desktop.ui.common.EdgeBlurPolicy
 import moe.boundless.desktop.ui.common.LocalEdgeBlur
+import moe.boundless.desktop.ui.inkstone.InkstoneDesktop
 import moe.boundless.desktop.ui.nav.LocalNavigator
 import moe.boundless.desktop.ui.nav.LocalPageHost
 import moe.boundless.desktop.ui.nav.Navigator
@@ -59,7 +60,6 @@ import moe.boundless.kmp.ui.panel.AmbientBackdrop
 import moe.boundless.kmp.ui.panel.BackdropBehind
 import moe.boundless.kmp.ui.theme.panel
 import moe.boundless.ui.app.ProvideAppLanguage
-import moe.boundless.desktop.ui.inkstone.InkstoneDesktop
 import org.koin.core.Koin
 
 /** The window's keys: the shortcuts go to the page that is showing, Escape to the newest thing that can be backed out of. */

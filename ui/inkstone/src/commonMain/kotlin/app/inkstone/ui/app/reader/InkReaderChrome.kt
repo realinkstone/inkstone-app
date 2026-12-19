@@ -1,14 +1,11 @@
 package app.inkstone.ui.app.reader
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.LocalIndication
-import app.inkstone.ui.ink.inkClickable
-import app.inkstone.ui.ink.inkPressScale
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,6 +13,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -61,6 +59,8 @@ import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkIcon
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkText
+import app.inkstone.ui.ink.inkClickable
+import app.inkstone.ui.ink.inkPressScale
 import moe.boundless.feature.reader.ReaderEvent
 import moe.boundless.feature.reader.ReaderUiState
 
@@ -92,7 +92,12 @@ public fun InkReaderChrome(
                 InkIcons.Back,
                 "Close",
                 { onEvent(ReaderEvent.Close) },
-                Modifier.align(Alignment.TopStart).padding(top = contentPadding.calculateTopPadding() + 8.dp).then(side).padding(start = 12.dp),
+                Modifier
+                    .align(
+                        Alignment.TopStart,
+                    ).padding(top = contentPadding.calculateTopPadding() + 8.dp)
+                    .then(side)
+                    .padding(start = 12.dp),
             )
             return@Box
         }
@@ -139,7 +144,9 @@ private fun Top(
     Box(
         Modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.72f), Color.Black.copy(alpha = 0.35f), Color.Transparent))),
+            .background(
+                Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.72f), Color.Black.copy(alpha = 0.35f), Color.Transparent)),
+            ),
     ) {
         Row(
             side.padding(top = insets.calculateTopPadding() + 8.dp, start = 12.dp, end = 12.dp, bottom = 28.dp).fillMaxWidth(),
@@ -208,7 +215,13 @@ private fun Bottom(
                         maxLines = 1,
                     )
                     BasicText(
-                        if (model.opensJump) "TAP TO JUMP" else if (model.percent) "OF THE CHAPTER" else "PAGE",
+                        if (model.opensJump) {
+                            "TAP TO JUMP"
+                        } else if (model.percent) {
+                            "OF THE CHAPTER"
+                        } else {
+                            "PAGE"
+                        },
                         style = InkText.kicker(),
                         maxLines = 1,
                     )
@@ -221,7 +234,13 @@ private fun Bottom(
             Scrubber(model.fraction, model.reverse, onScrub)
             model.translating?.let { f ->
                 Spacer(Modifier.height(8.dp))
-                Box(Modifier.fillMaxWidth().height(2.dp).clip(CircleShape).background(c.hairline)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .clip(CircleShape)
+                        .background(c.hairline),
+                ) {
                     Box(Modifier.fillMaxWidth(f.coerceIn(0f, 1f)).fillMaxHeight().background(c.seal.copy(alpha = 0.6f)))
                 }
             }
@@ -304,6 +323,7 @@ private fun Scrubber(
         contentAlignment = Alignment.CenterStart,
     ) {
         val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+
         fun at(x: Float): Float = (x / width).coerceIn(0f, 1f).let { if (reverse) 1f - it else it }
         Box(
             Modifier
@@ -322,7 +342,13 @@ private fun Scrubber(
                 },
         )
         val visual = if (reverse) 1f - shown else shown
-        Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(c.hairline))
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(c.hairline),
+        )
         Box(
             Modifier
                 .fillMaxWidth(visual)

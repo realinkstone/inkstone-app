@@ -180,7 +180,13 @@ internal class CastingInkVideo(
                     }
                     follow(tv)
                 } catch (e: Exception) {
-                    remote.update { it.copy(buffering = false, playing = false, error = "${tv.renderer.name} did not play it: ${e.message.orEmpty()}") }
+                    remote.update {
+                        it.copy(
+                            buffering = false,
+                            playing = false,
+                            error = "${tv.renderer.name} did not play it: ${e.message.orEmpty()}",
+                        )
+                    }
                 }
             }
     }
@@ -216,7 +222,11 @@ internal class CastingInkVideo(
         if (tv == null) {
             here()
         } else {
-            scope.launch(Dispatchers.IO) { runCatching { tvAction(tv) }.onFailure { e -> remote.update { s -> s.copy(error = e.message) } } }
+            scope.launch(Dispatchers.IO) {
+                runCatching { tvAction(tv) }.onFailure { e ->
+                    remote.update { s -> s.copy(error = e.message) }
+                }
+            }
         }
     }
 

@@ -41,7 +41,8 @@ internal class MangayomiImporter(
 ) : ForeignImporter {
     override val origin: BackupOrigin = BackupOrigin.Mangayomi
 
-    override fun claims(probe: ImportProbe): Boolean = probe.container == ImportContainerKind.Zip && probe.zipEntries.any { it.endsWith(".db") }
+    override fun claims(probe: ImportProbe): Boolean =
+        probe.container == ImportContainerKind.Zip && probe.zipEntries.any { it.endsWith(".db") }
 
     override fun convert(
         input: ImportInput,
@@ -69,7 +70,12 @@ internal class MangayomiImporter(
                 null
             } ?: return Outcome.Failure(AppError.InvalidInput("This Mangayomi backup could not be read."))
         input.ensureActive()
-        val shelfNames = root.list("categories").mapNotNull { c -> c.text("id")?.let { it to (c.text("name") ?: return@mapNotNull null) } }.toMap()
+        val shelfNames =
+            root
+                .list("categories")
+                .mapNotNull { c ->
+                    c.text("id")?.let { it to (c.text("name") ?: return@mapNotNull null) }
+                }.toMap()
         val chaptersOf = root.list("chapters").groupBy { it.text("mangaId") }
         val readAt = HashMap<String, Long>()
         for (h in root.list("history")) {
@@ -111,7 +117,13 @@ internal class MangayomiImporter(
 
     // Mangayomi keeps no chapter number, only the name: "Chapter 12.5", "Ch. 3", "Episode 7".
     private fun numberIn(name: String?): Double? =
-        name?.let { Regex("""(?i)(?:ch(?:apter)?|ep(?:isode)?)\.?\s*(\d+(?:\.\d+)?)""").find(it)?.groupValues?.get(1)?.toDoubleOrNull() }
+        name?.let {
+            Regex("""(?i)(?:ch(?:apter)?|ep(?:isode)?)\.?\s*(\d+(?:\.\d+)?)""")
+                .find(it)
+                ?.groupValues
+                ?.get(1)
+                ?.toDoubleOrNull()
+        }
 
     private companion object {
         const val APP_NAME = "Mangayomi"

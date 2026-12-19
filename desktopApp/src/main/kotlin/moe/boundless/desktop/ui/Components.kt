@@ -375,7 +375,14 @@ internal fun NoticeHost(
                 ) {
                     Box(Modifier.size(7.dp).clip(CircleShape).background(ink.seal))
                     Spacer(Modifier.width(10.dp))
-                    androidx.compose.foundation.text.BasicText(text, style = app.inkstone.ui.ink.InkText.small().copy(color = ink.ink))
+                    androidx.compose.foundation.text
+                        .BasicText(
+                            text,
+                            style =
+                                app.inkstone.ui.ink.InkText
+                                    .small()
+                                    .copy(color = ink.ink),
+                        )
                 }
             }
         }

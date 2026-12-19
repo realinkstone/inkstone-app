@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.InkPage
 import app.inkstone.ui.app.InkSettings
-import androidx.compose.foundation.lazy.items
 import app.inkstone.ui.app.LocalInkstoneHost
 import app.inkstone.ui.ink.InkCard
 import app.inkstone.ui.ink.InkIcon
@@ -35,10 +35,22 @@ import app.inkstone.ui.ink.InkText
 internal fun YouPage(nav: InkNavigator) {
     val host = LocalInkstoneHost.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
-        item { InkPageHead(kicker = "Settings", lead = "Make it", seal = "yours.", modifier = Modifier.padding(top = 20.dp, bottom = 20.dp)) }
+        item {
+            InkPageHead(
+                kicker = "Settings",
+                lead = "Make it",
+                seal = "yours.",
+                modifier = Modifier.padding(top = 20.dp, bottom = 20.dp),
+            )
+        }
         item {
             InkKicker("Reading", Modifier.padding(start = InkSpace.Gutter, bottom = 4.dp))
-            InkRow("History", subtitle = "Every chapter you opened", onClick = { nav.push(InkPage.History) }, leading = { InkIcon(InkIcons.History) })
+            InkRow(
+                "History",
+                subtitle = "Every chapter you opened",
+                onClick = { nav.push(InkPage.History) },
+                leading = { InkIcon(InkIcons.History) },
+            )
         }
         item { InkKicker("Settings", Modifier.padding(start = InkSpace.Gutter, top = 24.dp, bottom = 4.dp)) }
         items(InkSettings.entries.toList(), key = { it.name }) { s ->
@@ -54,7 +66,9 @@ internal fun YouPage(nav: InkNavigator) {
         }
         item {
             InkKicker("Inkstone", Modifier.padding(start = InkSpace.Gutter, top = 24.dp, bottom = 4.dp))
-            InkRow("Website", subtitle = "inkstone.web.app", onClick = { host.openUrl(app.inkstone.ui.app.InkLinks.WEBSITE) }, leading = { InkIcon(InkIcons.Globe) })
+            InkRow("Website", subtitle = "inkstone.web.app", onClick = {
+                host.openUrl(app.inkstone.ui.app.InkLinks.WEBSITE)
+            }, leading = { InkIcon(InkIcons.Globe) })
             InkRow(
                 "Build an extension",
                 subtitle = "The guide and the contract",
@@ -82,7 +96,11 @@ internal fun YouPage(nav: InkNavigator) {
             )
         }
         item { InkKicker("Legal", Modifier.padding(start = InkSpace.Gutter, top = 24.dp, bottom = 4.dp)) }
-        items(app.inkstone.ui.app.InkLegal.entries.toList(), key = { "legal-" + it.name }) { doc ->
+        items(
+            app.inkstone.ui.app.InkLegal.entries
+                .toList(),
+            key = { "legal-" + it.name },
+        ) { doc ->
             InkRow(doc.title, subtitle = doc.note, onClick = { nav.push(InkPage.Legal(doc)) }, leading = { InkIcon(InkIcons.Chapters) })
         }
         item {

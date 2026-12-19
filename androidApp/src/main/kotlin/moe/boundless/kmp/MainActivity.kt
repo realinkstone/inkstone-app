@@ -14,7 +14,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
-import app.inkstone.ui.app.InkstoneApp
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
@@ -22,6 +21,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import app.inkstone.ui.app.InkstoneApp
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
@@ -117,7 +117,9 @@ class MainActivity : ComponentActivity() {
         primeLookEnvironment(this, app.lookEnvironment)
         // Read before the first frame so a chosen language never flashes the device's first.
         val firstLanguage = runBlocking { languages.language.first() }
-        val inkstoneHost = moe.boundless.kmp.inkstone.AndroidInkstoneHost(applicationContext)
+        val inkstoneHost =
+            moe.boundless.kmp.inkstone
+                .AndroidInkstoneHost(applicationContext)
         setContent {
             val language by languages.language.collectAsStateWithLifecycle(firstLanguage)
             // Above the theme on purpose: the theme overrides the night bit this reads.

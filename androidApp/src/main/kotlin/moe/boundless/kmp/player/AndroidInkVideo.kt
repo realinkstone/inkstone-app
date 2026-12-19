@@ -104,7 +104,11 @@ internal class AndroidInkVideo(
 
     override fun chooseAudio(id: String) {
         val chosen = override(C.TRACK_TYPE_AUDIO, id) ?: return
-        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().setOverrideForType(chosen).build()
+        player.trackSelectionParameters =
+            player.trackSelectionParameters
+                .buildUpon()
+                .setOverrideForType(chosen)
+                .build()
     }
 
     override fun stop() {
@@ -131,7 +135,7 @@ internal class AndroidInkVideo(
         mutable.update {
             it.copy(
                 playing = p.isPlaying,
-                buffering = p.playbackState == Player.STATE_BUFFERING || p.playbackState == Player.STATE_IDLE && it.error == null,
+                buffering = p.playbackState == Player.STATE_BUFFERING || (p.playbackState == Player.STATE_IDLE && it.error == null),
                 positionMs = p.currentPosition.coerceAtLeast(0),
                 durationMs = duration,
                 bufferedMs = p.bufferedPosition.coerceAtLeast(0),
@@ -170,7 +174,10 @@ internal class AndroidInkVideo(
         id: String,
     ): TrackSelectionOverride? {
         val (g, t) = id.split(':').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 } ?: return null
-        val group = player.currentTracks.groups.getOrNull(g)?.takeIf { it.type == type } ?: return null
+        val group =
+            player.currentTracks.groups
+                .getOrNull(g)
+                ?.takeIf { it.type == type } ?: return null
         return TrackSelectionOverride(group.mediaTrackGroup, t)
     }
 
@@ -196,21 +203,29 @@ internal class AndroidInkVideo(
             hlsKey = stream.hlsKey,
         )
 
-        fun languageName(code: String): String = java.util.Locale.forLanguageTag(code).displayLanguage.ifBlank { code }
+        fun languageName(code: String): String =
+            java.util.Locale
+                .forLanguageTag(code)
+                .displayLanguage
+                .ifBlank { code }
 
         // What the viewer reads when a stream stops: short, and about what they can do.
         fun describe(error: PlaybackException): String =
             when (error.errorCode) {
                 PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> "the server refused the video."
+
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
                 -> "the connection dropped."
+
                 PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
                 PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED,
                 -> "the video file was damaged."
+
                 PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
                 PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED,
                 -> "this phone cannot play its format."
+
                 else -> "it stopped (${error.errorCodeName})."
             }
     }

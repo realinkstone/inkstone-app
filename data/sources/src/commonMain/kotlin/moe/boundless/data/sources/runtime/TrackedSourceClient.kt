@@ -1,6 +1,5 @@
 package moe.boundless.data.sources.runtime
 
-import moe.boundless.core.model.VideoStream
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import moe.boundless.core.common.Outcome
@@ -11,6 +10,7 @@ import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceManga
 import moe.boundless.core.model.SourceSearchPage
 import moe.boundless.core.model.SourceSearchQuery
+import moe.boundless.core.model.VideoStream
 
 /**
  * Tells the runtime when a call is running, so it never closes an engine in the middle of a screen's request. [begin]

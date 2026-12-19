@@ -1,7 +1,7 @@
 package moe.boundless.data.backup
 
-import moe.boundless.data.backup.importers.mihonImporterModule
 import moe.boundless.data.backup.importers.foreignLibraryImporterModule
+import moe.boundless.data.backup.importers.mihonImporterModule
 import moe.boundless.data.backup.importers.paperbackImporterModule
 import moe.boundless.data.backup.importers.rnImporterModule
 import moe.boundless.data.backup.open.openModule

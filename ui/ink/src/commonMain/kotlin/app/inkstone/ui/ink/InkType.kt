@@ -5,12 +5,13 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -24,7 +25,6 @@ import app.inkstone.ui.ink.resources.inter_regular
 import app.inkstone.ui.ink.resources.inter_semibold
 import app.inkstone.ui.ink.resources.plex_mono_medium
 import app.inkstone.ui.ink.resources.plex_mono_regular
-import androidx.compose.ui.node.currentValueOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.Font
 
@@ -71,19 +71,29 @@ public object InkText {
     /** A section head in serif. */
     @Composable
     public fun heading(size: Int = 26): TextStyle =
-        TextStyle(fontFamily = Ink.fonts.serif, fontSize = size.sp, lineHeight = (size * 1.1f).sp, letterSpacing = (-0.01).em, color = Ink.colors.ink)
+        TextStyle(
+            fontFamily = Ink.fonts.serif,
+            fontSize = size.sp,
+            lineHeight = (size * 1.1f).sp,
+            letterSpacing = (-0.01).em,
+            color = Ink.colors.ink,
+        )
 
     @Composable
     public fun title(): TextStyle =
-        TextStyle(fontFamily = Ink.fonts.sans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, color = Ink.colors.ink)
+        TextStyle(
+            fontFamily = Ink.fonts.sans,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp,
+            lineHeight = 20.sp,
+            color = Ink.colors.ink,
+        )
 
     @Composable
-    public fun body(): TextStyle =
-        TextStyle(fontFamily = Ink.fonts.sans, fontSize = 15.sp, lineHeight = 23.sp, color = Ink.colors.text)
+    public fun body(): TextStyle = TextStyle(fontFamily = Ink.fonts.sans, fontSize = 15.sp, lineHeight = 23.sp, color = Ink.colors.text)
 
     @Composable
-    public fun small(): TextStyle =
-        TextStyle(fontFamily = Ink.fonts.sans, fontSize = 13.sp, lineHeight = 18.sp, color = Ink.colors.muted)
+    public fun small(): TextStyle = TextStyle(fontFamily = Ink.fonts.sans, fontSize = 13.sp, lineHeight = 18.sp, color = Ink.colors.muted)
 
     /** Buttons and pills. */
     @Composable
@@ -104,12 +114,19 @@ public object InkText {
     /** A figure in a stat strip. */
     @Composable
     public fun figure(size: Int = 40): TextStyle =
-        TextStyle(fontFamily = Ink.fonts.serif, fontSize = size.sp, lineHeight = size.sp, letterSpacing = (-0.03).em, color = Ink.colors.ink)
+        TextStyle(
+            fontFamily = Ink.fonts.serif,
+            fontSize = size.sp,
+            lineHeight = size.sp,
+            letterSpacing = (-0.03).em,
+            color = Ink.colors.ink,
+        )
 
     /** The seal word of a headline: serif italic in the seal colour. */
     @Composable
     public fun italicSeal(): androidx.compose.ui.text.SpanStyle =
-        androidx.compose.ui.text.SpanStyle(fontStyle = FontStyle.Italic, color = Ink.colors.seal)
+        androidx.compose.ui.text
+            .SpanStyle(fontStyle = FontStyle.Italic, color = Ink.colors.seal)
 }
 
 /**
@@ -129,7 +146,9 @@ private class PressTintNode(
 ) : Modifier.Node(),
     DrawModifierNode,
     androidx.compose.ui.node.CompositionLocalConsumerModifierNode {
-    private val level = androidx.compose.animation.core.Animatable(0f)
+    private val level =
+        androidx.compose.animation.core
+            .Animatable(0f)
 
     override fun onAttach() {
         coroutineScope.launch {
@@ -138,13 +157,16 @@ private class PressTintNode(
                 coroutineScope.launch {
                     level.animateTo(
                         if (down) 1f else 0f,
-                        androidx.compose.animation.core.tween(if (down) 90 else 320, easing = InkMotion.Standard),
+                        androidx.compose.animation.core
+                            .tween(if (down) 90 else 320, easing = InkMotion.Standard),
                     )
                 }
             }
         }
         coroutineScope.launch {
-            androidx.compose.runtime.snapshotFlow { level.value }.collect { invalidateDraw() }
+            androidx.compose.runtime
+                .snapshotFlow { level.value }
+                .collect { invalidateDraw() }
         }
     }
 

@@ -1,7 +1,5 @@
 package app.inkstone.ui.app.pages
 
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
@@ -41,6 +39,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -108,9 +108,21 @@ internal fun CoverSkeleton(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier) {
-        Box(Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(InkShapes.Cover).inkShimmer(phase))
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(2f / 3f)
+                .clip(InkShapes.Cover)
+                .inkShimmer(phase),
+        )
         Spacer(Modifier.height(8.dp))
-        Box(Modifier.fillMaxWidth(0.8f).height(10.dp).clip(CircleShape).inkShimmer(phase))
+        Box(
+            Modifier
+                .fillMaxWidth(0.8f)
+                .height(10.dp)
+                .clip(CircleShape)
+                .inkShimmer(phase),
+        )
     }
 }
 
@@ -120,7 +132,14 @@ internal fun RowSkeleton(showTitle: Boolean = true) {
     val phase = rememberShimmer()
     Column(Modifier.fillMaxWidth()) {
         if (showTitle) {
-            Box(Modifier.padding(horizontal = InkSpace.Gutter).width(140.dp).height(18.dp).clip(CircleShape).inkShimmer(phase))
+            Box(
+                Modifier
+                    .padding(horizontal = InkSpace.Gutter)
+                    .width(140.dp)
+                    .height(18.dp)
+                    .clip(CircleShape)
+                    .inkShimmer(phase),
+            )
             Spacer(Modifier.height(14.dp))
         }
         Row(
@@ -135,7 +154,13 @@ internal fun RowSkeleton(showTitle: Boolean = true) {
 internal fun HeroSkeleton() {
     val phase = rememberShimmer()
     Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
-        Box(Modifier.fillMaxWidth().height(HeroHeight).clip(InkShapes.Card).inkShimmer(phase))
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(HeroHeight)
+                .clip(InkShapes.Card)
+                .inkShimmer(phase),
+        )
         Spacer(Modifier.height(30.dp))
     }
 }
@@ -294,10 +319,11 @@ private fun HeroCard(
             )
         }
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(18.dp)) {
-            val facts = buildList {
-                card.score?.let { add("Score " + formatScore(it)) }
-                addAll(card.genres)
-            }
+            val facts =
+                buildList {
+                    card.score?.let { add("Score " + formatScore(it)) }
+                    addAll(card.genres)
+                }
             if (facts.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     facts.take(4).forEach { HeroTag(it) }
@@ -307,14 +333,26 @@ private fun HeroCard(
             val logo = card.logo
             if (logo != null && banner != null) {
                 // The title's own logo stands in for its name, as on the site.
-                host.Logo(logo, Modifier.height(88.dp).widthIn(max = 340.dp).fillMaxWidth(0.6f).semantics { contentDescription = card.title })
+                host.Logo(
+                    logo,
+                    Modifier
+                        .height(88.dp)
+                        .widthIn(max = 340.dp)
+                        .fillMaxWidth(0.6f)
+                        .semantics { contentDescription = card.title },
+                )
             } else {
                 BasicText(card.title, style = InkText.display(if (compact) 26 else 30), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             val blurb = card.blurb
             if (!blurb.isNullOrEmpty()) {
                 Spacer(Modifier.height(8.dp))
-                BasicText(blurb, style = InkText.small().copy(color = c.text), maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis)
+                BasicText(
+                    blurb,
+                    style = InkText.small().copy(color = c.text),
+                    maxLines = if (compact) 2 else 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             Spacer(Modifier.height(14.dp))
             InkButton(
@@ -392,7 +430,12 @@ internal fun RowNote(
     onRetry: (() -> Unit)? = null,
 ) {
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter).clip(InkShapes.Card).background(Ink.colors.tile).padding(16.dp),
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = InkSpace.Gutter)
+            .clip(InkShapes.Card)
+            .background(Ink.colors.tile)
+            .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         InkIcon(InkIcons.Discover, tint = Ink.colors.muted, size = 20.dp)

@@ -1,63 +1,63 @@
 package moe.boundless.desktop.ui.inkstone
 
-import moe.boundless.feature.reader.settings.ReadingSettingsKind
-import moe.boundless.ui.app.LocalCoverPixels
-import app.inkstone.ui.ink.face.LocalCoverPixels as InkCoverPixels
-import moe.boundless.desktop.video.DesktopInkVideo
-import moe.boundless.desktop.video.cast.CastingInkVideo
-import moe.boundless.desktop.platform.LocalWindowFrame
-import moe.boundless.desktop.video.AvBridge
-import app.inkstone.ui.app.watch.InkVideo
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.Alignment
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.collectAsState
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.inkstone.ui.app.DownloadPlace
 import app.inkstone.ui.app.InkstoneApp
 import app.inkstone.ui.app.InkstoneHost
-import java.awt.FileDialog
-import java.awt.Frame
-import java.nio.file.Path
+import app.inkstone.ui.app.watch.InkVideo
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ChapterRef
 import moe.boundless.desktop.platform.DesktopPaths
 import moe.boundless.desktop.platform.ExternalLinks
+import moe.boundless.desktop.platform.LocalWindowFrame
 import moe.boundless.desktop.ui.RemoteImage
 import moe.boundless.desktop.ui.nav.LocalNavigator
 import moe.boundless.desktop.ui.nav.Navigator
 import moe.boundless.desktop.ui.nav.Route
 import moe.boundless.desktop.ui.reader.ReaderScreen
+import moe.boundless.desktop.video.AvBridge
+import moe.boundless.desktop.video.DesktopInkVideo
+import moe.boundless.desktop.video.cast.CastingInkVideo
+import moe.boundless.feature.reader.settings.ReadingSettingsKind
+import moe.boundless.ui.app.LocalCoverPixels
 import org.koin.compose.KoinContext
 import org.koin.core.Koin
+import java.awt.FileDialog
+import java.awt.Frame
+import java.nio.file.Path
+import app.inkstone.ui.ink.face.LocalCoverPixels as InkCoverPixels
 
 /** The Inkstone screens in the desktop window, over the desktop's own object graph. */
 @Composable
@@ -103,7 +103,8 @@ internal class DesktopInkstoneHost(
         enabled: Boolean,
         onBack: () -> Unit,
     ) {
-        moe.boundless.desktop.ui.BackHandler(enabled, onBack)
+        moe.boundless.desktop.ui
+            .BackHandler(enabled, onBack)
     }
 
     @Composable
@@ -118,15 +119,23 @@ internal class DesktopInkstoneHost(
         LaunchedEffect(navigator) {
             snapshotFlow { navigator.top }.collect { top ->
                 when {
-                    top == null -> onClose()
+                    top == null -> {
+                        onClose()
+                    }
+
                     // The reader's settings open in Inkstone's Settings; nothing else opens over the reader.
                     top != route -> {
                         navigator.pop()
                         when (top) {
-                            is Route.ReadingSettings ->
+                            is Route.ReadingSettings -> {
                                 onSettings(ReadingSettingsKind.entries.firstOrNull { it.name == top.kind } ?: ReadingSettingsKind.General)
-                            Route.TextReplacement -> onSettings(ReadingSettingsKind.Novels)
-                            else -> Unit
+                            }
+
+                            Route.TextReplacement -> {
+                                onSettings(ReadingSettingsKind.Novels)
+                            }
+
+                            else -> {}
                         }
                     }
                 }

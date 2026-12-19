@@ -1,25 +1,9 @@
 package app.inkstone.ui.ink
 
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.TextRange
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -33,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,9 +26,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,12 +44,23 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -94,7 +94,13 @@ public fun InkMark(
         scale(k, k, Offset.Zero) {
             translate(-17f, -11f) {
                 if (edge != Color.Transparent) {
-                    drawPath(drop, edge, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.8f))
+                    drawPath(
+                        drop,
+                        edge,
+                        style =
+                            androidx.compose.ui.graphics.drawscope
+                                .Stroke(width = 0.8f),
+                    )
                 }
                 drawPath(drop, c.drop)
                 drawCircle(InkPalette.Light.seal, radius = 9f, center = Offset(44f, 46f))
@@ -236,8 +242,16 @@ public fun InkPillTabs(
         items.forEachIndexed { index, label ->
             val on = index == selected
             val fill by androidx.compose.animation.animateColorAsState(if (on) c.ink else c.tile, InkMotion.standard(), label = "pill")
-            val words by androidx.compose.animation.animateColorAsState(if (on) c.paper else c.text, InkMotion.standard(), label = "pillText")
-            val edge by androidx.compose.animation.animateColorAsState(if (on) Color.Transparent else c.hairline, InkMotion.standard(), label = "pillEdge")
+            val words by androidx.compose.animation.animateColorAsState(
+                if (on) c.paper else c.text,
+                InkMotion.standard(),
+                label = "pillText",
+            )
+            val edge by androidx.compose.animation.animateColorAsState(
+                if (on) Color.Transparent else c.hairline,
+                InkMotion.standard(),
+                label = "pillEdge",
+            )
             BasicText(
                 label,
                 Modifier
@@ -386,7 +400,12 @@ public fun InkChip(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (leading != null) Box(Modifier.size(30.dp).clip(CircleShape), contentAlignment = Alignment.Center) { leading() }
-        BasicText(label, style = InkText.action().copy(color = if (selected) c.seal else c.ink), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BasicText(
+            label,
+            style = InkText.action().copy(color = if (selected) c.seal else c.ink),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -397,7 +416,13 @@ public fun InkInitials(
     modifier: Modifier = Modifier,
 ) {
     val c = Ink.colors
-    val letters = name.split(' ', '-', '_').filter { it.isNotBlank() }.take(2).joinToString("") { it.take(1) }.uppercase()
+    val letters =
+        name
+            .split(' ', '-', '_')
+            .filter { it.isNotBlank() }
+            .take(2)
+            .joinToString("") { it.take(1) }
+            .uppercase()
     Box(modifier.background(c.tileHover), contentAlignment = Alignment.Center) {
         BasicText(letters.ifEmpty { "·" }, style = InkText.kicker().copy(color = c.text))
     }
@@ -511,13 +536,23 @@ public fun InkSwitch(
     modifier: Modifier = Modifier,
 ) {
     val c = Ink.colors
-    val travel by androidx.compose.animation.core.animateDpAsState(if (checked) 18.dp else 0.dp, InkMotion.press(), label = "knob")
+    val travel by androidx.compose.animation.core
+        .animateDpAsState(if (checked) 18.dp else 0.dp, InkMotion.press(), label = "knob")
     val track by androidx.compose.animation.animateColorAsState(if (checked) c.seal else c.tileHover, InkMotion.standard(), label = "track")
-    val edge by androidx.compose.animation.animateColorAsState(if (checked) Color.Transparent else c.hairline, InkMotion.standard(), label = "edge")
-    val knob by androidx.compose.animation.animateColorAsState(if (checked) c.onSeal else c.ink.copy(alpha = 0.55f), InkMotion.standard(), label = "knobColor")
+    val edge by androidx.compose.animation.animateColorAsState(
+        if (checked) Color.Transparent else c.hairline,
+        InkMotion.standard(),
+        label = "edge",
+    )
+    val knob by androidx.compose.animation.animateColorAsState(
+        if (checked) c.onSeal else c.ink.copy(alpha = 0.55f),
+        InkMotion.standard(),
+        label = "knobColor",
+    )
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val stretch by androidx.compose.animation.core.animateDpAsState(if (pressed) 4.dp else 0.dp, InkMotion.press(), label = "stretch")
+    val stretch by androidx.compose.animation.core
+        .animateDpAsState(if (pressed) 4.dp else 0.dp, InkMotion.press(), label = "stretch")
     Box(
         modifier
             .size(width = 46.dp, height = 28.dp)

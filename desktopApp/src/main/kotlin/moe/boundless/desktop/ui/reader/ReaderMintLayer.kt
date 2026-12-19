@@ -1,9 +1,8 @@
 package moe.boundless.desktop.ui.reader
 
-import androidx.compose.foundation.layout.PaddingValues
-import app.inkstone.ui.app.reader.InkReaderChrome
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import app.inkstone.ui.app.reader.InkReaderChrome
 import kotlinx.coroutines.delay
 import moe.boundless.core.model.reader.ReaderFloatingButton
 import moe.boundless.desktop.ui.MintHost

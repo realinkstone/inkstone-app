@@ -1,11 +1,11 @@
 package app.inkstone.ui.app.pages
 
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,8 +23,8 @@ import app.inkstone.ui.app.InkPage
 import app.inkstone.ui.app.NavEffect
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkEmpty
-import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkIconButton
+import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
 import app.inkstone.ui.ink.InkPageHead
 import app.inkstone.ui.ink.InkRow
@@ -62,7 +62,12 @@ internal fun HistoryPage(
             } else {
                 Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
             }
-            InkPageHead(kicker = "${state.titleCount} titles", lead = "Where you", seal = "left off.", modifier = Modifier.padding(bottom = 12.dp))
+            InkPageHead(
+                kicker = "${state.titleCount} titles",
+                lead = "Where you",
+                seal = "left off.",
+                modifier = Modifier.padding(bottom = 12.dp),
+            )
         }
         if (state.phase == HistoryPhase.Ready && state.sections.isEmpty()) {
             item { InkEmpty("Nothing read yet", "Chapters you open show up here.", Modifier.padding(top = 32.dp)) }
@@ -83,7 +88,14 @@ internal fun HistoryPage(
                             row.coverBlurred,
                         )
                     },
-                    trailing = { InkIconButton(InkIcons.Close, "Remove from history", { vm.onEvent(HistoryEvent.RemoveTitle(row.key)) }, tint = Ink.colors.muted) },
+                    trailing = {
+                        InkIconButton(
+                            InkIcons.Close,
+                            "Remove from history",
+                            { vm.onEvent(HistoryEvent.RemoveTitle(row.key)) },
+                            tint = Ink.colors.muted,
+                        )
+                    },
                 )
             }
         }
@@ -101,4 +113,5 @@ private fun bucketName(bucket: RecencyBucket): String =
         is RecencyBucket.Month -> MONTHS[(bucket.month - 1).coerceIn(0, 11)] + if (bucket.showYear) " ${bucket.year}" else ""
     }
 
-private val MONTHS = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+private val MONTHS =
+    listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")

@@ -11,11 +11,11 @@ import moe.boundless.data.sources.embed.ResolvingEmbedStreams
 import moe.boundless.data.sources.embed.SniffAgents
 import moe.boundless.data.sources.embed.SniffingEmbedOpener
 import moe.boundless.data.sources.engine.declarative.DeclarativeEngineLoader
-import moe.boundless.data.sources.webview.ChallengeSessionStore
-import moe.boundless.data.sources.webview.challenge.ChallengedPages
 import moe.boundless.data.sources.engine.declarative.DispatchingEngineLoader
 import moe.boundless.data.sources.engine.host.defaultHostHandlers
 import moe.boundless.data.sources.engine.policy.hostPolicyModule
+import moe.boundless.data.sources.webview.ChallengeSessionStore
+import moe.boundless.data.sources.webview.challenge.ChallengedPages
 import org.koin.core.module.Module
 import org.koin.dsl.module
 

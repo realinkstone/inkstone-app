@@ -1,14 +1,5 @@
 package moe.boundless.data.sources.runtime
 
-import moe.boundless.data.sources.embed.expandEmbeds
-import moe.boundless.data.sources.embed.VideoItem
-import moe.boundless.data.sources.embed.EmbedStreams
-import moe.boundless.data.sources.embed.EmbedOpener
-import moe.boundless.data.sources.embed.EmbedEntry
-import moe.boundless.core.model.VideoSubtitle
-import moe.boundless.core.model.VideoStream
-import moe.boundless.core.model.VideoAudio
-import moe.boundless.core.model.SkipSpan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -41,13 +32,22 @@ import moe.boundless.core.common.map
 import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterDates
 import moe.boundless.core.model.SearchTag
+import moe.boundless.core.model.SkipSpan
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceFeed
 import moe.boundless.core.model.SourceManga
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.core.model.SourceSearchPage
 import moe.boundless.core.model.SourceSearchQuery
+import moe.boundless.core.model.VideoAudio
+import moe.boundless.core.model.VideoStream
+import moe.boundless.core.model.VideoSubtitle
 import moe.boundless.core.model.parseWebUrl
+import moe.boundless.data.sources.embed.EmbedEntry
+import moe.boundless.data.sources.embed.EmbedOpener
+import moe.boundless.data.sources.embed.EmbedStreams
+import moe.boundless.data.sources.embed.VideoItem
+import moe.boundless.data.sources.embed.expandEmbeds
 import moe.boundless.data.sources.engine.SourceEngine
 import moe.boundless.data.sources.images.ImageAgentMemory
 import moe.boundless.data.sources.images.USER_AGENT_HEADER

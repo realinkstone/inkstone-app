@@ -3,11 +3,11 @@ package moe.boundless.desktop.webview
 import moe.boundless.core.common.ErrorLog
 import moe.boundless.core.webview.EmbedSnifferRegistry
 import moe.boundless.core.webview.WebViewHostRegistry
-import moe.boundless.desktop.webview.sniff.DesktopEmbedSniffer
-import moe.boundless.desktop.webview.sniff.RuntimeBrowserSource
 import moe.boundless.desktop.app.DesktopBuild
 import moe.boundless.desktop.platform.DesktopPaths
 import moe.boundless.desktop.resilience.Resilience
+import moe.boundless.desktop.webview.sniff.DesktopEmbedSniffer
+import moe.boundless.desktop.webview.sniff.RuntimeBrowserSource
 import moe.boundless.feature.settings.appearance.LookService
 import org.koin.core.Koin
 import java.nio.file.Path

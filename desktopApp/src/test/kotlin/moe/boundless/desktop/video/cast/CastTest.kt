@@ -41,9 +41,18 @@ class CastTest {
             server { path, headers, _ ->
                 if (headers["referer"] != "https://site.example/") return@server 403 to "no"
                 when {
-                    path.startsWith("/v/master.m3u8") -> 200 to "#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"key.bin\"\nseg1.ts\n/abs/seg2.ts\n"
-                    path == "/v/seg1.ts" -> 200 to "SEGMENT-ONE"
-                    else -> 404 to ""
+                    path.startsWith("/v/master.m3u8") -> {
+                        200 to
+                            "#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"key.bin\"\nseg1.ts\n/abs/seg2.ts\n"
+                    }
+
+                    path == "/v/seg1.ts" -> {
+                        200 to "SEGMENT-ONE"
+                    }
+
+                    else -> {
+                        404 to ""
+                    }
                 }
             }
         val relay = CastRelay(http)
@@ -77,10 +86,23 @@ class CastTest {
                 soapCalls += action
                 assertEquals("/ctl", path)
                 when (action) {
-                    "GetTransportInfo" -> 200 to "<s:Envelope><s:Body><u:R><CurrentTransportState>PLAYING</CurrentTransportState></u:R></s:Body></s:Envelope>"
-                    "GetPositionInfo" -> 200 to "<s:Envelope><s:Body><u:R><TrackDuration>0:24:00</TrackDuration><RelTime>00:01:05</RelTime></u:R></s:Body></s:Envelope>"
-                    "SetAVTransportURI" -> if (body.contains("&lt;dc:title&gt;Ep 1 &amp;amp; more")) 200 to "<ok/>" else 400 to body
-                    else -> 200 to "<ok/>"
+                    "GetTransportInfo" -> {
+                        200 to
+                            "<s:Envelope><s:Body><u:R><CurrentTransportState>PLAYING</CurrentTransportState></u:R></s:Body></s:Envelope>"
+                    }
+
+                    "GetPositionInfo" -> {
+                        200 to
+                            "<s:Envelope><s:Body><u:R><TrackDuration>0:24:00</TrackDuration><RelTime>00:01:05</RelTime></u:R></s:Body></s:Envelope>"
+                    }
+
+                    "SetAVTransportURI" -> {
+                        if (body.contains("&lt;dc:title&gt;Ep 1 &amp;amp; more")) 200 to "<ok/>" else 400 to body
+                    }
+
+                    else -> {
+                        200 to "<ok/>"
+                    }
                 }
             }
         val r = DlnaRenderer(Renderer("uuid:1", "Living room", URI("$tv/ctl")), http)

@@ -1,54 +1,27 @@
 package app.inkstone.ui.app
 
-import app.inkstone.ui.ink.InkIcons
-import moe.boundless.core.images.ImageRef
-import kotlinx.coroutines.flow.map
-import moe.boundless.core.model.ContentRating
-import androidx.compose.ui.text.style.TextOverflow
-import moe.boundless.data.library.ReadingHistory
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.border
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.remember
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.runtime.produceState
-import org.koin.compose.koinInject
-import moe.boundless.data.sources.state.InstalledSourceRepository
-import moe.boundless.core.model.SourceMedium
-import moe.boundless.core.model.ChapterRef
-import app.inkstone.ui.app.watch.WatchScreen
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.layout.offset
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.unit.IntOffset
-import app.inkstone.ui.ink.InkMotion
-import app.inkstone.ui.ink.inkClickable
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -61,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -68,18 +42,29 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.pages.CatalogPage
 import app.inkstone.ui.app.pages.DiscoverPage
@@ -90,13 +75,25 @@ import app.inkstone.ui.app.pages.SearchPage
 import app.inkstone.ui.app.pages.SeriesPage
 import app.inkstone.ui.app.pages.SourcePage
 import app.inkstone.ui.app.pages.YouPage
+import app.inkstone.ui.app.watch.WatchScreen
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkIcon
+import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
 import app.inkstone.ui.ink.InkMark
+import app.inkstone.ui.ink.InkMotion
 import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.InkTheme
+import app.inkstone.ui.ink.inkClickable
+import kotlinx.coroutines.flow.map
+import moe.boundless.core.images.ImageRef
+import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentRating
+import moe.boundless.core.model.SourceMedium
+import moe.boundless.data.library.ReadingHistory
+import moe.boundless.data.sources.state.InstalledSourceRepository
+import org.koin.compose.koinInject
 
 /** The Inkstone app: its own theme, shell and pages over the shared engine. [host] gives the platform pieces. */
 @Composable
@@ -106,7 +103,9 @@ public fun InkstoneApp(
 ) {
     val nav = remember { InkNavigator() }
     // The saved mode wins; System follows [dark], which the platform reads from the device.
-    val appearance = org.koin.compose.viewmodel.koinViewModel<moe.boundless.feature.settings.appearance.AppearanceViewModel>()
+    val appearance =
+        org.koin.compose.viewmodel
+            .koinViewModel<moe.boundless.feature.settings.appearance.AppearanceViewModel>()
     val mode by appearance.state.collectAsState()
     val chosen = mode.settings.mode
     val isDark =
@@ -167,18 +166,23 @@ private fun Body(nav: InkNavigator) {
             val arrive = tween<Float>(250, delayMillis = 90, easing = InkMotion.Standard)
             val step = with(density) { 36.dp.roundToPx() }
             when (nav.move) {
-                InkMove.Push ->
+                InkMove.Push -> {
                     (slideInHorizontally(drift) { step } + fadeIn(arrive)) togetherWith
                         (slideOutHorizontally(drift) { -step } + fadeOut(gone))
-                InkMove.Pop ->
+                }
+
+                InkMove.Pop -> {
                     (slideInHorizontally(drift) { -step } + fadeIn(arrive)) togetherWith
                         (slideOutHorizontally(drift) { step } + fadeOut(gone))
+                }
+
                 // A tab rises into place: a short lift, a fade and the faintest grow.
-                InkMove.Tab ->
+                InkMove.Tab -> {
                     (
                         slideInVertically(tween(InkMotion.LONG, easing = InkMotion.Enter)) { step / 2 } + fadeIn(arrive) +
                             scaleIn(tween(InkMotion.LONG, easing = InkMotion.Enter), initialScale = 0.985f)
                     ) togetherWith fadeOut(gone)
+                }
             }.using(SizeTransform(clip = false))
         },
         label = "page",
@@ -194,22 +198,72 @@ private fun Page(
 ) {
     run {
         when (shown) {
-            InkTab.Library -> LibraryPage(nav)
-            InkTab.Discover -> DiscoverPage(nav)
-            InkTab.Search -> SearchPage(nav)
-            InkTab.Extensions -> ExtensionsPage(nav)
-            InkTab.You -> YouPage(nav)
-            InkTab.Updates -> app.inkstone.ui.app.pages.UpdatesPage(nav)
-            InkTab.Upcoming -> app.inkstone.ui.app.pages.UpcomingPage(nav)
-            InkTab.History -> HistoryPage(nav, asTab = true)
-            is InkPage.Source -> SourcePage(shown.sourceId, nav)
-            is InkPage.SourceSettings -> app.inkstone.ui.app.pages.SourceSettingsPage(shown.sourceId, nav)
-            is InkPage.Series -> SeriesPage(shown.series, nav)
-            is InkPage.Catalog -> CatalogPage(shown.repoUrl, nav)
-            is InkPage.History -> HistoryPage(nav)
-            is InkPage.Settings -> app.inkstone.ui.app.settings.SettingsPage(shown.section, nav)
-            is InkPage.Legal -> app.inkstone.ui.app.pages.LegalPage(shown.doc, nav)
-            else -> Unit
+            InkTab.Library -> {
+                LibraryPage(nav)
+            }
+
+            InkTab.Discover -> {
+                DiscoverPage(nav)
+            }
+
+            InkTab.Search -> {
+                SearchPage(nav)
+            }
+
+            InkTab.Extensions -> {
+                ExtensionsPage(nav)
+            }
+
+            InkTab.You -> {
+                YouPage(nav)
+            }
+
+            InkTab.Updates -> {
+                app.inkstone.ui.app.pages
+                    .UpdatesPage(nav)
+            }
+
+            InkTab.Upcoming -> {
+                app.inkstone.ui.app.pages
+                    .UpcomingPage(nav)
+            }
+
+            InkTab.History -> {
+                HistoryPage(nav, asTab = true)
+            }
+
+            is InkPage.Source -> {
+                SourcePage(shown.sourceId, nav)
+            }
+
+            is InkPage.SourceSettings -> {
+                app.inkstone.ui.app.pages
+                    .SourceSettingsPage(shown.sourceId, nav)
+            }
+
+            is InkPage.Series -> {
+                SeriesPage(shown.series, nav)
+            }
+
+            is InkPage.Catalog -> {
+                CatalogPage(shown.repoUrl, nav)
+            }
+
+            is InkPage.History -> {
+                HistoryPage(nav)
+            }
+
+            is InkPage.Settings -> {
+                app.inkstone.ui.app.settings
+                    .SettingsPage(shown.section, nav)
+            }
+
+            is InkPage.Legal -> {
+                app.inkstone.ui.app.pages
+                    .LegalPage(shown.doc, nav)
+            }
+
+            else -> {}
         }
     }
 }
@@ -292,7 +346,10 @@ private fun Sidebar(nav: InkNavigator) {
  * (adding a repository, or finding something in Discover). A seal glow sits in its far corner.
  */
 @Composable
-private fun TopCard(nav: InkNavigator, installed: Int) {
+private fun TopCard(
+    nav: InkNavigator,
+    installed: Int,
+) {
     val c = Ink.colors
     val history = koinInject<ReadingHistory>()
     // The sidebar is always on screen, so an adult title read last is never named here.
@@ -320,13 +377,22 @@ private fun TopCard(nav: InkNavigator, installed: Int) {
             host.FaceCover(cover, false, Modifier.matchParentSize(), showWhole = false)
             Box(
                 Modifier.matchParentSize().background(
-                    Brush.verticalGradient(0f to c.paper.copy(alpha = 0.55f), 0.4f to c.paper.copy(alpha = 0.5f), 0.75f to c.paper.copy(alpha = 0.82f), 1f to c.paper.copy(alpha = 0.92f)),
+                    Brush.verticalGradient(
+                        0f to c.paper.copy(alpha = 0.55f),
+                        0.4f to c.paper.copy(alpha = 0.5f),
+                        0.75f to c.paper.copy(alpha = 0.82f),
+                        1f to c.paper.copy(alpha = 0.92f),
+                    ),
                 ),
             )
         } else {
             Box(
                 Modifier.matchParentSize().background(
-                    Brush.radialGradient(listOf(c.seal.copy(alpha = 0.22f), c.seal.copy(alpha = 0f)), center = Offset(Float.POSITIVE_INFINITY, 0f), radius = 420f),
+                    Brush.radialGradient(
+                        listOf(c.seal.copy(alpha = 0.22f), c.seal.copy(alpha = 0f)),
+                        center = Offset(Float.POSITIVE_INFINITY, 0f),
+                        radius = 420f,
+                    ),
                 ),
             )
         }
@@ -339,7 +405,13 @@ private fun TopCard(nav: InkNavigator, installed: Int) {
                 Spacer(Modifier.height(2.dp))
                 BasicText(shown.chapterLabel, style = InkText.small().copy(color = c.text), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(10.dp))
-                Box(Modifier.fillMaxWidth().height(3.dp).clip(InkShapes.Pill).background(c.hairline)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .clip(InkShapes.Pill)
+                        .background(c.hairline),
+                ) {
                     Box(Modifier.fillMaxWidth(shown.progressFraction.toFloat().coerceIn(0.04f, 1f)).fillMaxHeight().background(c.seal))
                 }
             } else {
@@ -355,7 +427,12 @@ private fun TopCard(nav: InkNavigator, installed: Int) {
 
 /** A group: a mono label, then its tabs on a hairline rail. */
 @Composable
-private fun SideGroup(title: String, tabs: List<InkTab>, nav: InkNavigator, installed: Int) {
+private fun SideGroup(
+    title: String,
+    tabs: List<InkTab>,
+    nav: InkNavigator,
+    installed: Int,
+) {
     InkKicker(title, Modifier.padding(start = 4.dp, bottom = 6.dp))
     val rail = Ink.colors.hairline
     Column(
@@ -376,7 +453,11 @@ private val SideItemShape = RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp
  * the tile tilts a little under the pointer.
  */
 @Composable
-private fun SideItem(tab: InkTab, nav: InkNavigator, count: Int?) {
+private fun SideItem(
+    tab: InkTab,
+    nav: InkNavigator,
+    count: Int?,
+) {
     val c = Ink.colors
     val on = nav.tab == tab
     val source = remember { MutableInteractionSource() }
@@ -392,10 +473,15 @@ private fun SideItem(tab: InkTab, nav: InkNavigator, count: Int?) {
             .drawBehind {
                 val h = (size.height - 16.dp.toPx()) * mark
                 if (h > 0f) {
-                    drawLine(seal, Offset(0f, (size.height - h) / 2f), Offset(0f, (size.height + h) / 2f), strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
+                    drawLine(
+                        seal,
+                        Offset(0f, (size.height - h) / 2f),
+                        Offset(0f, (size.height + h) / 2f),
+                        strokeWidth = 2.dp.toPx(),
+                        cap = StrokeCap.Round,
+                    )
                 }
-            }
-            .padding(start = 1.dp)
+            }.padding(start = 1.dp)
             .clip(SideItemShape)
             .background(wash)
             .background(Brush.horizontalGradient(listOf(seal.copy(alpha = 0.12f * mark), seal.copy(alpha = 0f))))
@@ -414,23 +500,46 @@ private fun SideItem(tab: InkTab, nav: InkNavigator, count: Int?) {
                 .border(1.dp, if (on) seal.copy(alpha = 0.45f) else c.hairline, RoundedCornerShape(8.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            InkIcon(tab.icon, tint = if (on) seal else if (hovered) c.ink else c.muted, size = 16.dp)
+            InkIcon(
+                tab.icon,
+                tint =
+                    if (on) {
+                        seal
+                    } else if (hovered) {
+                        c.ink
+                    } else {
+                        c.muted
+                    },
+                size = 16.dp,
+            )
         }
         Spacer(Modifier.width(12.dp))
         BasicText(
             tab.label,
-            style = InkText.title().copy(color = if (on || hovered) c.ink else c.text, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
+            style =
+                InkText.title().copy(
+                    color =
+                        if (on ||
+                            hovered
+                        ) {
+                            c.ink
+                        } else {
+                            c.text
+                        },
+                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
+                ),
             modifier = Modifier.weight(1f),
         )
         if (count != null) {
             BasicText(
                 count.toString(),
                 style = InkText.small().copy(color = if (on) seal else c.text, fontWeight = FontWeight.SemiBold),
-                modifier = Modifier
-                    .clip(InkShapes.Pill)
-                    .background(c.wash)
-                    .border(1.dp, if (on) seal.copy(alpha = 0.35f) else c.hairline, InkShapes.Pill)
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                modifier =
+                    Modifier
+                        .clip(InkShapes.Pill)
+                        .background(c.wash)
+                        .border(1.dp, if (on) seal.copy(alpha = 0.35f) else c.hairline, InkShapes.Pill)
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
     }
@@ -438,7 +547,11 @@ private fun SideItem(tab: InkTab, nav: InkNavigator, count: Int?) {
 
 /** A small pill link in the footer. */
 @Composable
-private fun SideLink(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun SideLink(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+) {
     val c = Ink.colors
     Row(
         Modifier

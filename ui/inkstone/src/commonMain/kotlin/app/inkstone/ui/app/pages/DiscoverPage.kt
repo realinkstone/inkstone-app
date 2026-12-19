@@ -1,11 +1,10 @@
 package app.inkstone.ui.app.pages
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.LocalIndication
-import app.inkstone.ui.ink.inkPressScale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,16 +19,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.runtime.key
-import moe.boundless.feature.browse.BrowsePill
-import moe.boundless.feature.browse.BrowseAvailability
-import moe.boundless.feature.browse.RailModule
-import moe.boundless.core.model.design.BrowseLayout
-import moe.boundless.feature.sources.home.SourcesHomeEvent
-import moe.boundless.feature.sources.home.SourcesHomeViewModel
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -44,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -76,13 +69,18 @@ import app.inkstone.ui.ink.InkSearchField
 import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkSpace
 import app.inkstone.ui.ink.InkText
+import app.inkstone.ui.ink.inkPressScale
 import kotlinx.coroutines.delay
 import moe.boundless.core.model.SourceMedium
+import moe.boundless.core.model.design.BrowseLayout
+import moe.boundless.feature.browse.BrowseAvailability
 import moe.boundless.feature.browse.BrowseHomeDestination
 import moe.boundless.feature.browse.BrowseHomeEvent
 import moe.boundless.feature.browse.BrowseHomeViewModel
+import moe.boundless.feature.browse.BrowsePill
 import moe.boundless.feature.browse.BrowseSourceItem
 import moe.boundless.feature.browse.EmptyReason
+import moe.boundless.feature.browse.RailModule
 import moe.boundless.feature.browse.SectionPhase
 import moe.boundless.feature.browse.SourceBrowseDestination
 import moe.boundless.feature.browse.SourceBrowseEvent
@@ -90,6 +88,8 @@ import moe.boundless.feature.browse.SourceBrowseUiState
 import moe.boundless.feature.browse.SourceBrowseViewModel
 import moe.boundless.feature.browse.TagStatus
 import moe.boundless.feature.browse.TitleCard
+import moe.boundless.feature.sources.home.SourcesHomeEvent
+import moe.boundless.feature.sources.home.SourcesHomeViewModel
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -186,7 +186,8 @@ internal fun DiscoverPage(nav: InkNavigator) {
                 item(key = "wait-hero") { HeroSkeleton() }
                 items(2, key = { "wait-row-$it" }) { RowSkeleton() }
             }
-            state.sources.isEmpty() ->
+
+            state.sources.isEmpty() -> {
                 item(key = "empty") {
                     InkEmpty(
                         "No sources yet",
@@ -196,7 +197,9 @@ internal fun DiscoverPage(nav: InkNavigator) {
                         modifier = Modifier.padding(top = 40.dp, start = InkSpace.Gutter, end = InkSpace.Gutter),
                     )
                 }
-            selected == null ->
+            }
+
+            selected == null -> {
                 item(key = "none") {
                     BasicText(
                         "None of your sources are ${kind.label.lowercase()}.",
@@ -204,7 +207,9 @@ internal fun DiscoverPage(nav: InkNavigator) {
                         modifier = Modifier.padding(horizontal = InkSpace.Gutter, vertical = 16.dp),
                     )
                 }
-            else -> Unit
+            }
+
+            else -> {}
         }
         if (selected != null) {
             item(key = "bar-" + selected.id, contentType = "bar") {
@@ -267,16 +272,27 @@ private fun LazyListScope.frontPage(
         return
     }
     if (sections.isNotEmpty()) {
-        val lead = sections.firstOrNull { it.module == RailModule.Spotlight && it.phase is SectionPhase.Ready }
-            ?: sections.firstOrNull { it.phase is SectionPhase.Ready }
-        val heroCards = (lead?.phase as? SectionPhase.Ready)?.items?.filterNot { it.coverBlurred }?.take(HERO_TITLES).orEmpty()
+        val lead =
+            sections.firstOrNull { it.module == RailModule.Spotlight && it.phase is SectionPhase.Ready }
+                ?: sections.firstOrNull { it.phase is SectionPhase.Ready }
+        val heroCards =
+            (lead?.phase as? SectionPhase.Ready)
+                ?.items
+                ?.filterNot { it.coverBlurred }
+                ?.take(HERO_TITLES)
+                .orEmpty()
         when {
-            heroCards.isNotEmpty() ->
+            heroCards.isNotEmpty() -> {
                 item(key = "hero-$id", contentType = "hero") {
                     Box(Modifier.animateItem()) { DiscoverHero(heroCards, lead?.feed?.name, watch, open) }
                 }
-            sections.any { it.phase is SectionPhase.Loading } -> item(key = "wait-hero-$id") { HeroSkeleton() }
-            else -> Unit
+            }
+
+            sections.any { it.phase is SectionPhase.Loading } -> {
+                item(key = "wait-hero-$id") { HeroSkeleton() }
+            }
+
+            else -> {}
         }
         sections.forEach { section ->
             item(key = "row-$id-${section.feed.id}", contentType = "row") {
@@ -284,9 +300,18 @@ private fun LazyListScope.frontPage(
                     FeedRowHeader(section.feed.name) { onSeeAll(section.feed.id) }
                     Spacer(Modifier.height(10.dp))
                     when (val phase = section.phase) {
-                        is SectionPhase.Ready -> CoverRow(phase.items, watch, saved, open, reveal)
-                        SectionPhase.Loading -> RowSkeleton(showTitle = false)
-                        SectionPhase.Empty -> RowNote("Nothing listed here yet.")
+                        is SectionPhase.Ready -> {
+                            CoverRow(phase.items, watch, saved, open, reveal)
+                        }
+
+                        SectionPhase.Loading -> {
+                            RowSkeleton(showTitle = false)
+                        }
+
+                        SectionPhase.Empty -> {
+                            RowNote("Nothing listed here yet.")
+                        }
+
                         is SectionPhase.Failed -> {
                             val retry = { onFeed(SourceBrowseEvent.RetrySection(section.feed.id)) }
                             val origin = phase.error.checkOrigin()
@@ -423,7 +448,13 @@ internal fun SourcePage(
     val video = state.source?.medium == SourceMedium.Video
     val grid = rememberLazyGridState()
     val nearEnd by remember {
-        derivedStateOf { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= grid.layoutInfo.totalItemsCount - 9 }
+        derivedStateOf {
+            (
+                grid.layoutInfo.visibleItemsInfo
+                    .lastOrNull()
+                    ?.index ?: 0
+            ) >= grid.layoutInfo.totalItemsCount - 9
+        }
     }
     LaunchedEffect(nearEnd, state.items.size) {
         if (nearEnd && !state.showsSections && !state.paging.endReached && !state.paging.isLoading && !state.paging.autoFillStopped) {
@@ -462,23 +493,38 @@ internal fun SourcePage(
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BasicText(section.feed.name, style = InkText.heading(24), modifier = Modifier.weight(1f))
-                            InkButton("See all", { vm.onEvent(SourceBrowseEvent.OpenSeeAll(section.feed.id)) }, kind = InkButtonKind.Quiet, icon = InkIcons.Forward)
+                            InkButton(
+                                "See all",
+                                { vm.onEvent(SourceBrowseEvent.OpenSeeAll(section.feed.id)) },
+                                kind = InkButtonKind.Quiet,
+                                icon = InkIcons.Forward,
+                            )
                         }
                         Spacer(Modifier.height(8.dp))
                         when (val phase = section.phase) {
-                            is SectionPhase.Ready ->
+                            is SectionPhase.Ready -> {
                                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                     items(phase.items, key = { it.mangaId }) { card ->
                                         TitleCover(card, video, saved(card), Modifier.width(RowCoverWidth)) { tap(card) }
                                     }
                                 }
+                            }
+
                             is SectionPhase.Failed -> {
                                 val retry = { vm.onEvent(SourceBrowseEvent.RetrySection(section.feed.id)) }
                                 val pass = rememberPassCheck(phase.error.checkOrigin(), retry)
                                 InkButton(if (pass != null) PASS_CHECK else "Try again", pass ?: retry, kind = InkButtonKind.Ghost)
                             }
-                            SectionPhase.Empty -> BasicText("Nothing listed here yet.", style = InkText.small())
-                            SectionPhase.Loading -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { repeat(4) { Placeholder(Modifier.width(112.dp)) } }
+
+                            SectionPhase.Empty -> {
+                                BasicText("Nothing listed here yet.", style = InkText.small())
+                            }
+
+                            SectionPhase.Loading -> {
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) { repeat(4) { Placeholder(Modifier.width(112.dp)) } }
+                            }
                         }
                     }
                 }
@@ -510,19 +556,28 @@ internal fun SourcePage(
                                 onAction = pass ?: { vm.onEvent(SourceBrowseEvent.Refresh) },
                             )
                         }
-                        state.emptyReason == EmptyReason.AllHidden ->
+
+                        state.emptyReason == EmptyReason.AllHidden -> {
                             InkEmpty(
                                 "Hidden by your choices",
                                 "Everything here is rated above what you chose to see.",
                                 action = "Change in Extensions",
                                 onAction = { nav.select(InkTab.Extensions) },
                             )
-                        state.emptyReason == EmptyReason.NoResults ->
+                        }
+
+                        state.emptyReason == EmptyReason.NoResults -> {
                             InkEmpty(
                                 "Nothing found",
-                                if (state.query.isNotEmpty()) "No title here matches \"${state.query}\"." else "Try another feed or fewer genres.",
+                                if (state.query.isNotEmpty()) {
+                                    "No title here matches \"${state.query}\"."
+                                } else {
+                                    "Try another feed or fewer genres."
+                                },
                             )
-                        else -> Unit
+                        }
+
+                        else -> {}
                     }
                 }
             }
@@ -570,7 +625,13 @@ private fun SourceHeader(
         }
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            InkSearchField(query, onQuery, "Search ${source?.name ?: "this source"}", Modifier.weight(1f), onSearch = { onEvent(SourceBrowseEvent.Search(it)) })
+            InkSearchField(
+                query,
+                onQuery,
+                "Search ${source?.name ?: "this source"}",
+                Modifier.weight(1f),
+                onSearch = { onEvent(SourceBrowseEvent.Search(it)) },
+            )
             if (state.tags.showsFilterButton) {
                 Spacer(Modifier.width(10.dp))
                 val count = state.tags.selectedIds.size + state.tags.excludedIds.size
@@ -580,7 +641,12 @@ private fun SourceHeader(
         if (state.showsFeedRow) {
             Spacer(Modifier.height(14.dp))
             val selected = state.feeds.indexOfFirst { it.id == state.selectedFeedId }.coerceAtLeast(0)
-            InkPillTabs(state.feeds.map { it.name }, selected, { onEvent(SourceBrowseEvent.SelectFeed(state.feeds[it].id)) }, contentPadding = PaddingValues())
+            InkPillTabs(
+                state.feeds.map { it.name },
+                selected,
+                { onEvent(SourceBrowseEvent.SelectFeed(state.feeds[it].id)) },
+                contentPadding = PaddingValues(),
+            )
         }
         Spacer(Modifier.height(4.dp))
     }
@@ -629,7 +695,7 @@ private fun GenrePanel(
             }
             Spacer(Modifier.height(12.dp))
             when (state.tags.status) {
-                TagStatus.Ready ->
+                TagStatus.Ready -> {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         state.tags.available.forEach { tag ->
                             Pill(
@@ -639,9 +705,19 @@ private fun GenrePanel(
                             ) { onEvent(SourceBrowseEvent.CycleTag(tag.id)) }
                         }
                     }
-                TagStatus.Unavailable -> BasicText("This source lists no genres.", style = InkText.small())
-                TagStatus.Failed -> InkButton("Try again", { onEvent(SourceBrowseEvent.LoadTags) }, kind = InkButtonKind.Ghost)
-                else -> BasicText("Reading the genres…", style = InkText.small().copy(color = c.muted))
+                }
+
+                TagStatus.Unavailable -> {
+                    BasicText("This source lists no genres.", style = InkText.small())
+                }
+
+                TagStatus.Failed -> {
+                    InkButton("Try again", { onEvent(SourceBrowseEvent.LoadTags) }, kind = InkButtonKind.Ghost)
+                }
+
+                else -> {
+                    BasicText("Reading the genres…", style = InkText.small().copy(color = c.muted))
+                }
             }
         }
     }
@@ -663,12 +739,28 @@ private fun Pill(
             .inkPressScale(press, 0.93f)
             .clip(InkShapes.Pill)
             .background(if (on) c.seal else c.tile)
-            .border(1.dp, if (on) c.seal else if (out) c.danger else c.hairline, InkShapes.Pill)
-            .clickable(press, LocalIndication.current, role = Role.Button, onClick = onClick)
+            .border(
+                1.dp,
+                if (on) {
+                    c.seal
+                } else if (out) {
+                    c.danger
+                } else {
+                    c.hairline
+                },
+                InkShapes.Pill,
+            ).clickable(press, LocalIndication.current, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         style =
             InkText.small().copy(
-                color = if (on) c.onSeal else if (out) c.danger else c.text,
+                color =
+                    if (on) {
+                        c.onSeal
+                    } else if (out) {
+                        c.danger
+                    } else {
+                        c.text
+                    },
                 textDecoration = if (out) TextDecoration.LineThrough else null,
             ),
     )

@@ -1,12 +1,12 @@
 package moe.boundless.data.sources.runtime
 
-import moe.boundless.data.sources.failure.VideoFailures
-import moe.boundless.data.sources.engine.HostPolicy
-import moe.boundless.data.sources.embed.EmbedStreams
-import moe.boundless.data.sources.embed.EmbedOpener
 import moe.boundless.core.database.sql.BoundlessDatabase
 import moe.boundless.core.tracing.NoTracer
 import moe.boundless.core.tracing.Tracer
+import moe.boundless.data.sources.embed.EmbedOpener
+import moe.boundless.data.sources.embed.EmbedStreams
+import moe.boundless.data.sources.engine.HostPolicy
+import moe.boundless.data.sources.failure.VideoFailures
 import moe.boundless.data.sources.images.ImageAgentMemory
 import moe.boundless.data.sources.state.InstalledSourceRepository
 import org.koin.core.module.Module

@@ -47,7 +47,9 @@ import moe.boundless.feature.search.SearchViewModel
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SearchPage(nav: InkNavigator) {
-    val vm = org.koin.compose.viewmodel.koinViewModel<SearchViewModel>()
+    val vm =
+        org.koin.compose.viewmodel
+            .koinViewModel<SearchViewModel>()
     val state by vm.state.collectAsState()
     NavEffect(state.navRequest, { vm.onEvent(SearchEvent.NavHandled(it)) }) { d ->
         when (d) {
@@ -66,7 +68,12 @@ internal fun SearchPage(nav: InkNavigator) {
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
-            InkPageHead(kicker = "Every source", lead = "Find", seal = "anything.", modifier = Modifier.padding(top = 20.dp, bottom = 16.dp))
+            InkPageHead(
+                kicker = "Every source",
+                lead = "Find",
+                seal = "anything.",
+                modifier = Modifier.padding(top = 20.dp, bottom = 16.dp),
+            )
             InkSearchField(
                 text,
                 { text = it },

@@ -63,12 +63,12 @@ import moe.boundless.desktop.platform.HostOs
 import moe.boundless.desktop.platform.InstanceRole
 import moe.boundless.desktop.platform.LaunchArguments
 import moe.boundless.desktop.platform.LocalWindowFrame
+import moe.boundless.desktop.platform.MacDockIcon
 import moe.boundless.desktop.platform.MacOpenEvents
 import moe.boundless.desktop.platform.ProtocolRegistration
 import moe.boundless.desktop.platform.SavedWindow
 import moe.boundless.desktop.platform.SingleInstance
 import moe.boundless.desktop.platform.StartWithWindows
-import moe.boundless.desktop.platform.MacDockIcon
 import moe.boundless.desktop.platform.TaskbarProgress
 import moe.boundless.desktop.platform.WindowFocus
 import moe.boundless.desktop.platform.WindowMemory

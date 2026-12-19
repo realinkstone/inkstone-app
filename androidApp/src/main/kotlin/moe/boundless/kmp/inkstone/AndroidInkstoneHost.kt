@@ -1,52 +1,52 @@
 package moe.boundless.kmp.inkstone
 
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.layout.ContentScale
-import coil3.compose.AsyncImage
-import moe.boundless.feature.reader.settings.ReadingSettingsKind
-import moe.boundless.ui.app.LocalCoverPixels
-import app.inkstone.ui.ink.face.LocalCoverPixels as InkCoverPixels
-import androidx.compose.runtime.CompositionLocalProvider
-import org.koin.compose.koinInject
-import moe.boundless.kmp.player.engine.PlayerHub
-import moe.boundless.kmp.player.AndroidInkVideo
-import app.inkstone.ui.app.watch.InkVideo
-import androidx.media3.ui.PlayerView
-import androidx.core.view.WindowInsetsControllerCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowCompat
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.DisposableEffect
-import androidx.activity.compose.LocalActivity
-import android.view.WindowManager
-import android.content.pm.ActivityInfo
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.net.Uri
-import androidx.activity.compose.BackHandler
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.lifecycle.SavedStateHandle
-import android.content.ClipData
 import android.os.Environment
+import android.view.WindowManager
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.FileProvider
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.SavedStateHandle
+import androidx.media3.ui.PlayerView
 import app.inkstone.ui.app.DownloadPlace
 import app.inkstone.ui.app.InkstoneHost
-import java.io.File
-import java.io.IOException
-import java.util.UUID
+import app.inkstone.ui.app.watch.InkVideo
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.feature.reader.settings.ReadingSettingsKind
+import moe.boundless.kmp.player.AndroidInkVideo
+import moe.boundless.kmp.player.engine.PlayerHub
 import moe.boundless.kmp.reader.ReaderRoute
 import moe.boundless.kmp.reader.wiring.ReaderNavigation
 import moe.boundless.kmp.reader.wiring.ReaderSavedChapter
 import moe.boundless.kmp.ui.MintHost
 import moe.boundless.kmp.ui.images.CoverImage
+import moe.boundless.ui.app.LocalCoverPixels
+import org.koin.compose.koinInject
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+import app.inkstone.ui.ink.face.LocalCoverPixels as InkCoverPixels
 
 /** Android's pieces for the Inkstone screens: the cover loader, the system back, the reading engine and the browser. */
 internal class AndroidInkstoneHost(
@@ -70,7 +70,13 @@ internal class AndroidInkstoneHost(
         ref: ImageRef,
         modifier: Modifier,
     ) {
-        AsyncImage(model = ref, contentDescription = null, modifier = modifier, contentScale = ContentScale.Fit, alignment = Alignment.CenterStart)
+        AsyncImage(
+            model = ref,
+            contentDescription = null,
+            modifier = modifier,
+            contentScale = ContentScale.Fit,
+            alignment = Alignment.CenterStart,
+        )
     }
 
     @Composable
@@ -159,7 +165,8 @@ internal class AndroidInkstoneHost(
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         val launcher =
             androidx.activity.compose.rememberLauncherForActivityResult(
-                androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+                androidx.activity.result.contract.ActivityResultContracts
+                    .OpenDocument(),
             ) { uri ->
                 if (uri != null) {
                     scope.launch {
@@ -176,7 +183,8 @@ internal class AndroidInkstoneHost(
         name: String,
     ) {
         val uri =
-            runCatching { FileProvider.getUriForFile(context, "${context.packageName}.reader.share", File(path), name) }.getOrNull() ?: return
+            runCatching { FileProvider.getUriForFile(context, "${context.packageName}.reader.share", File(path), name) }.getOrNull()
+                ?: return
         val send =
             Intent(Intent.ACTION_SEND).apply {
                 type = "application/octet-stream"
@@ -193,7 +201,10 @@ internal class AndroidInkstoneHost(
     }
 
     override fun downloadPlaces(): List<DownloadPlace> {
-        val list = mutableListOf(DownloadPlace(File(context.filesDir, "downloads").absolutePath, "Inside Inkstone", "Private to the app, removed with it"))
+        val list =
+            mutableListOf(
+                DownloadPlace(File(context.filesDir, "downloads").absolutePath, "Inside Inkstone", "Private to the app, removed with it"),
+            )
         var cards = 0
         context.getExternalFilesDirs(null).filterNotNull().forEachIndexed { index, dir ->
             val removable = runCatching { Environment.isExternalStorageRemovable(dir) }.getOrDefault(index > 0)
@@ -201,7 +212,17 @@ internal class AndroidInkstoneHost(
             list +=
                 if (removable) {
                     cards += 1
-                    DownloadPlace(path, if (cards == 1) "SD card" else "SD card $cards", "Frees space on the phone; files managers can see it")
+                    DownloadPlace(
+                        path,
+                        if (cards ==
+                            1
+                        ) {
+                            "SD card"
+                        } else {
+                            "SD card $cards"
+                        },
+                        "Frees space on the phone; files managers can see it",
+                    )
                 } else {
                     DownloadPlace(path, "Phone storage", "Visible to file managers under Android/data")
                 }

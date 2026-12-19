@@ -54,7 +54,13 @@ private fun BrowserPage(session: BrowserSession) {
     // Drawn in Inkstone's look, light or dark with the app.
     InkTheme(dark = MaterialTheme.panel.isDark) {
         val c = Ink.colors
-        Column(Modifier.fillMaxSize().background(c.paper).statusBarsPadding().imePadding()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .background(c.paper)
+                .statusBarsPadding()
+                .imePadding(),
+        ) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,

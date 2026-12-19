@@ -107,6 +107,7 @@ public object MintColors {
     public val Bone: Color get() = MintShades.palette.bone
     public val Dim: Color get() = MintShades.palette.dim
     public val Body: Color get() = MintShades.palette.body
+
     /** The Inkstone seal red, the default accent. The name stays Gold so every screen that reads it keeps working. */
     public val Gold: Color = Color(0xFFE0503F)
     public val Line: Color get() = MintShades.palette.line

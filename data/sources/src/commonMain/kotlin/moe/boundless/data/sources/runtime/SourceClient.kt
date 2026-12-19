@@ -1,6 +1,5 @@
 package moe.boundless.data.sources.runtime
 
-import moe.boundless.core.model.VideoStream
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterContent
@@ -11,6 +10,7 @@ import moe.boundless.core.model.SourceFeed
 import moe.boundless.core.model.SourceManga
 import moe.boundless.core.model.SourceSearchPage
 import moe.boundless.core.model.SourceSearchQuery
+import moe.boundless.core.model.VideoStream
 
 /**
  * Everything a screen asks of one source: browse, search, details, chapters and pages. Installed JavaScript sources and,

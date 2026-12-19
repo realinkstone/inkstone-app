@@ -1,6 +1,9 @@
 package app.inkstone.ui.app.pages
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -14,29 +17,35 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkImage
+import app.inkstone.ui.app.InkLinks
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.InkPage
+import app.inkstone.ui.app.LocalInkstoneHost
 import app.inkstone.ui.app.NavEffect
+import app.inkstone.ui.app.PendingRepoLink
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
 import app.inkstone.ui.ink.InkCard
-import app.inkstone.ui.ink.inkClickable
-import app.inkstone.ui.ink.InkIcon
 import app.inkstone.ui.ink.InkEmpty
 import app.inkstone.ui.ink.InkHeadline
-import app.inkstone.ui.ink.InkIcons
+import app.inkstone.ui.ink.InkIcon
 import app.inkstone.ui.ink.InkIconButton
+import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkInitials
 import app.inkstone.ui.ink.InkKicker
 import app.inkstone.ui.ink.InkMark
@@ -45,21 +54,16 @@ import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkRow
 import app.inkstone.ui.ink.InkSearchField
 import app.inkstone.ui.ink.InkSpace
+import app.inkstone.ui.ink.InkSwitch
 import app.inkstone.ui.ink.InkText
+import app.inkstone.ui.ink.inkClickable
 import moe.boundless.core.images.ImageRef
+import moe.boundless.core.model.ContentAction
+import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.SourceMedium
-import moe.boundless.feature.sources.home.PendingRepoItem
-import moe.boundless.feature.sources.home.RepoTerms
-import app.inkstone.ui.app.InkLinks
-import app.inkstone.ui.app.LocalInkstoneHost
-import app.inkstone.ui.app.PendingRepoLink
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.RoundedCornerShape
+import moe.boundless.feature.settings.ContentSection
+import moe.boundless.feature.settings.SettingsEvent
+import moe.boundless.feature.settings.SettingsViewModel
 import moe.boundless.feature.sources.MediumFilter
 import moe.boundless.feature.sources.catalog.CatalogPhase
 import moe.boundless.feature.sources.catalog.LanguageOrder
@@ -67,15 +71,11 @@ import moe.boundless.feature.sources.catalog.ListingInstallStatus
 import moe.boundless.feature.sources.catalog.ListingRow
 import moe.boundless.feature.sources.catalog.RepoCatalogEvent
 import moe.boundless.feature.sources.catalog.RepoCatalogViewModel
+import moe.boundless.feature.sources.home.PendingRepoItem
+import moe.boundless.feature.sources.home.RepoTerms
 import moe.boundless.feature.sources.home.SourcesDestination
 import moe.boundless.feature.sources.home.SourcesHomeEvent
 import moe.boundless.feature.sources.home.SourcesHomeViewModel
-import moe.boundless.feature.settings.SettingsViewModel
-import app.inkstone.ui.ink.InkSwitch
-import moe.boundless.feature.settings.SettingsEvent
-import moe.boundless.feature.settings.ContentSection
-import moe.boundless.core.model.ContentAction
-import moe.boundless.core.model.ContentRating
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -145,10 +145,20 @@ internal fun ExtensionsPage(nav: InkNavigator) {
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         BasicText(repo.name, style = InkText.title(), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        BasicText(repo.url.removePrefix("https://"), style = InkText.small(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        BasicText(
+                            repo.url.removePrefix("https://"),
+                            style = InkText.small(),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                     InkButton("Browse", { nav.push(InkPage.Catalog(repo.url)) }, kind = InkButtonKind.Ghost)
-                    InkIconButton(InkIcons.Close, "Remove ${repo.name}", { vm.onEvent(SourcesHomeEvent.RemoveRepo(repo.url)) }, tint = Ink.colors.muted)
+                    InkIconButton(
+                        InkIcons.Close,
+                        "Remove ${repo.name}",
+                        { vm.onEvent(SourcesHomeEvent.RemoveRepo(repo.url)) },
+                        tint = Ink.colors.muted,
+                    )
                 }
             }
         }
@@ -162,7 +172,12 @@ internal fun ExtensionsPage(nav: InkNavigator) {
                         Modifier.weight(1f),
                     )
                     Spacer(Modifier.width(10.dp))
-                    InkButton("Add", { vm.onEvent(SourcesHomeEvent.AddRepo) }, icon = InkIcons.Plus, enabled = state.addRepoUrl.isNotBlank())
+                    InkButton(
+                        "Add",
+                        { vm.onEvent(SourcesHomeEvent.AddRepo) },
+                        icon = InkIcons.Plus,
+                        enabled = state.addRepoUrl.isNotBlank(),
+                    )
                 }
                 state.addRepoError?.let {
                     Spacer(Modifier.height(6.dp))
@@ -185,7 +200,11 @@ internal fun ExtensionsPage(nav: InkNavigator) {
         item {
             Column(Modifier.padding(top = 28.dp, bottom = 8.dp)) {
                 InkKicker("Installed", Modifier.padding(start = InkSpace.Gutter, bottom = 10.dp))
-                InkPillTabs(MEDIUM_NAMES, MEDIUMS.indexOf(state.mediumFilter), { vm.onEvent(SourcesHomeEvent.MediumFilterChanged(MEDIUMS[it])) })
+                InkPillTabs(
+                    MEDIUM_NAMES,
+                    MEDIUMS.indexOf(state.mediumFilter),
+                    { vm.onEvent(SourcesHomeEvent.MediumFilterChanged(MEDIUMS[it])) },
+                )
             }
         }
         if (state.isLoaded && state.installed.isEmpty()) {
@@ -210,8 +229,18 @@ internal fun ExtensionsPage(nav: InkNavigator) {
                 leading = { SourceIcon(source.icon, source.name) },
                 trailing = {
                     Row {
-                        InkIconButton(InkIcons.Settings, "${source.name} settings", { nav.push(InkPage.SourceSettings(source.id)) }, tint = Ink.colors.muted)
-                        InkIconButton(InkIcons.Close, "Remove ${source.name}", { vm.onEvent(SourcesHomeEvent.RemoveSource(source.id)) }, tint = Ink.colors.muted)
+                        InkIconButton(
+                            InkIcons.Settings,
+                            "${source.name} settings",
+                            { nav.push(InkPage.SourceSettings(source.id)) },
+                            tint = Ink.colors.muted,
+                        )
+                        InkIconButton(
+                            InkIcons.Close,
+                            "Remove ${source.name}",
+                            { vm.onEvent(SourcesHomeEvent.RemoveSource(source.id)) },
+                            tint = Ink.colors.muted,
+                        )
                     }
                 },
             )
@@ -240,21 +269,35 @@ internal fun CatalogPage(
                 InkSearchField(state.query, { vm.onEvent(RepoCatalogEvent.QueryChanged(it)) }, "Search extensions", Modifier.fillMaxWidth())
                 Spacer(Modifier.height(12.dp))
             }
-            InkPillTabs(MEDIUM_NAMES, MEDIUMS.indexOf(state.mediumFilter), { vm.onEvent(RepoCatalogEvent.MediumFilterChanged(MEDIUMS[it])) })
+            InkPillTabs(
+                MEDIUM_NAMES,
+                MEDIUMS.indexOf(state.mediumFilter),
+                { vm.onEvent(RepoCatalogEvent.MediumFilterChanged(MEDIUMS[it])) },
+            )
             Spacer(Modifier.height(8.dp))
             // Grouped under language headings: English and Multi first, then the rest A to Z or by how many each has.
             InkPillTabs(ORDER_NAMES, ORDERS.indexOf(state.languageOrder), { vm.onEvent(RepoCatalogEvent.LanguageOrderChanged(ORDERS[it])) })
             Spacer(Modifier.height(12.dp))
         }
         when (state.phase) {
-            CatalogPhase.Loading -> item { BasicText("Reading the catalog…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter)) }
-            CatalogPhase.Failed ->
+            CatalogPhase.Loading -> {
                 item {
-                    InkEmpty("Could not read it", state.error?.toString() ?: "The repository did not answer.", action = "Try again", onAction = {
-                        vm.onEvent(RepoCatalogEvent.Refresh)
-                    })
+                    BasicText("Reading the catalog…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter))
                 }
-            CatalogPhase.Ready ->
+            }
+
+            CatalogPhase.Failed -> {
+                item {
+                    InkEmpty(
+                        "Could not read it",
+                        state.error?.toString() ?: "The repository did not answer.",
+                        action = "Try again",
+                        onAction = { vm.onEvent(RepoCatalogEvent.Refresh) },
+                    )
+                }
+            }
+
+            CatalogPhase.Ready -> {
                 items(state.rows, key = { it.id }) { row ->
                     Column {
                         row.groupTitle?.let { title ->
@@ -263,6 +306,7 @@ internal fun CatalogPage(
                         CatalogRow(row) { vm.onEvent(RepoCatalogEvent.Install(row.id)) }
                     }
                 }
+            }
         }
         if (state.hiddenRestricted > 0) {
             item {
@@ -298,10 +342,27 @@ private fun CatalogRow(
             }
             Spacer(Modifier.width(10.dp))
             when (row.status) {
-                ListingInstallStatus.NotInstalled -> InkButton("Install", onInstall)
-                ListingInstallStatus.UpdateAvailable -> InkButton("Update", onInstall)
-                ListingInstallStatus.Installing -> InkButton("Installing", {}, kind = InkButtonKind.Ghost, enabled = false)
-                ListingInstallStatus.Installed -> InkButton("Installed", {}, kind = InkButtonKind.Quiet, icon = InkIcons.Check, enabled = false)
+                ListingInstallStatus.NotInstalled -> {
+                    InkButton("Install", onInstall)
+                }
+
+                ListingInstallStatus.UpdateAvailable -> {
+                    InkButton("Update", onInstall)
+                }
+
+                ListingInstallStatus.Installing -> {
+                    InkButton("Installing", {}, kind = InkButtonKind.Ghost, enabled = false)
+                }
+
+                ListingInstallStatus.Installed -> {
+                    InkButton(
+                        "Installed",
+                        {},
+                        kind = InkButtonKind.Quiet,
+                        icon = InkIcons.Check,
+                        enabled = false,
+                    )
+                }
             }
         }
     }

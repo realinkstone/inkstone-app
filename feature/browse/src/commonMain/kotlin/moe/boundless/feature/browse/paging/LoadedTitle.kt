@@ -99,8 +99,30 @@ internal fun titleCardMapper(sourceId: String): TitleCardMapper =
             genres = if (coverBlurred || !title.forLeadCard) emptyList() else genresOf(title.tags),
             blurb = if (coverBlurred) null else blurbOf(title.summary),
             // A hidden cover hides the wide art and the logo with it.
-            backdrop = if (coverBlurred) null else title.backdropUrl?.let { ImageRef(url = it, sourceId = sourceId, headers = title.coverHeaders) },
-            logo = if (coverBlurred) null else title.logoUrl?.let { ImageRef(url = it, sourceId = sourceId, headers = title.coverHeaders) },
+            backdrop =
+                if (coverBlurred) {
+                    null
+                } else {
+                    title.backdropUrl?.let {
+                        ImageRef(
+                            url = it,
+                            sourceId = sourceId,
+                            headers = title.coverHeaders,
+                        )
+                    }
+                },
+            logo =
+                if (coverBlurred) {
+                    null
+                } else {
+                    title.logoUrl?.let {
+                        ImageRef(
+                            url = it,
+                            sourceId = sourceId,
+                            headers = title.coverHeaders,
+                        )
+                    }
+                },
         )
     }
 

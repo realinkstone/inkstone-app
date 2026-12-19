@@ -1,7 +1,5 @@
 package moe.boundless.data.sources.runtime
 
-import moe.boundless.data.sources.embed.EmbedStreams
-import moe.boundless.data.sources.embed.EmbedOpener
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -22,6 +20,8 @@ import moe.boundless.core.common.ErrorLog
 import moe.boundless.core.common.LogLevel
 import moe.boundless.core.common.Outcome
 import moe.boundless.data.sources.SourceLimits
+import moe.boundless.data.sources.embed.EmbedOpener
+import moe.boundless.data.sources.embed.EmbedStreams
 import moe.boundless.data.sources.engine.SourceEngine
 import moe.boundless.data.sources.engine.SourceEngineLoader
 import moe.boundless.data.sources.engine.SourceEngineSpec
@@ -356,7 +356,20 @@ internal class DefaultSourceRuntime(
     ): Loaded {
         val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
         val client =
-            InstalledSourceClient(engine, sourceName, RetiredAwareCache(cache) { entry.retired }, errorLog, scope, imageAgents, books, streamClearance, embeds, embedOpener)
+            InstalledSourceClient(
+                engine,
+                sourceName,
+                RetiredAwareCache(cache) {
+                    entry.retired
+                },
+                errorLog,
+                scope,
+                imageAgents,
+                books,
+                streamClearance,
+                embeds,
+                embedOpener,
+            )
         val tracked = TrackedSourceClient(client, begin = { enter(entry) }, end = { leave(entry) })
         return Loaded(
             engine,

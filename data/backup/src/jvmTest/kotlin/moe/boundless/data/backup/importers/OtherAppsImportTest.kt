@@ -60,15 +60,40 @@ class OtherAppsImportTest {
     fun plainSumizuriBackupLandsOnTheSameExtension() {
         open(write("a.sumizuribackup", sumizuriJson.encodeToByteArray())).use { b ->
             assertEquals(BackupOrigin.Sumizuri, b.origin)
-            val library = b.reader().library().get().toList()
+            val library =
+                b
+                    .reader()
+                    .library()
+                    .get()
+                    .toList()
             assertEquals(1, library.size)
             val entry = library.single().entry
             assertEquals("mangafire", entry.series.sourceId)
             assertEquals("solo-leveling", entry.series.mangaId)
             assertEquals(1, entry.categoryIds.size)
-            assertEquals(listOf("Reading"), b.reader().categories().get().map { it.category.name })
-            assertEquals(listOf("/read/1"), b.reader().readMarks().get().single().chapterIds)
-            val history = b.reader().history().get().toList()
+            assertEquals(
+                listOf("Reading"),
+                b
+                    .reader()
+                    .categories()
+                    .get()
+                    .map { it.category.name },
+            )
+            assertEquals(
+                listOf("/read/1"),
+                b
+                    .reader()
+                    .readMarks()
+                    .get()
+                    .single()
+                    .chapterIds,
+            )
+            val history =
+                b
+                    .reader()
+                    .history()
+                    .get()
+                    .toList()
             assertEquals(1, history.size)
             assertEquals(1765100000000, history.single().timestampEpochMillis)
         }
@@ -82,13 +107,25 @@ class OtherAppsImportTest {
         DeflaterOutputStream(packed, Deflater(9, false)).use { it.write(sumizuriJson.encodeToByteArray()) }
         open(write("b.sumizuribackup", packed.toByteArray())).use { b ->
             assertEquals(BackupOrigin.Sumizuri, b.origin)
-            assertEquals(1, b.reader().library().get().count())
+            assertEquals(
+                1,
+                b
+                    .reader()
+                    .library()
+                    .get()
+                    .count(),
+            )
         }
     }
 
     @Test
     fun lockedSumizuriBackupSaysHowToMakeOneThatOpens() {
-        val result = opener.open(write("c.sumizuribackup", "SUMIZURI".encodeToByteArray() + byteArrayOf(1, 1, 1, 0, 0)), null, dir.resolve("work-c"))
+        val result =
+            opener.open(
+                write("c.sumizuribackup", "SUMIZURI".encodeToByteArray() + byteArrayOf(1, 1, 1, 0, 0)),
+                null,
+                dir.resolve("work-c"),
+            )
         assertTrue(result is Outcome.Failure && result.error.message.contains("without a password"), "$result")
     }
 
@@ -116,11 +153,40 @@ class OtherAppsImportTest {
         }
         open(write("d.backup", zip.toByteArray())).use { b ->
             assertEquals(BackupOrigin.Mangayomi, b.origin)
-            val entry = b.reader().library().get().single().entry
+            val entry =
+                b
+                    .reader()
+                    .library()
+                    .get()
+                    .single()
+                    .entry
             assertEquals("mangayomi-mangadex_en", entry.series.sourceId)
-            assertEquals(listOf("Weekly"), b.reader().categories().get().map { it.category.name })
-            assertEquals(listOf("/c/1"), b.reader().readMarks().get().single().chapterIds)
-            assertEquals(1765200000000, b.reader().history().get().single().timestampEpochMillis)
+            assertEquals(
+                listOf("Weekly"),
+                b
+                    .reader()
+                    .categories()
+                    .get()
+                    .map { it.category.name },
+            )
+            assertEquals(
+                listOf("/c/1"),
+                b
+                    .reader()
+                    .readMarks()
+                    .get()
+                    .single()
+                    .chapterIds,
+            )
+            assertEquals(
+                1765200000000,
+                b
+                    .reader()
+                    .history()
+                    .get()
+                    .single()
+                    .timestampEpochMillis,
+            )
         }
     }
 }

@@ -1,6 +1,5 @@
 package moe.boundless.data.sources.runtime
 
-import moe.boundless.core.model.VideoStream
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterContent
@@ -10,6 +9,7 @@ import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceManga
 import moe.boundless.core.model.SourceSearchPage
 import moe.boundless.core.model.SourceSearchQuery
+import moe.boundless.core.model.VideoStream
 
 /**
  * The client a screen keeps for as long as it is open. The engine under it can be closed meanwhile, when the source is

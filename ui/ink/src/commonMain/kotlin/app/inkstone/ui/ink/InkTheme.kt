@@ -124,10 +124,15 @@ public fun InkTheme(
 // Every colour eases to the new theme together, so a change of theme washes over the page instead of cutting.
 @Composable
 private fun animatedPalette(target: InkPalette): InkPalette {
-    val spec = androidx.compose.animation.core.tween<Color>(InkMotion.MEDIUM, easing = InkMotion.Standard)
+    val spec =
+        androidx.compose.animation.core
+            .tween<Color>(InkMotion.MEDIUM, easing = InkMotion.Standard)
 
     @Composable
-    fun a(c: Color) = androidx.compose.animation.animateColorAsState(c, spec, label = "palette").value
+    fun a(c: Color) =
+        androidx.compose.animation
+            .animateColorAsState(c, spec, label = "palette")
+            .value
     return InkPalette(
         isDark = target.isDark,
         paper = a(target.paper),

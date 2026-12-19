@@ -24,8 +24,7 @@ public data class ContentSettings(
     val restrictedAction: ContentAction = ContentAction.Hide,
     /** Whether repository listings of restricted sources are offered. Alone this reveals nothing, see [effectiveShowAdultSources]. */
     val showAdultSources: Boolean = false,
-    /** Set by the account slice's redemption flow. The only thing that lifts the restricted floor. */
-    // Inkstone gates nothing behind an account: restricted content is a plain choice in Extensions.
+    /** Always on: Inkstone gates nothing behind an account, restricted content is a plain choice in Extensions. */
     val unrestrictedUnlocked: Boolean = true,
 ) {
     /** The real gate of a catalog listing: the choice AND the unlock, so a toggle restored from a backup reveals nothing. */

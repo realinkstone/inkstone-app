@@ -65,15 +65,23 @@ internal object SubtitleCues {
         val out = mutableListOf<Cue>()
         for (line in body.lines()) {
             when {
-                line.startsWith("Format:", ignoreCase = true) ->
+                line.startsWith("Format:", ignoreCase = true) -> {
                     format = line.substringAfter(':').split(',').map { it.trim().lowercase() }
+                }
+
                 line.startsWith("Dialogue:", ignoreCase = true) -> {
                     // The text is the last field and may itself hold commas.
                     val fields = line.substringAfter(':').split(',', limit = format.size)
                     if (fields.size < format.size) continue
                     val start = assTime(fields[format.indexOf("start")].trim()) ?: continue
                     val end = assTime(fields[format.indexOf("end")].trim()) ?: continue
-                    val words = fields.last().replace(ASS_OVERRIDE, "").replace("\\N", "\n").replace("\\n", "\n").trim()
+                    val words =
+                        fields
+                            .last()
+                            .replace(ASS_OVERRIDE, "")
+                            .replace("\\N", "\n")
+                            .replace("\\n", "\n")
+                            .trim()
                     out += Cue(start, end, words)
                 }
             }
@@ -88,7 +96,12 @@ internal object SubtitleCues {
         val h = parts[0].toLongOrNull() ?: return null
         val m = parts[1].toLongOrNull() ?: return null
         val s = seconds[0].toLongOrNull() ?: return null
-        val cs = seconds.getOrNull(1)?.padEnd(2, '0')?.take(2)?.toLongOrNull() ?: 0
+        val cs =
+            seconds
+                .getOrNull(1)
+                ?.padEnd(2, '0')
+                ?.take(2)
+                ?.toLongOrNull() ?: 0
         return ((h * 60 + m) * 60 + s) * 1000 + cs * 10
     }
 

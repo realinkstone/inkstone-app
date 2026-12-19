@@ -6,11 +6,6 @@ import app.inkstone.ui.app.watch.InkVideo
 import app.inkstone.ui.app.watch.InkVideoState
 import app.inkstone.ui.app.watch.InkVideoTrack
 import com.sun.jna.Memory
-import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
-import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,6 +23,11 @@ import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.ImageInfo
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.time.Duration
 
 /**
  * The watch screen's player on a Mac: AVPlayer through [AvBridge]. Subtitle files the source lists are fetched and drawn by the app,
@@ -93,12 +93,18 @@ internal class DesktopInkVideo(
         fileShown = null
         cue.value = null
         when {
-            id == null -> av.ink_av_select(handle, KIND_TEXT, -1)
+            id == null -> {
+                av.ink_av_select(handle, KIND_TEXT, -1)
+            }
+
             id.startsWith("x:") -> {
                 av.ink_av_select(handle, KIND_TEXT, -1)
                 fileShown = id.removePrefix("x:").toIntOrNull()
             }
-            id.startsWith("s:") -> av.ink_av_select(handle, KIND_TEXT, id.removePrefix("s:").toIntOrNull() ?: return)
+
+            id.startsWith("s:") -> {
+                av.ink_av_select(handle, KIND_TEXT, id.removePrefix("s:").toIntOrNull() ?: return)
+            }
         }
         mutable.update { it.copy(subtitle = id) }
     }
@@ -205,7 +211,12 @@ internal class DesktopInkVideo(
         kind: Int,
         prefix: String,
     ): Pair<List<InkVideoTrack>, String?> {
-        val lines = av.take(av.ink_av_tracks(handle, kind)).orEmpty().lines().filter { it.isNotBlank() }
+        val lines =
+            av
+                .take(av.ink_av_tracks(handle, kind))
+                .orEmpty()
+                .lines()
+                .filter { it.isNotBlank() }
         val list = lines.mapIndexed { i, line -> InkVideoTrack("$prefix$i", line.removePrefix("*")) }
         val chosen = lines.indexOfFirst { it.startsWith("*") }.takeIf { it >= 0 }?.let { "$prefix$it" }
         return list to chosen

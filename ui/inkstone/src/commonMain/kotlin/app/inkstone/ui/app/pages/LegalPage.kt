@@ -35,7 +35,7 @@ private const val UPDATED = "19 December 2026"
 
 private fun sections(doc: InkLegal): List<Section> =
     when (doc) {
-        InkLegal.Disclaimer ->
+        InkLegal.Disclaimer -> {
             listOf(
                 Section(
                     "A reader, not a library",
@@ -56,7 +56,9 @@ private fun sections(doc: InkLegal): List<Section> =
                         "this differ from country to country, and following them is up to you.",
                 ),
             )
-        InkLegal.Copyright ->
+        }
+
+        InkLegal.Copyright -> {
             listOf(
                 Section(
                     "What Inkstone holds",
@@ -77,7 +79,9 @@ private fun sections(doc: InkLegal): List<Section> =
                         "belief and a statement that the notice is accurate, signed. We answer valid notices promptly.",
                 ),
             )
-        InkLegal.Terms ->
+        }
+
+        InkLegal.Terms -> {
             listOf(
                 Section(
                     "Use",
@@ -96,7 +100,9 @@ private fun sections(doc: InkLegal): List<Section> =
                 ),
                 Section("Changes", "These terms can change with a new version of the app. The version you use shows its own."),
             )
-        InkLegal.Privacy ->
+        }
+
+        InkLegal.Privacy -> {
             listOf(
                 Section(
                     "No account, no tracking",
@@ -111,6 +117,7 @@ private fun sections(doc: InkLegal): List<Section> =
                 ),
                 Section("Backups", "A backup is a file you save where you choose. Inkstone never uploads it."),
             )
+        }
     }
 
 /** One legal page: a serif title and plain sections. */

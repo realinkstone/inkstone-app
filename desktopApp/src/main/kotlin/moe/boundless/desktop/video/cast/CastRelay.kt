@@ -54,7 +54,10 @@ internal class CastRelay(
         val local = localAddressToward(tvHost)
         val made = HttpServer.create(InetSocketAddress(local, 0), 16)
         made.executor = Executors.newCachedThreadPool { r -> Thread(r, "cast-relay").apply { isDaemon = true } }
-        made.createContext("/r/") { exchange -> runCatching { serve(exchange) }.onFailure { runCatching { exchange.sendResponseHeaders(502, -1) } }; exchange.close() }
+        made.createContext("/r/") { exchange ->
+            runCatching { serve(exchange) }.onFailure { runCatching { exchange.sendResponseHeaders(502, -1) } }
+            exchange.close()
+        }
         made.start()
         server = made
         return "http://${local.hostAddress}:${made.address.port}".also { base = it }
@@ -63,7 +66,10 @@ internal class CastRelay(
     private fun serve(exchange: HttpExchange) {
         val key = exchange.requestURI.path.removePrefix("/r/")
         val headers = headersByKey[key]
-        val target = exchange.requestURI.rawQuery?.substringAfter("u=", "")?.let { URLDecoder.decode(it, Charsets.UTF_8) }
+        val target =
+            exchange.requestURI.rawQuery
+                ?.substringAfter("u=", "")
+                ?.let { URLDecoder.decode(it, Charsets.UTF_8) }
         if (headers == null || target.isNullOrEmpty() || !target.startsWith("http")) {
             exchange.sendResponseHeaders(404, -1)
             return
@@ -97,6 +103,7 @@ internal class CastRelay(
         key: String,
     ): String {
         val base = base ?: return text
+
         fun through(raw: String): String = "$base/r/$key?u=${URLEncoder.encode(from.resolve(raw.trim()).toString(), Charsets.UTF_8)}"
         return text.lineSequence().joinToString("\n") { line ->
             when {

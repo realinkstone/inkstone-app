@@ -27,9 +27,9 @@ import moe.boundless.ui.app.resources.srcs_filter_all
 import moe.boundless.ui.app.resources.srcs_filter_comics
 import moe.boundless.ui.app.resources.srcs_filter_novels
 import moe.boundless.ui.app.resources.srcs_medium_both
-import moe.boundless.ui.app.resources.srcs_medium_video
 import moe.boundless.ui.app.resources.srcs_medium_comic
 import moe.boundless.ui.app.resources.srcs_medium_novel
+import moe.boundless.ui.app.resources.srcs_medium_video
 import moe.boundless.ui.app.resources.srcs_override_default
 import moe.boundless.ui.app.resources.srcs_override_mature
 import moe.boundless.ui.app.resources.srcs_override_safe

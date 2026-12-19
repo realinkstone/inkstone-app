@@ -1,8 +1,5 @@
 package moe.boundless.kmp
 
-import moe.boundless.kmp.player.androidPlayerModule
-import moe.boundless.kmp.webview.sniff.AndroidEmbedSniffer
-import moe.boundless.core.webview.EmbedSnifferRegistry
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -33,6 +30,7 @@ import moe.boundless.core.preferences.preferencesModule
 import moe.boundless.core.preferences.reader.readerPreferencesModule
 import moe.boundless.core.security.securityModule
 import moe.boundless.core.tracing.tracingModule
+import moe.boundless.core.webview.EmbedSnifferRegistry
 import moe.boundless.core.webview.WebViewHostRegistry
 import moe.boundless.core.webview.webViewHostModule
 import moe.boundless.data.backup.backupDataModule
@@ -79,6 +77,7 @@ import moe.boundless.kmp.drive.androidDriveModule
 import moe.boundless.kmp.local.androidLocalModule
 import moe.boundless.kmp.perf.PerfSetup
 import moe.boundless.kmp.permissions.androidPermissionsModule
+import moe.boundless.kmp.player.androidPlayerModule
 import moe.boundless.kmp.push.androidPushModule
 import moe.boundless.kmp.reader.platform.androidReaderModule
 import moe.boundless.kmp.reminders.ReminderScheduling
@@ -94,6 +93,7 @@ import moe.boundless.kmp.updates.LibraryUpdateScheduling
 import moe.boundless.kmp.upscale.androidUpscaleModule
 import moe.boundless.kmp.webview.AndroidWebViewHost
 import moe.boundless.kmp.webview.BrowserSurface
+import moe.boundless.kmp.webview.sniff.AndroidEmbedSniffer
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.Koin
 import org.koin.core.context.startKoin
