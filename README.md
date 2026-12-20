@@ -68,8 +68,9 @@ for Windows 10 and 11, a DEB for Linux, and an APK for Android 8.0 and newer.
 The desktop app checks this page for a newer release and offers it, checked against the release's
 `SHA256SUMS.txt`.
 
-Inkstone is not on TestFlight or the App Store. A listing there that uses its name or icon is not
-ours; see [TRADEMARKS.md](TRADEMARKS.md).
+Inkstone for iPhone and iPad is coming soon to TestFlight and the App Store, thanks to
+[@realwuji](https://github.com/realwuji), a Boundless developer. Until it is out, a listing there
+that uses its name or icon is not ours; see [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Getting started
 

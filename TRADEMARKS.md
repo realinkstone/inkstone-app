@@ -10,8 +10,11 @@ Official builds are published only on this repository's
 [Releases](https://github.com/realinkstone/inkstone-app/releases) page and linked from
 [inkstone.web.app](https://inkstone.web.app).
 
-**Inkstone is not on TestFlight or the App Store, or on any other store.** A listing there that uses
-the Inkstone name or icon is not ours. Please report it in an issue.
+**Inkstone for iPhone and iPad is coming soon to TestFlight and the App Store**, thanks to
+[@realwuji](https://github.com/realwuji), a Boundless developer. Until it is out, Inkstone is on no
+store. After that, the only official listing is the one linked from this repository and
+[inkstone.web.app](https://inkstone.web.app). Any other listing that uses the Inkstone name or icon
+is not ours. Please report it in an issue.
 
 ## What needs permission
 
