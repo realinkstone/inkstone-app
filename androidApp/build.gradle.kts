@@ -46,6 +46,9 @@ android {
         buildConfig = true
     }
     lint {
+        // Inkstone is written in English. Six older translations cover about a fifth of the strings and Android shows English for
+        // the rest, so a missing translation is a warning to work through, not a failed build.
+        warning += "MissingTranslation"
         // Lint of AGP 9.4.1 crashes (findFirCompiledSymbol) when it reads a Kotlin script that build.gradle.kts applies with
         // apply(from = ...), and benchmark.gradle.kts is one. Only the checks that read Gradle scripts do it, so they are off
         // until a lint release parses applied scripts. Source, manifest and resource checks run as usual.

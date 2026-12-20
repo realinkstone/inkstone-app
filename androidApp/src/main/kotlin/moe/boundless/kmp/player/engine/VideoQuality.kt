@@ -1,9 +1,11 @@
 package moe.boundless.kmp.player.engine
 
+import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
+import androidx.media3.common.util.UnstableApi
 import moe.boundless.kmp.player.logic.Rendition
 import moe.boundless.kmp.player.logic.RenditionPick
 
@@ -12,6 +14,7 @@ import moe.boundless.kmp.player.logic.RenditionPick
  * that adaptive streaming follows when it likes; Auto lifts it. The tracks of the player list every rendition whatever is selected,
  * so the Quality rows come from them whole.
  */
+@OptIn(UnstableApi::class)
 internal object VideoQuality {
     /** A video track and where it lives. */
     private class Track(

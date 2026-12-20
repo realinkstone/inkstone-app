@@ -1,9 +1,11 @@
 package moe.boundless.kmp.player.engine
 
+import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
+import androidx.media3.common.util.UnstableApi
 import moe.boundless.kmp.player.logic.MergedGroupId
 import moe.boundless.kmp.player.logic.TrackNaming
 import moe.boundless.kmp.player.model.AudioSource
@@ -13,6 +15,7 @@ import moe.boundless.kmp.player.model.MediaChoice
  * The audio and subtitle tracks the stream carries, as lists the panel shows, and the selection of one. A choice's id is its place in
  * its list; the subtitle list opens with an Off row whose id is [OFF].
  */
+@OptIn(UnstableApi::class)
 internal class TrackCatalog private constructor(
     val audio: List<Entry>,
     val text: List<Entry>,

@@ -1,8 +1,11 @@
 package moe.boundless.kmp.player.logic
 
+import androidx.annotation.OptIn
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.UnstableApi
 
 /** The media type of a stream or a file, from its address, for the player and for Cast, which needs one. */
+@OptIn(UnstableApi::class)
 internal object StreamMime {
     private val MPD_IN_ADDRESS = Regex("""\.mpd(?![a-z0-9])""")
 

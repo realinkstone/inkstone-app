@@ -1,7 +1,9 @@
 package moe.boundless.kmp.player.engine
 
+import androidx.annotation.OptIn
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**
@@ -9,6 +11,7 @@ import java.util.concurrent.CopyOnWriteArraySet
  * episode. An episode is its own media item, so the player alone has no next; [hooks] answers for it. The notification and the lock
  * screen show the buttons only while an episode follows or precedes.
  */
+@OptIn(UnstableApi::class)
 internal class EpisodePlayer(
     player: Player,
 ) : ForwardingPlayer(player) {
