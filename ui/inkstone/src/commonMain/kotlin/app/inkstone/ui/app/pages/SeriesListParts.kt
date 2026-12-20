@@ -1,5 +1,6 @@
 package app.inkstone.ui.app.pages
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -19,6 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +38,7 @@ import app.inkstone.ui.app.InkImage
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkChip
 import app.inkstone.ui.ink.InkIcon
+import app.inkstone.ui.ink.InkIconButton
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkSpace
@@ -44,8 +50,9 @@ import moe.boundless.feature.series.ChapterSort
 import moe.boundless.feature.series.SeriesEvent
 
 /**
- * The line over the chapter or volume list: the languages the chapters come in (only when there is more than one) and the
- * sort. A language chip shows only that language; tapping it again shows them all.
+ * The line over the chapter or volume list: the languages the chapters come in (only when there is more than one), the
+ * sort and, where chapters can be saved, the download arrow with its choices. A language chip shows only that language;
+ * tapping it again shows them all.
  */
 @Composable
 internal fun ListTools(
@@ -54,38 +61,74 @@ internal fun ListTools(
     sort: ChapterSort,
     canSort: Boolean,
     onEvent: (SeriesEvent) -> Unit,
+    canDownload: Boolean = false,
+    downloaded: Int = 0,
 ) {
     val c = Ink.colors
-    Row(
-        Modifier.fillMaxWidth().padding(start = InkSpace.Gutter, end = 8.dp, top = 10.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    var choices by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            Modifier.fillMaxWidth().padding(start = InkSpace.Gutter, end = 8.dp, top = 10.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (languages.size > 1) {
-                InkChip("All", selected = language == null, onClick = { onEvent(SeriesEvent.SelectLanguage(null)) })
-                for (code in languages) {
-                    val on = code == language
-                    InkChip(languageName(code), selected = on, onClick = { onEvent(SeriesEvent.SelectLanguage(if (on) null else code)) })
+            Row(
+                Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (languages.size > 1) {
+                    InkChip("All", selected = language == null, onClick = { onEvent(SeriesEvent.SelectLanguage(null)) })
+                    for (code in languages) {
+                        val on = code == language
+                        InkChip(
+                            languageName(code),
+                            selected = on,
+                            onClick = { onEvent(SeriesEvent.SelectLanguage(if (on) null else code)) },
+                        )
+                    }
                 }
             }
+            if (canSort) {
+                val newest = sort == ChapterSort.NewestFirst
+                Row(
+                    Modifier
+                        .padding(start = 8.dp)
+                        .clip(InkShapes.Pill)
+                        .inkClickable(role = Role.Button, scale = 0.94f) {
+                            onEvent(SeriesEvent.SetSort(if (newest) ChapterSort.OldestFirst else ChapterSort.NewestFirst))
+                        }.padding(horizontal = 10.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    InkIcon(InkIcons.Direction, tint = c.text, size = 18.dp)
+                    Spacer(Modifier.width(6.dp))
+                    BasicText(if (newest) "Newest first" else "Oldest first", style = InkText.action().copy(color = c.text))
+                }
+            }
+            if (canDownload) {
+                InkIconButton(
+                    InkIcons.Download,
+                    if (choices) "Close download options" else "Download",
+                    { choices = !choices },
+                    tint = if (choices) c.seal else c.text,
+                )
+            }
         }
-        if (canSort) {
-            val newest = sort == ChapterSort.NewestFirst
+        // What to download, opened from the arrow: a single chapter is a swipe to the right on its row.
+        AnimatedVisibility(choices && canDownload) {
             Row(
                 Modifier
-                    .padding(start = 8.dp)
-                    .clip(InkShapes.Pill)
-                    .inkClickable(role = Role.Button, scale = 0.94f) {
-                        onEvent(SeriesEvent.SetSort(if (newest) ChapterSort.OldestFirst else ChapterSort.NewestFirst))
-                    }.padding(horizontal = 10.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(start = InkSpace.Gutter, end = InkSpace.Gutter, bottom = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                InkIcon(InkIcons.Direction, tint = c.text, size = 18.dp)
-                Spacer(Modifier.width(6.dp))
-                BasicText(if (newest) "Newest first" else "Oldest first", style = InkText.action().copy(color = c.text))
+                val pick: (SeriesEvent) -> Unit = {
+                    onEvent(it)
+                    choices = false
+                }
+                InkChip("Next 5", selected = false, onClick = { pick(SeriesEvent.DownloadNext(5)) })
+                InkChip("Unread", selected = false, onClick = { pick(SeriesEvent.DownloadUnread) })
+                InkChip("All", selected = false, onClick = { pick(SeriesEvent.DownloadAll) })
+                if (downloaded > 0) InkChip("Remove $downloaded", selected = false, onClick = { pick(SeriesEvent.DeleteAllDownloads) })
             }
         }
     }

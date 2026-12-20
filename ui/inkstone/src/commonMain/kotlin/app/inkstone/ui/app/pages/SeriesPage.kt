@@ -1,11 +1,17 @@
 package app.inkstone.ui.app.pages
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animate
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -54,11 +61,18 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -91,6 +105,8 @@ import kotlinx.coroutines.launch
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceMedium
+import moe.boundless.core.model.downloads.DownloadStatus
+import moe.boundless.feature.series.ChapterDownload
 import moe.boundless.feature.series.ChapterRow
 import moe.boundless.feature.series.ResumeAction
 import moe.boundless.feature.series.SeriesDestination
@@ -405,7 +421,17 @@ private fun SeriesList(
                 val filters = state.filters
                 if (chapters.total > 0) {
                     item(key = "chapter-tools") {
-                        Box(drifting) { ListTools(chapters.languages, filters.language, filters.sort, chapters.canSort, onEvent) }
+                        Box(drifting) {
+                            ListTools(
+                                chapters.languages,
+                                filters.language,
+                                filters.sort,
+                                chapters.canSort,
+                                onEvent,
+                                canDownload = state.canDownload && !video,
+                                downloaded = state.downloadedCount,
+                            )
+                        }
                     }
                 }
                 if (chapters.isLoading && chapters.rows.isEmpty()) {
@@ -433,7 +459,9 @@ private fun SeriesList(
                 // The language goes on each row only while chapters of several languages are listed together.
                 val showLanguage = chapters.languages.size > 1 && filters.language == null
                 items(chapters.rows, key = { it.id }) { row ->
-                    Box(Modifier.animateItem().then(drifting)) { Chapter(row, video, showLanguage, now, series.sourceId, onEvent) }
+                    Box(Modifier.animateItem().then(drifting)) {
+                        Chapter(row, video, showLanguage, now, series.sourceId, onEvent, canDownload = state.canDownload && !video)
+                    }
                 }
             }
 
@@ -909,9 +937,78 @@ private fun Chapter(
     now: Long,
     sourceId: String,
     onEvent: (SeriesEvent) -> Unit,
+    canDownload: Boolean = false,
 ) {
     val c = Ink.colors
-    Column(Modifier.fillMaxWidth().inkClickable(role = Role.Button, scale = 1f) { onEvent(SeriesEvent.OpenChapter(row.id)) }) {
+    val downloaded = row.download?.status == DownloadStatus.Completed
+    // A swipe to the right past the mark downloads the chapter, or removes a downloaded one. Left is the tabs' own swipe.
+    var drag by remember(row.id) { mutableFloatStateOf(0f) }
+    val reach = with(LocalDensity.current) { SWIPE_REACH.toPx() }
+    val armed = drag >= reach
+    val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val swipe =
+        if (!canDownload) {
+            Modifier
+        } else {
+            Modifier.pointerInput(row.id, downloaded) {
+                val edge = EDGE.toPx()
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    // Never from the left edge, where iOS goes back.
+                    if (down.position.x < edge) return@awaitEachGesture
+                    val start =
+                        awaitHorizontalTouchSlopOrCancellation(down.id) { change, over -> if (over > 0f) change.consume() }
+                            ?: return@awaitEachGesture
+                    var past = false
+                    horizontalDrag(start.id) { change ->
+                        drag = (drag + change.positionChange().x).coerceIn(0f, reach * 1.35f)
+                        if ((drag >= reach) != past) {
+                            past = drag >= reach
+                            if (past) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        }
+                        change.consume()
+                    }
+                    if (past) {
+                        onEvent(
+                            if (downloaded) SeriesEvent.DeleteDownloads(listOf(row.id)) else SeriesEvent.DownloadChapters(listOf(row.id)),
+                        )
+                    }
+                    scope.launch { animate(drag, 0f, animationSpec = InkMotion.standard()) { v, _ -> drag = v } }
+                }
+            }
+        }
+    Box(Modifier.fillMaxWidth().then(swipe)) {
+        if (drag > 0f) {
+            Row(
+                Modifier
+                    .matchParentSize()
+                    .background(if (armed) c.seal else c.wash)
+                    .padding(horizontal = InkSpace.Gutter),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val ink = if (armed) c.onSeal else c.seal
+                InkIcon(if (downloaded) InkIcons.Close else InkIcons.Download, tint = ink, size = 20.dp)
+                Spacer(Modifier.width(8.dp))
+                BasicText(if (downloaded) "Remove" else "Download", style = InkText.action().copy(color = ink))
+            }
+        }
+        ChapterBody(row, video, showLanguage, now, sourceId, onEvent, Modifier.graphicsLayer { translationX = drag }.background(c.paper))
+    }
+}
+
+@Composable
+private fun ChapterBody(
+    row: ChapterRow,
+    video: Boolean,
+    showLanguage: Boolean,
+    now: Long,
+    sourceId: String,
+    onEvent: (SeriesEvent) -> Unit,
+    modifier: Modifier,
+) {
+    val c = Ink.colors
+    Column(modifier.fillMaxWidth().inkClickable(role = Role.Button, scale = 1f) { onEvent(SeriesEvent.OpenChapter(row.id)) }) {
         Row(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             // The seal dot marks where Continue opens.
             Box(Modifier.size(7.dp).clip(CircleShape).background(if (row.isResume) c.seal else Color.Transparent))
@@ -951,8 +1048,14 @@ private fun Chapter(
                     ).joinToString(" · ")
                 if (sub.isNotEmpty()) BasicText(sub, style = InkText.small(), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+            if (!video) row.download?.let { DownloadMark(it) { onEvent(SeriesEvent.DownloadChapters(listOf(row.id))) } }
+            // A book for chapters; an episode is watched, so it gets the eye.
             InkIconButton(
-                if (row.isRead) InkIcons.Check else InkIcons.Read,
+                when {
+                    row.isRead -> InkIcons.Check
+                    video -> InkIcons.Eye
+                    else -> InkIcons.Read
+                },
                 when {
                     video && row.isRead -> "Mark unwatched"
                     video -> "Mark watched"
@@ -965,6 +1068,36 @@ private fun Chapter(
             )
         }
         InkRule(Modifier.padding(start = InkSpace.Gutter))
+    }
+}
+
+// Where a chapter's download stands, beside its read mark: a ring while it loads, the arrow in the seal once it is here, and a
+// retry when it failed.
+@Composable
+private fun DownloadMark(
+    download: ChapterDownload,
+    onRetry: () -> Unit,
+) {
+    val c = Ink.colors
+    when (download.status) {
+        DownloadStatus.Completed -> {
+            InkIcon(InkIcons.Download, Modifier.padding(horizontal = 4.dp), tint = c.seal, size = 16.dp, description = "Downloaded")
+        }
+
+        DownloadStatus.Failed -> {
+            InkIconButton(InkIcons.Refresh, "Download again", onRetry, Modifier.size(40.dp), tint = c.danger)
+        }
+
+        else -> {
+            val done = if (download.status == DownloadStatus.Downloading) download.progress ?: 0f else 0f
+            val track = c.hairline
+            val seal = c.seal
+            Canvas(Modifier.padding(horizontal = 6.dp).size(16.dp).semantics { contentDescription = "Downloading" }) {
+                val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
+                drawCircle(track, style = stroke, radius = size.minDimension / 2 - stroke.width / 2)
+                if (done > 0f) drawArc(seal, -90f, 360f * done.coerceIn(0f, 1f), false, style = stroke)
+            }
+        }
     }
 }
 
@@ -986,6 +1119,7 @@ private val RESUME_WIDE = 280.dp
 private val CHIP_HEIGHT = 32.dp
 private val CHIP_TOUCH = 44.dp
 private val SWIPE = 72.dp
+private val SWIPE_REACH = 96.dp
 private val EDGE = 24.dp
 private val DRIFT_IN = 28.dp
 private val VOLUME_GAP = 12.dp
