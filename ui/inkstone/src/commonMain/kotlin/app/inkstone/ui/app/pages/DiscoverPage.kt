@@ -102,7 +102,7 @@ private fun LazyGridScope.full(content: @Composable () -> Unit) {
 }
 
 /** A kind of source the switcher can narrow to. */
-private enum class Kind(
+internal enum class Kind(
     val label: String,
 ) {
     All("All"),
@@ -118,6 +118,17 @@ private enum class Kind(
             Novels -> medium == SourceMedium.Novel || medium == SourceMedium.Both
             Video -> medium == SourceMedium.Video
         }
+
+    companion object {
+        /**
+         * The kinds worth a chip for sources of these [media]: those some source has, and only when one of them leaves some source
+         * out. Sources all of one kind (all video, all comics, or all comics and novels at once) get no chips at all.
+         */
+        fun shownFor(media: List<SourceMedium>): List<Kind> {
+            val held = entries.filter { k -> k != All && media.any { k.fits(it) } }
+            return if (held.any { k -> !media.all { k.fits(it) } }) listOf(All) + held else listOf(All)
+        }
+    }
 }
 
 /** How many titles of the lead feed the hero swipes through. */
@@ -138,7 +149,7 @@ internal fun DiscoverPage(nav: InkNavigator) {
         }
     }
     val pins = koinViewModel<SourcesHomeViewModel>()
-    val kinds = remember(state.sources) { Kind.entries.filter { k -> k == Kind.All || state.sources.any { k.fits(it.medium) } } }
+    val kinds = remember(state.sources) { Kind.shownFor(state.sources.map { it.medium }) }
     var kindName by rememberSaveable { mutableStateOf(Kind.All.name) }
     val kind = kinds.firstOrNull { it.name == kindName } ?: Kind.All
     // The installed list is already pinned first.
