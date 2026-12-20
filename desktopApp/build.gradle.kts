@@ -310,7 +310,7 @@ tasks.matching { it.name == "createDistributable" }.configureEach {
     }
 }
 
-// The jars of the runtime class path lose what the packaged system (Windows x64, or a Mac on Apple silicon) cannot use (the natives of other systems, the icons nothing draws),
+// The jars of the runtime class path lose what the packaged system (Windows x64, a Mac on Apple silicon or Linux x64) cannot use (the natives of other systems, the icons nothing draws),
 // so the installer is smaller. The packager reads this class path, so it packs the slim jars; the test class path is not changed.
 // The icons that stay are the ones the compiled classes of the app name, so the transform reads the compile output.
 val slimmed = Attribute.of("moe.boundless.slimmed", Boolean::class.javaObjectType)

@@ -21,8 +21,8 @@ import java.util.jar.JarOutputStream
 import java.util.zip.Deflater
 
 /**
- * Takes out of the jars of the runtime class path what the packaged system ([SlimTarget], Windows x64 or a Mac on Apple silicon) can
- * never use, so the installer carries less:
+ * Takes out of the jars of the runtime class path what the packaged system ([SlimTarget]: Windows x64, a Mac on Apple silicon or
+ * Linux x64) can never use, so the installer carries less:
  *
  *  - the natives of every other operating system and processor in `sqlite-jdbc`, `jna` and `quickjs-jvm`;
  *  - the icons of `material-icons-extended` that no class of the app refers to by name. The jar is 36 MB for thousands of icons, and
@@ -68,11 +68,17 @@ enum class SlimTarget(
 ) {
     WindowsX64("org/sqlite/native/Windows/x86_64/", "win32-x86-64", "jni/windows_x64/"),
     MacArm64("org/sqlite/native/Mac/aarch64/", "darwin-aarch64", "jni/macos_aarch64/"),
+    LinuxX64("org/sqlite/native/Linux/x86_64/", "linux-x86-64", "jni/linux_x64/"),
     ;
 
     companion object {
         /** The target of a package built on this machine: jpackage makes packages for the system it runs on. */
-        fun ofHost(osName: String): SlimTarget = if (osName.startsWith("Mac")) MacArm64 else WindowsX64
+        fun ofHost(osName: String): SlimTarget =
+            when {
+                osName.startsWith("Mac") -> MacArm64
+                osName.startsWith("Linux") -> LinuxX64
+                else -> WindowsX64
+            }
     }
 }
 
