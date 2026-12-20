@@ -26,7 +26,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kotlin-test-results
-          path: "**/build/test-results/**/*.xml"
+          # Android lint's own report too, since the log shows only its first problem.
+          path: |
+            **/build/test-results/**/*.xml
+            androidApp/build/reports/lint-results-*.*
           retention-days: 7
 
   apple:
