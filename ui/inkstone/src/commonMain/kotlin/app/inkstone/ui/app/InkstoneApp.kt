@@ -265,7 +265,9 @@ private fun Page(
             }
 
             is InkPage.Source -> {
-                CompositionLocalProvider(LocalBrowseSource provides shown.sourceId) { SourcePage(shown.sourceId, nav, shown.genre) }
+                CompositionLocalProvider(
+                    LocalBrowseSource provides shown.sourceId,
+                ) { SourcePage(shown.sourceId, nav, shown.genre, shown.person) }
             }
 
             is InkPage.SourceSettings -> {

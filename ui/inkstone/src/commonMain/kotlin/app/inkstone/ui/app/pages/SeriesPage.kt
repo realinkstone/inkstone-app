@@ -180,13 +180,15 @@ internal fun SeriesBody(
         }
     }
     val list = rememberLazyListState()
+    var trailer by remember(series) { mutableStateOf<String?>(null) }
+    var photo by remember(series) { mutableStateOf<Int?>(null) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // A wide window keeps the page to a readable column in the middle; the backdrop still spans it.
         val side = ((maxWidth - MAX_WIDTH) / 2).coerceAtLeast(0.dp)
         val wide = maxWidth >= WIDE
-        // The cover, blurred and faint, behind the top of the page and the status bar. It drifts up slower than the page and
-        // fades as the header leaves, so nothing jumps when the header scrolls out.
-        val backdrop = if (header != null) header.cover.takeIf { !header.coverBlurred } else peek?.cover
+        // The source's wide banner, else the cover, blurred and faint, behind the top of the page and the status bar. It drifts up
+        // slower than the page and fades as the header leaves, so nothing jumps when the header scrolls out.
+        val backdrop = if (header != null) (header.banner ?: header.cover).takeIf { !header.coverBlurred } else peek?.cover
         if (backdrop != null) {
             Box(
                 Modifier
@@ -220,9 +222,15 @@ internal fun SeriesBody(
             copied = copied,
             about = about,
             onAbout = onAbout,
+            onTrailer = { trailer = it },
+            onPhoto = { photo = it },
         ) { title ->
             clipboard.setText(AnnotatedString(title))
             copied = true
+        }
+        if (header != null) {
+            trailer?.let { TrailerPlayer(it, header.title) { trailer = null } }
+            photo?.let { PhotoViewer(header, it) { photo = null } }
         }
     }
 }
@@ -243,6 +251,8 @@ private fun SeriesList(
     copied: Boolean,
     about: MetadataUiState,
     onAbout: (MetadataEvent) -> Unit,
+    onTrailer: (String) -> Unit,
+    onPhoto: (Int) -> Unit,
     copy: (String) -> Unit,
 ) {
     val c = Ink.colors
@@ -363,7 +373,7 @@ private fun SeriesList(
         }
         if (movie) {
             item(key = "gap") { Spacer(Modifier.height(12.dp)) }
-            aboutItems(header, state, onEvent, series, nav, about, onAbout, Modifier, first = false)
+            aboutItems(header, state, onEvent, series, nav, about, onAbout, Modifier, first = false, onTrailer, onPhoto)
             return@LazyColumn
         }
         stickyHeader(key = "tabs") {
@@ -475,7 +485,7 @@ private fun SeriesList(
             }
 
             SeriesTab.About -> {
-                aboutItems(header, state, onEvent, series, nav, about, onAbout, drifting, first = true)
+                aboutItems(header, state, onEvent, series, nav, about, onAbout, drifting, first = true, onTrailer, onPhoto)
             }
         }
     }
@@ -713,6 +723,8 @@ private fun LazyListScope.aboutItems(
     onAbout: (MetadataEvent) -> Unit,
     drifting: Modifier,
     first: Boolean,
+    onTrailer: (String) -> Unit,
+    onPhoto: (Int) -> Unit,
 ) {
     val synopsis = header.synopsis?.trim()?.takeIf { it.isNotBlank() }
     if (synopsis != null) {
@@ -747,6 +759,7 @@ private fun LazyListScope.aboutItems(
             SeriesAbout(header, about, onAbout, rule = synopsis != null || header.tags.size > TOP_GENRES || !first)
         }
     }
+    extrasItems(header, series, nav, drifting, onTrailer, onPhoto)
 }
 
 // The top genres on one line that scrolls sideways, so the header is always the same height.

@@ -267,6 +267,7 @@ private fun ownFacts(
             .toSet()
     return buildList {
         statusWord(header.status)?.let { add(DetailRow("Status", it)) }
+        header.year?.takeIf { it.isNotBlank() && "year" !in known && "released" !in known }?.let { add(DetailRow("Year", it)) }
         header.communityRating?.takeIf { it > 0.0 && sections?.scores.isNullOrEmpty() }?.let {
             add(DetailRow("Score", ((it * 10).toInt() / 10.0).toString()))
         }

@@ -5,6 +5,7 @@ import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterDates
 import moe.boundless.core.model.SearchTag
+import moe.boundless.core.model.SortOption
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceFeed
 import moe.boundless.core.model.SourceManga
@@ -44,6 +45,12 @@ public interface SourceClient {
      * declares none, for a source that is not a script.
      */
     public suspend fun searchTags(): Outcome<List<SearchTag>> = Outcome.Success(emptyList())
+
+    /**
+     * The orders the source offers, from `getSortOptions()`: pass the chosen [SortOption.id] back in [SourceSearchQuery.sortId].
+     * Success with an empty list when the source offers none. Remembered like [searchTags].
+     */
+    public suspend fun sortOptions(): Outcome<List<SortOption>> = Outcome.Success(emptyList())
 
     /**
      * Titles from this source that share [manga]'s genres, best match first, without [manga] itself. A nicety: any

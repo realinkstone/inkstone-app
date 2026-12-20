@@ -33,6 +33,7 @@ import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterDates
 import moe.boundless.core.model.SearchTag
 import moe.boundless.core.model.SkipSpan
+import moe.boundless.core.model.SortOption
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceFeed
 import moe.boundless.core.model.SourceManga
@@ -73,6 +74,7 @@ internal class InstalledSourceClient(
     private val opener: EmbedOpener = EmbedOpener.None,
 ) : SourceClient {
     private val declaredTags = DeclaredTags(engine)
+    private val declaredSorts = DeclaredTags(engine, method = "getSortOptions")
     private val similar = SimilarTitles(engine.sourceId, declaredTags, errorLog, ::search)
     private var hasChapterDates: Boolean? = null
 
@@ -165,6 +167,9 @@ internal class InstalledSourceClient(
     }
 
     override suspend fun searchTags(): Outcome<List<SearchTag>> = declaredTags.load().map { entries -> entries.mapNotNull(::searchTag) }
+
+    override suspend fun sortOptions(): Outcome<List<SortOption>> =
+        declaredSorts.load().map { entries -> entries.mapNotNull(::searchTag).map { SortOption(it.id, it.label) }.distinctBy { it.id } }
 
     override suspend fun similarTo(
         manga: SourceManga,
@@ -566,6 +571,7 @@ private fun searchRequest(query: SourceSearchQuery): JsonObject =
                 },
             )
         }
+        query.sortId?.takeIf { it.isNotEmpty() }?.let { put("sortId", it) }
         when (query.medium) {
             SourceMedium.Comics -> put("medium", "comics")
             SourceMedium.Novel -> put("medium", "novel")

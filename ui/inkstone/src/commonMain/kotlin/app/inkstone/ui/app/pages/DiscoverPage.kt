@@ -432,8 +432,11 @@ internal fun SourcePage(
     sourceId: String,
     nav: InkNavigator,
     genre: String? = null,
+    person: Pair<String, String>? = null,
 ) {
-    val vm = koinViewModel<SourceBrowseViewModel>(key = sourceId, parameters = { parametersOf(sourceId) })
+    // A person's titles get their own model, so the source page under them in the stack keeps its own feed and scroll.
+    val key = if (person != null) "$sourceId|person|${person.first}" else sourceId
+    val vm = koinViewModel<SourceBrowseViewModel>(key = key, parameters = { parametersOf(sourceId) })
     val state by vm.state.collectAsState()
     NavEffect(state.navRequest, { vm.onEvent(SourceBrowseEvent.NavHandled(it)) }) { d ->
         when (d) {
@@ -463,6 +466,12 @@ internal fun SourcePage(
             query = genre
         }
         genreApplied = true
+    }
+    // A cast member tapped on a title page: their titles, once the source is ready to be asked.
+    LaunchedEffect(key) {
+        if (person == null) return@LaunchedEffect
+        vm.state.first { it.availability == BrowseAvailability.Ready }
+        vm.onEvent(SourceBrowseEvent.OpenPersonFeed(person.first, person.second))
     }
     var filtersOpen by rememberSaveable(sourceId) { mutableStateOf(false) }
     LaunchedEffect(filtersOpen) { if (filtersOpen && state.tags.status == TagStatus.NotLoaded) vm.onEvent(SourceBrowseEvent.LoadTags) }
@@ -497,9 +506,12 @@ internal fun SourcePage(
     ) {
         full { SourceHeader(state, query, { query = it }, filtersOpen, { filtersOpen = !filtersOpen }, vm::onEvent, nav) }
         if (filtersOpen) full { GenrePanel(state, vm::onEvent) }
-        if (state.tags.isActive) {
+        if (state.tags.isActive || state.sortId != null) {
             full {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    state.sortOptions.firstOrNull { it.id == state.sortId }?.let { sort ->
+                        Pill(sort.label, on = true) { vm.onEvent(SourceBrowseEvent.SelectSort(null)) }
+                    }
                     val byId = state.tags.available.associateBy { it.id }
                     state.tags.selectedIds.forEach { id ->
                         Pill(byId[id]?.label ?: id, on = true) { vm.onEvent(SourceBrowseEvent.ToggleTag(id)) }
@@ -507,7 +519,7 @@ internal fun SourcePage(
                     state.tags.excludedIds.forEach { id ->
                         Pill(byId[id]?.label ?: id, out = true) { vm.onEvent(SourceBrowseEvent.ExcludeTag(id)) }
                     }
-                    Pill("Clear") { vm.onEvent(SourceBrowseEvent.ClearTags) }
+                    if (state.tags.isActive) Pill("Clear") { vm.onEvent(SourceBrowseEvent.ClearTags) }
                 }
             }
         }
@@ -658,8 +670,15 @@ private fun SourceHeader(
                 Spacer(Modifier.width(14.dp))
             }
             Column {
-                BasicText(source?.name ?: "", style = InkText.display(34), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (state.seeAll) {
+                BasicText(
+                    state.personName ?: source?.name ?: "",
+                    style = InkText.display(34),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (state.personName != null) {
+                    BasicText((source?.name ?: "").uppercase(), style = InkText.kicker())
+                } else if (state.seeAll) {
                     val feed = state.feeds.firstOrNull { it.id == state.selectedFeedId }
                     BasicText((feed?.name ?: "All").uppercase(), style = InkText.kicker())
                 }
@@ -674,10 +693,10 @@ private fun SourceHeader(
                 Modifier.weight(1f),
                 onSearch = { onEvent(SourceBrowseEvent.Search(it)) },
             )
-            if (state.tags.showsFilterButton) {
+            if (state.tags.showsFilterButton || state.sortOptions.isNotEmpty()) {
                 Spacer(Modifier.width(10.dp))
-                val count = state.tags.selectedIds.size + state.tags.excludedIds.size
-                FilterButton(filtersOpen || count > 0, count, toggleFilters)
+                val count = state.tags.selectedIds.size + state.tags.excludedIds.size + (if (state.sortId != null) 1 else 0)
+                FilterButton(filtersOpen || count > 0, count, state.sortOptions.isNotEmpty(), toggleFilters)
             }
         }
         if (state.showsFeedRow) {
@@ -698,6 +717,7 @@ private fun SourceHeader(
 private fun FilterButton(
     on: Boolean,
     count: Int,
+    sorts: Boolean,
     onClick: () -> Unit,
 ) {
     val c = Ink.colors
@@ -715,7 +735,8 @@ private fun FilterButton(
     ) {
         InkIcon(InkIcons.Filter, tint = if (on) c.seal else c.ink, size = 20.dp)
         Spacer(Modifier.width(8.dp))
-        BasicText(if (count > 0) "Genres · $count" else "Genres", style = InkText.action().copy(color = if (on) c.seal else c.ink))
+        val word = if (sorts) "Filters" else "Genres"
+        BasicText(if (count > 0) "$word · $count" else word, style = InkText.action().copy(color = if (on) c.seal else c.ink))
     }
 }
 
@@ -728,6 +749,18 @@ private fun GenrePanel(
     val c = Ink.colors
     InkCard(Modifier.fillMaxWidth(), padding = PaddingValues(16.dp)) {
         Column {
+            // The source's own orders, when it offers any: one at a time, the first pill its own order.
+            if (state.sortOptions.isNotEmpty()) {
+                BasicText("Sort", style = InkText.heading(22))
+                Spacer(Modifier.height(12.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Pill("Default", on = state.sortId == null) { onEvent(SourceBrowseEvent.SelectSort(null)) }
+                    state.sortOptions.forEach { sort ->
+                        Pill(sort.label, on = sort.id == state.sortId) { onEvent(SourceBrowseEvent.SelectSort(sort.id)) }
+                    }
+                }
+                Spacer(Modifier.height(20.dp))
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     BasicText("Genres", style = InkText.heading(22))

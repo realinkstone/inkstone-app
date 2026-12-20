@@ -48,6 +48,40 @@ public data class SeriesHeader(
     val communityRating: Double?,
     val sourceName: String,
     val medium: SourceMedium,
+    /** A wide header picture the source sent for the title, for the top of the page. */
+    val banner: ImageRef? = null,
+    /** The year the title came out, as the source wrote it. */
+    val year: String? = null,
+    /** The people in it, in billing order. */
+    val cast: List<SeriesPerson> = emptyList(),
+    /** Stills and posters. */
+    val photos: List<SeriesPhoto> = emptyList(),
+    /** Titles of the same source the site suggests next to this one. */
+    val related: List<SeriesRelated> = emptyList(),
+    /** A short clip of the title, an https HLS master or MP4. */
+    val trailer: String? = null,
+)
+
+/** A person on the title page. With [feed] they open their other titles on the same source. */
+public data class SeriesPerson(
+    val name: String,
+    val photo: ImageRef?,
+    val role: String?,
+    val feed: String?,
+)
+
+/** A still or a poster of the title. */
+public data class SeriesPhoto(
+    val image: ImageRef,
+    val poster: Boolean,
+)
+
+/** A title the source suggests, opened like a search result of the same source. */
+public data class SeriesRelated(
+    val mangaId: String,
+    val title: String,
+    val cover: ImageRef?,
+    val year: String?,
 )
 
 /**

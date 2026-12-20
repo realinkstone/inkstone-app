@@ -15,6 +15,8 @@ import moe.boundless.data.sources.engine.SourceEngine
  */
 internal class DeclaredTags(
     private val engine: SourceEngine,
+    /** `getSearchTags`, or `getSortOptions`, which answers the same kind of `{id, label}` list. */
+    private val method: String = METHOD,
 ) {
     private val lock = Mutex()
     private var remembered: List<JsonObject>? = null
@@ -32,8 +34,8 @@ internal class DeclaredTags(
         }
 
     private suspend fun fetch(): Outcome<List<JsonObject>> {
-        if (!engine.hasMethod(METHOD)) return Outcome.Success(emptyList())
-        return when (val result = engine.call(METHOD, emptyList())) {
+        if (!engine.hasMethod(method)) return Outcome.Success(emptyList())
+        return when (val result = engine.call(method, emptyList())) {
             is Outcome.Failure -> result
             is Outcome.Success -> Outcome.Success((result.value as? JsonArray)?.filterIsInstance<JsonObject>().orEmpty())
         }

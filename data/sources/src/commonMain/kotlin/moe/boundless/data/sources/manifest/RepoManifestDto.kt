@@ -20,6 +20,8 @@ internal data class SourceDto(
     val sha256: String? = null,
     val hosts: List<String> = emptyList(),
     val settingsSchema: List<SettingsFieldDto> = emptyList(),
+    /** Lowercase labels for the whole source, such as `hentai` or `sumizuri-exclusive`. Unknown ones are ignored. */
+    val tags: List<String> = emptyList(),
 )
 
 @Serializable

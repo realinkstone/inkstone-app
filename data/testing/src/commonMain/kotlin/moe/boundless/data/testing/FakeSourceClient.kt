@@ -5,6 +5,7 @@ import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterDates
 import moe.boundless.core.model.SearchTag
+import moe.boundless.core.model.SortOption
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceFeed
 import moe.boundless.core.model.SourceManga
@@ -67,6 +68,11 @@ public class FakeSourceClient(
         tagCalls += 1
         return tagsResult
     }
+
+    /** What the sort call answers. */
+    public var sortResult: Outcome<List<SortOption>> = Outcome.Success(emptyList())
+
+    override suspend fun sortOptions(): Outcome<List<SortOption>> = sortResult
 
     override suspend fun similarTo(
         manga: SourceManga,

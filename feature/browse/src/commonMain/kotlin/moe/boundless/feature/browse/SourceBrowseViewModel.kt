@@ -19,6 +19,7 @@ import moe.boundless.core.common.ScreenViewModel
 import moe.boundless.core.model.ContentRules
 import moe.boundless.core.model.InstalledSource
 import moe.boundless.core.model.SeriesRef
+import moe.boundless.core.model.SortOption
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.core.model.SourceSearchPage
 import moe.boundless.core.model.SourceSearchQuery
@@ -95,6 +96,11 @@ public class SourceBrowseViewModel internal constructor(
     private var tagsJob: Job? = null
     private var epoch = 0
     private var request = BrowseRequest(SourceSearchQuery.DEFAULT_FEED, null, emptyList(), null)
+    private var sorts: List<SortOption> = emptyList()
+    private var sortId: String? = null
+
+    /** The feed id and name of the person whose titles are listed, from a title page's cast. */
+    private var person: Pair<String, String>? = null
     private var navRequest: NavRequest<SourceBrowseDestination>? = null
 
     init {
@@ -144,6 +150,9 @@ public class SourceBrowseViewModel internal constructor(
             is SourceBrowseEvent.SelectMedium -> selectMedium(event.medium)
             is SourceBrowseEvent.Search -> search(event.text.trim())
             SourceBrowseEvent.LoadTags -> loadTags()
+            is SourceBrowseEvent.SelectSort -> selectSort(event.sortId)
+            is SourceBrowseEvent.OpenPersonFeed -> openPerson(event.feed, event.name)
+            SourceBrowseEvent.ClosePersonFeed -> closePerson()
             is SourceBrowseEvent.ToggleTag -> toggleTag(event.tagId)
             is SourceBrowseEvent.CycleTag -> cycleTag(event.tagId)
             is SourceBrowseEvent.ExcludeTag -> excludeTag(event.tagId)
@@ -292,6 +301,30 @@ public class SourceBrowseViewModel internal constructor(
         change { tags.clear() }
     }
 
+    private fun selectSort(id: String?) {
+        if (!ready()) return
+        // Only an order the source offered is sent; anything else goes back to the source's own.
+        change { sortId = id?.takeIf { wanted -> sorts.any { it.id == wanted } } }
+    }
+
+    // A person's feed is the source's own id for them; it need not be one of the declared feeds. It starts clear of any search or tag.
+    private fun openPerson(
+        feed: String,
+        name: String,
+    ) {
+        if (!ready() || feed.isBlank()) return
+        change {
+            person = feed to name.ifBlank { feed }
+            query = ""
+            tags.clear()
+        }
+    }
+
+    private fun closePerson() {
+        if (!ready() || person == null) return
+        change { person = null }
+    }
+
     /** Applies [mutate], and starts again from the first page when it changed what the source is asked. */
     private inline fun change(mutate: () -> Unit) {
         val before = requestNow()
@@ -305,13 +338,20 @@ public class SourceBrowseViewModel internal constructor(
      * other. The selected feed is kept and asked again once both are cleared.
      */
     private fun requestNow(): BrowseRequest {
-        val narrowed = query.isNotEmpty() || tags.state.isActive
+        val narrowed = query.isNotEmpty() || tags.state.isActive || sortId != null
+        val personFeed = person?.first?.takeIf { query.isEmpty() && !tags.state.isActive }
         return BrowseRequest(
-            feed = if (narrowed) SourceSearchQuery.DEFAULT_FEED else feeds.selectedId ?: SourceSearchQuery.DEFAULT_FEED,
+            feed =
+                when {
+                    personFeed != null -> personFeed
+                    narrowed -> SourceSearchQuery.DEFAULT_FEED
+                    else -> feeds.selectedId ?: SourceSearchQuery.DEFAULT_FEED
+                },
             title = query.ifEmpty { null },
             tagIds = tags.selectedIds,
             excludedTagIds = tags.excludedIds,
             medium = if (showMediumToggle) selectedMedium else null,
+            sortId = sortId,
         )
     }
 
@@ -329,6 +369,9 @@ public class SourceBrowseViewModel internal constructor(
                     }
                 if (asked != epoch) return@launch
                 tags.answered(outcome)
+                // The orders come with the genres, from the same panel. A source that offers none, or fails to say, has no sort row.
+                sorts = ((runtime.clientFor(sourceId) as? Outcome.Success)?.value?.sortOptions() as? Outcome.Success)?.value.orEmpty()
+                if (asked != epoch) return@launch
                 publish()
             }
     }
@@ -408,6 +451,9 @@ public class SourceBrowseViewModel internal constructor(
                 error = pager.error,
                 navRequest = navRequest,
                 marks = marks,
+                sortOptions = sorts,
+                sortId = sortId,
+                personName = person?.second,
             )
         viewModelScope.launch { mutableState.value = next }
     }

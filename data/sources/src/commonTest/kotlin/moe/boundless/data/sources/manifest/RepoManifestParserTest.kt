@@ -58,6 +58,21 @@ class RepoManifestParserTest {
     }
 
     @Test
+    fun `leaves out a source kept for another app and reads other tags as nothing`() {
+        val listings =
+            parse(
+                manifest(
+                    """{"id": "explicit", "medium": "comics", "tags": ["hentai", "sumizuri-exclusive"]}""",
+                    """{"id": "shouty", "medium": "comics", "tags": [" Sumizuri-Exclusive "]}""",
+                    """{"id": "ours", "medium": "comics", "tags": ["boundless-exclusive", "hentai"]}""",
+                    source("plain", "comics"),
+                ),
+            )
+
+        assertEquals(listOf("ours", "plain"), listings.map { it.id })
+    }
+
+    @Test
     fun `a manifest with no sources list is empty`() {
         assertEquals(emptyList(), parse("{}"))
         assertEquals(emptyList(), parse("""{"sources": "nope"}"""))

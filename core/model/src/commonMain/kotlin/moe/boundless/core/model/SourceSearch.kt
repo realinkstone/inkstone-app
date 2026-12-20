@@ -14,6 +14,8 @@ public data class SourceSearchQuery(
     val medium: SourceMedium? = null,
     /** The paging state from the previous [SourceSearchPage.metadata], passed back untouched for the next page. */
     val metadata: String? = null,
+    /** One of the source's own [SortOption] ids, sent as `sortId`. Null leaves the order to the source. */
+    val sortId: String? = null,
 ) {
     public companion object {
         public const val DEFAULT_FEED: String = "recent"
@@ -25,4 +27,10 @@ public data class SourceSearchPage(
     val results: List<SourceManga>,
     /** Opaque paging state as JSON text. Hand it back in [SourceSearchQuery.metadata] to get the next page. */
     val metadata: String?,
+)
+
+/** An order a source can list its catalog in, from its `getSortOptions()`. */
+public data class SortOption(
+    val id: String,
+    val label: String,
 )

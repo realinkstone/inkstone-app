@@ -13,6 +13,7 @@ internal data class BrowseRequest(
     val tagIds: List<String>,
     val medium: SourceMedium?,
     val excludedTagIds: List<String> = emptyList(),
+    val sortId: String? = null,
 ) {
     /** The query for the page behind [cursor], or for the first page when it is null. */
     fun toQuery(cursor: String?): SourceSearchQuery =
@@ -23,5 +24,6 @@ internal data class BrowseRequest(
             excludedTagIds = excludedTagIds,
             medium = medium,
             metadata = cursor,
+            sortId = sortId,
         )
 }

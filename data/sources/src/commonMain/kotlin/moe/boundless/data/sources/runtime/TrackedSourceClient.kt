@@ -6,6 +6,7 @@ import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterDates
 import moe.boundless.core.model.SearchTag
+import moe.boundless.core.model.SortOption
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceManga
 import moe.boundless.core.model.SourceSearchPage
@@ -24,6 +25,8 @@ internal class TrackedSourceClient(
     override suspend fun search(query: SourceSearchQuery): Outcome<SourceSearchPage> = tracked { inner.search(query) }
 
     override suspend fun searchTags(): Outcome<List<SearchTag>> = tracked { inner.searchTags() }
+
+    override suspend fun sortOptions(): Outcome<List<SortOption>> = tracked { inner.sortOptions() }
 
     override suspend fun similarTo(
         manga: SourceManga,

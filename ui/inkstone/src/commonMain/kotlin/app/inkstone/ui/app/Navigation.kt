@@ -28,10 +28,14 @@ public enum class InkTab(
 
 /** A page pushed over a tab. */
 public sealed interface InkPage {
-    /** A source's own titles. [genre] is a genre tapped on a title page: the source opens filtered to it. */
+    /**
+     * A source's own titles. [genre] is a genre tapped on a title page: the source opens filtered to it. [person] is a cast member
+     * tapped on a title page, as the feed id the source gave and the name: the source opens on that person's titles.
+     */
     public data class Source(
         val sourceId: String,
         val genre: String? = null,
+        val person: Pair<String, String>? = null,
     ) : InkPage
 
     public data class Series(

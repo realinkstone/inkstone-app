@@ -32,4 +32,42 @@ public data class SourceManga(
     val backdrop: String? = null,
     /** The title's own logo, a transparent picture drawn over [backdrop] in place of the name. */
     val logo: String? = null,
+    /** A wide header picture for the title page. Loaded with [headers]. */
+    val banner: String? = null,
+    /** The year the title came out, as the source wrote it. */
+    val year: String? = null,
+    /** The people in it, in billing order. */
+    val cast: List<CastMember> = emptyList(),
+    /** Stills and posters for a Photos row. */
+    val photos: List<TitlePhoto> = emptyList(),
+    /** Titles of the same source the site suggests next to this one. */
+    val related: List<RelatedTitle> = emptyList(),
+    /** A short clip of the title, an HLS master or an MP4 that opens with no header. */
+    val trailer: String? = null,
+)
+
+/** One person on a title's page. With a [feed] the person opens their other titles on the same source. */
+public data class CastMember(
+    val name: String,
+    val image: String? = null,
+    /** The character they play, or their job. */
+    val role: String? = null,
+    /** An id the source takes back as a browse feed. */
+    val feed: String? = null,
+)
+
+/** A still or a poster of a title. */
+public data class TitlePhoto(
+    val url: String,
+    val kind: Kind = Kind.Still,
+) {
+    public enum class Kind { Still, Poster }
+}
+
+/** A title the source suggests next to another, opened like any search result of that source. */
+public data class RelatedTitle(
+    val mangaId: String,
+    val title: String,
+    val image: String? = null,
+    val year: String? = null,
 )

@@ -7,6 +7,7 @@ import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.MangaStatus
 import moe.boundless.core.model.SearchTag
 import moe.boundless.core.model.SeriesRef
+import moe.boundless.core.model.SortOption
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.core.model.design.BrowseLayout
 import moe.boundless.core.model.library.CoverMarks
@@ -203,20 +204,29 @@ public data class SourceBrowseUiState(
     val navRequest: NavRequest<SourceBrowseDestination>? = null,
     /** The grid size and the In Library mark of the Library cards settings. */
     val marks: CoverMarks = CoverMarks(),
+    /** The orders the source offers, read with its tags. Empty when it offers none. */
+    val sortOptions: List<SortOption> = emptyList(),
+    /** The chosen order, or null for the source's own. */
+    val sortId: String? = null,
+    /** The person whose titles are listed, opened from a title page's cast, or null. */
+    val personName: String? = null,
 ) {
+    /** True while a sort or a person narrows the catalog, which, like a search, shows the grid and hides the feeds. */
+    private val ordered: Boolean get() = sortId != null || personName != null
+
     /**
      * Whether the view shows the row of feed chips: the source declares feeds and neither a search nor a tag filter is in
      * force. Both send the default feed, because a source documents `feed` as browse only and may ignore a tag on any other.
      * One rule, so both platforms hide the row at the same moment.
      */
-    val showsFeedRow: Boolean get() = layout == BrowseLayout.TopBar && feeds.isNotEmpty() && query.isEmpty() && !tags.isActive
+    val showsFeedRow: Boolean get() = layout == BrowseLayout.TopBar && feeds.isNotEmpty() && query.isEmpty() && !tags.isActive && !ordered
 
     /**
      * Whether the view shows the List layout's rows instead of the grid: the layout is List, the source declares feeds, nothing narrows
      * the catalog (a search or a tag falls back to the grid of the default feed) and no feed was opened in full.
      */
     val showsSections: Boolean
-        get() = layout == BrowseLayout.Sectioned && feeds.isNotEmpty() && query.isEmpty() && !tags.isActive && !seeAll
+        get() = layout == BrowseLayout.Sectioned && feeds.isNotEmpty() && query.isEmpty() && !tags.isActive && !seeAll && !ordered
 }
 
 /** What the reader can do on a source's browse screen. */
@@ -256,6 +266,20 @@ public sealed interface SourceBrowseEvent {
 
     /** Opens the tag filter: fetches the tags the first time. */
     public data object LoadTags : SourceBrowseEvent
+
+    /** Lists the catalog in one of the source's orders, or in its own with null. */
+    public data class SelectSort(
+        val sortId: String?,
+    ) : SourceBrowseEvent
+
+    /** Lists one person's titles, from a title page's cast: [feed] is the id the source gave for them. */
+    public data class OpenPersonFeed(
+        val feed: String,
+        val name: String,
+    ) : SourceBrowseEvent
+
+    /** Back from a person's titles to the catalog. */
+    public data object ClosePersonFeed : SourceBrowseEvent
 
     /** Steps the tag round: off, chosen, left out, off. */
     public data class CycleTag(

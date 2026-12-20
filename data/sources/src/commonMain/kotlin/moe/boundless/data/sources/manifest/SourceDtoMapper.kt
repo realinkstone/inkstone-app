@@ -13,8 +13,12 @@ import moe.boundless.core.model.SourceListing
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.data.sources.SourceLimits
 
-/** The listing this DTO describes, or null when it declares a medium the app cannot open. */
+/**
+ * The listing this DTO describes, or null when it declares a medium the app cannot open or is marked as only for
+ * another app. A copy installed before keeps working; it is just not listed.
+ */
 internal fun SourceDto.toListingOrNull(): SourceListing? {
+    if (tags.any { it.trim().lowercase() in OTHER_APP_TAGS }) return null
     val sourceMedium = medium.toMediumOrNull() ?: return null
     return SourceListing(
         id = id,
@@ -34,6 +38,9 @@ internal fun SourceDto.toListingOrNull(): SourceListing? {
 }
 
 private const val DEFAULT_VERSION = "0.0.0"
+
+/** Repository tags that keep a source to a different app. */
+private val OTHER_APP_TAGS = setOf("sumizuri-exclusive")
 
 /** No medium is a repository older than the field, which means comics. Anime and video are video; anything else is unsupported. */
 private fun String?.toMediumOrNull(): SourceMedium? =

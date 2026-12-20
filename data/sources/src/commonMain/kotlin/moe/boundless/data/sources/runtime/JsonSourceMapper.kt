@@ -1,15 +1,19 @@
 package moe.boundless.data.sources.runtime
 
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import moe.boundless.core.model.BookFile
+import moe.boundless.core.model.CastMember
 import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterDates
+import moe.boundless.core.model.RelatedTitle
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceManga
 import moe.boundless.core.model.SourceMedium
+import moe.boundless.core.model.TitlePhoto
 import moe.boundless.core.model.contentRatingFromGenres
 import moe.boundless.core.model.contentRatingFromMinimumAge
 import moe.boundless.core.model.raisedContentRating
@@ -73,8 +77,58 @@ internal object JsonSourceMapper {
             volumesId = volumesId,
             backdrop = backdrop,
             logo = logo,
+            banner = looseText(json["banner"])?.takeIf(::isWebAddress),
+            year = looseYear(json["year"]),
+            cast = looseObjects(json["cast"], MAX_CAST).mapNotNull(::castMember),
+            photos = looseObjects(json["photos"], MAX_PHOTOS).mapNotNull(::photo),
+            related = looseObjects(json["related"], MAX_RELATED).mapNotNull { related(it, mangaId) }.distinctBy { it.mangaId },
+            trailer = looseText(json["trailer"])?.takeIf { it.startsWith("https://") },
         )
     }
+
+    // The title page extras below are read leniently: a wrong type drops that field, or that one entry, and the title still maps.
+
+    private fun castMember(json: JsonObject): CastMember? {
+        val name = looseText(json["name"]) ?: return null
+        return CastMember(
+            name = name,
+            image = looseText(json["image"])?.takeIf(::isWebAddress),
+            role = looseText(json["role"]),
+            feed = looseId(json["feed"]),
+        )
+    }
+
+    private fun photo(json: JsonObject): TitlePhoto? {
+        val url = looseText(json["url"])?.takeIf(::isWebAddress) ?: return null
+        val kind = if (looseText(json["kind"])?.lowercase() == "poster") TitlePhoto.Kind.Poster else TitlePhoto.Kind.Still
+        return TitlePhoto(url = url, kind = kind)
+    }
+
+    private fun related(
+        json: JsonObject,
+        ownId: String,
+    ): RelatedTitle? {
+        val id = looseId(json["mangaId"])?.takeIf { it != ownId } ?: return null
+        return RelatedTitle(
+            mangaId = id,
+            title = looseText(json["title"]) ?: return null,
+            image = looseText(json["image"])?.takeIf(::isWebAddress),
+            year = looseYear(json["year"]),
+        )
+    }
+
+    private fun looseObjects(
+        element: JsonElement?,
+        cap: Int,
+    ): List<JsonObject> = (element as? JsonArray)?.filterIsInstance<JsonObject>()?.take(cap).orEmpty()
+
+    /** An id may come as text or as a whole number. */
+    private fun looseId(element: JsonElement?): String? =
+        looseText(element) ?: looseNumber(element)?.takeIf { it == floor(it) }?.toLong()?.toString()
+
+    /** A year as text (`'2026'`, `'2019 to 2021'`) or as a number. */
+    private fun looseYear(element: JsonElement?): String? =
+        looseText(element) ?: looseNumber(element)?.takeIf { it == floor(it) && it > 0 }?.toInt()?.toString()
 
     private fun isWebAddress(text: String): Boolean = text.startsWith("https://") || text.startsWith("http://")
 
@@ -243,6 +297,9 @@ internal object JsonSourceMapper {
     private const val DEFAULT_CHAPTER_NAME = "Chapter"
     private const val NOVEL = "novel"
     private const val REFERER = "Referer"
+    private const val MAX_CAST = 40
+    private const val MAX_PHOTOS = 40
+    private const val MAX_RELATED = 30
 }
 
 /**
