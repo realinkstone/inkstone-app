@@ -5,7 +5,10 @@
 <p align="center">
   <a href="https://github.com/realinkstone/inkstone-app/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/realinkstone/inkstone-app?style=flat-square&label=latest&color=c8402f&labelColor=1a1712&cacheSeconds=1800"></a>
   <a href="https://github.com/realinkstone/inkstone-app/releases/latest"><img alt="Downloads" src="https://img.shields.io/github/downloads/realinkstone/inkstone-app/total?style=flat-square&label=downloads&color=3a332b&labelColor=1a1712&cacheSeconds=1800"></a>
-  <img alt="Supported devices: Android, macOS, Windows, Linux" src="https://img.shields.io/badge/devices-Android%20%C2%B7%20macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-3a332b?style=flat-square&labelColor=1a1712">
+  <img alt="Android" src="https://img.shields.io/badge/-Android-3a332b?style=flat-square&logo=android&logoColor=f8f3e7">
+  <img alt="macOS" src="https://img.shields.io/badge/-macOS-3a332b?style=flat-square&logo=apple&logoColor=f8f3e7">
+  <img alt="Windows" src="https://img.shields.io/badge/-Windows-3a332b?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2Y4ZjNlNyIgZD0iTTMgNS41IDEwLjUgNC40djcuMUgzek0xMS41IDQuMyAyMSAzdjguNWgtOS41ek0zIDEyLjVoNy41djcuMUwzIDE4LjV6TTExLjUgMTIuNUgyMVYyMWwtOS41LTEuM3oiLz48L3N2Zz4=">
+  <img alt="Linux" src="https://img.shields.io/badge/-Linux-3a332b?style=flat-square&logo=linux&logoColor=f8f3e7">
   <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-3a332b?style=flat-square&labelColor=1a1712"></a>
   <a href="https://inkstone.web.app"><img alt="Website" src="https://img.shields.io/badge/website-inkstone.web.app-f8f3e7?style=flat-square&labelColor=1a1712"></a>
 </p>
