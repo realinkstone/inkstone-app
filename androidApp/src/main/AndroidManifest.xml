@@ -42,7 +42,8 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation"
             android:exported="true"
             android:launchMode="singleTask"
-            android:resizeableActivity="true">
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true">
             <!-- boundless://library, series, addrepo and the rest of the shapes the link parser reads. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

@@ -79,12 +79,26 @@ public interface InkstoneHost {
     @Composable
     public fun fullscreenSwitch(): Pair<Boolean, () -> Unit>? = null
 
-    /** Draws [video]'s picture and its subtitles, scaled to fit. The platform also turns the screen and hides the system bars. */
+    /**
+     * Draws [video]'s picture and its subtitles, scaled to fit, or with [fill] to cover the whole screen and trim what runs over.
+     * The platform also turns the screen and hides the system bars.
+     */
     @Composable
     public fun VideoSurface(
         video: InkVideo,
         modifier: Modifier,
+        fill: Boolean = false,
     ) {}
+
+    /**
+     * Lets [video] go on in a small window over other apps when the viewer leaves the app while it [playing]. Returns true while the
+     * screen is that small window, so the player draws the picture alone. False where the platform has none, or draws its own.
+     */
+    @Composable
+    public fun pictureInPicture(
+        video: InkVideo,
+        playing: Boolean,
+    ): Boolean = false
 
     /** The version this build is, as shown in About. */
     public fun appVersion(): String? = null

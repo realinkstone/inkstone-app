@@ -11,6 +11,7 @@ import androidx.media3.common.util.UnstableApi
 import app.inkstone.ui.app.watch.InkVideo
 import app.inkstone.ui.app.watch.InkVideoState
 import app.inkstone.ui.app.watch.InkVideoTrack
+import app.inkstone.ui.app.watch.qualityLabel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -39,6 +40,9 @@ internal class AndroidInkVideo(
 
     private var ticker: Job? = null
 
+    // The size the viewer holds the picture at, as "q:<short side>", or null for Auto. It carries over to the next episode.
+    private var wanted: String? = null
+
     private val listener =
         object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
@@ -48,6 +52,13 @@ internal class AndroidInkVideo(
             override fun onTracksChanged(tracks: Tracks) {
                 mutable.update { it.copy(subtitles = tracksOf(tracks, C.TRACK_TYPE_TEXT), subtitle = chosen(tracks, C.TRACK_TYPE_TEXT)) }
                 mutable.update { it.copy(audio = tracksOf(tracks, C.TRACK_TYPE_AUDIO), audioTrack = chosen(tracks, C.TRACK_TYPE_AUDIO)) }
+                val sizes = rungs(tracks)
+                mutable.update { it.copy(qualities = if (sizes.size < 2) emptyList() else sizes.map { r -> r.track }) }
+                // A new episode's tracks: hold it at the size chosen before, once.
+                val held =
+                    player.trackSelectionParameters.overrides.keys
+                        .any { it.type == C.TRACK_TYPE_VIDEO }
+                if (wanted != null && !held) applyQuality(sizes)
             }
 
             override fun onEvents(
@@ -67,6 +78,12 @@ internal class AndroidInkVideo(
         episode: String,
     ) {
         mutable.value = InkVideoState(speed = mutable.value.speed)
+        // The last episode's size override points at its own tracks; the new one gets its own when its tracks are known.
+        player.trackSelectionParameters =
+            player.trackSelectionParameters
+                .buildUpon()
+                .clearOverridesOfType(C.TRACK_TYPE_VIDEO)
+                .build()
         hub.load(item(stream, title, episode), saved = null, startMs = startMs, playWhenReady = true)
         player.setPlaybackParameters(PlaybackParameters(mutable.value.speed))
         hub.startService()
@@ -110,6 +127,50 @@ internal class AndroidInkVideo(
                 .setOverrideForType(chosen)
                 .build()
     }
+
+    override fun chooseQuality(id: String?) {
+        wanted = id
+        applyQuality(rungs(player.currentTracks))
+    }
+
+    // Auto lets the player follow the connection; a size pins the best track of that size.
+    private fun applyQuality(sizes: List<Rung>) {
+        val pick = sizes.firstOrNull { it.track.id == wanted }
+        val builder = player.trackSelectionParameters.buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO)
+        if (pick != null) {
+            player.currentTracks.groups
+                .getOrNull(pick.group)
+                ?.let { builder.setOverrideForType(TrackSelectionOverride(it.mediaTrackGroup, pick.index)) }
+        }
+        player.trackSelectionParameters = builder.build()
+        mutable.update { it.copy(quality = pick?.track?.id) }
+    }
+
+    private class Rung(
+        val group: Int,
+        val index: Int,
+        val bitrate: Int,
+        val track: InkVideoTrack,
+    )
+
+    // One rung per picture size, named by its short side, the best bitrate of each, largest first.
+    private fun rungs(tracks: Tracks): List<Rung> =
+        tracks.groups
+            .withIndex()
+            .filter { it.value.type == C.TRACK_TYPE_VIDEO }
+            .flatMap { (g, group) ->
+                (0 until group.length).filter { group.isTrackSupported(it) }.mapNotNull { t ->
+                    val f = group.getTrackFormat(t)
+                    val tier = minOf(f.width, f.height).takeIf { f.width > 0 && f.height > 0 } ?: return@mapNotNull null
+                    Rung(g, t, f.bitrate, InkVideoTrack("q:$tier", qualityLabel(tier)))
+                }
+            }.groupBy { it.track.id }
+            .map { (_, same) -> same.maxBy { it.bitrate } }
+            .sortedByDescending {
+                it.track.id
+                    .removePrefix("q:")
+                    .toInt()
+            }
 
     override fun stop() {
         ticker?.cancel()

@@ -31,6 +31,10 @@ public data class InkVideoState(
     val subtitle: String? = null,
     val audio: List<InkVideoTrack> = emptyList(),
     val audioTrack: String? = null,
+    /** The picture sizes the stream offers (an HLS or DASH ladder), largest first. Empty when it has one size or the platform cannot pick. */
+    val qualities: List<InkVideoTrack> = emptyList(),
+    /** The size picked, or null for Auto, which follows the connection. */
+    val quality: String? = null,
     /** Loudness from 0 to 1, where the platform lets the app set it. */
     val volume: Float = 1f,
     /** Whether the picture is playing on another screen (AirPlay or a TV), so nothing is drawn here. */
@@ -74,6 +78,9 @@ public interface InkVideo {
 
     public fun chooseAudio(id: String)
 
+    /** Holds the picture at the size [id] from [InkVideoState.qualities], or back to Auto for null. */
+    public fun chooseQuality(id: String?) {}
+
     /** Whether [setVolume] does anything here. Phones leave it to their own buttons. */
     public val hasVolume: Boolean get() = false
 
@@ -100,3 +107,12 @@ public interface InkVideo {
     /** Stops and lets the stream go; the player itself stays for the next episode. */
     public fun stop()
 }
+
+/** How a picture height reads in the quality list: 2160 is 4K, the rest the usual 1080p and 720p. */
+public fun qualityLabel(height: Int): String =
+    when {
+        height >= 4320 -> "8K"
+        height >= 2160 -> "4K"
+        height >= 1440 -> "1440p"
+        else -> "${height}p"
+    }

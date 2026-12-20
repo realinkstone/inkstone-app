@@ -20,6 +20,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -61,6 +63,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,6 +84,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -111,7 +116,7 @@ import moe.boundless.data.sources.state.InstalledSourceRepository
 import org.koin.compose.koinInject
 
 /** The panels that slide over the video. */
-internal enum class WatchPanel { Episodes, Servers, Subtitles, Speed, Screens }
+internal enum class WatchPanel { Episodes, Servers, Subtitles, Speed, Quality, Screens }
 
 private val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 private const val STEP_MS = 10_000L
@@ -174,6 +179,10 @@ private fun Player(
     val focus = remember { FocusRequester() }
     // The volume before a mute, so M brings it back.
     var unmuted by remember { mutableStateOf(1f) }
+    // Fill covers the screen and trims the sides or the top; off, the whole picture shows with bars. A pinch or the button flips it.
+    var fill by rememberSaveable { mutableStateOf(false) }
+    // Leaving the app while it plays keeps the video going in a small window, where only the picture is drawn.
+    val small = host.pictureInPicture(video, vs.playing)
 
     fun poke() {
         controls = true
@@ -292,12 +301,14 @@ private fun Player(
                 true
             }.focusRequester(focus)
             .focusable()
-            // Moving the pointer brings the controls back, as on any desktop player.
+            // Moving a mouse brings the controls back, as on any desktop player. A finger never does: one that shifts a little while
+            // it holds the video at double speed would show them.
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent()
-                        if (event.type == PointerEventType.Move) poke()
+                        val mouse = event.changes.any { it.type == PointerType.Mouse }
+                        if (event.type == PointerEventType.Move && mouse && held == null) poke()
                     }
                 }
             },
@@ -305,7 +316,10 @@ private fun Player(
         val half = constraints.maxWidth / 2f
         // Subtitles rise above the scrubber and buttons while they show, and settle back when they hide.
         val lift by animateDpAsState(if (controls && panel == null) CAPTION_LIFT else 0.dp, InkMotion.standard(), label = "captions")
-        CompositionLocalProvider(LocalCaptionLift provides lift) { host.VideoSurface(video, Modifier.fillMaxSize()) }
+        CompositionLocalProvider(LocalCaptionLift provides if (small) 0.dp else lift) {
+            host.VideoSurface(video, Modifier.fillMaxSize(), fill = fill && !small)
+        }
+        if (small) return@BoxWithConstraints
         if (vs.elsewhere) {
             Elsewhere(ui.title, vs.elsewhereName)
         } else if (vs.needsScreen) {
@@ -314,6 +328,7 @@ private fun Player(
         Box(
             Modifier
                 .fillMaxSize()
+                .pointerInput(Unit) { detectPinch { wider -> fill = wider } }
                 .pointerInput(half) {
                     detectTapGestures(
                         onTap = {
@@ -375,6 +390,11 @@ private fun Player(
                 video = video,
                 poke = ::poke,
                 fullscreen = fullscreen,
+                fill = fill,
+                onFill = {
+                    fill = !fill
+                    poke()
+                },
                 onToggle = ::toggle,
                 onVolume = ::loudness,
                 unmuted = unmuted,
@@ -436,6 +456,8 @@ internal fun Controls(
     video: InkVideo,
     poke: () -> Unit,
     fullscreen: Pair<Boolean, () -> Unit>?,
+    fill: Boolean,
+    onFill: () -> Unit,
     onToggle: () -> Unit,
     onVolume: (Float) -> Unit,
     unmuted: Float,
@@ -555,6 +577,9 @@ internal fun Controls(
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Pill(speedWord(vs.speed)) { onPanel(WatchPanel.Speed) }
+                    if (vs.qualities.isNotEmpty()) {
+                        Pill(vs.qualities.firstOrNull { it.id == vs.quality }?.label ?: "Auto") { onPanel(WatchPanel.Quality) }
+                    }
                     if (ui.episodes.size > 1) Pill("Episodes") { onPanel(WatchPanel.Episodes) }
                     if (video.hasVolume) {
                         Disc(
@@ -572,6 +597,14 @@ internal fun Controls(
                         val next = ui.episodes.getOrNull(ui.current + 1)?.label
                         Pill(if (next != null && roomy) "Next · $next" else "Next", seal = true, onClick = onNext)
                     }
+                    Disc(
+                        if (fill) InkIcons.Shrink else InkIcons.Expand,
+                        if (fill) "Show the whole picture" else "Fill the screen",
+                        onFill,
+                        size = 44.dp,
+                        glyph = 18.dp,
+                        on = fill,
+                    )
                     fullscreen?.let { (on, flip) ->
                         Disc(
                             if (on) InkIcons.Shrink else InkIcons.Expand,
@@ -1059,6 +1092,7 @@ internal fun Panels(
                             WatchPanel.Servers -> "Servers"
                             WatchPanel.Subtitles -> "Subtitles"
                             WatchPanel.Speed -> "Speed"
+                            WatchPanel.Quality -> "Quality"
                             WatchPanel.Screens -> "Play on a TV"
                         },
                         Modifier.weight(1f),
@@ -1095,6 +1129,15 @@ internal fun Panels(
 
                     WatchPanel.Screens -> {
                         ScreenList(video, vs, onDismiss)
+                    }
+
+                    WatchPanel.Quality -> {
+                        val rows = listOf<Pair<String, String?>>("Auto" to "Follows the connection") + vs.qualities.map { it.label to null }
+                        val chosen = vs.qualities.indexOfFirst { it.id == vs.quality } + 1
+                        Choices(rows, chosen) { index ->
+                            video.chooseQuality(vs.qualities.getOrNull(index - 1)?.id)
+                            onDismiss()
+                        }
                     }
 
                     WatchPanel.Speed -> {
@@ -1304,3 +1347,30 @@ internal fun clock(ms: Long): String {
     val ss = s.toString().padStart(2, '0')
     return if (h > 0) "$h:${m.toString().padStart(2, '0')}:$ss" else "$m:$ss"
 }
+
+/**
+ * Two fingers spreading apart fill the screen, pinching together show the whole picture, as in the phone's own player. One finger is
+ * left alone, so a tap, a double tap or a hold still reach the gestures under it.
+ */
+private suspend fun PointerInputScope.detectPinch(onFill: (Boolean) -> Unit) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false)
+        var start = 0f
+        var decided = false
+        do {
+            val event = awaitPointerEvent()
+            val down = event.changes.filter { it.pressed }
+            if (down.size >= 2 && !decided) {
+                val span = (down[0].position - down[1].position).getDistance()
+                if (start == 0f) {
+                    start = span
+                } else if (span > start * PINCH_STEP || span < start / PINCH_STEP) {
+                    onFill(span > start)
+                    decided = true
+                }
+            }
+        } while (event.changes.any { it.pressed })
+    }
+}
+
+private const val PINCH_STEP = 1.18f

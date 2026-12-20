@@ -23,6 +23,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -176,6 +177,7 @@ internal class DesktopInkstoneHost(
     override fun VideoSurface(
         video: InkVideo,
         modifier: Modifier,
+        fill: Boolean,
     ) {
         val player = (video as? CastingInkVideo)?.local as? VideoFrames ?: video as? VideoFrames ?: return
         // A new frame is asked for once per display frame; drawing reads the counter so only the canvas redraws.
@@ -189,11 +191,14 @@ internal class DesktopInkstoneHost(
         }
         val cue by player.cue.collectAsState()
         Box(modifier.background(Color.Black).onSizeChanged { player.viewWidth(it.width) }) {
-            Canvas(Modifier.fillMaxSize()) {
+            Canvas(Modifier.fillMaxSize().clipToBounds()) {
                 @Suppress("UNUSED_EXPRESSION")
                 tick
                 val frame = picture ?: return@Canvas
-                val scale = minOf(size.width / frame.width, size.height / frame.height)
+                // Fit shows the whole frame with bars; fill covers the window and the edges that run over are cut.
+                val across = size.width / frame.width
+                val down = size.height / frame.height
+                val scale = if (fill) maxOf(across, down) else minOf(across, down)
                 val w = frame.width * scale
                 val h = frame.height * scale
                 drawImage(

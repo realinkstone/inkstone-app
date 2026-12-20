@@ -1,5 +1,7 @@
 package app.inkstone.ios.video
 
+import app.inkstone.ui.app.watch.HlsLadder
+import app.inkstone.ui.app.watch.HlsRung
 import app.inkstone.ui.app.watch.InkVideo
 import app.inkstone.ui.app.watch.InkVideoState
 import app.inkstone.ui.app.watch.InkVideoTrack
@@ -53,6 +55,8 @@ import platform.AVFoundation.loadedTimeRanges
 import platform.AVFoundation.mediaSelectionGroupForMediaCharacteristic
 import platform.AVFoundation.pause
 import platform.AVFoundation.play
+import platform.AVFoundation.preferredMaximumResolution
+import platform.AVFoundation.preferredPeakBitRate
 import platform.AVFoundation.preventsDisplaySleepDuringVideoPlayback
 import platform.AVFoundation.rate
 import platform.AVFoundation.replaceCurrentItemWithPlayerItem
@@ -61,6 +65,7 @@ import platform.AVFoundation.selectMediaOption
 import platform.AVFoundation.selectedMediaOptionInMediaSelectionGroup
 import platform.AVFoundation.timeControlStatus
 import platform.AVKit.AVRoutePickerView
+import platform.CoreGraphics.CGSizeMake
 import platform.CoreMedia.CMTimeGetSeconds
 import platform.CoreMedia.CMTimeMake
 import platform.CoreMedia.CMTimeMakeWithSeconds
@@ -100,6 +105,12 @@ internal class IosInkVideo(
 
     // Tracks inside the stream, read once the item is ready since reading them earlier makes AVFoundation wait on the network.
     private var groupsFor: AVPlayerItem? = null
+
+    // The sizes of an HLS stream, read from its master playlist, and the one the viewer holds it at (null for Auto). The choice
+    // carries over to the next episode, at the same size when it has one.
+    private var ladder: List<HlsRung> = emptyList()
+    private var ladderJob: Job? = null
+    private var wanted: String? = null
     private var legible: AVMediaSelectionGroup? = null
     private var audible: AVMediaSelectionGroup? = null
 
@@ -128,7 +139,48 @@ internal class IosInkVideo(
         player.defaultRate = mutable.value.speed
         player.play()
         fetchSubtitles(stream)
+        fetchLadder(stream, item)
         startTicker()
+    }
+
+    override fun chooseQuality(id: String?) {
+        wanted = id
+        player.currentItem?.let(::hold)
+    }
+
+    // AVPlayer picks its own size; capping the picture and the bitrate at a rung holds it there, Auto lifts both caps.
+    private fun hold(item: AVPlayerItem) {
+        val rung = HlsLadder.rung(ladder, wanted)
+        item.preferredMaximumResolution =
+            if (rung != null) CGSizeMake(rung.width.toDouble(), rung.height.toDouble()) else CGSizeMake(0.0, 0.0)
+        item.preferredPeakBitRate = rung?.bandwidth?.toDouble() ?: 0.0
+        mutable.update { it.copy(quality = rung?.let { r -> "q:${r.tier}" }) }
+    }
+
+    private fun fetchLadder(
+        stream: VideoStream,
+        item: AVPlayerItem,
+    ) {
+        ladderJob?.cancel()
+        ladder = emptyList()
+        val hls = stream.type == "hls" || stream.url.substringBefore('?').endsWith(".m3u8", ignoreCase = true)
+        if (!hls) return
+        ladderJob =
+            scope.launch {
+                val text =
+                    runCatching {
+                        withTimeoutOrNull(FETCH_MS) {
+                            client
+                                .get(stream.url) {
+                                    stream.headers.forEach { (k, v) -> runCatching { header(k, v) } }
+                                }.bodyAsText()
+                        }
+                    }.getOrNull() ?: return@launch
+                if (player.currentItem !== item) return@launch
+                ladder = HlsLadder.parse(text)
+                mutable.update { it.copy(qualities = HlsLadder.tracks(ladder)) }
+                if (wanted != null) hold(item)
+            }
     }
 
     override fun play() {
@@ -192,6 +244,7 @@ internal class IosInkVideo(
     override fun stop() {
         ticker?.cancel()
         subtitleJob?.cancel()
+        ladderJob?.cancel()
         player.pause()
         player.replaceCurrentItemWithPlayerItem(null)
         groupsFor = null

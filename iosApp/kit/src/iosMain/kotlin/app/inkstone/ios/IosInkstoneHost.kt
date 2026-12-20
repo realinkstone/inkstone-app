@@ -148,6 +148,7 @@ internal class IosInkstoneHost(
     override fun VideoSurface(
         video: InkVideo,
         modifier: Modifier,
+        fill: Boolean,
     ) {
         val player = video as? IosInkVideo ?: return
         WatchingLandscape()
@@ -156,6 +157,7 @@ internal class IosInkstoneHost(
             UIKitView(
                 factory = { PlayerView(player.player).also { player.routePicker = it.routes } },
                 modifier = Modifier.fillMaxSize(),
+                update = { it.fill = fill },
                 onRelease = { if (player.routePicker === it.routes) player.routePicker = null },
             )
             cue?.let { words ->

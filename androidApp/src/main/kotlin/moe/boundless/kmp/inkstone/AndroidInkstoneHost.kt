@@ -1,31 +1,46 @@
 package moe.boundless.kmp.inkstone
 
+import android.app.PictureInPictureParams
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
+import android.util.Rational
 import android.view.WindowManager
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.OptIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.app.PictureInPictureModeChangedInfo
 import androidx.core.content.FileProvider
+import androidx.core.util.Consumer
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.inkstone.ui.app.DownloadPlace
 import app.inkstone.ui.app.InkstoneHost
@@ -104,6 +119,7 @@ internal class AndroidInkstoneHost(
     override fun VideoSurface(
         video: InkVideo,
         modifier: Modifier,
+        fill: Boolean,
     ) {
         val hub = koinInject<PlayerHub>()
         val activity = LocalActivity.current
@@ -138,9 +154,91 @@ internal class AndroidInkstoneHost(
                 }
             },
             modifier = modifier,
-            update = { it.subtitleView?.translationY = -lift },
+            update = {
+                it.subtitleView?.translationY = -lift
+                it.resizeMode = if (fill) AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT
+            },
             onRelease = { it.player = null },
         )
+    }
+
+    @Composable
+    override fun pictureInPicture(
+        video: InkVideo,
+        playing: Boolean,
+    ): Boolean {
+        val activity = LocalActivity.current as? ComponentActivity ?: return false
+        val supported = remember(activity) { activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) }
+        var small by remember(activity) { mutableStateOf(activity.isInPictureInPictureMode) }
+        // Set on the way into the small window and cleared when the app is back in front, so closing the window can be told apart.
+        var wasSmall by remember(activity) { mutableStateOf(false) }
+        val latest by rememberUpdatedState(playing)
+        DisposableEffect(activity) {
+            val listener =
+                Consumer<PictureInPictureModeChangedInfo> {
+                    small = it.isInPictureInPictureMode
+                    if (small) wasSmall = true
+                }
+            activity.addOnPictureInPictureModeChangedListener(listener)
+            onDispose { activity.removeOnPictureInPictureModeChangedListener(listener) }
+        }
+        if (supported) {
+            // Android 12 and later go into the small window by themselves when the viewer leaves; older ones on the leave hint.
+            DisposableEffect(activity, playing) {
+                val params =
+                    PictureInPictureParams
+                        .Builder()
+                        .setAspectRatio(Rational(16, 9))
+                        .apply {
+                            if (Build.VERSION.SDK_INT >=
+                                Build.VERSION_CODES.S
+                            ) {
+                                setAutoEnterEnabled(playing).setSeamlessResizeEnabled(true)
+                            }
+                        }.build()
+                runCatching { activity.setPictureInPictureParams(params) }
+                val hint =
+                    Runnable {
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S &&
+                            latest
+                        ) {
+                            runCatching { activity.enterPictureInPictureMode(params) }
+                        }
+                    }
+                activity.addOnUserLeaveHintListener(hint)
+                onDispose {
+                    activity.removeOnUserLeaveHintListener(hint)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        runCatching {
+                            activity.setPictureInPictureParams(
+                                PictureInPictureParams.Builder().setAutoEnterEnabled(false).build(),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        // Closing the small window stops the activity: the video stops with it instead of playing on unseen.
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        DisposableEffect(lifecycle, video) {
+            val observer =
+                LifecycleEventObserver { _, event ->
+                    when (event) {
+                        Lifecycle.Event.ON_STOP -> {
+                            if (wasSmall) video.pause()
+                        }
+
+                        Lifecycle.Event.ON_RESUME -> {
+                            wasSmall = false
+                        }
+
+                        else -> {}
+                    }
+                }
+            lifecycle.addObserver(observer)
+            onDispose { lifecycle.removeObserver(observer) }
+        }
+        return small
     }
 
     @Composable
