@@ -68,6 +68,9 @@ for Windows 10 and 11, a DEB for Linux, and an APK for Android 8.0 and newer.
 The desktop app checks this page for a newer release and offers it, checked against the release's
 `SHA256SUMS.txt`.
 
+Inkstone is not on TestFlight or the App Store. A listing there that uses its name or icon is not
+ours; see [TRADEMARKS.md](TRADEMARKS.md).
+
 ## Getting started
 
 1. Install Inkstone and open it.
@@ -112,3 +115,7 @@ to add a source belong to the repository that hosts it, not to this app.
 Inkstone is free software under the [GNU General Public License v3.0](LICENSE). It is a fork of
 Boundless Reader. Bundled fonts (Inter, IBM Plex Mono, Instrument Serif) are under the SIL Open Font
 License, see `ui/ink/licenses`.
+
+The name Inkstone, the ink drop mark and the app icon are not covered by that licence. Publishing a
+build under them on TestFlight, the App Store or any other store needs permission, and a fork needs
+its own name, icon and app ids. [TRADEMARKS.md](TRADEMARKS.md) has the details.
