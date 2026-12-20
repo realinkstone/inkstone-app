@@ -14,14 +14,14 @@ plugins {
 
 // The version of the installer is the app's version with the build number as its third part, because an MSI upgrades only
 // when the first three parts grow, and the build number is what grows with every release.
-val appVersion = "0.1.1"
-val appBuild = 194
+val appVersion = "0.1.2"
+val appBuild = 195
 val installerVersion = appVersion.split(".").take(2).joinToString(".") + ".$appBuild"
 
 // The Mac app is the successor of the SwiftUI Mac app (same bundle id, same appcast), and Sparkle compares CFBundleVersion, so this
 // number must stay above the last SwiftUI Mac build (lastSwiftUiMacBuild, 3.7.0 build 187). verifyMacBuild fails the
 // check when it does not, and a Mac release after this one raises it by one, as the Windows build number grows.
-val macBuild = 194
+val macBuild = 195
 // macOS refuses a bundle version that starts with 0, so a 0.x build is 1.0.0 to the system; the app's own About keeps appVersion.
 val macBundleVersion = if (appVersion.startsWith("0.")) "1.0.0" else appVersion
 
