@@ -9,6 +9,7 @@ import android.os.Environment
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.annotation.OptIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -24,6 +25,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.SavedStateHandle
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import app.inkstone.ui.app.DownloadPlace
 import app.inkstone.ui.app.InkstoneHost
@@ -96,6 +98,8 @@ internal class AndroidInkstoneHost(
         return remember(hub) { AndroidInkVideo(hub, scope) }
     }
 
+    // PlayerView's shutter colour and subtitle view are marked unstable in media3.
+    @OptIn(UnstableApi::class)
     @Composable
     override fun VideoSurface(
         video: InkVideo,

@@ -46,6 +46,9 @@ android {
         buildConfig = true
     }
     lint {
+        // Every problem goes to the build log too, so a CI failure shows all of them and not only the first.
+        textReport = true
+        textOutput = file("stdout")
         // Lint of AGP 9.4.1 crashes (findFirCompiledSymbol) when it reads a Kotlin script that build.gradle.kts applies with
         // apply(from = ...), and benchmark.gradle.kts is one. Only the checks that read Gradle scripts do it, so they are off
         // until a lint release parses applied scripts. Source, manifest and resource checks run as usual.
