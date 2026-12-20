@@ -31,6 +31,7 @@ public val preferencesModule: Module =
             PreferenceDataStoreFactory.createWithPath(produceFile = { "$directory/$PREFERENCES_FILE".toPath() })
         }
         single<AppPreferences> { DataStoreAppPreferences(get()) }
+        single { AppFiles(get<String>(PreferencesDirectory)) }
         single<CustomCovers> {
             val directory: String = get(PreferencesDirectory)
             val clock: Clock = get()

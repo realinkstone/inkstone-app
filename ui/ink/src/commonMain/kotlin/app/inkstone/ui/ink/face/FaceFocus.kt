@@ -9,7 +9,12 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.unit.IntSize
 import app.inkstone.ui.ink.resources.Res
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -31,24 +36,43 @@ internal object FaceFocus {
     private var cascade: FaceCascade? = null
     private var net: YuNet? = null
 
-    // What was found under a key, and how wide the picture was: a no-face answer read off a small tile is asked again of a bigger picture.
-    private class Remembered(
-        val subject: Subject?,
-        val width: Int,
-    )
+    // What was found per source. A no-face answer read off a small tile is asked again of a bigger picture.
+    private val found = FaceSpots()
+    private var store: FaceSpotStore? = null
+    private var saving: Job? = null
+    private val saver = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private val found = LinkedHashMap<String, Remembered>()
+    fun keepIn(place: FaceSpotStore) {
+        if (store != null) return
+        store = place
+        val bytes = runCatching { place.load() }.getOrNull()
+        // Read at once when nothing is framing yet, so the first screen already knows its covers.
+        if (lock.tryLock()) {
+            try {
+                if (!found.dirty) found.decode(bytes)
+            } finally {
+                lock.unlock()
+            }
+        } else {
+            saver.launch { lock.withLock { if (!found.dirty) found.decode(bytes) } }
+        }
+    }
 
-    /** The subject of [picture], remembered under [key]; null when there is no face to be found. */
+    /** What is already known of [key], at once, so a cover seen before is framed from its first frame. */
+    fun known(
+        group: String,
+        key: String,
+    ): Remembered? = found.known(group, key)
+
+    /** The subject of [picture], remembered under [key] in [group]; null when there is no face to be found. */
     suspend fun of(
+        group: String,
         key: String,
         picture: ImageBitmap,
     ): Subject? =
         withContext(Dispatchers.Default) {
             lock.withLock {
-                found.remove(key)?.let { old ->
-                    // Used again: put back at the newest end, so the ones that go are those not used for longest.
-                    found[key] = old
+                found.take(group, key)?.let { old ->
                     if (old.subject != null || picture.width <= old.width * BIGGER) return@withContext old.subject
                 }
                 var failed = false
@@ -65,11 +89,25 @@ internal object FaceFocus {
                         failed = true
                         null
                     }
-                if (!failed) found[key] = Remembered(subject, picture.width)
-                if (found.size > REMEMBERED) found.remove(found.keys.first())
+                if (!failed) {
+                    found.put(group, key, Remembered(subject, picture.width))
+                    saveSoon()
+                }
                 subject
             }
         }
+
+    // Many covers are framed together as a page opens: one write a moment after the last of them.
+    private fun saveSoon() {
+        val place = store ?: return
+        if (saving?.isActive == true) return
+        saving =
+            saver.launch {
+                delay(SAVE_AFTER_MS)
+                val bytes = lock.withLock { found.encode() }
+                runCatching { place.save(bytes) }
+            }
+    }
 
     internal fun locate(
         detector: FaceCascade,
@@ -145,7 +183,7 @@ internal object FaceFocus {
     private const val NET_WEIGHTS = "files/face/yunet.bin"
     private const val WORK_WIDTH = 360
     private const val WORK_HEIGHT = 540
-    private const val REMEMBERED = 400
+    private const val SAVE_AFTER_MS = 1500L
     private const val BIGGER = 1.5f
     private const val MAX_FACES = 4
 

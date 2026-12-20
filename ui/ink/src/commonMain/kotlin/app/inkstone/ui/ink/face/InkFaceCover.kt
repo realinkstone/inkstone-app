@@ -1,5 +1,8 @@
 package app.inkstone.ui.ink.face
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +35,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.inkstone.ui.ink.InkMotion
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
@@ -122,6 +127,7 @@ public fun InkFaceCover(
     key: String?,
     blurred: Boolean,
     modifier: Modifier = Modifier,
+    group: String? = null,
     glowOnly: Boolean = false,
     showWhole: Boolean = true,
     clear: ClosedFloatingPointRange<Float> = 0f..1f,
@@ -131,30 +137,42 @@ public fun InkFaceCover(
         Box(modifier) { draw(Modifier.fillMaxSize()) }
         return
     }
+    val source = group ?: hostOf(key)
     var picture by remember(key) { mutableStateOf<ImageBitmap?>(null) }
-    var subject by remember(key) { mutableStateOf<Subject?>(null) }
+    // A cover framed before starts where its faces are; one seen the first time slides there once they are found.
+    val start = remember(key) { FaceFocus.known(source, key)?.subject }
+    val focus = remember(key) { Animatable(start?.at ?: CoverFit.NO_FACE, Offset.VectorConverter) }
+    val spread = remember(key) { Animatable(start?.spread ?: 0f) }
     val density = LocalDensity.current
-    LaunchedEffect(key, picture) { picture?.let { subject = FaceFocus.of(key, it) } }
+    LaunchedEffect(key, picture) {
+        val shown = picture ?: return@LaunchedEffect
+        val found = FaceFocus.of(source, key, shown)
+        val to = found?.at ?: CoverFit.NO_FACE
+        val tall = found?.spread ?: 0f
+        launch { focus.animateTo(to, tween(SLIDE_MS, easing = InkMotion.Standard)) }
+        launch { spread.animateTo(tall, tween(SLIDE_MS, easing = InkMotion.Standard)) }
+    }
     BoxWithConstraints(modifier.clipToBounds()) {
         val boxW = constraints.maxWidth.toFloat()
         val boxH = constraints.maxHeight.toFloat()
-        val source = picture?.let { IntSize(it.width, it.height) } ?: IntSize.Zero
-        val aside = showWhole && CoverFit.aside(source, boxW, boxH, density.density)
+        val picked = picture?.let { IntSize(it.width, it.height) } ?: IntSize.Zero
+        val aside = showWhole && CoverFit.aside(picked, boxW, boxH, density.density)
         val placed =
             when {
                 aside -> {
                     Modifier.fillMaxSize().blur(GLOW_BLUR).alpha(GLOW_ALPHA)
                 }
 
-                source == IntSize.Zero -> {
+                picked == IntSize.Zero -> {
                     Modifier.fillMaxSize()
                 }
 
                 else -> {
-                    val (size, at) = CoverFit.fill(source, boxW, boxH, subject?.at ?: CoverFit.NO_FACE, clear, subject?.spread ?: 0f)
+                    // The size never depends on the faces, so only the offset follows the slide, read while placing.
+                    val size = CoverFit.fill(picked, boxW, boxH, CoverFit.NO_FACE, clear).first
                     Modifier
                         .wrapContentSize(Alignment.TopStart, unbounded = true)
-                        .offset { at }
+                        .offset { CoverFit.fill(picked, boxW, boxH, focus.value, clear, spread.value).second }
                         .size(with(density) { size.width.toDp() }, with(density) { size.height.toDp() })
                 }
             }
@@ -162,7 +180,7 @@ public fun InkFaceCover(
         val keep: (ImageBitmap) -> Unit = { if (it.width >= (picture?.width ?: 0)) picture = it }
         CompositionLocalProvider(LocalCoverPixels provides keep) { draw(placed) }
         if (aside && !glowOnly) {
-            val whole = boxH * source.width / source.height
+            val whole = boxH * picked.width / picked.height
             Box(
                 Modifier
                     .align(Alignment.CenterEnd)
@@ -179,5 +197,10 @@ public fun InkFaceCover(
 
 private val EDGES =
     Brush.horizontalGradient(0f to Color.Transparent, 0.3f to Color.Black, 0.82f to Color.Black, 1f to Color.Transparent)
+
+// A cover with no source named is grouped by the host it came from.
+private fun hostOf(url: String): String = url.substringAfter("://").substringBefore('/').substringBefore('?')
+
+private const val SLIDE_MS = 520
 private val GLOW_BLUR = 40.dp
 private const val GLOW_ALPHA = 0.55f

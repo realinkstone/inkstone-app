@@ -147,7 +147,14 @@ public fun InkstoneHost.FaceCover(
     clear: ClosedFloatingPointRange<Float> = 0f..1f,
     showWhole: Boolean = true,
 ) {
-    InkFaceCover(key = ref?.url, blurred = blurred, modifier = modifier, clear = clear, showWhole = showWhole) { placed ->
+    InkFaceCover(
+        key = ref?.url,
+        blurred = blurred,
+        modifier = modifier,
+        group = ref?.sourceId,
+        clear = clear,
+        showWhole = showWhole,
+    ) { placed ->
         Image(ref, blurred, placed)
     }
 }

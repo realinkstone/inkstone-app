@@ -109,6 +109,17 @@ public fun InkstoneApp(
     dark: Boolean,
 ) {
     val nav = remember { InkNavigator() }
+    // Where the faces sit on covers seen before, kept on the device so they open framed.
+    val files = koinInject<moe.boundless.core.preferences.AppFiles>()
+    remember(files) {
+        app.inkstone.ui.ink.face.InkFaces.keepIn(
+            object : app.inkstone.ui.ink.face.FaceSpotStore {
+                override fun load() = files.read(FACE_SPOTS)
+
+                override fun save(bytes: ByteArray) = files.write(FACE_SPOTS, bytes)
+            },
+        )
+    }
     // The saved mode wins; System follows [dark], which the platform reads from the device.
     val appearance =
         org.koin.compose.viewmodel
@@ -649,3 +660,5 @@ private fun moe.boundless.feature.reader.settings.ReadingSettingsKind.inkSection
         moe.boundless.feature.reader.settings.ReadingSettingsKind.Novels -> InkSettings.Novels
         moe.boundless.feature.reader.settings.ReadingSettingsKind.General -> InkSettings.General
     }
+
+private const val FACE_SPOTS = "face_spots.bin"
