@@ -191,6 +191,18 @@ internal fun ComicStrip(
             val view =
                 list.layoutInfo.viewportSize.height
                     .toDouble()
+            // Progress is counted in pages: the page it names, and how far down that page.
+            val pages = book.chapters[index].pages.size
+            val f = fraction.coerceIn(0.0, 1.0)
+            if (pages > 0 && f < 1.0) {
+                val at = f * pages
+                val page = at.toInt().coerceAtMost(pages - 1)
+                val row = rows.indexOfFirst { it is StripRow.Page && it.chapterId == chapterId && it.page == page }
+                if (row >= 0) {
+                    scrollToOffset(g.tops[row] + (at - page) * (bottomOf(g, row) - g.tops[row]))
+                    return
+                }
+            }
             val range = StitchedStrip.chapterRange(g.chapterTops, index, g.total.toDouble(), view)
             val extent = max(0.0, g.total - view)
             scrollToOffset(
@@ -475,8 +487,37 @@ private fun report(
         lastPageDecoded = decoded,
         chapterStart = range?.let { it.start / density } ?: -1.0,
         chapterExtent = range?.let { it.extent / density } ?: -1.0,
+        pageFraction = pageFraction(g, rows, chapterId, count, offset, view),
     )
 }
+
+// How far through a chapter the screen is, in pages: the page at the top of the screen plus how far down it. Every page before it
+// counts one whatever its height, so pages further on that load taller cannot pull it back. Full once the last page's foot is on screen.
+private fun pageFraction(
+    g: StripGeometry,
+    rows: List<StripRow>,
+    chapterId: String,
+    count: Int,
+    offset: Double,
+    view: Int,
+): Double {
+    if (count <= 0) return -1.0
+    val last = rows.indexOfLast { it is StripRow.Page && it.chapterId == chapterId }
+    if (last < 0) return -1.0
+    if (offset + view >= bottomOf(g, last) - 1) return 1.0
+    val at = rowAt(g, offset)
+    val row = rows.getOrNull(at) as? StripRow.Page
+    if (row == null || row.chapterId != chapterId) return if (at > last) 1.0 else 0.0
+    val top = g.tops[at]
+    val height = (bottomOf(g, at) - top).coerceAtLeast(1)
+    val within = ((offset - top) / height).coerceIn(0.0, 1.0)
+    return ((row.page + within) / count).coerceIn(0.0, 1.0)
+}
+
+private fun bottomOf(
+    g: StripGeometry,
+    row: Int,
+): Int = g.tops.getOrNull(row + 1) ?: g.total
 
 private fun rowAt(
     g: StripGeometry,

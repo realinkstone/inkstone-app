@@ -116,7 +116,9 @@ internal object ViewportProgress {
         } else {
             ReaderProgress(
                 fraction =
-                    if (viewport.chapterExtent >= 0.0) {
+                    if (viewport.pageFraction >= 0.0) {
+                        viewport.pageFraction.coerceIn(0.0, 1.0)
+                    } else if (viewport.chapterExtent >= 0.0) {
                         StripGeometry.scrollFraction(viewport.offset - viewport.chapterStart, viewport.chapterExtent)
                     } else {
                         StripGeometry.scrollFraction(viewport.offset, viewport.extent)

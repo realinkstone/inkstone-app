@@ -18,7 +18,11 @@ import kotlin.test.assertTrue
 
 /** Infinite Scroll: the next chapter stitched on once, the chapter in view, completion by scrolling past, untrusted progress. */
 class ComicFlowInfiniteTest {
-    private val infinite = ComicReaderSettings(chapterNavigation = navigation(ChapterNavigationMode.InfiniteScroll, preload = false))
+    private val infinite =
+        ComicReaderSettings(
+            chapterNavigation = navigation(ChapterNavigationMode.InfiniteScroll, preload = false),
+            chapterTitleCard = true,
+        )
 
     @Test
     fun `the next chapter is stitched on within a fifth of the extent or eight hundred of the end`() {

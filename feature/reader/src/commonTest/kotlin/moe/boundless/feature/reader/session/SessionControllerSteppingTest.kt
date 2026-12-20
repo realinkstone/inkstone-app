@@ -237,7 +237,7 @@ class SessionControllerSteppingTest {
 
     @Test
     fun `a title card names the chapter reached and where it sits in the list`() =
-        runSessionTest {
+        runSessionTest(settings = CARD_ON) {
             start()
             send(ReaderEvent.NextChapter)
             settle()
@@ -251,7 +251,7 @@ class SessionControllerSteppingTest {
 
     @Test
     fun `going back shows the card from the other side`() =
-        runSessionTest {
+        runSessionTest(settings = CARD_ON) {
             start()
             send(ReaderEvent.PreviousChapter)
             settle()
@@ -274,7 +274,7 @@ class SessionControllerSteppingTest {
 
     @Test
     fun `the card goes when the view says it was shown`() =
-        runSessionTest {
+        runSessionTest(settings = CARD_ON) {
             start()
             send(ReaderEvent.NextChapter)
             settle()
@@ -299,6 +299,7 @@ class SessionControllerSteppingTest {
                     comics =
                         ComicReaderSettings(
                             chapterNavigation = ChapterNavigationSettings(skipReadChapters = true),
+                            chapterTitleCard = true,
                         ),
                 ),
             configure = { pagesHandler = { _, _, _ -> Outcome.Success(novelText()) } },
@@ -317,3 +318,6 @@ class SessionControllerSteppingTest {
             assertEquals("Skipped 2 read chapters", state.toast?.text)
         }
 }
+
+// The chapter title card is off by default; the tests of the card turn it on.
+private val CARD_ON = ReaderSettings(comics = ComicReaderSettings(chapterTitleCard = true))

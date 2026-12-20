@@ -268,6 +268,11 @@ public sealed interface ReaderEvent {
         val pageSpan: Int = 1,
         val chapterStart: Double = -1.0,
         val chapterExtent: Double = -1.0,
+        /**
+         * A strip only: how far through the chapter in view the screen is, counted in pages (the page at the top plus how far down
+         * it, over the page count), so pages further on that load at their real height cannot pull it back. -1 when not sent.
+         */
+        val pageFraction: Double = -1.0,
     ) : ReaderEvent
 
     /** A scrolling reader moved [up] or down far enough to count as a direction; the controls follow it when the setting is on. */

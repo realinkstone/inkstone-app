@@ -116,7 +116,7 @@ public data class ComicReaderSettings(
     /** Outlined text with no scrim, instead of text over a soft top gradient. */
     val infoBarTransparent: Boolean = true,
     /** Shows a small card with the new chapter's name briefly when the reader moves into it, in comics and in novels. */
-    val chapterTitleCard: Boolean = true,
+    val chapterTitleCard: Boolean = false,
     val preloadPolicy: NetworkGate = NetworkGate.Always,
     /** Android only: flash on every page change and no page curl or animated transitions. Read through [EinkRefresh.active]. */
     val einkMode: Boolean = false,
