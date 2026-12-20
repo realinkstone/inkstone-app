@@ -35,6 +35,8 @@ import app.inkstone.ui.ink.InkSpace
 import moe.boundless.feature.history.HistoryDestination
 import moe.boundless.feature.history.HistoryEvent
 import moe.boundless.feature.history.HistoryPhase
+import moe.boundless.feature.history.HistoryRow
+import moe.boundless.feature.history.HistorySection
 import moe.boundless.feature.history.HistoryViewModel
 import moe.boundless.feature.history.RecencyBucket
 import org.koin.compose.viewmodel.koinViewModel
@@ -93,11 +95,11 @@ internal fun HistoryPage(
             if (state.phase == HistoryPhase.Ready && state.sections.isEmpty()) {
                 item { InkEmpty("Nothing read yet", "Chapters you open show up here.", Modifier.padding(top = 32.dp)) }
             }
-            state.sections.forEach { section ->
-                section.bucket?.let { bucket ->
-                    item { InkKicker(bucketName(bucket), Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 4.dp)) }
+            historyGroups(state.sections).forEach { (name, rows) ->
+                name?.let {
+                    item(key = "head-$it") { InkKicker(it, Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 4.dp)) }
                 }
-                items(section.rows, key = { it.key }) { row ->
+                items(rows, key = { it.key }) { row ->
                     InkRow(
                         title = row.title,
                         subtitle = "${row.chapterLabel} · ${row.sourceLabel}",
@@ -141,6 +143,24 @@ internal fun HistoryPage(
     }
 }
 
+/**
+ * The headings and rows History shows: Today, Yesterday, This week, Last week, This month and Last month, then everything older under
+ * one "A long time ago". Sections with no date (another sort, or grouping off) stay as they are, with no heading.
+ */
+internal fun historyGroups(sections: List<HistorySection>): List<Pair<String?, List<HistoryRow>>> {
+    val out = ArrayList<Pair<String?, List<HistoryRow>>>()
+    val older = ArrayList<HistoryRow>()
+    for (section in sections) {
+        when (val bucket = section.bucket) {
+            null -> out += null to section.rows
+            is RecencyBucket.Month -> older += section.rows
+            else -> out += bucketName(bucket) to section.rows
+        }
+    }
+    if (older.isNotEmpty()) out += LONG_AGO to older
+    return out
+}
+
 private fun bucketName(bucket: RecencyBucket): String =
     when (bucket) {
         RecencyBucket.Today -> "Today"
@@ -149,8 +169,7 @@ private fun bucketName(bucket: RecencyBucket): String =
         RecencyBucket.LastWeek -> "Last week"
         RecencyBucket.ThisMonth -> "This month"
         RecencyBucket.LastMonth -> "Last month"
-        is RecencyBucket.Month -> MONTHS[(bucket.month - 1).coerceIn(0, 11)] + if (bucket.showYear) " ${bucket.year}" else ""
+        is RecencyBucket.Month -> LONG_AGO
     }
 
-private val MONTHS =
-    listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+private const val LONG_AGO = "A long time ago"
