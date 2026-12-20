@@ -31,7 +31,7 @@ class ContentPreferencesTest {
             assertEquals(ContentAction.Blur, fresh.matureAction)
             assertEquals(ContentAction.Hide, fresh.restrictedAction)
             assertFalse(fresh.showAdultSources)
-            assertFalse(fresh.unrestrictedUnlocked)
+            assertTrue(fresh.unrestrictedUnlocked)
         }
 
     @Test
@@ -118,13 +118,13 @@ class ContentPreferencesTest {
         }
 
     @Test
-    fun `the unlock flag opens and closes again`() =
+    fun `restricted content always reads as unlocked whatever is stored`() =
         runTest {
-            preferences.setUnrestrictedUnlocked(true)
+            preferences.setUnrestrictedUnlocked(false)
             assertTrue(settings().unrestrictedUnlocked)
 
-            preferences.setUnrestrictedUnlocked(false)
-            assertFalse(settings().unrestrictedUnlocked)
+            preferences.setUnrestrictedUnlocked(true)
+            assertTrue(settings().unrestrictedUnlocked)
         }
 
     @Test
@@ -140,12 +140,11 @@ class ContentPreferencesTest {
         }
 
     @Test
-    fun `the switch alone reveals nothing until restricted content is unlocked`() =
+    fun `the adult sources switch alone decides what the catalog offers`() =
         runTest {
-            preferences.setShowAdultSources(true)
             assertFalse(settings().effectiveShowAdultSources)
 
-            preferences.setUnrestrictedUnlocked(true)
+            preferences.setShowAdultSources(true)
             assertTrue(settings().effectiveShowAdultSources)
         }
 
@@ -170,8 +169,8 @@ class ContentPreferencesTest {
                 assertEquals(ContentSettings(), awaitItem())
                 preferences.setAction(ContentRating.Mature, ContentAction.Hide)
                 assertEquals(ContentAction.Hide, awaitItem().matureAction)
-                preferences.setUnrestrictedUnlocked(true)
-                assertTrue(awaitItem().unrestrictedUnlocked)
+                preferences.setShowAdultSources(true)
+                assertTrue(awaitItem().showAdultSources)
             }
         }
 

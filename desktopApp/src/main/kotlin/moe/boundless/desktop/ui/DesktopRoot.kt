@@ -54,6 +54,7 @@ import moe.boundless.desktop.ui.shell.SidebarStore
 import moe.boundless.desktop.ui.shell.TitleBarColors
 import moe.boundless.desktop.ui.shell.WheelScrollLayer
 import moe.boundless.desktop.ui.shell.rememberSystemMotionReduced
+import moe.boundless.desktop.update.DesktopAppUpdates
 import moe.boundless.feature.settings.appearance.LookService
 import moe.boundless.kmp.ui.BoundlessTheme
 import moe.boundless.kmp.ui.panel.AmbientBackdrop
@@ -189,6 +190,10 @@ internal fun DesktopRoot(environment: DesktopEnvironment) {
                             LockGuarded(environment.keys) {
                                 // Inkstone's own screens; the Boundless desktop shell is no longer shown.
                                 FullscreenKeys()
+                                // Inkstone's own updates start before its screens read them; a second call does nothing.
+                                remember(environment) {
+                                    DesktopAppUpdates.start(environment.koin, environment.paths, environment.commands)
+                                }
                                 InkstoneDesktop(environment.koin, environment.paths)
                                 OpenedFilesEffect()
                             }

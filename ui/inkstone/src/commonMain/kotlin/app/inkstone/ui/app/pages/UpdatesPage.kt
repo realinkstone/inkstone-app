@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,9 +26,14 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkImage
 import app.inkstone.ui.app.InkNavigator
@@ -71,6 +78,7 @@ internal fun UpdatesPage(nav: InkNavigator) {
             is UpdatesDestination.OpenSeries -> nav.push(InkPage.Series(d.series))
         }
     }
+    val shimmer = rememberShimmer()
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
             item {
@@ -96,6 +104,10 @@ internal fun UpdatesPage(nav: InkNavigator) {
                         InkButton("Undo", { vm.onEvent(UpdatesEvent.UndoClear(undo.id)) }, kind = InkButtonKind.Ghost)
                     }
                 }
+            }
+            if (!state.isLoaded) {
+                item { Spacer(Modifier.height(12.dp)) }
+                items(5, key = { "wait-$it" }) { ListRowSkeleton(shimmer) }
             }
             if (state.isLoaded && state.groups.isEmpty()) {
                 item {
@@ -181,6 +193,9 @@ internal fun PageNote(
         delay(NOTE_MILLIS)
         onShown(m.id)
     }
+    // The last message stays drawn while the pill fades, so it does not shrink to a dot on the way out.
+    var last by remember { mutableStateOf(message) }
+    if (message != null) last = message
     AnimatedVisibility(message != null, modifier.padding(20.dp), enter = fadeIn(), exit = fadeOut()) {
         val c = Ink.colors
         Row(
@@ -192,14 +207,56 @@ internal fun PageNote(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Start,
         ) {
-            Box(Modifier.size(7.dp).clip(CircleShape).background(if (message?.isError == true) c.danger else c.seal))
+            Box(Modifier.size(7.dp).clip(CircleShape).background(if (last?.isError == true) c.danger else c.seal))
             Spacer(Modifier.width(10.dp))
-            BasicText(message?.text.orEmpty(), style = InkText.small().copy(color = c.ink))
+            BasicText(last?.text.orEmpty(), style = InkText.small().copy(color = c.ink))
         }
     }
 }
 
 private const val NOTE_MILLIS = 4_000L
+
+/** A removal that can be taken back: the note at the foot with Undo beside it, gone after a while if it is not taken. */
+@Composable
+internal fun UndoNote(
+    id: Long?,
+    text: String,
+    onUndo: (Long) -> Unit,
+    onGone: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LaunchedEffect(id) {
+        val shown = id ?: return@LaunchedEffect
+        delay(UNDO_MILLIS)
+        onGone(shown)
+    }
+    var words by remember { mutableStateOf(text) }
+    if (id != null) words = text
+    AnimatedVisibility(id != null, modifier.padding(20.dp), enter = fadeIn(), exit = fadeOut()) {
+        val c = Ink.colors
+        Row(
+            Modifier
+                .clip(InkShapes.Pill)
+                .background(c.tile)
+                .border(1.dp, c.hairline, InkShapes.Pill)
+                .padding(start = 18.dp, end = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicText(words, style = InkText.small().copy(color = c.ink))
+            Spacer(Modifier.width(6.dp))
+            BasicText(
+                "Undo",
+                Modifier
+                    .clip(InkShapes.Pill)
+                    .clickable(role = Role.Button) { id?.let(onUndo) }
+                    .padding(horizontal = 12.dp, vertical = 13.dp),
+                style = InkText.small().copy(color = c.seal, fontWeight = FontWeight.SemiBold),
+            )
+        }
+    }
+}
+
+private const val UNDO_MILLIS = 6_000L
 
 private fun dayName(day: UpdatesDay): String =
     when (day) {

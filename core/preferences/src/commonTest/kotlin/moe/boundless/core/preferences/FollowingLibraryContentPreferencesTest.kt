@@ -61,12 +61,12 @@ class FollowingLibraryContentPreferencesTest {
         }
 
     @Test
-    fun `the floors still hold with every rating on Show`() =
+    fun `with every rating on Show nothing is hidden signed in or not`() =
         runTest {
             showEveryRating()
 
-            assertEquals(ContentAction.Hide, libraryActionFor(ContentRating.Mature, signedIn = false))
-            assertEquals(ContentAction.Hide, libraryActionFor(ContentRating.Restricted, signedIn = true))
+            assertEquals(ContentAction.Show, libraryActionFor(ContentRating.Mature, signedIn = false))
+            assertEquals(ContentAction.Show, libraryActionFor(ContentRating.Restricted, signedIn = false))
         }
 
     @Test

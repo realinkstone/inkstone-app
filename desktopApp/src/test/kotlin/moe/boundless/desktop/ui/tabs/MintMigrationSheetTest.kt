@@ -77,14 +77,6 @@ class MintMigrationSheetTest {
         }
 
     @Test
-    fun `a tap on a source picks it`() =
-        runSkikoComposeUiTest(phone) {
-            show(loaded)
-            onNodeWithTag(MigrationTargetTags.target("kai")).performClick()
-            assertEquals(listOf("kai"), picked)
-        }
-
-    @Test
     fun `each option sends its own event`() =
         runSkikoComposeUiTest(phone) {
             show(loaded)

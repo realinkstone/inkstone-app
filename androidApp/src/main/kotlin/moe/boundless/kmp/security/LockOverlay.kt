@@ -2,8 +2,12 @@ package moe.boundless.kmp.security
 
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -15,16 +19,19 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.inkstone.ui.app.security.InkLockLayer
+import app.inkstone.ui.app.security.rememberInkShade
 import moe.boundless.feature.security.lock.AppLockGate
 import moe.boundless.feature.security.lock.LockEvent
-import moe.boundless.kmp.ui.MintPage
+import moe.boundless.kmp.navigation.rememberReduceMotion
 import moe.boundless.kmp.ui.panel.LocalAppLocked
-import moe.boundless.ui.app.security.MintLockLayer
+import org.koin.compose.koinInject
 
 /**
  * Draws the app and, over it, what App Lock asks for. The app stays composed underneath, so its screens keep their place through a
- * lock, but it is hidden from touch and from a screen reader while the overlay is up. The lifecycle goes to the gate: a pause is
- * leaving the front, a stop is leaving for real, a resume is coming back.
+ * lock, but it is hidden from touch and from a screen reader while the overlay is up. The overlay is Inkstone's, in the app's own
+ * light or dark. The lifecycle goes to the gate: a pause is leaving the front, a stop is leaving for real, a resume is
+ * coming back.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -49,7 +56,15 @@ internal fun LockOverlay(
             BackHandler { activity?.moveTaskToBack(true) }
         }
         if (state.blocksApp || state.coverShown) {
-            MintPage { padding, animate -> MintLockLayer(state, gate::onEvent, contentPadding = padding, animate = animate) }
+            val shade = rememberInkShade(koinInject(), isSystemInDarkTheme())
+            InkLockLayer(
+                state,
+                gate::onEvent,
+                dark = shade.dark,
+                black = shade.black,
+                contentPadding = WindowInsets.safeDrawing.asPaddingValues(),
+                animate = !rememberReduceMotion(),
+            )
         }
     }
 }

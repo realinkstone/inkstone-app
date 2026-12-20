@@ -87,7 +87,7 @@ class StartupDiagnosticsTest {
         for (
         expected in
         listOf(
-            "Boundless 3.4.2 (build 171)",
+            "Inkstone 3.4.2 (build 171)",
             "build 26200",
             "CPU: Intel i7",
             "16.0 GB",

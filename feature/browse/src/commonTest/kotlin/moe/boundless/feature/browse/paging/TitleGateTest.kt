@@ -43,10 +43,10 @@ class TitleGateTest {
     }
 
     @Test
-    fun `signed out a mature title is hidden whatever is saved`() {
+    fun `signed out a mature title follows the saved action`() {
         val gate = TitleGate(ContentRules(ContentSettings(matureAction = ContentAction.Show)), null)
 
-        assertEquals(ContentAction.Hide, gate.actionFor(ContentRating.Mature))
+        assertEquals(ContentAction.Show, gate.actionFor(ContentRating.Mature))
     }
 
     @Test
@@ -76,7 +76,9 @@ class TitleGateTest {
 
     @Test
     fun `gates that decide differently have different outcomes`() {
-        assertNotEquals(TitleGate(signedIn, null).outcomes, TitleGate(ContentRules(), null).outcomes)
+        val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
+
+        assertNotEquals(TitleGate(signedIn, null).outcomes, TitleGate(hideMature, null).outcomes)
         assertNotEquals(TitleGate(signedIn, null).outcomes, TitleGate(signedIn, ContentRating.Mature).outcomes)
     }
 }

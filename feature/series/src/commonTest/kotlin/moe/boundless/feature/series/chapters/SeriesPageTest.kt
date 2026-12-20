@@ -5,8 +5,10 @@ import moe.boundless.core.common.NavRequest
 import moe.boundless.core.common.ScreenError
 import moe.boundless.core.common.UserMessage
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceManga
@@ -29,6 +31,9 @@ import kotlin.test.assertNotSame
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+
+// Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+private val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
 
 private fun readyPage(
     medium: SourceMedium = SourceMedium.Comics,
@@ -154,7 +159,7 @@ class SeriesPageTest {
 
     @Test
     fun `the gate hides a title and shows it again without new details`() {
-        val page = readyPage(rules = ContentRules(signedIn = false)).apply { load(testManga(contentRating = ContentRating.Mature)) }
+        val page = readyPage(rules = hideMature).apply { load(testManga(contentRating = ContentRating.Mature)) }
 
         assertEquals(SeriesPhase.Blocked, page.phase)
         assertNull(page.toState().header)
@@ -352,7 +357,7 @@ class SeriesPageTest {
         assertEquals("Shown", ready.entryToSave(series)?.title)
         assertEquals(3, ready.entryToSave(series)?.knownChapterCount)
 
-        val blocked = readyPage(rules = ContentRules(signedIn = false)).apply { load(testManga(contentRating = ContentRating.Mature)) }
+        val blocked = readyPage(rules = hideMature).apply { load(testManga(contentRating = ContentRating.Mature)) }
         assertEquals(SeriesPhase.Blocked, blocked.phase)
         assertNull(blocked.entryToSave(series))
     }
@@ -398,7 +403,7 @@ class SeriesPageTest {
         assertEquals(listOf("c1", "c2", "c3"), question?.choices?.map { it.chapterId })
 
         val blocked =
-            readyPage(rules = ContentRules(signedIn = false), read = readState(at = anchorAt("gone")))
+            readyPage(rules = hideMature, read = readState(at = anchorAt("gone")))
                 .apply { load(testManga(contentRating = ContentRating.Mature)) }
         assertNull(blocked.resumeQuestion())
     }
@@ -412,7 +417,7 @@ class SeriesPageTest {
         page.chapterChoices = page.resumeQuestion()
         assertNotNull(page.toState().chapterChoices)
 
-        page.rules = ContentRules(signedIn = false)
+        page.rules = hideMature
         assertTrue(page.regate())
 
         assertNull(page.toState().chapterChoices)

@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.asComposeImageBitmap
 import app.inkstone.ui.app.watch.InkVideo
 import app.inkstone.ui.app.watch.InkVideoState
 import app.inkstone.ui.app.watch.InkVideoTrack
+import app.web.inkstone.desktop.video.VideoFrames
 import com.sun.jna.Memory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +37,8 @@ import java.time.Duration
 internal class DesktopInkVideo(
     private val av: AvBridge,
     private val scope: CoroutineScope,
-) : InkVideo {
+) : InkVideo,
+    VideoFrames {
     private val handle = av.ink_av_create()
     private val mutable = MutableStateFlow(InkVideoState())
     override val state: StateFlow<InkVideoState> = mutable.asStateFlow()
@@ -48,7 +50,7 @@ internal class DesktopInkVideo(
     private var stopped = false
 
     /** The words to show under the picture now, from a subtitle file. */
-    val cue = MutableStateFlow<String?>(null)
+    override val cue = MutableStateFlow<String?>(null)
 
     // The frame buffer and the bitmap the surface draws, remade when the video's size changes.
     private var width = 0
@@ -136,7 +138,7 @@ internal class DesktopInkVideo(
     }
 
     /** The newest frame, or the last one when no new frame is due. Called by the surface once a display frame. */
-    fun frame(): ImageBitmap? {
+    override fun frame(): ImageBitmap? {
         if (stopped) return null
         val size = IntArray(2)
         if (av.ink_av_next(handle, size) != 1) return image

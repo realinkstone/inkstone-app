@@ -16,11 +16,14 @@ import kotlin.test.assertTrue
 /** The content rules applied to the details of the title (design section 7). */
 class SeriesViewModelGateTest {
     private val signedIn = ContentRules(signedIn = true)
+
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
     private val mature = testManga(mangaId = MANGA_ID, title = "Mature One", contentRating = ContentRating.Mature)
 
     @Test
     fun `a hidden title is blocked and nothing fetched is shown`() =
-        runSeriesTest(details = mature) {
+        runSeriesTest(details = mature, rules = hideMature) {
             assertEquals(SeriesPhase.Blocked, state.phase)
             assertNull(state.header)
             assertNull(state.error)
@@ -32,9 +35,16 @@ class SeriesViewModelGateTest {
 
     @Test
     fun `a blocked page requested its chapters with the details and shows none of them`() =
-        runSeriesTest(details = mature) {
+        runSeriesTest(details = mature, rules = hideMature) {
             assertEquals(1, fake.detailsCalls.size)
             assertEquals(1, fake.chaptersCalls.size)
+        }
+
+    @Test
+    fun `a mature title is blurred signed in or not`() =
+        runSeriesTest(details = mature) {
+            assertEquals(SeriesPhase.Ready, state.phase)
+            assertEquals(true, state.header?.coverBlurred)
         }
 
     @Test
@@ -140,7 +150,7 @@ class SeriesViewModelGateTest {
 
     @Test
     fun `a blocked page ignores open resume refresh and retry`() =
-        runSeriesTest(details = mature) {
+        runSeriesTest(details = mature, rules = hideMature) {
             send(SeriesEvent.OpenChapter("c1"))
             send(SeriesEvent.Resume)
             send(SeriesEvent.Refresh)
@@ -155,7 +165,10 @@ class SeriesViewModelGateTest {
     @Test
     fun `a title that becomes hidden on refresh is blocked`() {
         var rating: ContentRating? = null
-        runSeriesTest(prepare = { detailsHandler = { Outcome.Success(testManga(mangaId = MANGA_ID, contentRating = rating)) } }) {
+        runSeriesTest(
+            rules = hideMature,
+            prepare = { detailsHandler = { Outcome.Success(testManga(mangaId = MANGA_ID, contentRating = rating)) } },
+        ) {
             assertEquals(SeriesPhase.Ready, state.phase)
 
             rating = ContentRating.Mature
@@ -170,7 +183,9 @@ class SeriesViewModelGateTest {
 
     @Test
     fun `a blocked page does not ask for release dates`() =
-        runSeriesTest(details = mature, prepare = { dateBatches.add(Outcome.Success(ChapterDates(mapOf("c1" to 5L), done = true))) }) {
+        runSeriesTest(details = mature, rules = hideMature, prepare = {
+            dateBatches.add(Outcome.Success(ChapterDates(mapOf("c1" to 5L), done = true)))
+        }) {
             assertEquals(1, fake.dateBatches.size)
         }
 }

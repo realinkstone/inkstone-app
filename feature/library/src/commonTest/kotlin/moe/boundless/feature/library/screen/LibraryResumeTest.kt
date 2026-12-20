@@ -4,10 +4,14 @@ import kotlinx.coroutines.CompletableDeferred
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
+import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.library.HistoryRecord
+import moe.boundless.core.model.library.LibraryContentSettings
 import moe.boundless.data.library.ReadState
 import moe.boundless.data.testing.testChapter
 import moe.boundless.data.testing.testHistoryRecord
@@ -183,7 +187,8 @@ class LibraryResumeTest {
     @Test
     fun `a source that is switched off or locked is a message`() =
         runScreenTest { dispatcher ->
-            val f = LibraryFixture(dispatcher)
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            val f = LibraryFixture(dispatcher, rules = ContentRules(ContentSettings(unrestrictedUnlocked = false)))
             f.ready(history = row("c2", number = 2.0))
             f.installed.setEnabled(SRC, false)
             f.settle()
@@ -202,7 +207,7 @@ class LibraryResumeTest {
     @Test
     fun `a title the rules hide is a message and not an open`() =
         runScreenTest { dispatcher ->
-            val f = LibraryFixture(dispatcher)
+            val f = LibraryFixture(dispatcher, libraryActions = LibraryContentSettings(matureAction = ContentAction.Hide))
             f.library.seed(entry("m1", rating = ContentRating.Mature))
             f.client.chaptersHandler = { Outcome.Success(chapters()) }
             f.history.seed(row("c2", number = 2.0))

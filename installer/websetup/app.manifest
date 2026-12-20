@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="Boundless.Setup" type="win32"/>
-  <description>Boundless web setup</description>
+  <assemblyIdentity version="1.0.0.0" name="Inkstone.Setup" type="win32"/>
+  <description>Inkstone Setup</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">

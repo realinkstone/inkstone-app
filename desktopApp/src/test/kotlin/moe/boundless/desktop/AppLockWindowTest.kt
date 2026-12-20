@@ -3,10 +3,13 @@ package moe.boundless.desktop
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import app.inkstone.ui.app.security.InkLockTags
 import kotlinx.coroutines.runBlocking
 import moe.boundless.core.model.design.LookPlatform
 import moe.boundless.core.preferences.AppLockPreferences
@@ -41,28 +44,23 @@ class AppLockWindowTest {
                     look.ensureFirstRun(LookPlatform.Windows)
                     look.completeOnboarding()
                 }
-                // On, with no PIN to check and no Windows Hello asked: the lock offers only the way to turn itself off.
+                // On, with no PIN to check and no Windows Hello asked: Inkstone's lock offers only the way to turn itself off.
                 runBlocking { koin.get<AppLockPreferences>().update { it.copy(isEnabled = true, useBiometric = false) } }
                 val environment = DesktopEnvironment(koin, paths, images)
                 setContent { if (shown.value) DesktopRoot(environment) }
 
-                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Locked", ignoreCase = true).fetchSemanticsNodes().isNotEmpty() }
-                onNodeWithText("Locked", ignoreCase = true).assertIsDisplayed()
-                assertTrue(onAllNodesWithText("Nothing saved yet").fetchSemanticsNodes().isEmpty(), "the library is not in the tree")
-                assertTrue(onAllNodesWithText("More").fetchSemanticsNodes().isEmpty(), "the sidebar is not in the tree")
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("No PIN to check.").fetchSemanticsNodes().isNotEmpty() }
+                onNodeWithTag(InkLockTags.SCREEN).assertIsDisplayed()
+                assertTrue(onAllNodesWithText("An empty shelf").fetchSemanticsNodes().isEmpty(), "the library is not in the tree")
+                assertTrue(onAllNodesWithText("Discover").fetchSemanticsNodes().isEmpty(), "the sidebar is not in the tree")
                 assertTrue(environment.keys.locked, "the window shortcuts stop while the lock holds")
 
-                onNodeWithText("Reset App Lock", ignoreCase = true).performClick()
-                waitUntil(
-                    timeoutMillis = 10_000,
-                ) {
-                    onAllNodesWithText(
-                        "The saved PIN is missing from this device. Resetting turns App Lock off; set a new PIN from Settings.",
-                    ).fetchSemanticsNodes().isNotEmpty()
-                }
-                onNodeWithText("Reset App Lock", ignoreCase = true).performClick()
+                onNodeWithTag(InkLockTags.RESET).performClick()
+                waitUntil(timeoutMillis = 10_000) { onAllNodesWithTag(InkLockTags.CONFIRM_RESET).fetchSemanticsNodes().isNotEmpty() }
+                onNodeWithText("Resetting turns App Lock off. You can set a new PIN in Settings.").assertIsDisplayed()
+                onNodeWithTag(InkLockTags.CONFIRM_RESET).performClick()
 
-                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Nothing saved yet").fetchSemanticsNodes().isNotEmpty() }
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("An empty shelf").fetchSemanticsNodes().isNotEmpty() }
                 assertTrue(!environment.keys.locked)
             } finally {
                 shown.value = false

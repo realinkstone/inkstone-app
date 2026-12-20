@@ -194,14 +194,14 @@ class AppleDataMigrationTest {
     }
 
     @Test
-    fun `the Mac data folder is Boundless and the Linux one still says desktop`() {
+    fun `the Mac data folder is Inkstone and the Linux one still says desktop`() {
         val home = Path.of("/Users/x")
 
         assertEquals(
-            home.resolve("Library/Application Support/Boundless"),
+            home.resolve("Library/Application Support/Inkstone"),
             DesktopPaths.resolve(HostOs.MacOs, emptyMap(), home).dataDirectory,
         )
-        assertEquals(home.resolve(".local/share/Boundless Desktop"), DesktopPaths.resolve(HostOs.Linux, emptyMap(), home).dataDirectory)
+        assertEquals(home.resolve(".local/share/Inkstone Desktop"), DesktopPaths.resolve(HostOs.Linux, emptyMap(), home).dataDirectory)
         assertEquals(Path.of("/data"), DesktopPaths.resolve(HostOs.MacOs, mapOf("BOUNDLESS_DATA_DIR" to "/data"), home).dataDirectory)
     }
 }

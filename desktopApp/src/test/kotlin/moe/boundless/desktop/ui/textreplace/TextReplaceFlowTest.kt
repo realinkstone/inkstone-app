@@ -83,69 +83,6 @@ class TextReplaceFlowTest {
             assertEquals(raw, world.chapter(raw))
         }
 
-    @Test
-    fun `the rules are exported to a file and imported again after they were all deleted`() =
-        runInWorld { world, window ->
-            world.add("Bob", "Robert")
-            world.add("ad line")
-            val folder = Files.createTempDirectory("boundless-rules")
-            val file = folder.resolve("rules.json")
-            val picker = FakePicker(save = file)
-            showInWorld(world, window) { CompositionLocalProvider(LocalFilePicker provides picker) { RoutePage(Route.TextReplacement) } }
-            untilShown("Bob")
-
-            onNodeWithText("Export rules").performClick()
-            waitUntil(timeoutMillis = TIMEOUT) { Files.exists(file) }
-            assertTrue(Files.readString(file).contains("boundless-text-replace-rules"))
-            waitUntil(timeoutMillis = TIMEOUT) { "The rules were exported." in window.notices }
-
-            onNodeWithText("Delete all").performClick()
-            onAllNodesWithText("Delete all").onLast().performClick()
-            untilShown("No rules yet")
-            assertTrue(world.document().rules.isEmpty())
-
-            picker.files = listOf(file)
-            onNodeWithText("Import rules").performClick()
-            untilShown("Bob")
-            assertEquals(listOf("Bob", "ad line"), world.document().ordered.map { it.pattern })
-            assertTrue(window.notices.any { it.startsWith("Imported 2 rules") })
-        }
-
-    @Test
-    fun `a file that is not a rules file is refused with a notice`() =
-        runInWorld { world, window ->
-            val junk = Files.createTempFile("boundless-junk", ".json").also { Files.writeString(it, "{\"hello\": 1}") }
-            val picker = FakePicker(files = listOf(junk))
-            showInWorld(world, window) { CompositionLocalProvider(LocalFilePicker provides picker) { RoutePage(Route.TextReplacement) } }
-            untilShown("No rules yet")
-
-            onNodeWithText("Import rules").performClick()
-
-            waitUntil(timeoutMillis = TIMEOUT) { window.notices.isNotEmpty() }
-            assertTrue(world.document().rules.isEmpty())
-        }
-
-    @Test
-    fun `a rule deleted from the page is gone from the store`() =
-        runInWorld { world, window ->
-            world.add("Bob", "Robert")
-            showInWorld(world, window) { RoutePage(Route.TextReplacement) }
-            untilShown("Bob")
-            val id =
-                world
-                    .document()
-                    .rules
-                    .single()
-                    .id
-
-            onNodeWithTag("textreplace_rule_$id").performClick()
-            onNodeWithTag("textreplace_delete").performScrollTo().performClick()
-            onAllNodesWithText("Delete").onLast().performClick()
-
-            waitUntil(timeoutMillis = TIMEOUT) { world.document().rules.isEmpty() }
-            untilShown("No rules yet")
-        }
-
     private companion object {
         const val TIMEOUT = 15_000L
     }

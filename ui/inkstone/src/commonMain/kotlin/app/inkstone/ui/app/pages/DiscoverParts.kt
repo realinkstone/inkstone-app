@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,6 +60,7 @@ import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkSpace
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkClickable
+import moe.boundless.core.model.SeriesRef
 import moe.boundless.feature.browse.BrowseSourceItem
 import moe.boundless.feature.browse.TitleCard
 
@@ -126,6 +128,35 @@ internal fun CoverSkeleton(
     }
 }
 
+/** A list row (a small cover, a title and a line under it) while the real one loads. */
+@Composable
+internal fun ListRowSkeleton(phase: State<Float>) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter, vertical = 13.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp, 64.dp).clip(InkShapes.Tile).inkShimmer(phase))
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Box(
+                Modifier
+                    .fillMaxWidth(0.6f)
+                    .height(12.dp)
+                    .clip(CircleShape)
+                    .inkShimmer(phase),
+            )
+            Spacer(Modifier.height(8.dp))
+            Box(
+                Modifier
+                    .fillMaxWidth(0.4f)
+                    .height(10.dp)
+                    .clip(CircleShape)
+                    .inkShimmer(phase),
+            )
+        }
+    }
+}
+
 /** A row title and five covers. */
 @Composable
 internal fun RowSkeleton(showTitle: Boolean = true) {
@@ -149,19 +180,27 @@ internal fun RowSkeleton(showTitle: Boolean = true) {
     }
 }
 
-/** The hero's shape while the lead feed loads. */
+/** The hero's shape while the lead feed loads: as tall as the hero that replaces it, dots and all, so nothing jumps. [tall] for wide art. */
 @Composable
-internal fun HeroSkeleton() {
+internal fun HeroSkeleton(tall: Boolean = false) {
     val phase = rememberShimmer()
     Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(HeroHeight)
+                .height(if (tall) HeroHeight else CompactHeroHeight)
                 .clip(InkShapes.Card)
                 .inkShimmer(phase),
         )
-        Spacer(Modifier.height(30.dp))
+        Spacer(Modifier.height(14.dp))
+        Box(
+            Modifier
+                .align(Alignment.CenterHorizontally)
+                .size(width = 54.dp, height = 6.dp)
+                .clip(CircleShape)
+                .inkShimmer(phase),
+        )
+        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -428,13 +467,15 @@ internal fun RowNote(
     text: String,
     action: String = "Try again",
     onRetry: (() -> Unit)? = null,
+    gutter: Dp = InkSpace.Gutter,
 ) {
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = InkSpace.Gutter)
+            .padding(horizontal = gutter)
             .clip(InkShapes.Card)
             .background(Ink.colors.tile)
+            .border(1.dp, Ink.colors.hairline, InkShapes.Card)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -464,5 +505,9 @@ internal fun TitleCover(
         rating = card.rating,
         status = card.status,
         saved = saved,
+        series = LocalBrowseSource.current?.let { SeriesRef(sourceId = it, mangaId = card.mangaId) },
     )
 }
+
+/** The source whose titles a browse list shows, so its covers can fly to their pages. */
+internal val LocalBrowseSource = compositionLocalOf<String?> { null }

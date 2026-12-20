@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import moe.boundless.core.model.navigation.AppLink
 import moe.boundless.core.model.navigation.AppLinkParser
+import moe.boundless.core.model.navigation.AppTab
+import moe.boundless.core.model.navigation.LinkPage
 import moe.boundless.feature.shell.AppLinkRequests
 import org.koin.compose.koinInject
 
@@ -58,6 +60,42 @@ internal fun LinkInbox(nav: InkNavigator) {
 
                 AppLink.ContinueReading -> {
                     nav.select(InkTab.Library)
+                }
+
+                // Notifications and shortcuts open a tab or a page by name.
+                is AppLink.OpenTab -> {
+                    nav.select(
+                        when (link.tab) {
+                            AppTab.Library -> InkTab.Library
+                            AppTab.Browse -> InkTab.Discover
+                            AppTab.Search -> InkTab.Search
+                            AppTab.History -> InkTab.History
+                            AppTab.Updates -> InkTab.Updates
+                            AppTab.Upcoming -> InkTab.Upcoming
+                            else -> InkTab.You
+                        },
+                    )
+                }
+
+                is AppLink.OpenPage -> {
+                    when (link.page) {
+                        LinkPage.RecentUpdates -> {
+                            nav.select(InkTab.Updates)
+                        }
+
+                        LinkPage.Upcoming -> {
+                            nav.select(InkTab.Upcoming)
+                        }
+
+                        LinkPage.Downloads -> {
+                            nav.select(InkTab.You)
+                            nav.push(InkPage.Settings(InkSettings.Downloads))
+                        }
+
+                        LinkPage.Statistics -> {
+                            nav.select(InkTab.You)
+                        }
+                    }
                 }
 
                 else -> {}

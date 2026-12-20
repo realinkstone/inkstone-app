@@ -123,7 +123,8 @@ class LibraryLookTest {
             assertEquals(seriesOf("1"), sheet?.series)
             assertEquals("Alpha", sheet?.details?.originalTitle)
             assertEquals("", sheet?.details?.title)
-            assertEquals(listOf(ContentRating.Mature), sheet?.details?.ratingChoices)
+            // Restricted content is open by default in Inkstone, so both ratings are offered.
+            assertEquals(listOf(ContentRating.Mature, ContentRating.Restricted), sheet?.details?.ratingChoices)
         }
 
     @Test

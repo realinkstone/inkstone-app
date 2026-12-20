@@ -288,7 +288,7 @@ public class ICloudSyncService internal constructor(
         public const val LEGACY_NAME: String = "library-snapshot.json"
 
         /** What a pull says about a snapshot that is not a Boundless snapshot. */
-        public const val NOT_A_SNAPSHOT: String = "The iCloud snapshot is not a Boundless snapshot."
+        public const val NOT_A_SNAPSHOT: String = "The iCloud snapshot is not one Inkstone reads."
     }
 }
 

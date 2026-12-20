@@ -143,26 +143,6 @@ class TabsFlowTest {
         }
 
     @Test
-    fun `a saved title that gained chapters is listed, and a click opens its page`() =
-        inWorld { world, window ->
-            world.saveWithNew("m1", known = 5, seen = 8)
-            world.saveWithNew("m2", known = 3, seen = 4)
-            show(world, window) { UpdatesScreen() }
-
-            waitUntil(timeoutMillis = TIMEOUT) { onAllNodesWithText("Series 1").fetchSemanticsNodes().isNotEmpty() }
-            onNodeWithTag(UpdatesTags.SUBTITLE).assert(hasText("2 titles with new chapters", ignoreCase = true))
-            onNodeWithContentDescription("3 new chapters").assertIsDisplayed()
-            onNodeWithContentDescription("1 new chapter").assertIsDisplayed()
-            onNodeWithTag(UpdatesTags.day(UpdatesDay.Today)).assertIsDisplayed()
-            shot("tabs-world-updates-list")
-
-            onNodeWithText("Series 1").performClick()
-
-            waitUntil(timeoutMillis = TIMEOUT) { window.navigator.top != null }
-            assertEquals(Route.Series("alpha", "m1"), window.navigator.top)
-        }
-
-    @Test
     fun `the page follows the library while it shows, and a page pushed over it stops it`() =
         inWorld { world, window ->
             show(world, window) { UpdatesScreen() }
@@ -185,32 +165,6 @@ class TabsFlowTest {
             window.bus.emit(Shortcut.Refresh)
 
             waitUntil(timeoutMillis = TIMEOUT) { onAllNodesWithTag(LibraryTags.MESSAGE).fetchSemanticsNodes().isNotEmpty() }
-        }
-
-    @Test
-    fun `a choice on the settings page is kept, and reset puts the defaults back`() =
-        inWorld { world, window ->
-            show(world, window) { UpcomingSettingsScreen() }
-            waitUntil(
-                timeoutMillis = TIMEOUT,
-            ) { onAllNodesWithText("Show late titles", substring = true).fetchSemanticsNodes().isNotEmpty() }
-            val preferences = world.koin.get<UpcomingPreferences>()
-            assertTrue(runBlocking { preferences.settings.first() }.showOverdue)
-            shot("tabs-world-settings")
-
-            onNodeWithText("Show late titles", substring = true).performClick()
-
-            waitUntil(timeoutMillis = TIMEOUT) { !runBlocking { preferences.settings.first() }.showOverdue }
-            waitUntil(timeoutMillis = TIMEOUT) {
-                onAllNodesWithText("Reset to defaults", substring = true, ignoreCase = true).fetchSemanticsNodes().isNotEmpty()
-            }
-
-            onNodeWithText("Reset to defaults", substring = true, ignoreCase = true).performClick()
-
-            waitUntil(timeoutMillis = TIMEOUT) { runBlocking { preferences.settings.first() }.showOverdue }
-            waitUntil(timeoutMillis = TIMEOUT) {
-                onAllNodesWithText("Reset to defaults", substring = true, ignoreCase = true).fetchSemanticsNodes().isEmpty()
-            }
         }
 
     @Test

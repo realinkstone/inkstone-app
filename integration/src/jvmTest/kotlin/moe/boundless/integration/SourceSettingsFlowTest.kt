@@ -82,7 +82,7 @@ class SourceSettingsFlowTest {
         }
 
     @Test
-    fun `switching a source off takes it out of Browse and its rating override locks it`() =
+    fun `switching a source off takes it out of Browse and its rating override hides its titles`() =
         flowTest { graph ->
             val screen = graph.openSettings()
             val browse = graph.sourceBrowse(FlowSource.ID)
@@ -98,11 +98,13 @@ class SourceSettingsFlowTest {
             screen.send(SourceSettingsEvent.SetEnabled(true))
             browse.await("the page to load again") { it.availability == BrowseAvailability.Ready && it.paging.pagesLoaded == 1 }
 
+            // Inkstone locks no source: raised to restricted, its titles take the restricted action, which hides them by default.
             screen.send(SourceSettingsEvent.SetRatingOverride(SourceContentRating.Restricted))
-            browse.await("the lock") { it.availability == BrowseAvailability.Locked }
-            assertTrue(
+            val hidden = browse.await("the titles to hide") { it.items.isEmpty() && it.emptyReason != null }
+            assertEquals(BrowseAvailability.Ready, hidden.availability)
+            assertFalse(
                 home
-                    .await("the lock to show") { state -> state.sources.any { it.locked } }
+                    .await("the source") { it.sources.isNotEmpty() }
                     .sources
                     .single()
                     .locked,

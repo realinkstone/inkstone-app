@@ -1141,7 +1141,7 @@ internal class DefaultTrackingService(
                 Unit,
             )
         } else {
-            Outcome.Failure(AppError.InvalidInput("Sign in to your Boundless account to use trackers."))
+            Outcome.Failure(AppError.InvalidInput("Sign in to use trackers."))
         }
 
     private fun <T> notConnected(tracker: TrackerId): Outcome<T> =

@@ -1,4 +1,6 @@
-// Reader web setup: the window. Flat Mint look: the app icon and wordmark, a stage list and a thin gold progress line. All work happens on a worker thread; this file only draws what the engine reports.
+// Inkstone Setup: the window. One borderless window in the app's ink and seal look (Window.xaml): the drop mark, a serif headline,
+// one big seal button, a thin progress line and a row of steps. All work happens on a worker thread; this file only draws what the
+// engine reports.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,26 +11,27 @@ using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Shell;
-using System.Windows.Threading;
 
-namespace Boundless.Setup
+namespace Inkstone.Setup
 {
     internal static class Pal
     {
-        public static readonly Color Bg = Color.FromRgb(11, 11, 12);
-        public static readonly Color Bone = Color.FromRgb(236, 231, 219);
-        public static readonly Color Body = Color.FromRgb(183, 179, 169);
-        public static readonly Color Dim = Color.FromRgb(141, 138, 130);
-        public static readonly Color Gold = Color.FromRgb(217, 178, 90);
-        public static readonly Color Ink = Color.FromRgb(11, 11, 12);
-        public static readonly Color Err = Color.FromRgb(226, 115, 90);
+        public static readonly Color Paper = Color.FromRgb(0xFB, 0xF6, 0xEA);
+        public static readonly Color Bone = Color.FromRgb(0xEC, 0xE3, 0xD0);
+        public static readonly Color Body = Color.FromRgb(0xB9, 0xB2, 0xA4);
+        public static readonly Color Dim = Color.FromRgb(0x8D, 0x8A, 0x82);
+        public static readonly Color Seal = Color.FromRgb(0xC8, 0x40, 0x2F);
+        public static readonly Color SealHi = Color.FromRgb(0xD9, 0x50, 0x3F);
+        public static readonly Color SealLo = Color.FromRgb(0xA9, 0x2E, 0x22);
+        public static readonly Color Err = Color.FromRgb(0xEF, 0x8A, 0x74);
 
         public static SolidColorBrush Solid(Color c)
         {
@@ -41,9 +44,16 @@ namespace Boundless.Setup
         {
             return Color.FromArgb(alpha, c.R, c.G, c.B);
         }
+
+        public static Brush SealLine()
+        {
+            var b = new LinearGradientBrush(SealLo, SealHi, 0);
+            b.Freeze();
+            return b;
+        }
     }
 
-    // One round marker in the stage list: a hairline ring, a gold arc and dot while it works, a gold disc with a check when done.
+    // One round marker of the steps: a hairline ring while waiting, a seal arc and dot while it works, a seal disc with a check when done.
     internal sealed class StageIcon : Canvas
     {
         private readonly bool anim;
@@ -51,7 +61,7 @@ namespace Boundless.Setup
         private readonly Ellipse disc = new Ellipse { Width = 19, Height = 19, Opacity = 0, RenderTransformOrigin = new Point(0.5, 0.5) };
         private readonly Ellipse dot = new Ellipse { Width = 7, Height = 7, Opacity = 0 };
         private readonly System.Windows.Shapes.Path arc = new System.Windows.Shapes.Path { StrokeThickness = 2.2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, Opacity = 0 };
-        private readonly System.Windows.Shapes.Path check = new System.Windows.Shapes.Path { StrokeThickness = 2.2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, Opacity = 0 };
+        private readonly System.Windows.Shapes.Path check = new System.Windows.Shapes.Path { StrokeThickness = 2.0, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, Opacity = 0 };
         private readonly System.Windows.Shapes.Path cross = new System.Windows.Shapes.Path { StrokeThickness = 2.0, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, Opacity = 0 };
         private readonly RotateTransform rot = new RotateTransform(0, 12, 12);
         private readonly ScaleTransform discScale = new ScaleTransform(1, 1);
@@ -65,14 +75,14 @@ namespace Boundless.Setup
             SetLeft(ring, 2.5); SetTop(ring, 2.5);
             SetLeft(disc, 2.5); SetTop(disc, 2.5);
             SetLeft(dot, 8.5); SetTop(dot, 8.5);
-            disc.Fill = Pal.Solid(Pal.Gold);
+            disc.Fill = Pal.SealLine();
             disc.RenderTransform = discScale;
-            dot.Fill = Pal.Solid(Pal.Gold);
+            dot.Fill = Pal.Solid(Pal.SealHi);
             arc.Data = Geometry.Parse("M12,2.5 A9.5,9.5 0 0 1 20.2,16.75");
-            arc.Stroke = Pal.Solid(Pal.Gold);
+            arc.Stroke = Pal.Solid(Pal.SealHi);
             arc.RenderTransform = rot;
-            check.Data = Geometry.Parse("M7.4,12.4 L10.7,15.7 L16.8,8.6");
-            check.Stroke = Pal.Solid(Pal.Ink);
+            check.Data = Geometry.Parse("M7.6,12.3 L10.7,15.4 L16.6,8.9");
+            check.Stroke = Pal.Solid(Pal.Paper);
             cross.Data = Geometry.Parse("M8.3,8.3 L15.7,15.7 M15.7,8.3 L8.3,15.7");
             cross.Stroke = Pal.Solid(Pal.Err);
             Children.Add(ring); Children.Add(disc); Children.Add(dot); Children.Add(arc); Children.Add(check); Children.Add(cross);
@@ -93,7 +103,7 @@ namespace Boundless.Setup
             switch (s)
             {
                 case StageState.Pending:
-                    ring.Stroke = Pal.Solid(Pal.A(Pal.Bone, 0x47));
+                    ring.Stroke = Pal.Solid(Pal.A(Pal.Bone, 0x40));
                     break;
                 case StageState.Active:
                     ring.Stroke = Pal.Solid(Pal.A(Pal.Bone, 0x29));
@@ -127,12 +137,12 @@ namespace Boundless.Setup
         }
     }
 
-    // The progress line: a thin gold bar on a hairline track. Unknown progress is a calm gold segment that sweeps across.
+    // The progress line: a thin seal line on a hairline track. Unknown progress is a calm segment that sweeps across.
     internal sealed class LineBar : Grid
     {
         private readonly bool anim;
-        private readonly Border track = new Border { Height = 3, CornerRadius = new CornerRadius(1.5), VerticalAlignment = VerticalAlignment.Center, Background = Pal.Solid(Pal.A(Pal.Bone, 0x29)) };
-        private readonly Border fill = new Border { Height = 3, Width = 0, CornerRadius = new CornerRadius(1.5), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Background = Pal.Solid(Pal.Gold) };
+        private readonly Border track = new Border { Height = 4, CornerRadius = new CornerRadius(2), VerticalAlignment = VerticalAlignment.Center, Background = Pal.Solid(Pal.A(Pal.Bone, 0x1F)) };
+        private readonly Border fill = new Border { Height = 4, Width = 0, CornerRadius = new CornerRadius(2), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Background = Pal.SealLine() };
         private readonly TranslateTransform shift = new TranslateTransform();
         private readonly ProgressBar peer = new ProgressBar { Minimum = 0, Maximum = 100, Opacity = 0.01, IsHitTestVisible = false, Focusable = false, Height = 2 };
         private double w;
@@ -193,6 +203,7 @@ namespace Boundless.Setup
                 fill.Width = target;
         }
     }
+
     internal sealed class Btn
     {
         public string Text;
@@ -204,8 +215,8 @@ namespace Boundless.Setup
     internal sealed class StageRow
     {
         public StageIcon Icon;
-        public TextBlock Name, Detail;
-        public Grid Row;
+        public TextBlock Name;
+        public string Detail = "";
     }
 
     internal sealed class UiReporter : IReporter
@@ -220,18 +231,17 @@ namespace Boundless.Setup
 
     internal sealed class SetupWindow
     {
-        private const double DesignW = 792, DesignH = 552;
+        private const double DesignW = 760, DesignH = 520;
         private readonly Options opt;
         private Engine eng;
         private Window win;
         private readonly bool anim;
         private readonly StageRow[] rows = new StageRow[6];
+        private readonly Rectangle[] links = new Rectangle[5];
         private LineBar workWave, welcomeWave;
         private bool working, userStarted, forceClose, autoNext;
         private int exitCode;
         private string noteText = "";
-        private readonly string[] lastDetail = new string[6];
-        private readonly StageState[] lastState = new StageState[6];
 
         private SetupWindow(Options o) { opt = o; anim = SystemParameters.ClientAreaAnimation && !o.NoMotion; }
 
@@ -253,15 +263,24 @@ namespace Boundless.Setup
 
         private T F<T>(string name) where T : class
         {
-            return win.FindName(name) as T;
+            var found = win.FindName(name) as T;
+            if (found == null) throw new InvalidOperationException("Window.xaml has no " + typeof(T).Name + " named " + name);
+            return found;
         }
 
         // ---- build ------------------------------------------------------------------------------------
         private void Build()
         {
-            string xaml = Xaml.Text;
-            win = (Window)XamlReader.Parse(xaml);
-            win.Resources["Brico"] = LoadBrand();
+            using (var rs = Assembly.GetExecutingAssembly().GetManifestResourceStream("Window.xaml"))
+            {
+                if (rs == null) throw new InvalidOperationException("Window.xaml is not in the program");
+                win = (Window)XamlReader.Load(rs);
+            }
+            var root = F<Grid>("Root");
+            root.Resources["Serif"] = LoadFont("serif.ttf.deflate", "serif", "Instrument Serif", "Segoe UI Variable Display, Segoe UI");
+            root.Resources["Body"] = LoadFont("inter.ttf.deflate", "inter", "Inter", "Segoe UI Variable Text, Segoe UI");
+            root.Resources["BodySemi"] = LoadFont("inter-semibold.ttf.deflate", "inter-semibold", "Inter", "Segoe UI Semibold, Segoe UI");
+            root.SetResourceReference(TextElement.FontFamilyProperty, "Body");
             eng = new Engine(opt, new UiReporter(this));
 
             var wa = SystemParameters.WorkArea;
@@ -270,23 +289,22 @@ namespace Boundless.Setup
             double s = Math.Min(1.0, Math.Min((wa.Width - 16) / DesignW, (wa.Height - 16) / DesignH));
             win.Width = DesignW * s;
             win.Height = DesignH * s;
-            win.Title = "Reader Setup";
+            win.Title = "Inkstone Setup";
             win.Opacity = anim ? 0 : 1;
             win.TaskbarItemInfo = new TaskbarItemInfo();
 
             var inner = F<Grid>("ShellInner");
-            inner.SizeChanged += (a, b) => inner.Clip = new RectangleGeometry(new Rect(0, 0, inner.ActualWidth, inner.ActualHeight), 15, 15);
+            inner.SizeChanged += (a, b) => inner.Clip = new RectangleGeometry(new Rect(0, 0, inner.ActualWidth, inner.ActualHeight), 17, 17);
             F<Border>("Shell").MouseLeftButtonDown += (a, b) => { try { win.DragMove(); } catch { } };
 
             F<Button>("MinBtn").Click += (a, b) => win.WindowState = WindowState.Minimized;
             F<Button>("CloseBtn").Click += (a, b) => win.Close();
             F<Button>("DiscordLink").Click += (a, b) => OpenUrl(Const.Discord);
 
-            BuildHeader();
             BuildStages();
             workWave = new LineBar(anim, "Progress");
             F<Grid>("WaveHost").Children.Add(workWave);
-            welcomeWave = new LineBar(anim, "Looking for updates");
+            welcomeWave = new LineBar(anim, "Looking for the latest version");
             F<Grid>("WelcomeWaveHost").Children.Add(welcomeWave);
             welcomeWave.SetProgress(-1);
             workWave.SetProgress(-1);
@@ -306,51 +324,40 @@ namespace Boundless.Setup
             Log.Write("window built, animations " + anim + ", scale " + s.ToString("0.00"));
         }
 
-        private FontFamily LoadBrand()
+        // The app's own typefaces (Instrument Serif for headlines, Inter for text, both SIL Open Font License) ship compressed inside
+        // this program and are unpacked to %TEMP% for WPF to load. Each face gets a folder of its own, so the regular and the semibold
+        // Inter, which share a family name, never stand in for each other. Segoe UI stands in when anything fails.
+        private static FontFamily LoadFont(string resource, string folder, string family, string fallback)
         {
             try
             {
-                string dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Boundless-setup-font");
-                string file = System.IO.Path.Combine(dir, "BricolageGrotesque-SemiBold.ttf");
-                if (!File.Exists(file) || new FileInfo(file).Length < 50000)
+                byte[] bytes;
+                using (var rs = Assembly.GetExecutingAssembly().GetManifestResourceStream(resource))
                 {
-                    Directory.CreateDirectory(dir);
-                    using (var rs = Assembly.GetExecutingAssembly().GetManifestResourceStream("bricolage.ttf.deflate"))
+                    if (rs == null) throw new FileNotFoundException(resource);
                     using (var ds = new System.IO.Compression.DeflateStream(rs, System.IO.Compression.CompressionMode.Decompress))
-                    using (var fs = File.Create(file))
+                    using (var ms = new MemoryStream())
                     {
-                        ds.CopyTo(fs);
+                        ds.CopyTo(ms);
+                        bytes = ms.ToArray();
                     }
                 }
-                return new FontFamily(new Uri("file:///" + dir.Replace('\\', '/') + "/"), "./#Bricolage Grotesque");
-            }
-            catch (Exception e)
-            {
-                Log.Write("brand font not loaded: " + e.Message);
-                return new FontFamily("Segoe UI Variable Display, Segoe UI");
-            }
-        }
-
-        private void BuildHeader()
-        {
-            try
-            {
-                var bi = new System.Windows.Media.Imaging.BitmapImage();
-                using (var rs = Assembly.GetExecutingAssembly().GetManifestResourceStream("icon.png"))
+                string dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Inkstone-setup-fonts", folder);
+                string file = System.IO.Path.Combine(dir, folder + ".ttf");
+                if (!File.Exists(file) || new FileInfo(file).Length != bytes.Length)
                 {
-                    bi.BeginInit();
-                    bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-                    bi.StreamSource = rs;
-                    bi.EndInit();
+                    Directory.CreateDirectory(dir);
+                    File.WriteAllBytes(file, bytes);
                 }
-                bi.Freeze();
-                F<Image>("AppIcon").Source = bi;
+                var ff = new FontFamily(new Uri(dir + "\\"), "./#" + family);
+                if (ff.GetTypefaces().Count == 0) throw new InvalidDataException("no typeface in " + file);
+                return ff;
             }
             catch (Exception e)
             {
-                Log.Write("app icon not loaded: " + e.Message);
+                Log.Write("font " + resource + " not loaded: " + e.Message);
+                return new FontFamily(fallback);
             }
-            F<TextBlock>("WelcomeEyebrow").Text = Spaced("SETUP");
         }
 
         // Small caps labels get their tracking from thin spaces; WPF text has no letter spacing.
@@ -359,55 +366,63 @@ namespace Boundless.Setup
             var sb = new StringBuilder();
             for (int i = 0; i < s.Length; i++)
             {
-                if (i > 0) sb.Append(' ');
+                if (i > 0) sb.Append('\u2009');
                 sb.Append(s[i]);
             }
             return sb.ToString();
         }
 
+        // The steps: six markers in a row, joined by hairlines that turn seal red as each step is done.
         private void BuildStages()
         {
-            var panel = F<StackPanel>("Stages");
+            var grid = F<Grid>("Steps");
+            var lines = new Canvas { IsHitTestVisible = false };
+            Grid.SetColumnSpan(lines, 6);
+            grid.Children.Add(lines);
             for (int i = 0; i < 6; i++)
             {
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 var r = new StageRow { Icon = new StageIcon(anim) };
-                r.Row = new Grid { Height = 28 };
-                r.Row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
-                r.Row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(230) });
-                r.Row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-                r.Icon.VerticalAlignment = VerticalAlignment.Center;
-                r.Icon.HorizontalAlignment = HorizontalAlignment.Left;
-                r.Icon.Margin = new Thickness(-2, 0, 0, 0);
-                r.Name = new TextBlock { Text = Spaced(Engine.StageNames[i].ToUpperInvariant()), FontFamily = new FontFamily("Consolas, Courier New"), FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.Solid(Pal.Dim) };
-                r.Detail = new TextBlock { FontSize = 13, VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.Solid(Pal.Dim), TextTrimming = TextTrimming.CharacterEllipsis };
-                Grid.SetColumn(r.Name, 1);
-                Grid.SetColumn(r.Detail, 2);
-                r.Row.Children.Add(r.Icon);
-                r.Row.Children.Add(r.Name);
-                r.Row.Children.Add(r.Detail);
-                AutomationProperties.SetName(r.Name, Engine.StageNames[i] + ", waiting");
-                panel.Children.Add(r.Row);
+                r.Icon.HorizontalAlignment = HorizontalAlignment.Center;
+                r.Name = new TextBlock { Text = Engine.StageNames[i], FontSize = 12, Foreground = Pal.Solid(Pal.Dim), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) };
+                var cell = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center };
+                cell.Children.Add(r.Icon);
+                cell.Children.Add(r.Name);
+                Grid.SetColumn(cell, i);
+                grid.Children.Add(cell);
+                AutomationProperties.SetName(cell, Engine.StageNames[i] + ", waiting");
                 rows[i] = r;
-                lastState[i] = StageState.Pending;
             }
+            for (int i = 0; i < 5; i++)
+            {
+                links[i] = new Rectangle { Height = 1, Fill = Pal.Solid(Pal.A(Pal.Bone, 0x26)) };
+                Canvas.SetTop(links[i], 11.5);
+                lines.Children.Add(links[i]);
+            }
+            grid.SizeChanged += (a, b) =>
+            {
+                double cw = grid.ActualWidth / 6;
+                for (int i = 0; i < 5; i++)
+                {
+                    double x1 = cw * (i + 0.5) + 17, x2 = cw * (i + 1.5) - 17;
+                    Canvas.SetLeft(links[i], x1);
+                    links[i].Width = Math.Max(0, x2 - x1);
+                }
+            };
         }
 
         // ---- reporting from the engine ----------------------------------------------------------------
         public void OnStage(int i, StageState s, string detail)
         {
             var r = rows[i];
-            lastState[i] = s;
-            if (detail != null && (detail.Length > 0 || s == StageState.Active || s == StageState.Error)) { r.Detail.Text = detail; lastDetail[i] = detail; }
+            if (detail != null && (detail.Length > 0 || s == StageState.Active || s == StageState.Error)) r.Detail = detail;
             r.Icon.Set(s);
-            switch (s)
-            {
-                case StageState.Done: r.Name.Foreground = Pal.Solid(Pal.Body); r.Name.FontWeight = FontWeights.Normal; break;
-                case StageState.Active: r.Name.Foreground = Pal.Solid(Pal.Bone); r.Name.FontWeight = FontWeights.Normal; break;
-                case StageState.Error: r.Name.Foreground = Pal.Solid(Pal.Err); r.Name.FontWeight = FontWeights.Normal; break;
-                default: r.Name.Foreground = Pal.Solid(Pal.Dim); r.Name.FontWeight = FontWeights.Normal; break;
-            }
+            r.Name.Foreground = Pal.Solid(s == StageState.Done ? Pal.Body : s == StageState.Active ? Pal.Paper : s == StageState.Error ? Pal.Err : Pal.Dim);
+            if (i < 5) links[i].Fill = s == StageState.Done ? Pal.Solid(Pal.A(Pal.Seal, 0xB3)) : Pal.Solid(Pal.A(Pal.Bone, 0x26));
+            if (s == StageState.Active || s == StageState.Error || (s == StageState.Done && i == 5)) F<TextBlock>("DetailText").Text = r.Detail;
             string word = s == StageState.Done ? "done" : s == StageState.Active ? "working" : s == StageState.Error ? "failed" : "waiting";
-            AutomationProperties.SetName(r.Name, Engine.StageNames[i] + ", " + word + (string.IsNullOrEmpty(r.Detail.Text) ? "" : ", " + r.Detail.Text));
+            var cell = r.Icon.Parent as UIElement;
+            if (cell != null) AutomationProperties.SetName(cell, Engine.StageNames[i] + ", " + word + (string.IsNullOrEmpty(r.Detail) ? "" : ", " + r.Detail));
         }
 
         public void OnStatus(string text, string right, StatusKind kind)
@@ -419,7 +434,7 @@ namespace Boundless.Setup
                 st.Text = text;
                 if (anim) st.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0.2, 1, TimeSpan.FromMilliseconds(260)));
             }
-            st.Foreground = Pal.Solid(kind == StatusKind.Error ? Pal.Err : kind == StatusKind.Ok ? Pal.Gold : Pal.Bone);
+            st.Foreground = Pal.Solid(kind == StatusKind.Error ? Pal.Err : Pal.Paper);
             rt.Text = right ?? "";
         }
 
@@ -472,10 +487,12 @@ namespace Boundless.Setup
         {
             working = false;
             SetLinkVisible(false);
-            F<StackPanel>("Pills").Children.Clear();
-            F<TextBlock>("WelcomeTitle").Text = "Looking for the latest version";
-            F<TextBlock>("WelcomeSub").Text = "Asking GitHub what is new";
+            SetPills();
+            F<TextBlock>("WelcomeEyebrow").Text = Spaced("SETUP");
+            F<TextBlock>("WelcomeTitle").Text = "Looking for the latest Inkstone";
+            F<TextBlock>("WelcomeSub").Text = "Asking GitHub for the newest release.";
             F<TextBlock>("Footer").Text = "";
+            F<FrameworkElement>("WelcomeWaveHost").Visibility = Visibility.Visible;
             welcomeWave.SetProgress(-1);
             ShowPanel("Welcome");
             SetButtons();
@@ -493,61 +510,69 @@ namespace Boundless.Setup
 
         private void ShowWelcome()
         {
-            var pills = F<StackPanel>("Pills");
-            pills.Children.Clear();
             string inst = eng.InstLabel;
             string latest = eng.Latest.Version;
-            string title, sub;
+            string eyebrow, title, sub;
             string size = Fmt.Size(eng.Latest.Size);
             string from = eng.UsedLocal ? "From " + eng.Latest.AssetName + ". " : "";
-            bool open = System.Diagnostics.Process.GetProcessesByName("Reader").Length + System.Diagnostics.Process.GetProcessesByName("Boundless").Length > 0;
-            string saved = open ? "Reader is open, so it will be closed and your library saved first. " : "Your library and settings are saved first. ";
+            string closing = eng.AppOpen ? "Inkstone is open, so it will be closed first. " : "";
             switch (eng.Rel)
             {
                 case Relation.Update:
-                    pills.Children.Add(Pill(inst, false));
-                    pills.Children.Add(Arrow());
-                    pills.Children.Add(Pill(latest, true));
-                    title = "Update to " + latest + " available";
-                    sub = from + saved + "About " + size + ".";
-                    AutomationProperties.SetName(pills, inst + " to " + latest);
+                    SetPills(Pill(inst, false), Arrow(), Pill(latest, true));
+                    AutomationProperties.SetName(F<StackPanel>("Pills"), inst + " to " + latest);
+                    eyebrow = "UPDATE";
+                    title = "Inkstone " + latest + " is here";
+                    sub = from + closing + "Your library and settings stay as they are. About " + size + ".";
                     break;
                 case Relation.Same:
-                    pills.Children.Add(Pill(inst, true));
-                    title = inst + " is installed and up to date";
-                    sub = open ? "Reinstall repairs the app, keeps your library and closes Reader first." : "Reinstall repairs the app and keeps your library.";
+                    SetPills(Pill(inst, true));
+                    eyebrow = "UP TO DATE";
+                    title = "You have the latest Inkstone";
+                    sub = "Reinstall repairs the program and keeps your library" + (eng.AppOpen ? ", closing Inkstone first." : ".");
                     break;
                 case Relation.Newer:
-                    pills.Children.Add(Pill(inst, true));
-                    title = "You have a newer build than the release";
+                    SetPills(Pill(inst, true));
+                    eyebrow = "INSTALLED";
+                    title = "This PC is ahead of the release";
                     sub = "Installed " + inst + ", latest release " + latest + ". Reinstall puts the release back and keeps your library.";
                     break;
                 default:
-                    pills.Children.Add(Pill(latest, true));
-                    title = "Reader " + latest + " is ready to install";
-                    sub = from + "Not installed on this PC yet. About " + size + ", installs for you only, no administrator needed.";
+                    SetPills(Pill(latest, true));
+                    eyebrow = "NEW INSTALL";
+                    title = "Ready to install Inkstone";
+                    sub = from + "About " + size + ". Installs for you only, with no administrator needed.";
                     break;
             }
+            F<TextBlock>("WelcomeEyebrow").Text = Spaced(eyebrow);
             F<TextBlock>("WelcomeTitle").Text = title;
             F<TextBlock>("WelcomeSub").Text = sub;
             F<TextBlock>("Footer").Text = "Setup log: " + Fmt.ShortPath(Log.Path);
-            welcomeWave.SetProgress(-1);
+            F<FrameworkElement>("WelcomeWaveHost").Visibility = Visibility.Collapsed;
             ShowPanel("Welcome");
             if (eng.Rel == Relation.Same || eng.Rel == Relation.Newer)
-                SetButtons(new Btn("Launch Reader", true, LaunchAndClose), new Btn("Reinstall", false, () => BeginRun(true)));
+                SetButtons(new Btn("Open Inkstone", true, LaunchAndClose), new Btn("Reinstall", false, () => BeginRun(true)));
             else
                 SetButtons(new Btn(eng.Rel == Relation.Update ? "Update" : "Install", true, () => BeginRun(false)));
         }
 
+        private void SetPills(params UIElement[] items)
+        {
+            var pills = F<StackPanel>("Pills");
+            pills.Children.Clear();
+            foreach (var i in items) pills.Children.Add(i);
+            pills.Visibility = items.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private Border Pill(string text, bool strong)
         {
-            var tb = new TextBlock { Text = text, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = Pal.Solid(strong ? Pal.Gold : Pal.Body) };
-            tb.SetResourceReference(TextBlock.FontFamilyProperty, "Brico");
+            var tb = new TextBlock { Text = text, FontSize = 14, Foreground = Pal.Solid(strong ? Pal.Paper : Pal.Body) };
+            tb.SetResourceReference(TextBlock.FontFamilyProperty, "BodySemi");
             return new Border
             {
                 Child = tb, CornerRadius = new CornerRadius(14), Padding = new Thickness(14, 4, 14, 5), Margin = new Thickness(0, 0, 8, 0),
-                Background = Brushes.Transparent,
-                BorderBrush = Pal.Solid(strong ? Pal.A(Pal.Gold, 0x8C) : Pal.A(Pal.Bone, 0x29)), BorderThickness = new Thickness(1),
+                Background = strong ? Pal.Solid(Pal.A(Pal.Seal, 0x2E)) : Brushes.Transparent,
+                BorderBrush = Pal.Solid(strong ? Pal.A(Pal.SealHi, 0x99) : Pal.A(Pal.Bone, 0x29)), BorderThickness = new Thickness(1),
             };
         }
 
@@ -561,11 +586,13 @@ namespace Boundless.Setup
             };
         }
 
-        private void BeginRun(bool reinstall)
+        // The work screen in its first state, before the engine reports anything.
+        private void ShowWork(bool reinstall)
         {
-            working = true;
-            userStarted = true;
-            for (int i = 0; i < 6; i++) { OnStage(i, StageState.Pending, ""); rows[i].Detail.Text = ""; }
+            for (int i = 0; i < 6; i++) { rows[i].Detail = ""; OnStage(i, StageState.Pending, ""); }
+            F<TextBlock>("WorkEyebrow").Text = Spaced(reinstall ? "REPAIRING" : eng.Rel == Relation.Update ? "UPDATING" : "INSTALLING");
+            F<TextBlock>("DetailText").Text = "";
+            F<TextBlock>("RightText").Text = "";
             F<TextBlock>("FootText").Text = "";
             F<TextBlock>("Footer").Text = "Setup log: " + Fmt.ShortPath(Log.Path);
             SetLinkVisible(false);
@@ -573,6 +600,13 @@ namespace Boundless.Setup
             workWave.SetProgress(-1);
             ShowPanel("Work");
             SetButtons(new Btn("Cancel", false, AskStop));
+        }
+
+        private void BeginRun(bool reinstall)
+        {
+            working = true;
+            userStarted = true;
+            ShowWork(reinstall);
             var e = eng;
             Worker(() =>
             {
@@ -599,8 +633,12 @@ namespace Boundless.Setup
             working = false;
             workWave.SetProgress(1);
             SetTaskbar(TaskbarItemProgressState.None);
+            F<TextBlock>("WorkEyebrow").Text = Spaced("ALL SET");
+            F<TextBlock>("RightText").Text = "";
+            SetLinkVisible(true);
             if (!opt.NoLaunch && opt.Auto && !opt.Demo && !opt.VerifyOnly) eng.Launch();
-            SetButtons(new Btn("Launch Reader", true, LaunchAndClose), new Btn("Join the Discord", false, () => OpenUrl(Const.Discord)), new Btn("Close", false, () => win.Close()));
+            if (opt.VerifyOnly) SetButtons(new Btn("Close", true, () => win.Close()));
+            else SetButtons(new Btn("Open Inkstone", true, LaunchAndClose), new Btn("Close", false, () => win.Close()));
         }
 
         private void OnFail(SetupException ex)
@@ -609,15 +647,15 @@ namespace Boundless.Setup
             exitCode = ex.ExitCode;
             int st = Math.Max(0, Math.Min(5, ex.Stage));
             ShowPanel("Work");
-            OnStage(st, StageState.Error, "stopped");
+            F<TextBlock>("WorkEyebrow").Text = Spaced("STOPPED");
+            OnStage(st, StageState.Error, "Stopped here");
             OnStatus(ex.Headline, "", StatusKind.Error);
             F<FrameworkElement>("WaveHost").Visibility = Visibility.Collapsed;
-            var lines = new List<string>(ex.Lines);
-            F<TextBlock>("FootText").Text = string.Join("\n", lines.Take(3));
+            F<TextBlock>("FootText").Text = string.Join("\n", ex.Lines.Take(3));
             F<TextBlock>("Footer").Text = "Setup log: " + Fmt.ShortPath(Log.Path);
             SetLinkVisible(true);
             SetTaskbar(TaskbarItemProgressState.Error);
-            SetButtons(new Btn("Retry", true, Retry), new Btn("Open log", false, OpenLog), new Btn("Close", false, () => win.Close()));
+            SetButtons(new Btn("Try again", true, Retry), new Btn("Open log", false, OpenLog));
         }
 
         private void Retry()
@@ -678,7 +716,7 @@ namespace Boundless.Setup
             int k = 0;
             foreach (Btn b in list)
             {
-                var button = new Button { Content = b.Text, Style = (Style)win.Resources[b.Primary ? "PrimaryBtn" : "GlassBtn"], IsDefault = b.Primary };
+                var button = new Button { Content = b.Text, Style = (Style)win.Resources[b.Primary ? "PrimaryBtn" : "QuietBtn"], IsDefault = b.Primary };
                 AutomationProperties.SetName(button, b.Text);
                 Action click = b.Click;
                 button.Click += (s, e) => click();
@@ -717,10 +755,10 @@ namespace Boundless.Setup
         {
             if (eng.Installing)
             {
-                ShowOverlay("Almost there", "Windows is putting Reader in place. It takes under a minute and cannot be stopped safely.", new Btn("Keep going", true, HideOverlay));
+                ShowOverlay("Almost there", "Windows is putting Inkstone in place. It takes under a minute and cannot be stopped safely.", new Btn("Keep going", true, HideOverlay));
                 return;
             }
-            ShowOverlay("Stop setting up Reader?", "Your current version stays as it is, and your library is untouched.",
+            ShowOverlay("Stop the setup?", "Nothing has been installed yet. Your current Inkstone and your library stay as they are.",
                 new Btn("Keep going", true, HideOverlay), new Btn("Stop", false, () => { HideOverlay(); OnStatus("Stopping", "", StatusKind.Text); eng.Cancel = true; }));
         }
 
@@ -732,10 +770,11 @@ namespace Boundless.Setup
             host.Children.Clear();
             foreach (Btn b in buttons)
             {
-                var button = new Button { Content = b.Text, Style = (Style)win.Resources[b.Primary ? "PrimaryBtn" : "GlassBtn"], IsDefault = b.Primary };
+                var button = new Button { Content = b.Text, Style = (Style)win.Resources[b.Primary ? "PrimaryBtn" : "QuietBtn"], IsDefault = b.Primary };
                 button.MinWidth = 130;
                 button.Margin = new Thickness(12, 0, 0, 0);
-                button.Height = 44;
+                button.Height = 46;
+                AutomationProperties.SetName(button, b.Text);
                 Action click = b.Click;
                 button.Click += (s, e) => click();
                 if (b.Primary) button.Loaded += (s, e) => button.Focus();
@@ -750,162 +789,81 @@ namespace Boundless.Setup
         {
             F<FrameworkElement>("Overlay").Visibility = Visibility.Collapsed;
         }
-    }
 
-    internal static class Xaml
-    {
-        private const string BtnTemplate = @"
-<ControlTemplate TargetType='Button'>
-  <Border x:Name='Bd' CornerRadius='22' BorderThickness='1' BorderBrush='@@BORDER@@' Background='@@BG@@'>
-    <ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center' Margin='@@PAD@@' RecognizesAccessKey='False'/>
-  </Border>
-  <ControlTemplate.Triggers>
-    <Trigger Property='IsMouseOver' Value='True'>
-      <Setter TargetName='Bd' Property='Background' Value='@@HBG@@'/>
-      <Setter TargetName='Bd' Property='BorderBrush' Value='@@HBORDER@@'/>
-    </Trigger>
-    <Trigger Property='IsPressed' Value='True'><Setter TargetName='Bd' Property='Opacity' Value='0.8'/></Trigger>
-    <Trigger Property='IsEnabled' Value='False'><Setter TargetName='Bd' Property='Opacity' Value='0.45'/></Trigger>
-  </ControlTemplate.Triggers>
-</ControlTemplate>";
-
-        private const string Focus = @"<Setter Property='FocusVisualStyle'><Setter.Value><Style><Setter Property='Control.Template'><Setter.Value><ControlTemplate><Border Margin='-4' CornerRadius='26' BorderBrush='#D9B25A' BorderThickness='2'/></ControlTemplate></Setter.Value></Setter></Style></Setter.Value></Setter>";
-
-        private static string Template(string bg, string border, string hbg, string hborder, string pad)
+        // ---- self test --------------------------------------------------------------------------------
+        // --selftest <folder>: builds the real window without showing it, walks it through every screen with made up values and saves a
+        // picture of each as PNG. It proves Window.xaml loads and every named part is there, and gives CI something to look at.
+        public static int SelfTest(Options o)
         {
-            return BtnTemplate.Replace("@@BG@@", bg).Replace("@@BORDER@@", border).Replace("@@HBG@@", hbg).Replace("@@HBORDER@@", hborder).Replace("@@PAD@@", pad);
-        }
+            o.Demo = true;
+            o.NoMotion = true;
+            o.DemoSpeed = 0;
+            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            var sw = new SetupWindow(o);
+            sw.Build();
+            string dir = System.IO.Path.GetFullPath(o.SelfTest);
+            Directory.CreateDirectory(dir);
+            var root = (FrameworkElement)sw.win.Content;
+            sw.win.Content = null;
+            int n = 0;
 
-        public static string Text
-        {
-            get
+            sw.ShowChecking();
+            Shot(root, dir, ++n, "checking");
+
+            foreach (string scene in new[] { "fresh", "update", "same" })
             {
-                string primary = Template("#D9B25A", "#D9B25A", "#E3BF6C", "#E3BF6C", "28,0");
-                string outline = Template("Transparent", "#29ECE7DB", "#0FECE7DB", "#66ECE7DB", "24,0");
-                return XamlHead + @"
-<Window.Resources>
-  <Style x:Key='PrimaryBtn' TargetType='Button'>
-    <Setter Property='Foreground' Value='#0B0B0C'/><Setter Property='FontSize' Value='15'/><Setter Property='FontWeight' Value='SemiBold'/>
-    <Setter Property='FontFamily' Value='{DynamicResource Brico}'/><Setter Property='Cursor' Value='Hand'/>
-    <Setter Property='Height' Value='44'/><Setter Property='MinWidth' Value='170'/><Setter Property='Margin' Value='0,0,12,0'/>
-    " + Focus + @"
-    <Setter Property='Template'><Setter.Value>" + primary + @"</Setter.Value></Setter>
-  </Style>
-  <Style x:Key='GlassBtn' TargetType='Button'>
-    <Setter Property='Foreground' Value='#ECE7DB'/><Setter Property='FontSize' Value='15'/><Setter Property='FontWeight' Value='SemiBold'/>
-    <Setter Property='FontFamily' Value='{DynamicResource Brico}'/><Setter Property='Cursor' Value='Hand'/>
-    <Setter Property='Height' Value='44'/><Setter Property='MinWidth' Value='120'/><Setter Property='Margin' Value='0,0,12,0'/>
-    " + Focus + @"
-    <Setter Property='Template'><Setter.Value>" + outline + @"</Setter.Value></Setter>
-  </Style>
-  <Style x:Key='IconBtn' TargetType='Button'>
-    <Setter Property='Width' Value='34'/><Setter Property='Height' Value='34'/><Setter Property='Margin' Value='6,0,0,0'/><Setter Property='Cursor' Value='Hand'/>
-    <Setter Property='FocusVisualStyle'><Setter.Value><Style><Setter Property='Control.Template'><Setter.Value><ControlTemplate><Border Margin='-3' CornerRadius='20' BorderBrush='#D9B25A' BorderThickness='2'/></ControlTemplate></Setter.Value></Setter></Style></Setter.Value></Setter>
-    <Setter Property='Template'><Setter.Value><ControlTemplate TargetType='Button'>
-      <Border x:Name='Bg' CornerRadius='17' Background='Transparent' BorderBrush='#29ECE7DB' BorderThickness='1'><ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border>
-      <ControlTemplate.Triggers>
-        <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='Bg' Property='Background' Value='#14ECE7DB'/></Trigger>
-        <Trigger Property='IsPressed' Value='True'><Setter TargetName='Bg' Property='Opacity' Value='0.65'/></Trigger>
-      </ControlTemplate.Triggers>
-    </ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <Style x:Key='LinkBtn' TargetType='Button'>
-    <Setter Property='Cursor' Value='Hand'/><Setter Property='Foreground' Value='#D9B25A'/><Setter Property='FontSize' Value='12.5'/>
-    <Setter Property='FocusVisualStyle'><Setter.Value><Style><Setter Property='Control.Template'><Setter.Value><ControlTemplate><Border Margin='-2' CornerRadius='6' BorderBrush='#D9B25A' BorderThickness='2'/></ControlTemplate></Setter.Value></Setter></Style></Setter.Value></Setter>
-    <Setter Property='Template'><Setter.Value><ControlTemplate TargetType='Button'>
-      <TextBlock x:Name='T' Text='{TemplateBinding Content}' Foreground='{TemplateBinding Foreground}' TextDecorations='Underline'/>
-      <ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='T' Property='Foreground' Value='#ECE7DB'/></Trigger></ControlTemplate.Triggers>
-    </ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <Style x:Key='Eyebrow' TargetType='TextBlock'>
-    <Setter Property='FontFamily' Value='Consolas, Courier New'/><Setter Property='FontSize' Value='11.5'/><Setter Property='Foreground' Value='#8D8A82'/>
-  </Style>
-</Window.Resources>
-" + XamlBody;
+                o.DemoScenario = scene;
+                sw.eng = new Engine(o, new LogReporter());
+                sw.eng.Check();
+                sw.ShowWelcome();
+                Shot(root, dir, ++n, scene);
             }
+
+            o.DemoScenario = "update";
+            sw.eng = new Engine(o, new LogReporter());
+            sw.eng.Check();
+            sw.working = true;
+            sw.ShowWork(false);
+            sw.OnStage(0, StageState.Done, "0.1.0 to 0.1.1");
+            sw.OnStage(1, StageState.Active, "48.7 MB of 110.7 MB");
+            sw.OnStatus("Downloading Inkstone 0.1.1", "44%   6.2 MB/s   0:10", StatusKind.Text);
+            sw.OnProgress(0.44);
+            Shot(root, dir, ++n, "download");
+
+            for (int i = 1; i < 5; i++) sw.OnStage(i, StageState.Done, "");
+            sw.OnStage(5, StageState.Done, "Ready");
+            sw.OnStatus("Updated to Inkstone 0.1.1", "", StatusKind.Ok);
+            sw.OnNote("Your library and settings live in %LOCALAPPDATA%\\Inkstone.");
+            sw.OnProgress(1);
+            sw.OnDone();
+            Shot(root, dir, ++n, "done");
+
+            sw.OnFail(new SetupException(4, "The installer could not finish.", 1, "Windows Installer hit a fatal error (1603).", "Close Inkstone and this window, then try again."));
+            Shot(root, dir, ++n, "failed");
+
+            sw.working = true;
+            sw.AskStop();
+            Shot(root, dir, ++n, "stop");
+
+            ConsoleOut.Write("selftest: " + n + " screens in " + dir + "\r\n");
+            Log.Write("selftest: " + n + " screens in " + dir);
+            return 0;
         }
 
-        private const string XamlHead = @"<Window xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
-  Title='Reader Setup' Width='792' Height='552' WindowStyle='None' AllowsTransparency='True' Background='Transparent'
-  ResizeMode='CanMinimize' WindowStartupLocation='CenterScreen' UseLayoutRounding='True' SnapsToDevicePixels='True'
-  FontFamily='Segoe UI Variable Text, Segoe UI' FontSize='14' Foreground='#ECE7DB'>";
-
-        private const string XamlBody = @"
-<Viewbox x:Name='Scaler' Stretch='Uniform'>
-<Grid Width='792' Height='552'>
-  <Border Margin='16' CornerRadius='16' Background='#000000' IsHitTestVisible='False'>
-    <Border.Effect><DropShadowEffect BlurRadius='24' ShadowDepth='6' Opacity='0.5' Color='#000000'/></Border.Effect>
-  </Border>
-  <Border x:Name='Shell' Margin='16' CornerRadius='16' BorderThickness='1' BorderBrush='#29ECE7DB' Background='#0B0B0C' RenderTransformOrigin='0.5,0.5'>
-    <Border.RenderTransform><TranslateTransform x:Name='ShellRise' X='0' Y='0'/></Border.RenderTransform>
-    <Grid x:Name='ShellInner'>
-      <Grid Margin='44,30,44,18'>
-        <Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>
-
-        <StackPanel Grid.Row='0'>
-          <StackPanel Orientation='Horizontal' Height='38'>
-            <Image x:Name='AppIcon' Width='38' Height='38' RenderOptions.BitmapScalingMode='HighQuality' AutomationProperties.Name='Reader icon'/>
-            <TextBlock Text='Reader' FontFamily='{DynamicResource Brico}' FontSize='24' FontWeight='SemiBold' VerticalAlignment='Center' Margin='12,0,0,2'/>
-          </StackPanel>
-          <Border Height='1' Background='#29ECE7DB' Margin='0,18,0,0'/>
-        </StackPanel>
-
-        <Grid Grid.Row='1' Margin='0,10,0,0'>
-          <StackPanel x:Name='Welcome' VerticalAlignment='Center' HorizontalAlignment='Left'>
-            <StackPanel Orientation='Horizontal' Margin='0,0,0,18'>
-              <Ellipse Width='6' Height='6' Fill='#D9B25A' VerticalAlignment='Center' Margin='0,0,10,0'/>
-              <TextBlock x:Name='WelcomeEyebrow' Style='{StaticResource Eyebrow}'/>
-            </StackPanel>
-            <TextBlock x:Name='WelcomeTitle' FontFamily='{DynamicResource Brico}' FontSize='33' FontWeight='SemiBold' TextWrapping='Wrap' MaxWidth='660' Foreground='#ECE7DB' AutomationProperties.LiveSetting='Polite'/>
-            <StackPanel x:Name='Pills' Orientation='Horizontal' HorizontalAlignment='Left' Margin='0,16,0,0'/>
-            <TextBlock x:Name='WelcomeSub' FontSize='14.5' Foreground='#B7B3A9' TextWrapping='Wrap' MaxWidth='600' Margin='0,16,0,0' HorizontalAlignment='Left'/>
-            <Grid x:Name='WelcomeWaveHost' Width='360' Height='14' Margin='0,22,0,0' HorizontalAlignment='Left'/>
-          </StackPanel>
-          <Grid x:Name='Work' Visibility='Collapsed' VerticalAlignment='Center'>
-            <Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>
-            <StackPanel x:Name='Stages' Grid.Row='0'/>
-            <Grid Grid.Row='1' Margin='0,16,0,0'>
-              <TextBlock x:Name='StatusText' FontFamily='{DynamicResource Brico}' FontSize='18' FontWeight='SemiBold' Foreground='#ECE7DB' TextTrimming='CharacterEllipsis' Margin='0,0,200,0' AutomationProperties.LiveSetting='Polite'/>
-              <TextBlock x:Name='RightText' HorizontalAlignment='Right' FontFamily='Consolas, Courier New' FontSize='12' Foreground='#8D8A82' VerticalAlignment='Center'/>
-            </Grid>
-            <Grid x:Name='WaveHost' Grid.Row='2' Margin='0,6,0,0'/>
-            <TextBlock x:Name='FootText' Grid.Row='3' FontSize='13' Foreground='#B7B3A9' TextWrapping='Wrap' Margin='0,6,0,0' MaxHeight='60'/>
-          </Grid>
-        </Grid>
-
-        <StackPanel Grid.Row='2' x:Name='Buttons' Orientation='Horizontal' HorizontalAlignment='Left' Margin='0,8,0,0' MinHeight='44'/>
-        <Grid Grid.Row='3' Margin='0,16,0,0' MinHeight='18'>
-          <Border Height='1' Background='#29ECE7DB' VerticalAlignment='Top'/>
-          <Grid Margin='0,12,0,0'>
-            <Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>
-            <TextBlock x:Name='Footer' FontFamily='Consolas, Courier New' FontSize='11.5' Foreground='#8D8A82' TextTrimming='CharacterEllipsis'/>
-            <Button x:Name='DiscordLink' Grid.Column='1' Style='{StaticResource LinkBtn}' Content='Join the Discord for help' Visibility='Collapsed' Margin='14,0,0,0' AutomationProperties.Name='Join the Discord for help'/>
-          </Grid>
-        </Grid>
-      </Grid>
-
-      <StackPanel Orientation='Horizontal' HorizontalAlignment='Right' VerticalAlignment='Top' Margin='0,28,32,0'>
-        <Button x:Name='MinBtn' Style='{StaticResource IconBtn}' AutomationProperties.Name='Minimize'>
-          <Path Data='M0,0 L11,0' Stroke='#B7B3A9' StrokeThickness='1.6' StrokeStartLineCap='Round' StrokeEndLineCap='Round' Margin='0,8,0,0'/>
-        </Button>
-        <Button x:Name='CloseBtn' Style='{StaticResource IconBtn}' AutomationProperties.Name='Close'>
-          <Path Data='M0,0 L10,10 M10,0 L0,10' Stroke='#B7B3A9' StrokeThickness='1.6' StrokeStartLineCap='Round' StrokeEndLineCap='Round'/>
-        </Button>
-      </StackPanel>
-
-      <Grid x:Name='Overlay' Visibility='Collapsed' Background='#D10B0B0C' KeyboardNavigation.TabNavigation='Cycle' KeyboardNavigation.ControlTabNavigation='Cycle'>
-        <Border Width='460' VerticalAlignment='Center' HorizontalAlignment='Center' CornerRadius='14' Padding='28,24,28,24' BorderThickness='1' BorderBrush='#29ECE7DB' Background='#141415'>
-          <StackPanel>
-            <TextBlock x:Name='OvTitle' FontFamily='{DynamicResource Brico}' FontSize='22' FontWeight='SemiBold' Foreground='#ECE7DB'/>
-            <TextBlock x:Name='OvText' TextWrapping='Wrap' Foreground='#B7B3A9' Margin='0,10,0,22'/>
-            <StackPanel x:Name='OvButtons' Orientation='Horizontal' HorizontalAlignment='Right'/>
-          </StackPanel>
-        </Border>
-      </Grid>
-    </Grid>
-  </Border>
-</Grid>
-</Viewbox>
-</Window>";
+        private static void Shot(FrameworkElement root, string dir, int n, string name)
+        {
+            var size = new Size(DesignW, DesignH);
+            for (int i = 0; i < 3; i++)
+            {
+                root.Measure(size);
+                root.Arrange(new Rect(size));
+                root.UpdateLayout();
+            }
+            var bmp = new RenderTargetBitmap((int)(DesignW * 1.5), (int)(DesignH * 1.5), 144, 144, PixelFormats.Pbgra32);
+            bmp.Render(root);
+            var enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(bmp));
+            using (var fs = File.Create(System.IO.Path.Combine(dir, n + "-" + name + ".png"))) enc.Save(fs);
+        }
     }
 }

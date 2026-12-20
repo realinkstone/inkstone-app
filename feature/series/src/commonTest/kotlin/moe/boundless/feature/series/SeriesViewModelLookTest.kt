@@ -59,13 +59,17 @@ class SeriesViewModelLookTest {
 
     @Test
     fun `Unrestricted is offered once it is unlocked or already chosen`() {
-        runSeriesTest {
+        runSeriesTest(rules = ContentRules(settings = ContentSettings(unrestrictedUnlocked = false))) {
             assertEquals(listOf(ContentRating.Mature), state.details?.ratingChoices)
+        }
+        // Restricted content is open by default in Inkstone.
+        runSeriesTest {
+            assertEquals(listOf(ContentRating.Mature, ContentRating.Restricted), state.details?.ratingChoices)
         }
         runSeriesTest(rules = ContentRules(settings = ContentSettings(unrestrictedUnlocked = true))) {
             assertEquals(listOf(ContentRating.Mature, ContentRating.Restricted), state.details?.ratingChoices)
         }
-        runSeriesTest {
+        runSeriesTest(rules = ContentRules(settings = ContentSettings(unrestrictedUnlocked = false))) {
             titleOverrides.update { it.setDetails(SERIES, null, ContentRating.Restricted, now = 1) }
             settle()
             assertEquals(listOf(ContentRating.Mature, ContentRating.Restricted), state.details?.ratingChoices)

@@ -1,6 +1,8 @@
 package app.inkstone.ui.app
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -33,6 +35,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -41,15 +44,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,7 +64,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -71,10 +76,12 @@ import app.inkstone.ui.app.pages.DiscoverPage
 import app.inkstone.ui.app.pages.ExtensionsPage
 import app.inkstone.ui.app.pages.HistoryPage
 import app.inkstone.ui.app.pages.LibraryPage
+import app.inkstone.ui.app.pages.LocalBrowseSource
 import app.inkstone.ui.app.pages.SearchPage
 import app.inkstone.ui.app.pages.SeriesPage
 import app.inkstone.ui.app.pages.SourcePage
 import app.inkstone.ui.app.pages.YouPage
+import app.inkstone.ui.app.update.UpdateReadyCard
 import app.inkstone.ui.app.watch.WatchScreen
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkIcon
@@ -135,7 +142,12 @@ public fun InkstoneApp(
 @Composable
 private fun PhoneShell(nav: InkNavigator) {
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) { Body(nav) }
+        // Each page keeps clear of the status bar itself, so a title page can run its cover up under the notch.
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Body(nav)
+            // Over the tabs only, never over a pushed page.
+            if (nav.top == null) UpdateCard(Modifier.align(Alignment.BottomCenter).padding(horizontal = 12.dp, vertical = 12.dp))
+        }
         androidx.compose.animation.AnimatedVisibility(
             visible = nav.top == null,
             enter = expandVertically(tween(InkMotion.MEDIUM, easing = InkMotion.Standard)) + fadeIn(tween(InkMotion.MEDIUM)),
@@ -149,14 +161,31 @@ private fun WideShell(nav: InkNavigator) {
     Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         Sidebar(nav)
         Box(Modifier.width(1.dp).fillMaxHeight().background(Ink.colors.hairline))
-        Box(Modifier.weight(1f).fillMaxHeight()) { Body(nav) }
+        Box(Modifier.weight(1f).fillMaxHeight()) {
+            CompositionLocalProvider(LocalWide provides true) { Body(nav) }
+            UpdateCard(Modifier.align(Alignment.BottomEnd).padding(24.dp))
+        }
     }
 }
 
+/** True beside the sidebar, where every tab is already one click away, so pages leave out their own shortcuts to them. */
+internal val LocalWide = staticCompositionLocalOf { false }
+
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun Body(nav: InkNavigator) {
     val key: Any = nav.top ?: nav.tab
     val density = androidx.compose.ui.platform.LocalDensity.current
+    // The shared layout lets a title's cover fly from its card to its page and back.
+    SharedTransitionLayout { CompositionLocalProvider(LocalSharedCovers provides this) { PageSwitch(nav, key, density) } }
+}
+
+@Composable
+private fun PageSwitch(
+    nav: InkNavigator,
+    key: Any,
+    density: androidx.compose.ui.unit.Density,
+) {
     AnimatedContent(
         key,
         transitionSpec = {
@@ -187,7 +216,10 @@ private fun Body(nav: InkNavigator) {
         },
         label = "page",
     ) { shown ->
-        Box(Modifier.fillMaxSize().background(Ink.colors.paper)) { Page(shown, nav) }
+        val clear = if (shown is InkPage.Series) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars)
+        CompositionLocalProvider(LocalPageScope provides this) {
+            Box(Modifier.fillMaxSize().background(Ink.colors.paper).then(clear)) { Page(shown, nav) }
+        }
     }
 }
 
@@ -233,7 +265,7 @@ private fun Page(
             }
 
             is InkPage.Source -> {
-                SourcePage(shown.sourceId, nav)
+                CompositionLocalProvider(LocalBrowseSource provides shown.sourceId) { SourcePage(shown.sourceId, nav, shown.genre) }
             }
 
             is InkPage.SourceSettings -> {
@@ -311,33 +343,44 @@ private fun TabBar(nav: InkNavigator) {
 private fun Sidebar(nav: InkNavigator) {
     val host = LocalInkstoneHost.current
     val installed by koinInject<InstalledSourceRepository>().installed.collectAsState(emptyList())
-    Column(Modifier.width(256.dp).fillMaxHeight().padding(horizontal = 16.dp, vertical = 20.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 6.dp)) {
-            InkMark(size = 26.dp)
-            Spacer(Modifier.width(10.dp))
-            BasicText("Inkstone", style = InkText.heading(26))
-        }
-        Spacer(Modifier.height(22.dp))
-        TopCard(nav, installed.size)
-        Spacer(Modifier.height(22.dp))
-        SideGroup("Read", listOf(InkTab.Library, InkTab.Discover, InkTab.Search), nav, installed.size)
-        Spacer(Modifier.height(14.dp))
-        SideGroup("Follow", listOf(InkTab.Updates, InkTab.Upcoming, InkTab.History), nav, installed.size)
-        Spacer(Modifier.height(14.dp))
-        SideGroup("Yours", listOf(InkTab.Extensions, InkTab.You), nav, installed.size)
-        Spacer(Modifier.weight(1f))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Ink.colors.hairline))
-        Spacer(Modifier.height(14.dp))
-        androidx.compose.foundation.layout.FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+    // A short window scrolls the sidebar rather than cutting its foot off; a tall one keeps the footer at the bottom.
+    BoxWithConstraints(Modifier.width(256.dp).fillMaxHeight()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .padding(horizontal = 16.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            SideLink(InkIcons.Globe, "Website") { host.openUrl(InkLinks.WEBSITE) }
-            SideLink(InkIcons.Code, "Source") { host.openUrl(InkLinks.SOURCE_CODE) }
-            SideLink(InkIcons.Chapters, "Legal") { nav.push(InkPage.Legal(InkLegal.entries.first())) }
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 6.dp)) {
+                    InkMark(size = 26.dp)
+                    Spacer(Modifier.width(10.dp))
+                    BasicText("Inkstone", style = InkText.heading(26))
+                }
+                Spacer(Modifier.height(22.dp))
+                TopCard(nav, installed.size)
+                Spacer(Modifier.height(22.dp))
+                SideGroup("Read", listOf(InkTab.Library, InkTab.Discover, InkTab.Search), nav, installed.size)
+                Spacer(Modifier.height(14.dp))
+                SideGroup("Follow", listOf(InkTab.Updates, InkTab.Upcoming, InkTab.History), nav, installed.size)
+                Spacer(Modifier.height(14.dp))
+                SideGroup("Yours", listOf(InkTab.Extensions, InkTab.You), nav, installed.size)
+                Spacer(Modifier.height(20.dp))
+            }
+            Column {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Ink.colors.hairline))
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SideLink("Website") { host.openUrl(InkLinks.WEBSITE) }
+                    SideLink("Source") { host.openUrl(InkLinks.SOURCE_CODE) }
+                    SideLink("Legal") { nav.push(InkPage.Legal(InkLegal.entries.first())) }
+                }
+                Spacer(Modifier.height(4.dp))
+                BasicText("OPEN SOURCE · GPL-3.0", style = InkText.kicker(), modifier = Modifier.padding(start = 6.dp))
+            }
         }
-        Spacer(Modifier.height(12.dp))
-        BasicText("OPEN SOURCE · GPL-3.0", style = InkText.kicker(), modifier = Modifier.padding(start = 2.dp))
     }
 }
 
@@ -378,8 +421,9 @@ private fun TopCard(
             Box(
                 Modifier.matchParentSize().background(
                     Brush.verticalGradient(
-                        0f to c.paper.copy(alpha = 0.55f),
-                        0.4f to c.paper.copy(alpha = 0.5f),
+                        // Enough paper at the top that the kicker reads over a busy cover.
+                        0f to c.paper.copy(alpha = 0.7f),
+                        0.4f to c.paper.copy(alpha = 0.56f),
                         0.75f to c.paper.copy(alpha = 0.82f),
                         1f to c.paper.copy(alpha = 0.92f),
                     ),
@@ -545,28 +589,33 @@ private fun SideItem(
     }
 }
 
-/** A small pill link in the footer. */
+/** A quiet word link in the footer, inked under the pointer, as on the website's footer. */
 @Composable
 private fun SideLink(
-    icon: ImageVector,
     label: String,
     onClick: () -> Unit,
 ) {
     val c = Ink.colors
-    Row(
+    val source = remember { MutableInteractionSource() }
+    val hovered by source.collectIsHoveredAsState()
+    val words by animateColorAsState(if (hovered) c.ink else c.text, InkMotion.standard(InkMotion.SHORT), label = "sideLink")
+    BasicText(
+        label,
         Modifier
-            .height(32.dp)
             .clip(InkShapes.Pill)
-            .background(c.wash)
-            .border(1.dp, c.hairline, InkShapes.Pill)
-            .inkClickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        InkIcon(icon, tint = c.muted, size = 14.dp)
-        Spacer(Modifier.width(6.dp))
-        BasicText(label, style = InkText.small().copy(color = c.text))
-    }
+            .hoverable(source)
+            .clickable(source, LocalIndication.current, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 8.dp),
+        style = InkText.small().copy(color = words),
+    )
+}
+
+/** The card that says an update of Inkstone is ready, where the platform updates the app itself. */
+@Composable
+private fun UpdateCard(modifier: Modifier) {
+    val host = LocalInkstoneHost.current
+    val updates = remember(host) { host.appUpdates() } ?: return
+    UpdateReadyCard(updates, modifier)
 }
 
 /**

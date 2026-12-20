@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,6 +33,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -64,6 +66,7 @@ import app.inkstone.ui.ink.InkIcon
 import app.inkstone.ui.ink.InkIconButton
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
+import app.inkstone.ui.ink.InkLoading
 import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkSearchField
 import app.inkstone.ui.ink.InkShapes
@@ -71,6 +74,7 @@ import app.inkstone.ui.ink.InkSpace
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkPressScale
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.core.model.design.BrowseLayout
 import moe.boundless.feature.browse.BrowseAvailability
@@ -159,77 +163,79 @@ internal fun DiscoverPage(nav: InkNavigator) {
     }
     val onFeed: (SourceBrowseEvent) -> Unit = { e -> feedVm?.onEvent(e) }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
-        item(key = "head", contentType = "head") {
-            DiscoverHead(kinds, kind, { kindName = it.name }) { nav.select(InkTab.Search) }
-        }
-        if (shown.isNotEmpty()) {
-            item(key = "switcher", contentType = "switcher") {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = InkSpace.Gutter),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    items(shown, key = { it.id }, contentType = { "chip" }) { source ->
-                        SourceChip(source, source.id == selected?.id) {
-                            vm.onEvent(BrowseHomeEvent.SelectPill(BrowsePill.Source(source.id)))
+    CompositionLocalProvider(LocalBrowseSource provides selected?.id) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
+            item(key = "head", contentType = "head") {
+                DiscoverHead(kinds, kind, { kindName = it.name }) { nav.select(InkTab.Search) }
+            }
+            if (shown.isNotEmpty()) {
+                item(key = "switcher", contentType = "switcher") {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = InkSpace.Gutter),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        items(shown, key = { it.id }, contentType = { "chip" }) { source ->
+                            SourceChip(source, source.id == selected?.id) {
+                                vm.onEvent(BrowseHomeEvent.SelectPill(BrowsePill.Source(source.id)))
+                            }
+                        }
+                        item(key = "more", contentType = "more") {
+                            InkButton("More", { nav.select(InkTab.Extensions) }, kind = InkButtonKind.Quiet, icon = InkIcons.Plus)
                         }
                     }
-                    item(key = "more", contentType = "more") {
-                        InkButton("More", { nav.select(InkTab.Extensions) }, kind = InkButtonKind.Quiet, icon = InkIcons.Plus)
+                }
+            }
+            when {
+                !state.isLoaded -> {
+                    item(key = "wait-hero") { HeroSkeleton() }
+                    items(2, key = { "wait-row-$it" }) { RowSkeleton() }
+                }
+
+                state.sources.isEmpty() -> {
+                    item(key = "empty") {
+                        InkEmpty(
+                            "No sources yet",
+                            "Install a few from the Inkstone catalog and their titles show up here.",
+                            action = "Get extensions",
+                            onAction = { nav.select(InkTab.Extensions) },
+                            modifier = Modifier.padding(top = 40.dp, start = InkSpace.Gutter, end = InkSpace.Gutter),
+                        )
                     }
                 }
-            }
-        }
-        when {
-            !state.isLoaded -> {
-                item(key = "wait-hero") { HeroSkeleton() }
-                items(2, key = { "wait-row-$it" }) { RowSkeleton() }
-            }
 
-            state.sources.isEmpty() -> {
-                item(key = "empty") {
-                    InkEmpty(
-                        "No sources yet",
-                        "Install a few from the Inkstone catalog and their titles show up here.",
-                        action = "Get extensions",
-                        onAction = { nav.select(InkTab.Extensions) },
-                        modifier = Modifier.padding(top = 40.dp, start = InkSpace.Gutter, end = InkSpace.Gutter),
+                selected == null -> {
+                    item(key = "none") {
+                        BasicText(
+                            "None of your sources are ${kind.label.lowercase()}.",
+                            style = InkText.small(),
+                            modifier = Modifier.padding(horizontal = InkSpace.Gutter, vertical = 16.dp),
+                        )
+                    }
+                }
+
+                else -> {}
+            }
+            if (selected != null) {
+                item(key = "bar-" + selected.id, contentType = "bar") {
+                    SourceBar(
+                        selected,
+                        onPin = { pins.onEvent(SourcesHomeEvent.TogglePinned(selected.id)) },
+                        onOpen = { nav.push(InkPage.Source(selected.id)) },
+                        modifier = Modifier.animateItem(),
                     )
                 }
-            }
-
-            selected == null -> {
-                item(key = "none") {
-                    BasicText(
-                        "None of your sources are ${kind.label.lowercase()}.",
-                        style = InkText.small(),
-                        modifier = Modifier.padding(horizontal = InkSpace.Gutter, vertical = 16.dp),
-                    )
-                }
-            }
-
-            else -> {}
-        }
-        if (selected != null) {
-            item(key = "bar-" + selected.id, contentType = "bar") {
-                SourceBar(
+                frontPage(
                     selected,
-                    onPin = { pins.onEvent(SourcesHomeEvent.TogglePinned(selected.id)) },
-                    onOpen = { nav.push(InkPage.Source(selected.id)) },
-                    modifier = Modifier.animateItem(),
+                    feed,
+                    onFeed,
+                    onSeeAll = {
+                        onFeed(SourceBrowseEvent.OpenSeeAll(it))
+                        nav.push(InkPage.Source(selected.id))
+                    },
+                    onOpenSource = { nav.push(InkPage.Source(selected.id)) },
                 )
             }
-            frontPage(
-                selected,
-                feed,
-                onFeed,
-                onSeeAll = {
-                    onFeed(SourceBrowseEvent.OpenSeeAll(it))
-                    nav.push(InkPage.Source(selected.id))
-                },
-                onOpenSource = { nav.push(InkPage.Source(selected.id)) },
-            )
         }
     }
 }
@@ -267,7 +273,7 @@ private fun LazyListScope.frontPage(
         (sections.isEmpty() && feed.items.isEmpty() && (feed.paging.isLoading || availability == BrowseAvailability.Loading))
     ) {
         // Nothing to show yet: the shape of what is coming.
-        item(key = "wait-hero-$id") { HeroSkeleton() }
+        item(key = "wait-hero-$id") { HeroSkeleton(tall = watch) }
         items(3, key = { "wait-row-$id-$it" }) { RowSkeleton() }
         return
     }
@@ -289,7 +295,7 @@ private fun LazyListScope.frontPage(
             }
 
             sections.any { it.phase is SectionPhase.Loading } -> {
-                item(key = "wait-hero-$id") { HeroSkeleton() }
+                item(key = "wait-hero-$id") { HeroSkeleton(tall = watch) }
             }
 
             else -> {}
@@ -425,6 +431,7 @@ private fun SourceBar(
 internal fun SourcePage(
     sourceId: String,
     nav: InkNavigator,
+    genre: String? = null,
 ) {
     val vm = koinViewModel<SourceBrowseViewModel>(key = sourceId, parameters = { parametersOf(sourceId) })
     val state by vm.state.collectAsState()
@@ -439,6 +446,23 @@ internal fun SourcePage(
             delay(450)
             vm.onEvent(SourceBrowseEvent.Search(query))
         }
+    }
+    // A genre tapped on a title page: the source's own filter for it when it lists one, else a search for the word.
+    var genreApplied by rememberSaveable(sourceId, genre) { mutableStateOf(genre == null) }
+    LaunchedEffect(sourceId, genre) {
+        if (genreApplied || genre == null) return@LaunchedEffect
+        if (vm.state.value.tags.status == TagStatus.NotLoaded) vm.onEvent(SourceBrowseEvent.LoadTags)
+        val tags = vm.state.first { it.tags.status != TagStatus.NotLoaded && it.tags.status != TagStatus.Loading }.tags
+        val match = tags.available.firstOrNull { it.label.equals(genre, ignoreCase = true) || it.id.equals(genre, ignoreCase = true) }
+        vm.onEvent(SourceBrowseEvent.ClearTags)
+        if (match != null) {
+            query = ""
+            vm.onEvent(SourceBrowseEvent.Search(""))
+            vm.onEvent(SourceBrowseEvent.ToggleTag(match.id))
+        } else {
+            query = genre
+        }
+        genreApplied = true
     }
     var filtersOpen by rememberSaveable(sourceId) { mutableStateOf(false) }
     LaunchedEffect(filtersOpen) { if (filtersOpen && state.tags.status == TagStatus.NotLoaded) vm.onEvent(SourceBrowseEvent.LoadTags) }
@@ -512,18 +536,25 @@ internal fun SourcePage(
 
                             is SectionPhase.Failed -> {
                                 val retry = { vm.onEvent(SourceBrowseEvent.RetrySection(section.feed.id)) }
-                                val pass = rememberPassCheck(phase.error.checkOrigin(), retry)
-                                InkButton(if (pass != null) PASS_CHECK else "Try again", pass ?: retry, kind = InkButtonKind.Ghost)
+                                val origin = phase.error.checkOrigin()
+                                val pass = rememberPassCheck(origin, retry)
+                                // The grid keeps the gutter already.
+                                if (origin != null && pass != null) {
+                                    RowNote(checkWords(origin), action = PASS_CHECK, onRetry = pass, gutter = 0.dp)
+                                } else {
+                                    RowNote("This feed did not answer.", onRetry = retry, gutter = 0.dp)
+                                }
                             }
 
                             SectionPhase.Empty -> {
-                                BasicText("Nothing listed here yet.", style = InkText.small())
+                                RowNote("Nothing listed here yet.", gutter = 0.dp)
                             }
 
                             SectionPhase.Loading -> {
+                                val phase = rememberShimmer()
                                 Row(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                ) { repeat(4) { Placeholder(Modifier.width(112.dp)) } }
+                                ) { repeat(5) { CoverSkeleton(phase, Modifier.width(RowCoverWidth)) } }
                             }
                         }
                     }
@@ -538,7 +569,12 @@ internal fun SourcePage(
                 }
             }
             if (state.paging.isLoading && state.items.isNotEmpty() && !state.paging.isReplacing) {
-                full { BasicText("Loading more…", style = InkText.small(), modifier = Modifier.padding(vertical = 8.dp)) }
+                full {
+                    Box(
+                        Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { InkLoading("Loading more") }
+                }
             }
             if (state.paging.autoFillStopped) {
                 full { InkButton("Load more", { vm.onEvent(SourceBrowseEvent.ContinueLoading) }, kind = InkButtonKind.Ghost) }
@@ -605,7 +641,13 @@ private fun SourceHeader(
     val source = state.source
     Column {
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            InkIconButton(InkIcons.Back, "Back", { if (state.seeAll) onEvent(SourceBrowseEvent.CloseSeeAll) else nav.back() })
+            InkIconButton(
+                InkIcons.Back,
+                "Back",
+                { if (state.seeAll) onEvent(SourceBrowseEvent.CloseSeeAll) else nav.back() },
+                // Where every other page's back button sits; the grid's gutter would push it in.
+                Modifier.offset(x = (-12).dp),
+            )
             Spacer(Modifier.weight(1f))
             InkIconButton(InkIcons.Refresh, "Refresh", { onEvent(SourceBrowseEvent.Refresh) })
             InkIconButton(InkIcons.Settings, "Extension settings", { state.source?.let { nav.push(InkPage.SourceSettings(it.id)) } })
@@ -716,7 +758,7 @@ private fun GenrePanel(
                 }
 
                 else -> {
-                    BasicText("Reading the genres…", style = InkText.small().copy(color = c.muted))
+                    InkLoading("Reading the genres")
                 }
             }
         }

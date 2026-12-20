@@ -7,6 +7,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
 import moe.boundless.core.model.SeriesRef
@@ -140,10 +141,8 @@ class ShellQuickOpenRowsTest {
     fun `a row whose title was hidden since does nothing`() =
         runShellTest {
             val shell = ready(record("m1", at = 1_000, rating = ContentRating.Mature))
-            shell.content.set(ContentRules(signedIn = true))
-            advanceUntilIdle()
             val key = shell.readingKey()
-            shell.content.set(ContentRules(signedIn = false))
+            shell.libraryContent.setAction(ContentRating.Mature, ContentAction.Hide)
             advanceUntilIdle()
 
             tap(shell, key)

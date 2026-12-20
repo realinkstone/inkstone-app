@@ -195,9 +195,12 @@ class TitleOpenerTest {
         runTest {
             val restricted = testInstalled(SRC, rating = SourceContentRating.Restricted)
 
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
+
             assertEquals(
                 OpenOutcome.Failed("This source is locked until restricted content is unlocked."),
-                run(saved("c2", number = 2.0), installed = restricted),
+                run(saved("c2", number = 2.0), installed = restricted, rules = locked),
             )
             val unlocked =
                 ContentRules(
@@ -210,7 +213,8 @@ class TitleOpenerTest {
     @Test
     fun `a title the rules hide is a message and nothing is fetched`() =
         runTest {
-            val outcome = run(saved("c2", number = 2.0, rating = ContentRating.Mature), rules = ContentRules(signedIn = false))
+            val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
+            val outcome = run(saved("c2", number = 2.0, rating = ContentRating.Mature), rules = hideMature)
 
             assertEquals(OpenOutcome.Failed("This title is hidden by your content settings."), outcome)
             assertTrue(runtime.requested.isEmpty())

@@ -12,7 +12,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import moe.boundless.core.common.ErrorKind
@@ -108,7 +108,8 @@ class ReaderContentTest {
                 shot("reader-opening")
 
                 onNodeWithTag(ReaderStateTags.OPENING).assertIsDisplayed()
-                onNodeWithTag(ReaderStateTags.CLOSE).performClick()
+                // Inkstone's controls keep their Close disc while the chapter opens.
+                onNodeWithContentDescription("Close").performClick()
 
                 assertEquals(ReaderEvent.Close, screen.events.last())
             }
@@ -209,10 +210,11 @@ class ReaderContentTest {
             ComicWorld().use { world ->
                 val screen = show(world, world.ready().copy(sheet = ReaderSheet.JumpToPage(pageCount = 6, current = 1)))
 
-                onNodeWithTag(PageSheetTags.JUMP_FIELD).performTextInput("4")
+                // The field opens on the current page, so the typed page replaces it.
+                onNodeWithTag(PageSheetTags.JUMP_FIELD).performTextReplacement("4")
                 onNodeWithTag(PageSheetTags.JUMP_GO).performClick()
 
-                assertTrue(screen.events.any { it is ReaderEvent.JumpToPage })
+                assertTrue(ReaderEvent.JumpToPage(3) in screen.events)
             }
         }
 

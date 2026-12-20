@@ -19,6 +19,9 @@ import kotlin.test.assertTrue
 class SourceBrowseGateTest {
     private val signedIn = ContentRules(signedIn = true)
 
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
+
     private fun mixed() =
         listOf(
             listOf(
@@ -30,8 +33,15 @@ class SourceBrowseGateTest {
         )
 
     @Test
-    fun `signed out the grid shows titles with no rating or an unknown one`() =
+    fun `signed out the grid follows the saved actions and blurs a mature title`() =
         runBrowseTest(pages = mixed()) {
+            assertEquals(listOf("plain", "unknown", "mature"), shownIds)
+            assertEquals(listOf(false, false, true), state.items.map { it.coverBlurred })
+        }
+
+    @Test
+    fun `with mature set to hide the grid shows titles with no rating or an unknown one`() =
+        runBrowseTest(pages = mixed(), rules = hideMature) {
             assertEquals(listOf("plain", "unknown"), shownIds)
             assertTrue(state.items.none { it.coverBlurred })
         }
@@ -148,7 +158,7 @@ class SourceBrowseGateTest {
 
     @Test
     fun `a rule change shows the titles it now allows without a request and keeps the feed order`() =
-        runBrowseTest(pages = mixed()) {
+        runBrowseTest(pages = mixed(), rules = hideMature) {
             val searchesBefore = client.searches.size
 
             content.set(signedIn)
@@ -162,7 +172,7 @@ class SourceBrowseGateTest {
     @Test
     fun `a rule change hides the titles it now forbids`() =
         runBrowseTest(pages = mixed(), rules = signedIn) {
-            content.set(ContentRules())
+            content.set(hideMature)
             settle()
 
             assertEquals(listOf("plain", "unknown"), shownIds)
@@ -185,7 +195,7 @@ class SourceBrowseGateTest {
             assertEquals(20, state.items.size)
             assertEquals(1, client.searches.size)
 
-            content.set(ContentRules())
+            content.set(hideMature)
             settle()
 
             assertTrue(state.items.isEmpty())
@@ -203,11 +213,11 @@ class SourceBrowseGateTest {
 
     @Test
     fun `a rule change that still shows nothing lifts the stop for hidden pages`() =
-        runBrowseTest(pages = pagesOf(20, rating = ContentRating.Mature)) {
+        runBrowseTest(pages = pagesOf(20, rating = ContentRating.Mature), rules = hideMature) {
             assertEquals(3, client.searches.size)
             assertTrue(state.paging.autoFillStopped)
 
-            content.set(ContentRules(ContentSettings(unknownAction = ContentAction.Hide)))
+            content.set(ContentRules(ContentSettings(unknownAction = ContentAction.Hide, matureAction = ContentAction.Hide)))
             settle()
 
             assertEquals(6, client.searches.size)
@@ -224,7 +234,7 @@ class SourceBrowseGateTest {
             settle()
             assertEquals(2, client.searches.size)
 
-            content.set(ContentRules())
+            content.set(hideMature)
             settle()
             assertEquals(2, client.searches.size)
 
@@ -243,6 +253,7 @@ class SourceBrowseGateTest {
                     listOf(testManga("a1"), testManga("m1", contentRating = ContentRating.Mature)),
                     listOf(testManga("a2"), testManga("m2", contentRating = ContentRating.Mature)),
                 ),
+            rules = hideMature,
         ) {
             assertEquals(listOf("a1"), shownIds)
             val gate = CompletableDeferred<Unit>()
@@ -278,7 +289,7 @@ class SourceBrowseGateTest {
         }
 
     @Test
-    fun `a source override hides every title while the reader is signed out`() =
+    fun `a source override hides every title while mature is set to hide`() =
         runBrowseTest(
             sources =
                 listOf(
@@ -288,6 +299,7 @@ class SourceBrowseGateTest {
                     ),
                 ),
             pages = pagesOf(2),
+            rules = hideMature,
         ) {
             assertTrue(state.items.isEmpty())
             assertEquals(EmptyReason.AllHidden, state.emptyReason)

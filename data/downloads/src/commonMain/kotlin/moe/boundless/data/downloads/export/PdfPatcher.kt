@@ -252,7 +252,7 @@ internal object PdfPatcher {
         patch.author?.takeIf { it.isNotBlank() }?.let { info["Author"] = PdfString(PdfText.of(it)) }
         patch.subject?.takeIf { it.isNotBlank() }?.let { info["Subject"] = PdfString(PdfText.of(it.take(SUBJECT_LENGTH))) }
         patch.keywords?.takeIf { it.isNotBlank() }?.let { info["Keywords"] = PdfString(PdfText.of(it)) }
-        info["Producer"] = PdfString("(Boundless)")
+        info["Producer"] = PdfString("(Inkstone)")
         if (info["CreationDate"] == null) info["CreationDate"] = PdfString("(${date(patch.nowEpochMillis)})")
         info["ModDate"] = PdfString("(${date(patch.nowEpochMillis)})")
         val infoNumber = writer.allocate()

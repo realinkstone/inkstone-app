@@ -25,7 +25,8 @@ internal class FakeRunRegistry : RunRegistry {
 }
 
 class StartWithWindowsTest {
-    private val launcher = Path.of("C:/Users/reader/AppData/Local/Boundless/Boundless.exe")
+    private val launcher = Path.of("C:/Users/reader/AppData/Local/Inkstone/Inkstone.exe")
+    private val name = StartWithWindows.VALUE_NAME
 
     @Test
     fun `turning it on writes the quoted launcher with the minimized switch and turning it off removes it`() {
@@ -36,10 +37,10 @@ class StartWithWindowsTest {
         assertTrue(start.set(true))
 
         assertTrue(start.isOn())
-        assertEquals("\"$launcher\" --minimized", registry.values["Boundless"])
+        assertEquals("\"$launcher\" --minimized", registry.values[name])
         assertTrue(start.set(false))
         assertFalse(start.isOn())
-        assertNull(registry.values["Boundless"])
+        assertNull(registry.values[name])
     }
 
     @Test
@@ -55,18 +56,18 @@ class StartWithWindowsTest {
 
     @Test
     fun `a value that names another install does not count as on`() {
-        val registry = FakeRunRegistry().apply { values["Boundless"] = "\"D:/Other/Boundless.exe\"" }
+        val registry = FakeRunRegistry().apply { values[name] = "\"D:/Other/Inkstone.exe\"" }
 
         assertFalse(StartWithWindows(registry, launcher).isOn())
     }
 
     @Test
-    fun `an entry of the old Boundless launcher that is gone is pointed at the new launcher`() {
-        val registry = FakeRunRegistry().apply { values["Boundless"] = "\"Z:/gone/Boundless/Boundless.exe\" --minimized" }
+    fun `an entry of a launcher that is gone is pointed at this launcher`() {
+        val registry = FakeRunRegistry().apply { values[name] = "\"Z:/gone/Inkstone/Reader.exe\" --minimized" }
 
         StartWithWindows(registry, launcher).repointStale()
 
-        assertEquals("\"$launcher\" --minimized", registry.values["Boundless"])
+        assertEquals("\"$launcher\" --minimized", registry.values[name])
     }
 
     @Test

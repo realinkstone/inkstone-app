@@ -1,8 +1,11 @@
 package moe.boundless.feature.history
 
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.library.HistorySortOrder
+import moe.boundless.core.model.library.LibraryContentSettings
 import moe.boundless.feature.history.grouping.HistoryFixture
 import moe.boundless.feature.history.grouping.daysAgo
 import moe.boundless.feature.history.grouping.hoursAgo
@@ -119,21 +122,26 @@ class HistoryViewModelStartedTest {
     @Test
     fun `a rules change while stopped waits for the start`() =
         runHistoryTest { dispatcher ->
-            val f = HistoryFixture(dispatcher, rules = ContentRules(signedIn = false))
-            f.read(rec("Plain", hoursAgo(1)), rec("Mature", hoursAgo(2), rating = ContentRating.Mature))
+            val f =
+                HistoryFixture(
+                    dispatcher,
+                    rules = ContentRules(ContentSettings(unrestrictedUnlocked = false)),
+                    libraryActions = LibraryContentSettings(restrictedAction = ContentAction.Show),
+                )
+            f.read(rec("Plain", hoursAgo(1)), rec("Restricted", hoursAgo(2), rating = ContentRating.Restricted))
             f.settle()
             assertEquals(listOf("Plain"), f.titles)
             f.send(HistoryEvent.ScreenStopped)
             val builds = f.titleMarks.builds
 
-            f.content.set(ContentRules(signedIn = true))
+            f.content.set(ContentRules())
             f.settle()
             assertEquals(builds, f.titleMarks.builds)
             assertEquals(listOf("Plain"), f.titles)
 
             f.send(HistoryEvent.ScreenStarted)
             assertEquals(builds + 1, f.titleMarks.builds)
-            assertEquals(listOf("Plain", "Mature"), f.titles)
+            assertEquals(listOf("Plain", "Restricted"), f.titles)
         }
 
     @Test

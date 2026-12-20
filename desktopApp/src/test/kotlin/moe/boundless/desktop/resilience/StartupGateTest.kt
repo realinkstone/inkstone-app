@@ -70,7 +70,7 @@ class StartupGateTest {
 
         assertEquals(StartupProblem.NewerLibrary, failure?.problem)
         val text = StartupGate.message(failure!!)
-        assertTrue("newer version of Boundless" in text)
+        assertTrue("newer version of Inkstone" in text)
         assertTrue("Nothing in it was changed" in text)
         assertTrue("Database version 19 newer than config version 18" in text)
     }

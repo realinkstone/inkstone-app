@@ -84,23 +84,25 @@ class ContentBlobTest {
     @Test
     fun `the unlock flag is never read from a file`() =
         runTest {
-            blob.write(dart)
+            blob.write(parse("""{"unrestrictedUnlocked":false}"""))
 
-            assertFalse(
+            // Inkstone has no lock, so the device stays unlocked and the flag is not kept.
+            assertTrue(
                 harness.content.settings
                     .first()
                     .unrestrictedUnlocked,
             )
+            blob.write(dart)
             assertNull(checkNotNull(blob.read())["unrestrictedUnlocked"])
             assertTrue("unrestrictedUnlocked" !in checkNotNull(harness.retained.get("content_settings_store_v1")))
         }
 
     @Test
-    fun `adult sources stay off while restricted content is locked`() =
+    fun `a fresh install takes the adult sources choice from a file`() =
         runTest {
             blob.write(dart)
 
-            assertFalse(
+            assertTrue(
                 harness.content.settings
                     .first()
                     .showAdultSources,

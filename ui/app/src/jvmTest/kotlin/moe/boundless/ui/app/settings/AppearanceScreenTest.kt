@@ -56,7 +56,8 @@ class AppearanceScreenTest {
     fun `the accent in force is named under the row`() =
         runComposeUiTest {
             mint { AppearanceScreen(loaded, {}, {}, animate = false) }
-            word("Gold").assertExists()
+            // The default accent is Inkstone's seal red.
+            word("Seal").assertExists()
             onNodeWithTag(AppearanceTags.accent("boundless")).assertIsSelected()
         }
 

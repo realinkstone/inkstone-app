@@ -21,8 +21,8 @@ android {
 
     defaultConfig {
         applicationId = "app.web.inkstone"
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         // Whether this build installs its own updates. Only the GitHub APK build does (releaseDirect); the Play build sends the reader
         // to the Play listing, because Play does not allow an app to install its own update.
         buildConfigField("boolean", "SELF_UPDATE", "false")

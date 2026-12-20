@@ -4,9 +4,11 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceContentRating
+import moe.boundless.core.model.library.LibraryContentSettings
 import moe.boundless.data.library.ReadState
 import moe.boundless.data.testing.FakeSourceClient
 import moe.boundless.data.testing.testChapter
@@ -242,7 +244,7 @@ class LibraryBulkReadTest {
     @Test
     fun `a hidden title is never in the selection so no bulk action reaches it`() =
         runScreenTest { dispatcher ->
-            val f = LibraryFixture(dispatcher)
+            val f = LibraryFixture(dispatcher, libraryActions = LibraryContentSettings(matureAction = ContentAction.Hide))
             f.client.chaptersHandler = { Outcome.Success(chapters(1)) }
             f.library.seed(entry("shown"))
             f.library.seed(entry("hidden", rating = ContentRating.Mature))

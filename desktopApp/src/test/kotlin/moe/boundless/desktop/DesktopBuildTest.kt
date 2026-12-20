@@ -14,6 +14,6 @@ class DesktopBuildTest {
 
     @Test
     fun `the user agent carries the version`() {
-        assertEquals("BoundlessReader/${DesktopBuild.VERSION} (Windows)", DesktopBuild.USER_AGENT)
+        assertEquals("Inkstone/${DesktopBuild.VERSION} (Windows)", DesktopBuild.USER_AGENT)
     }
 }

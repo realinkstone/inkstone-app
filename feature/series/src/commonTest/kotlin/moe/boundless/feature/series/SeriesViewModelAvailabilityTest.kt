@@ -20,6 +20,9 @@ import kotlin.test.assertTrue
 class SeriesViewModelAvailabilityTest {
     private val unlocked = ContentRules(ContentSettings(unrestrictedUnlocked = true), signedIn = true)
 
+    // Inkstone opens restricted content by default, so the lock is only built on purpose here.
+    private val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
+
     private fun SeriesFixture.assertNoRequest() {
         assertTrue(fake.detailsCalls.isEmpty())
         assertTrue(fake.chaptersCalls.isEmpty())
@@ -44,16 +47,22 @@ class SeriesViewModelAvailabilityTest {
 
     @Test
     fun `a restricted source is unavailable while restricted content is locked`() =
-        runSeriesTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted))) {
+        runSeriesTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted)), rules = locked) {
             assertEquals(SeriesPhase.SourceUnavailable, state.phase)
             assertNoRequest()
         }
 
     @Test
     fun `a source the reader raised to restricted is unavailable while locked`() =
-        runSeriesTest(sources = listOf(testInstalled(id = SOURCE_ID, ratingOverride = SourceContentRating.Restricted))) {
+        runSeriesTest(sources = listOf(testInstalled(id = SOURCE_ID, ratingOverride = SourceContentRating.Restricted)), rules = locked) {
             assertEquals(SeriesPhase.SourceUnavailable, state.phase)
             assertNoRequest()
+        }
+
+    @Test
+    fun `a restricted source opens by default`() =
+        runSeriesTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted))) {
+            assertEquals(SeriesPhase.Ready, state.phase)
         }
 
     @Test
@@ -113,7 +122,7 @@ class SeriesViewModelAvailabilityTest {
         runSeriesTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted)), rules = unlocked) {
             assertEquals(SeriesPhase.Ready, state.phase)
 
-            content.set(ContentRules())
+            content.set(locked)
             settle()
 
             assertEquals(SeriesPhase.SourceUnavailable, state.phase)
@@ -259,7 +268,7 @@ class SeriesViewModelAvailabilityTest {
 
     @Test
     fun `a rating floor that hides every title blocks the page and lifting it brings the page back`() =
-        runSeriesTest {
+        runSeriesTest(rules = ContentRules(ContentSettings(matureAction = ContentAction.Hide))) {
             installed.setRatingOverride(SOURCE_ID, SourceContentRating.Mature)
             settle()
 

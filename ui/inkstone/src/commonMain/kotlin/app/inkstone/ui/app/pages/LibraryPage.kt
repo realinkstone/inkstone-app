@@ -1,6 +1,7 @@
 package app.inkstone.ui.app.pages
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,12 +23,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.CoverCard
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.InkPage
 import app.inkstone.ui.app.InkTab
+import app.inkstone.ui.app.LocalWide
 import app.inkstone.ui.app.NavEffect
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
@@ -60,7 +63,15 @@ internal fun LibraryPage(nav: InkNavigator) {
             else -> Unit
         }
     }
-    LibraryBody(state, vm::onEvent, nav)
+    Box(Modifier.fillMaxSize()) {
+        LibraryBody(state, vm::onEvent, nav)
+        PageNote(state.message, Modifier.align(Alignment.BottomCenter)) { vm.onEvent(LibraryEvent.MessageShown(it)) }
+        ChapterQuestion(
+            state.chapterChoices,
+            { vm.onEvent(LibraryEvent.ChooseChapter(it)) },
+            { vm.onEvent(LibraryEvent.DismissChapterChoices) },
+        )
+    }
 }
 
 @Composable
@@ -82,7 +93,8 @@ private fun LibraryBody(
     LaunchedEffect(nearEnd, state.cards.size) { if (nearEnd && state.paging.hasMore) onEvent(LibraryEvent.LoadMore) }
 
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(112.dp),
+        // Three across on a phone, more as the window widens.
+        columns = GridCells.Adaptive(104.dp),
         state = grid,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = InkSpace.Gutter, end = InkSpace.Gutter, bottom = 32.dp),
@@ -96,11 +108,15 @@ private fun LibraryBody(
                 lead = "Your",
                 seal = "library.",
                 modifier = Modifier.padding(top = 20.dp, bottom = 4.dp),
+                // The grid already keeps the gutter.
+                gutter = 0.dp,
             ) {
-                // On a phone these are not on the tab bar, so the Library opens them.
-                InkIconButton(InkIcons.Updates, "Updates", { nav.select(app.inkstone.ui.app.InkTab.Updates) })
-                InkIconButton(InkIcons.Upcoming, "Upcoming", { nav.select(app.inkstone.ui.app.InkTab.Upcoming) })
-                InkIconButton(InkIcons.History, "History", { nav.push(InkPage.History) })
+                // On a phone these are not on the tab bar, so the Library opens them. The sidebar has them on a wide screen.
+                if (!LocalWide.current) {
+                    InkIconButton(InkIcons.Updates, "Updates", { nav.select(InkTab.Updates) })
+                    InkIconButton(InkIcons.Upcoming, "Upcoming", { nav.select(InkTab.Upcoming) })
+                    InkIconButton(InkIcons.History, "History", { nav.push(InkPage.History) })
+                }
                 InkIconButton(InkIcons.Refresh, "Check for new chapters", { onEvent(LibraryEvent.CheckForUpdates) })
             }
         }
@@ -116,6 +132,7 @@ private fun LibraryBody(
                                 cover = card.cover,
                                 blurred = card.coverBlurred,
                                 onClick = { onEvent(LibraryEvent.Resume(card.key)) },
+                                series = card.series,
                                 modifier = Modifier.width(104.dp),
                                 badge = card.newChapters.takeIf { it > 0 }?.toString(),
                                 progress = card.progressPermille?.let { it / 1000f },
@@ -125,6 +142,10 @@ private fun LibraryBody(
                 }
             }
         }
+        if (state.continueReading.isNotEmpty() && state.tabs.size <= 1 && state.cards.isNotEmpty()) {
+            // With Continue above it, the shelf needs a name of its own.
+            item(span = { GridItemSpan(maxLineSpan) }) { InkKicker("On the shelf", Modifier.padding(top = 8.dp)) }
+        }
         if (state.tabs.size > 1) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 val names = state.tabs.map { it.name ?: "All" }
@@ -132,7 +153,11 @@ private fun LibraryBody(
                 InkPillTabs(names, selected, { onEvent(LibraryEvent.SelectTab(state.tabs[it].id)) }, contentPadding = PaddingValues())
             }
         }
-        if (state.phase != LibraryPhase.Loading && state.cards.isEmpty()) {
+        if (state.phase == LibraryPhase.Loading && state.cards.isEmpty()) {
+            // The shape of the shelf while it is read.
+            items(9, key = { "wait-$it" }) { CoverSkeleton(rememberShimmer()) }
+        }
+        if (state.phase != LibraryPhase.Loading && state.cards.isEmpty() && state.error == null) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 if (state.totalTitles == 0) {
                     InkEmpty(
@@ -153,6 +178,7 @@ private fun LibraryBody(
                 cover = card.cover,
                 blurred = card.coverBlurred,
                 onClick = { onEvent(LibraryEvent.OpenTitle(card.key)) },
+                series = card.series,
                 caption = card.sourceLabel,
                 badge = card.newChapters.takeIf { it > 0 }?.toString(),
                 progress = card.progressPermille?.let { it / 1000f },
@@ -162,7 +188,21 @@ private fun LibraryBody(
         }
         if (state.error != null) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                InkButton("Try again", { onEvent(LibraryEvent.Retry) }, kind = InkButtonKind.Ghost, modifier = Modifier.fillMaxWidth())
+                if (state.cards.isEmpty()) {
+                    InkEmpty(
+                        title = "The shelf did not open",
+                        body =
+                            state.error
+                                ?.message
+                                .orEmpty()
+                                .ifBlank { "Something went wrong while reading your library." },
+                        action = "Try again",
+                        onAction = { onEvent(LibraryEvent.Retry) },
+                        modifier = Modifier.padding(top = 48.dp),
+                    )
+                } else {
+                    InkButton("Try again", { onEvent(LibraryEvent.Retry) }, kind = InkButtonKind.Ghost, modifier = Modifier.fillMaxWidth())
+                }
             }
         }
     }

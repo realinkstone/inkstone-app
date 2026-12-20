@@ -53,6 +53,7 @@
     <string name="srcs_override_unrestricted">Без ограничений</string>
     <string name="srcs_medium_comic">Комикс</string>
     <string name="srcs_medium_novel">Новелла</string>
+    <string name="srcs_medium_video">Видео</string>
     <string name="srcs_medium_both">Комикс и роман</string>
     <string name="srcs_filter_all">Все</string>
     <string name="srcs_filter_comics">Комиксы</string>

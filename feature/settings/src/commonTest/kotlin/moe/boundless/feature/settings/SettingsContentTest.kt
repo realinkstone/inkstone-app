@@ -9,7 +9,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The content part of Settings: what is saved, and the two floors shown beside it (the Dart render test, as state). */
+/** The content part of Settings: what is saved. Inkstone has no floors, so none is ever shown beside it. */
 class SettingsContentTest {
     @Test
     fun `the screen is not loaded until the stores have been read`() =
@@ -22,24 +22,24 @@ class SettingsContentTest {
         }
 
     @Test
-    fun `a fresh install shows the default actions with both floors in force`() =
+    fun `a fresh install shows the default actions with no floor`() =
         runSettingsTest {
             assertEquals(
                 ContentSection(
                     unknownAction = ContentAction.Show,
                     matureAction = ContentAction.Blur,
                     restrictedAction = ContentAction.Hide,
-                    matureLocked = true,
-                    restrictedLocked = true,
+                    matureLocked = false,
+                    restrictedLocked = false,
                     showAdultSources = false,
-                    canShowAdultSources = false,
+                    canShowAdultSources = true,
                 ),
                 state.content,
             )
         }
 
     @Test
-    fun `the saved actions are shown even where a floor makes them moot`() =
+    fun `the saved actions are shown as saved`() =
         runSettingsTest(
             content =
                 ContentSettings(
@@ -51,60 +51,42 @@ class SettingsContentTest {
             assertEquals(ContentAction.Hide, state.content.unknownAction)
             assertEquals(ContentAction.Show, state.content.matureAction)
             assertEquals(ContentAction.Show, state.content.restrictedAction)
-            assertTrue(state.content.matureLocked)
-            assertTrue(state.content.restrictedLocked)
+            assertFalse(state.content.matureLocked)
+            assertFalse(state.content.restrictedLocked)
         }
 
     @Test
-    fun `signing in lifts the mature floor only`() =
+    fun `signing in or out changes nothing in the content section`() =
         runSettingsTest {
+            val before = state.content
+
             account.set(true)
             settle()
-
-            assertFalse(state.content.matureLocked)
-            assertTrue(state.content.restrictedLocked)
-            assertFalse(state.content.canShowAdultSources)
-        }
-
-    @Test
-    fun `signing out puts the mature floor back`() =
-        runSettingsTest(signedIn = true) {
-            assertFalse(state.content.matureLocked)
+            assertEquals(before, state.content)
 
             account.set(false)
             settle()
-
-            assertTrue(state.content.matureLocked)
+            assertEquals(before, state.content)
         }
 
     @Test
-    fun `unlocking restricted content lifts the restricted floor and offers the adult sources switch`() =
-        runSettingsTest {
+    fun `the unlock flag shows no restricted floor either way`() =
+        runSettingsTest(content = ContentSettings(unrestrictedUnlocked = false)) {
+            assertFalse(state.content.restrictedLocked)
+            assertTrue(state.content.canShowAdultSources)
+
             content.setUnrestrictedUnlocked(true)
             settle()
 
             assertFalse(state.content.restrictedLocked)
             assertTrue(state.content.canShowAdultSources)
-            assertTrue(state.content.matureLocked)
         }
 
     @Test
-    fun `locking restricted content again puts its floor back`() =
-        runSettingsTest(content = ContentSettings(unrestrictedUnlocked = true)) {
-            assertFalse(state.content.restrictedLocked)
-
-            content.setUnrestrictedUnlocked(false)
-            settle()
-
-            assertTrue(state.content.restrictedLocked)
-            assertFalse(state.content.canShowAdultSources)
-        }
-
-    @Test
-    fun `the adult sources choice shows as saved while the switch is unavailable`() =
+    fun `the adult sources choice shows as saved and the switch is always available`() =
         runSettingsTest(content = ContentSettings(showAdultSources = true)) {
             assertTrue(state.content.showAdultSources)
-            assertFalse(state.content.canShowAdultSources)
+            assertTrue(state.content.canShowAdultSources)
         }
 
     @Test

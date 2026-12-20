@@ -30,12 +30,22 @@ class FittedHeadlineTest {
 
 class MintInkTest {
     @Test
-    fun `gold and other light accents take near black ink`() = assertEquals(MintColors.Ink, mintInkOn(MintColors.Gold))
+    fun `gold and other light accents take near black ink`() =
+        assertEquals(
+            MintColors.Night,
+            mintInkOn(
+                androidx.compose.ui.graphics
+                    .Color(0xFFD9B25A),
+            ),
+        )
 
     @Test
-    fun `a deep accent takes bone ink`() =
+    fun `the seal accent takes paper ink`() = assertEquals(MintColors.Paper, mintInkOn(MintColors.Gold))
+
+    @Test
+    fun `a deep accent takes paper ink`() =
         assertEquals(
-            MintColors.Bone,
+            MintColors.Paper,
             mintInkOn(
                 androidx.compose.ui.graphics
                     .Color(0xFF3B2A8F),

@@ -13,6 +13,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -292,6 +294,7 @@ private fun Tool(
     val tint = if (tool.on) c.seal else c.ink
     Column(
         Modifier
+            .widthIn(min = 44.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(if (tool.on) c.wash else Color.Transparent)
             .combinedClickable(role = Role.Button, onLongClick = onHold, onClick = onClick)
@@ -349,13 +352,14 @@ private fun Scrubber(
                 .clip(CircleShape)
                 .background(c.hairline),
         )
+        // Read right to left, the seal fills from the right edge to the knob.
         Box(
             Modifier
-                .fillMaxWidth(visual)
+                .then(if (reverse) Modifier.offset(x = with(density) { (width * visual).toDp() }) else Modifier)
+                .fillMaxWidth(shown)
                 .height(3.dp)
                 .clip(CircleShape)
-                .background(c.seal)
-                .then(if (reverse) Modifier.offset(x = with(density) { (width * (1f - visual)).toDp() }) else Modifier),
+                .background(c.seal),
         )
         val knob = if (dragging != null) 18.dp else 14.dp
         Box(
@@ -420,14 +424,22 @@ private fun SpeedPill(
 ) {
     val c = Ink.colors
     val press = remember { MutableInteractionSource() }
-    BasicText(
-        word.uppercase(),
+    // The pill is drawn small, but the finger gets 44 points.
+    Box(
         Modifier
-            .inkPressScale(press, 0.92f)
-            .clip(CircleShape)
-            .border(1.dp, c.hairline, CircleShape)
-            .clickable(press, LocalIndication.current, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        style = InkText.kicker().copy(color = c.ink),
-    )
+            .heightIn(min = 44.dp)
+            .clickable(press, null, role = Role.Button, onClick = onClick),
+        Alignment.Center,
+    ) {
+        BasicText(
+            word.uppercase(),
+            Modifier
+                .inkPressScale(press, 0.92f)
+                .clip(CircleShape)
+                .border(1.dp, c.hairline, CircleShape)
+                .indication(press, LocalIndication.current)
+                .padding(horizontal = 14.dp, vertical = 7.dp),
+            style = InkText.kicker().copy(color = c.ink),
+        )
+    }
 }

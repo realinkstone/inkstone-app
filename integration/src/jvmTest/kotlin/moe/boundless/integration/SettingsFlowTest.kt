@@ -52,23 +52,24 @@ class SettingsFlowTest {
         }
 
     @Test
-    fun `the settings screen says which floors hold and lifts them as the reader signs in and unlocks`() =
+    fun `the settings screen shows no floor and offers the adult sources switch from the start`() =
         flowTest { graph ->
             val settings = graph.settingsScreen()
 
             val fresh = settings.await("the settings") { it.isLoaded }.content
-            assertTrue(fresh.matureLocked)
-            assertTrue(fresh.restrictedLocked)
-            assertFalse(fresh.canShowAdultSources)
+            assertFalse(fresh.matureLocked)
+            assertFalse(fresh.restrictedLocked)
+            assertTrue(fresh.canShowAdultSources)
             assertEquals(ContentAction.Blur, fresh.matureAction)
             assertEquals(ContentAction.Hide, fresh.restrictedAction)
 
+            // Signing in changes nothing here in Inkstone.
             graph.account.set(true)
-            assertFalse(settings.await("the mature floor to lift") { !it.content.matureLocked }.content.matureLocked)
-
-            graph.contentPreferences.setUnrestrictedUnlocked(true)
-            val unlocked = settings.await("the restricted floor to lift") { !it.content.restrictedLocked }.content
-            assertTrue(unlocked.canShowAdultSources)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
+            val after = settings.await("the new action") { it.content.matureAction == ContentAction.Hide }.content
+            assertFalse(after.matureLocked)
+            assertFalse(after.restrictedLocked)
+            assertTrue(after.canShowAdultSources)
         }
 
     @Test

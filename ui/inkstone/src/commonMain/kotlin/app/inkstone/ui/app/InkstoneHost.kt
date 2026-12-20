@@ -3,8 +3,12 @@ package app.inkstone.ui.app
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.inkstone.ui.app.update.AppUpdates
 import app.inkstone.ui.app.watch.InkVideo
 import app.inkstone.ui.ink.face.InkFaceCover
 import moe.boundless.core.common.NavRequest
@@ -81,7 +85,16 @@ public interface InkstoneHost {
         video: InkVideo,
         modifier: Modifier,
     ) {}
+
+    /** The version this build is, as shown in About. */
+    public fun appVersion(): String? = null
+
+    /** Inkstone's own updates on this device, or null where the app does not update itself (iOS, a store build, a run from source). */
+    public fun appUpdates(): AppUpdates? = null
 }
+
+/** How far subtitles rise while the player's controls cover the foot of the picture. The player sets it; hosts read it. */
+public val LocalCaptionLift: ProvidableCompositionLocal<Dp> = compositionLocalOf { 0.dp }
 
 /** A place downloads may live: its [path], what to call it, and a word on what happens to it. */
 public data class DownloadPlace(

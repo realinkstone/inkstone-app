@@ -151,6 +151,6 @@ public class DriveBackupService internal constructor(
         public const val BACKUP_NAME: String = "boundless-backup.boundlessbk"
 
         /** What a restore says about a file that is not a Boundless backup. */
-        public const val NOT_A_BACKUP: String = "The file in Google Drive is not a Boundless backup."
+        public const val NOT_A_BACKUP: String = "The file in Google Drive is not a backup Inkstone reads."
     }
 }

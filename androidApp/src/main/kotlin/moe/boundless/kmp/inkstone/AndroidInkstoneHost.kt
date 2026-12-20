@@ -17,6 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
@@ -26,6 +27,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.media3.ui.PlayerView
 import app.inkstone.ui.app.DownloadPlace
 import app.inkstone.ui.app.InkstoneHost
+import app.inkstone.ui.app.LocalCaptionLift
 import app.inkstone.ui.app.watch.InkVideo
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
@@ -121,6 +123,8 @@ internal class AndroidInkstoneHost(
                 }
             }
         }
+        // Subtitles rise while the player's controls show.
+        val lift = with(LocalDensity.current) { LocalCaptionLift.current.toPx() }
         AndroidView(
             factory = { context ->
                 PlayerView(context).apply {
@@ -130,6 +134,7 @@ internal class AndroidInkstoneHost(
                 }
             },
             modifier = modifier,
+            update = { it.subtitleView?.translationY = -lift },
             onRelease = { it.player = null },
         )
     }
@@ -229,6 +234,13 @@ internal class AndroidInkstoneHost(
         }
         return list
     }
+
+    override fun appVersion(): String = moe.boundless.kmp.BuildConfig.VERSION_NAME
+
+    // Inkstone's own updates: the GitHub APK build only (see AndroidAppUpdates).
+    override fun appUpdates(): app.inkstone.ui.app.update.AppUpdates? =
+        moe.boundless.kmp.appupdate.AndroidAppUpdates
+            .get(context)
 
     // Copies a chosen document into the cache, where the backup engine reads it and later deletes it.
     private suspend fun copyToCache(uri: Uri): File? =

@@ -153,18 +153,20 @@ internal fun StripView(
             .pageGestures(gestures),
     ) {
         Canvas(Modifier.fillMaxSize()) { drawStrip(strip, painter, text, colors) }
-        for (index in special) {
-            val row = strip.rows.getOrNull(index) ?: continue
+        for ((index, row) in special) {
             key(row.key) { StripRowOverlay(strip, index, row, colors) }
         }
     }
 }
 
-/** The rows in view that are not pictures. Reading the layout version makes the answer follow a relayout. */
-private fun StripController.specialRowsView(): List<Int> {
+/**
+ * The rows in view that are not pictures, each with its row. A stitched chapter can put its break at the index the end block had,
+ * and comparing indexes alone left the old end block on screen.
+ */
+private fun StripController.specialRowsView(): List<Pair<Int, StripRow>> {
     @Suppress("UNUSED_VARIABLE")
     val version = layoutVersion
-    return specialRowsInView()
+    return specialRowsInView().mapNotNull { index -> rows.getOrNull(index)?.let { index to it } }
 }
 
 @Composable

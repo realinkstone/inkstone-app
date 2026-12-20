@@ -234,6 +234,6 @@ public class TrackingViewModel internal constructor(
         )
 
     private companion object {
-        const val NEEDS_ACCOUNT = "Sign in to your Boundless account to connect a tracker."
+        const val NEEDS_ACCOUNT = "Sign in to connect a tracker."
     }
 }

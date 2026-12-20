@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkImage
@@ -53,6 +54,7 @@ import app.inkstone.ui.ink.InkPageHead
 import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkRow
 import app.inkstone.ui.ink.InkSearchField
+import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkSpace
 import app.inkstone.ui.ink.InkSwitch
 import app.inkstone.ui.ink.InkText
@@ -121,132 +123,139 @@ internal fun ExtensionsPage(nav: InkNavigator) {
         vm.onEvent(SourcesHomeEvent.AddRepo)
     }
     val host = LocalInkstoneHost.current
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
-        item {
-            InkPageHead(
-                kicker = "${state.installedCount} installed",
-                lead = "Your sources,",
-                seal = "your choice.",
-                note = "Inkstone comes with no extensions. Add a repository you trust, then install the sources you want from it.",
-                modifier = Modifier.padding(top = 20.dp, bottom = 20.dp),
-            ) {
-                InkIconButton(InkIcons.Refresh, "Check for updates", { vm.onEvent(SourcesHomeEvent.CheckForUpdates) })
-            }
-        }
-        item { InkKicker("Repositories", Modifier.padding(start = InkSpace.Gutter, bottom = 10.dp)) }
-        items(state.repos, key = { "repo-" + it.url }) { repo ->
-            InkCard(
-                Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter, vertical = 5.dp),
-                onClick = { nav.push(InkPage.Catalog(repo.url)) },
-                padding = PaddingValues(14.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RepoIcon(repo.url, repo.name)
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        BasicText(repo.name, style = InkText.title(), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        BasicText(
-                            repo.url.removePrefix("https://"),
-                            style = InkText.small(),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    InkButton("Browse", { nav.push(InkPage.Catalog(repo.url)) }, kind = InkButtonKind.Ghost)
-                    InkIconButton(
-                        InkIcons.Close,
-                        "Remove ${repo.name}",
-                        { vm.onEvent(SourcesHomeEvent.RemoveRepo(repo.url)) },
-                        tint = Ink.colors.muted,
-                    )
-                }
-            }
-        }
-        item(key = "add-repo") {
-            Column(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    InkSearchField(
-                        state.addRepoUrl,
-                        { vm.onEvent(SourcesHomeEvent.AddRepoUrlChanged(it)) },
-                        "Repository address",
-                        Modifier.weight(1f),
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    InkButton(
-                        "Add",
-                        { vm.onEvent(SourcesHomeEvent.AddRepo) },
-                        icon = InkIcons.Plus,
-                        enabled = state.addRepoUrl.isNotBlank(),
-                    )
-                }
-                state.addRepoError?.let {
-                    Spacer(Modifier.height(6.dp))
-                    BasicText(it, style = InkText.small().copy(color = Ink.colors.danger))
-                }
-            }
-        }
-        state.pendingRepo?.let { pending ->
-            item(key = "pending-" + pending.url) {
-                PendingRepoCard(
-                    pending,
-                    onAdd = { vm.onEvent(SourcesHomeEvent.ConfirmAddRepo) },
-                    onCancel = { vm.onEvent(SourcesHomeEvent.CancelAddRepo) },
-                )
-            }
-        }
-        if (state.isLoaded && state.repos.isEmpty() && state.pendingRepo == null) {
-            item(key = "where") { WhereToFind { host.openUrl(InkLinks.WEBSITE) } }
-        }
-        item {
-            Column(Modifier.padding(top = 28.dp, bottom = 8.dp)) {
-                InkKicker("Installed", Modifier.padding(start = InkSpace.Gutter, bottom = 10.dp))
-                InkPillTabs(
-                    MEDIUM_NAMES,
-                    MEDIUMS.indexOf(state.mediumFilter),
-                    { vm.onEvent(SourcesHomeEvent.MediumFilterChanged(MEDIUMS[it])) },
-                )
-            }
-        }
-        if (state.isLoaded && state.installed.isEmpty()) {
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
             item {
-                if (state.repos.isEmpty()) {
-                    InkEmpty("Nothing installed", "Add a repository first, then pick the sources you want from it.")
-                } else {
-                    InkEmpty(
-                        "Nothing installed",
-                        "Open a repository and install the sources you want.",
-                        action = "Browse ${state.repos.first().name}",
-                        onAction = { nav.push(InkPage.Catalog(state.repos.first().url)) },
-                    )
+                InkPageHead(
+                    kicker = "${state.installedCount} installed",
+                    lead = "Your sources,",
+                    seal = "your choice.",
+                    note = "Inkstone comes with no extensions. Add a repository you trust, then install the sources you want from it.",
+                    modifier = Modifier.padding(top = 20.dp, bottom = 20.dp),
+                ) {
+                    InkIconButton(InkIcons.Refresh, "Check for updates", { vm.onEvent(SourcesHomeEvent.CheckForUpdates) })
                 }
             }
-        }
-        items(state.installed, key = { it.id }) { source ->
-            InkRow(
-                title = source.name,
-                subtitle = listOfNotNull(source.language?.uppercase(), mediumWord(source.medium), "v${source.version}").joinToString(" · "),
-                onClick = { nav.push(InkPage.Source(source.id)) },
-                leading = { SourceIcon(source.icon, source.name) },
-                trailing = {
-                    Row {
-                        InkIconButton(
-                            InkIcons.Settings,
-                            "${source.name} settings",
-                            { nav.push(InkPage.SourceSettings(source.id)) },
-                            tint = Ink.colors.muted,
-                        )
+            item { InkKicker("Repositories", Modifier.padding(start = InkSpace.Gutter, bottom = 10.dp)) }
+            items(state.repos, key = { "repo-" + it.url }) { repo ->
+                InkCard(
+                    Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter, vertical = 5.dp),
+                    onClick = { nav.push(InkPage.Catalog(repo.url)) },
+                    padding = PaddingValues(14.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RepoIcon(repo.url, repo.name)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            val address = repo.url.removePrefix("https://").trimEnd('/')
+                            BasicText(repo.name, style = InkText.title(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            BasicText(
+                                if (address.equals(repo.name, ignoreCase = true)) "Repository" else address,
+                                style = InkText.small(),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        InkButton("Browse", { nav.push(InkPage.Catalog(repo.url)) }, kind = InkButtonKind.Ghost)
                         InkIconButton(
                             InkIcons.Close,
-                            "Remove ${source.name}",
-                            { vm.onEvent(SourcesHomeEvent.RemoveSource(source.id)) },
+                            "Remove ${repo.name}",
+                            { vm.onEvent(SourcesHomeEvent.RemoveRepo(repo.url)) },
                             tint = Ink.colors.muted,
                         )
                     }
-                },
-            )
+                }
+            }
+            item(key = "add-repo") {
+                Column(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        InkSearchField(
+                            state.addRepoUrl,
+                            { vm.onEvent(SourcesHomeEvent.AddRepoUrlChanged(it)) },
+                            "Repository address",
+                            Modifier.weight(1f),
+                            onSearch = { if (it.isNotBlank()) vm.onEvent(SourcesHomeEvent.AddRepo) },
+                            icon = InkIcons.Globe,
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        InkButton(
+                            "Add",
+                            { vm.onEvent(SourcesHomeEvent.AddRepo) },
+                            icon = InkIcons.Plus,
+                            enabled = state.addRepoUrl.isNotBlank(),
+                        )
+                    }
+                    state.addRepoError?.let {
+                        Spacer(Modifier.height(6.dp))
+                        BasicText(it, style = InkText.small().copy(color = Ink.colors.danger))
+                    }
+                }
+            }
+            state.pendingRepo?.let { pending ->
+                item(key = "pending-" + pending.url) {
+                    PendingRepoCard(
+                        pending,
+                        onAdd = { vm.onEvent(SourcesHomeEvent.ConfirmAddRepo) },
+                        onCancel = { vm.onEvent(SourcesHomeEvent.CancelAddRepo) },
+                    )
+                }
+            }
+            if (state.isLoaded && state.repos.isEmpty() && state.pendingRepo == null) {
+                item(key = "where") { WhereToFind { host.openUrl(InkLinks.WEBSITE) } }
+            }
+            item {
+                Column(Modifier.padding(top = 28.dp, bottom = 8.dp)) {
+                    InkKicker("Installed", Modifier.padding(start = InkSpace.Gutter, bottom = 10.dp))
+                    InkPillTabs(
+                        MEDIUM_NAMES,
+                        MEDIUMS.indexOf(state.mediumFilter),
+                        { vm.onEvent(SourcesHomeEvent.MediumFilterChanged(MEDIUMS[it])) },
+                    )
+                }
+            }
+            if (state.isLoaded && state.installed.isEmpty()) {
+                item {
+                    if (state.repos.isEmpty()) {
+                        InkEmpty("Nothing installed", "Add a repository first, then pick the sources you want from it.")
+                    } else {
+                        InkEmpty(
+                            "Nothing installed",
+                            "Open a repository and install the sources you want.",
+                            action = "Browse ${state.repos.first().name}",
+                            onAction = { nav.push(InkPage.Catalog(state.repos.first().url)) },
+                        )
+                    }
+                }
+            }
+            items(state.installed, key = { it.id }) { source ->
+                InkRow(
+                    title = source.name,
+                    subtitle =
+                        listOfNotNull(source.language?.uppercase(), mediumWord(source.medium), "v${source.version}").joinToString(" · "),
+                    onClick = { nav.push(InkPage.Source(source.id)) },
+                    leading = { SourceIcon(source.icon, source.name) },
+                    trailing = {
+                        Row {
+                            InkIconButton(
+                                InkIcons.Settings,
+                                "${source.name} settings",
+                                { nav.push(InkPage.SourceSettings(source.id)) },
+                                tint = Ink.colors.muted,
+                            )
+                            InkIconButton(
+                                InkIcons.Close,
+                                "Remove ${source.name}",
+                                { vm.onEvent(SourcesHomeEvent.RemoveSource(source.id)) },
+                                tint = Ink.colors.muted,
+                            )
+                        }
+                    },
+                )
+            }
+            // The content choices sit under the installed list, so the sources come first.
+            item(key = "choices") { ContentChoices(settings.content, settings.sources.autoUpdateOnLaunch, settingsVm::onEvent) }
         }
-        // The content choices sit under the installed list, so the sources come first.
-        item(key = "choices") { ContentChoices(settings.content, settings.sources.autoUpdateOnLaunch, settingsVm::onEvent) }
+        PageNote(state.message, Modifier.align(Alignment.BottomCenter)) { vm.onEvent(SourcesHomeEvent.MessageShown(it)) }
     }
 }
 
@@ -258,64 +267,113 @@ internal fun CatalogPage(
 ) {
     val vm = koinViewModel<RepoCatalogViewModel>(key = repoUrl, parameters = { parametersOf(repoUrl) })
     val state by vm.state.collectAsState()
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
-        item {
-            Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
-            Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
-                InkKicker(if (state.totalListed > 0) "${state.totalListed} extensions" else "Catalog")
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+            item {
+                Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
+                Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
+                    InkKicker(if (state.totalListed > 0) "${state.totalListed} extensions" else "Catalog")
+                    Spacer(Modifier.height(8.dp))
+                    InkHeadline(state.repoName.ifEmpty { "Catalog" }, "")
+                    Spacer(Modifier.height(16.dp))
+                    InkSearchField(
+                        state.query,
+                        { vm.onEvent(RepoCatalogEvent.QueryChanged(it)) },
+                        "Search extensions",
+                        Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(12.dp))
+                }
+                InkPillTabs(
+                    MEDIUM_NAMES,
+                    MEDIUMS.indexOf(state.mediumFilter),
+                    { vm.onEvent(RepoCatalogEvent.MediumFilterChanged(MEDIUMS[it])) },
+                )
                 Spacer(Modifier.height(8.dp))
-                InkHeadline(state.repoName.ifEmpty { "Catalog" }, "")
-                Spacer(Modifier.height(16.dp))
-                InkSearchField(state.query, { vm.onEvent(RepoCatalogEvent.QueryChanged(it)) }, "Search extensions", Modifier.fillMaxWidth())
+                // Grouped under language headings: English and Multi first, then the rest A to Z or by how many each has.
+                InkPillTabs(
+                    ORDER_NAMES,
+                    ORDERS.indexOf(state.languageOrder),
+                    { vm.onEvent(RepoCatalogEvent.LanguageOrderChanged(ORDERS[it])) },
+                )
                 Spacer(Modifier.height(12.dp))
             }
-            InkPillTabs(
-                MEDIUM_NAMES,
-                MEDIUMS.indexOf(state.mediumFilter),
-                { vm.onEvent(RepoCatalogEvent.MediumFilterChanged(MEDIUMS[it])) },
-            )
-            Spacer(Modifier.height(8.dp))
-            // Grouped under language headings: English and Multi first, then the rest A to Z or by how many each has.
-            InkPillTabs(ORDER_NAMES, ORDERS.indexOf(state.languageOrder), { vm.onEvent(RepoCatalogEvent.LanguageOrderChanged(ORDERS[it])) })
-            Spacer(Modifier.height(12.dp))
-        }
-        when (state.phase) {
-            CatalogPhase.Loading -> {
-                item {
-                    BasicText("Reading the catalog…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter))
+            when (state.phase) {
+                CatalogPhase.Loading -> {
+                    items(6, key = { "wait-$it" }) { CatalogRowSkeleton() }
                 }
-            }
 
-            CatalogPhase.Failed -> {
-                item {
-                    InkEmpty(
-                        "Could not read it",
-                        state.error?.toString() ?: "The repository did not answer.",
-                        action = "Try again",
-                        onAction = { vm.onEvent(RepoCatalogEvent.Refresh) },
-                    )
+                CatalogPhase.Failed -> {
+                    item {
+                        InkEmpty(
+                            "Could not read it",
+                            state.error?.message?.takeIf { it.isNotBlank() }
+                                ?: "The repository did not answer. Check the address and try again.",
+                            modifier = Modifier.padding(top = 24.dp),
+                            action = "Try again",
+                            onAction = { vm.onEvent(RepoCatalogEvent.Refresh) },
+                        )
+                    }
                 }
-            }
 
-            CatalogPhase.Ready -> {
-                items(state.rows, key = { it.id }) { row ->
-                    Column {
-                        row.groupTitle?.let { title ->
-                            InkKicker("$title · ${row.groupCount}", Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 6.dp))
+                CatalogPhase.Ready -> {
+                    items(state.rows, key = { it.id }) { row ->
+                        Column {
+                            row.groupTitle?.let { title ->
+                                InkKicker(
+                                    "$title · ${row.groupCount}",
+                                    Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 6.dp),
+                                )
+                            }
+                            CatalogRow(row) { vm.onEvent(RepoCatalogEvent.Install(row.id)) }
                         }
-                        CatalogRow(row) { vm.onEvent(RepoCatalogEvent.Install(row.id)) }
                     }
                 }
             }
+            if (state.hiddenRestricted > 0) {
+                item {
+                    BasicText(
+                        if (state.hiddenRestricted == 1) {
+                            "1 restricted extension is hidden by your content settings."
+                        } else {
+                            "${state.hiddenRestricted} restricted extensions are hidden by your content settings."
+                        },
+                        style = InkText.small(),
+                        modifier = Modifier.padding(InkSpace.Gutter),
+                    )
+                }
+            }
         }
-        if (state.hiddenRestricted > 0) {
-            item {
-                BasicText(
-                    "${state.hiddenRestricted} restricted extensions are hidden by your content settings.",
-                    style = InkText.small(),
-                    modifier = Modifier.padding(InkSpace.Gutter),
+        PageNote(state.message, Modifier.align(Alignment.BottomCenter)) { vm.onEvent(RepoCatalogEvent.MessageShown(it)) }
+    }
+}
+
+/** A catalog card's shape while the catalog is read. */
+@Composable
+private fun CatalogRowSkeleton() {
+    val phase = rememberShimmer()
+    InkCard(Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter, vertical = 5.dp), padding = PaddingValues(14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).clip(CircleShape).inkShimmer(phase))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(0.45f)
+                        .height(12.dp)
+                        .clip(CircleShape)
+                        .inkShimmer(phase),
+                )
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    Modifier
+                        .fillMaxWidth(0.3f)
+                        .height(10.dp)
+                        .clip(CircleShape)
+                        .inkShimmer(phase),
                 )
             }
+            Box(Modifier.size(width = 84.dp, height = 46.dp).clip(InkShapes.Pill).inkShimmer(phase))
         }
     }
 }
@@ -342,8 +400,9 @@ private fun CatalogRow(
             }
             Spacer(Modifier.width(10.dp))
             when (row.status) {
+                // A catalog lists hundreds, so Install is quiet and the seal is kept for an update.
                 ListingInstallStatus.NotInstalled -> {
-                    InkButton("Install", onInstall)
+                    InkButton("Install", onInstall, kind = InkButtonKind.Ghost)
                 }
 
                 ListingInstallStatus.UpdateAvailable -> {
@@ -443,10 +502,14 @@ private fun PendingRepoCard(
             Spacer(Modifier.height(14.dp))
             pending.terms.forEachIndexed { i, term ->
                 Row(
-                    Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(InkShapes.Tile)
+                        .inkClickable(role = Role.Checkbox, scale = 1f) { ticked[i] = !ticked[i] }
+                        .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
-                    TickBox(ticked[i]) { ticked[i] = !ticked[i] }
+                    TickBox(ticked[i])
                     Spacer(Modifier.width(12.dp))
                     BasicText(term, style = InkText.small().copy(color = Ink.colors.text), modifier = Modifier.weight(1f))
                 }
@@ -462,10 +525,7 @@ private fun PendingRepoCard(
 }
 
 @Composable
-private fun TickBox(
-    on: Boolean,
-    onToggle: () -> Unit,
-) {
+private fun TickBox(on: Boolean) {
     val c = Ink.colors
     val shape = RoundedCornerShape(6.dp)
     Box(
@@ -473,8 +533,7 @@ private fun TickBox(
             .size(22.dp)
             .clip(shape)
             .background(if (on) c.seal else c.tile)
-            .border(1.dp, if (on) c.seal else c.hairline, shape)
-            .inkClickable(onClick = onToggle),
+            .border(1.dp, if (on) c.seal else c.hairline, shape),
         contentAlignment = Alignment.Center,
     ) {
         if (on) InkIcon(InkIcons.Check, tint = c.onSeal, size = 16.dp)

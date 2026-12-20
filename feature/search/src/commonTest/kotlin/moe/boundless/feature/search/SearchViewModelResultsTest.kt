@@ -6,6 +6,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ContentRating
+import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.MangaStatus
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.SourceSearchPage
@@ -19,6 +21,9 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
 
 class SearchViewModelResultsTest {
+    // Inkstone opens restricted content by default, so the lock is only built on purpose here.
+    private val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
+
     @Test
     fun `a loose source answer is cut down to real matches`() =
         runSearchTab {
@@ -359,7 +364,10 @@ class SearchViewModelResultsTest {
 
     @Test
     fun `a locked source is never asked`() =
-        runSearchTab(sources = listOf(source("a"), testInstalled(id = "r", name = "Restricted", rating = SourceContentRating.Restricted))) {
+        runSearchTab(
+            sources = listOf(source("a"), testInstalled(id = "r", name = "Restricted", rating = SourceContentRating.Restricted)),
+            rules = locked,
+        ) {
             answer("a", manga("1", "Ode A"))
 
             submit("ode")
@@ -370,7 +378,10 @@ class SearchViewModelResultsTest {
 
     @Test
     fun `only locked sources installed says no source can be asked`() =
-        runSearchTab(sources = listOf(testInstalled(id = "r", name = "Restricted", rating = SourceContentRating.Restricted))) {
+        runSearchTab(
+            sources = listOf(testInstalled(id = "r", name = "Restricted", rating = SourceContentRating.Restricted)),
+            rules = locked,
+        ) {
             assertEquals(SearchEmptyReason.NoSourcesToSearch, state.emptyReason)
 
             submit("ode")
@@ -381,7 +392,10 @@ class SearchViewModelResultsTest {
 
     @Test
     fun `a source unlocked later is asked by the next search`() =
-        runSearchTab(sources = listOf(testInstalled(id = "r", name = "Restricted", rating = SourceContentRating.Restricted))) {
+        runSearchTab(
+            sources = listOf(testInstalled(id = "r", name = "Restricted", rating = SourceContentRating.Restricted)),
+            rules = locked,
+        ) {
             answer("r", manga("1", "Ode R"))
             content.unlockEverything()
             settle()

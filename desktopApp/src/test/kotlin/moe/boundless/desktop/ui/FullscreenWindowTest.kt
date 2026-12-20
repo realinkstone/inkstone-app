@@ -8,19 +8,21 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import moe.boundless.core.model.design.LookPlatform
 import moe.boundless.desktop.platform.LocalWindowFrame
 import moe.boundless.desktop.ui.browse.BrowseWorld
 import moe.boundless.desktop.ui.browse.MemoryPreferences
 import moe.boundless.feature.settings.appearance.LookService
-import moe.boundless.feature.shell.AppLinkRequests
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 private const val TIMEOUT = 30_000L
+private const val LEGAL_TEXT = "A reader, not a library"
 
 /**
  * The real window of the app, shell and pages, with a frame that counts what the window is asked: F11 reaches the full screen
@@ -47,6 +49,12 @@ class FullscreenWindowTest {
             }
         }
 
+    // The Legal link at the foot of the sidebar pushes a page over the tabs.
+    private fun ComposeUiTest.openLegal() {
+        onNodeWithText("Legal").performClick()
+        waitUntil(timeoutMillis = TIMEOUT) { onAllNodesWithText(LEGAL_TEXT).fetchSemanticsNodes().isNotEmpty() }
+    }
+
     private fun press(
         environment: DesktopEnvironment,
         key: Key,
@@ -68,11 +76,8 @@ class FullscreenWindowTest {
 
     @Test
     fun `F11 works the same over a page that was opened on top of the tabs`() =
-        withApp { environment, frame, world ->
-            world.koin.get<AppLinkRequests>().offer("boundless://updates")
-            waitUntil(timeoutMillis = TIMEOUT) {
-                onAllNodesWithText("New chapters from your library show up here, newest first.").fetchSemanticsNodes().isNotEmpty()
-            }
+        withApp { environment, frame, _ ->
+            openLegal()
 
             assertTrue(press(environment, Key.F11))
             waitForIdle()
@@ -82,11 +87,8 @@ class FullscreenWindowTest {
 
     @Test
     fun `Escape gives the screen back first and the page stays`() =
-        withApp { environment, frame, world ->
-            world.koin.get<AppLinkRequests>().offer("boundless://updates")
-            waitUntil(timeoutMillis = TIMEOUT) {
-                onAllNodesWithText("New chapters from your library show up here, newest first.").fetchSemanticsNodes().isNotEmpty()
-            }
+        withApp { environment, frame, _ ->
+            openLegal()
             press(environment, Key.F11)
             waitForIdle()
             assertTrue(frame.fullscreen)
@@ -96,9 +98,6 @@ class FullscreenWindowTest {
 
             assertFalse(frame.fullscreen)
             assertEquals(2, frame.toggles)
-            assertTrue(
-                onAllNodesWithText("New chapters from your library show up here, newest first.").fetchSemanticsNodes().isNotEmpty(),
-                "the page is still open",
-            )
+            assertTrue(onAllNodesWithText(LEGAL_TEXT).fetchSemanticsNodes().isNotEmpty(), "the page is still open")
         }
 }

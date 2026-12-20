@@ -614,4 +614,20 @@ public object InkIcons {
             lineTo(7.5f, 19.5f)
             close()
         }
+
+    /** A screen open at its lower corner, with waves rising from it: play on a TV. */
+    public val Cast: ImageVector =
+        icon("cast") {
+            moveTo(4f, 9f)
+            lineTo(4f, 5f)
+            lineTo(20f, 5f)
+            lineTo(20f, 19f)
+            lineTo(14f, 19f)
+            moveTo(4f, 17.5f)
+            arcTo(1.5f, 1.5f, 0f, isMoreThanHalf = false, isPositiveArc = true, x1 = 5.5f, y1 = 19f)
+            moveTo(4f, 14.5f)
+            arcTo(4.5f, 4.5f, 0f, isMoreThanHalf = false, isPositiveArc = true, x1 = 8.5f, y1 = 19f)
+            moveTo(4f, 11.5f)
+            arcTo(7.5f, 7.5f, 0f, isMoreThanHalf = false, isPositiveArc = true, x1 = 11.5f, y1 = 19f)
+        }
 }

@@ -22,13 +22,15 @@ import java.net.http.HttpClient
 import java.time.Duration
 
 /**
- * The desktop player with TVs added: it plays on this computer through [local] (AVPlayer on a Mac) until a TV is chosen, then the
- * TV plays and the same controls drive it. Where there is no local player (Windows, Linux) the TV is the only way to watch.
+ * The desktop player with TVs added: it plays on this computer through [local] (AVPlayer on a Mac, libmpv on Windows and Linux)
+ * until a TV is chosen, then the TV plays and the same controls drive it. Where there is no local player the TV is the only way to
+ * watch, and [missing] says what would bring one.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class CastingInkVideo(
     val local: InkVideo?,
     private val scope: CoroutineScope,
+    private val missing: String? = null,
 ) : InkVideo {
     private val http =
         HttpClient
@@ -39,7 +41,7 @@ internal class CastingInkVideo(
     private val relay = CastRelay(http)
     private val found = MutableStateFlow<List<InkScreen>>(emptyList())
     private var renderers = emptyMap<String, Renderer>()
-    private val remote = MutableStateFlow(InkVideoState(buffering = false, needsScreen = local == null))
+    private val remote = MutableStateFlow(alone())
     private val casting = MutableStateFlow(false)
     private var target: DlnaRenderer? = null
     private var loaded: Loaded? = null
@@ -68,7 +70,7 @@ internal class CastingInkVideo(
         when {
             tv != null -> cast(tv, startMs)
             local != null -> local.load(stream, startMs, title, episode)
-            else -> remote.update { InkVideoState(buffering = false, needsScreen = true) }
+            else -> remote.value = alone()
         }
     }
 
@@ -130,7 +132,7 @@ internal class CastingInkVideo(
             if (local != null) {
                 local.load(now.stream, from, now.title, now.episode)
             } else {
-                remote.value = InkVideoState(buffering = false, needsScreen = true)
+                remote.value = alone()
             }
             return
         }
@@ -233,7 +235,11 @@ internal class CastingInkVideo(
     fun close() {
         poll?.cancel()
         relay.close()
+        (local as? AutoCloseable)?.close()
     }
+
+    /** The state with no TV chosen: nothing, or the TV choice where this computer has no player. */
+    private fun alone() = InkVideoState(buffering = false, needsScreen = local == null, missingPlayer = missing?.takeIf { local == null })
 
     private companion object {
         fun mimeOf(url: String): String {

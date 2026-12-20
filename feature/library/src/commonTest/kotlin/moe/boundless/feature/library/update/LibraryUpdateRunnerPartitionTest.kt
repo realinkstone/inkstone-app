@@ -11,6 +11,8 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
+import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.library.LibraryUpdateProgress
@@ -50,6 +52,8 @@ class LibraryUpdateRunnerPartitionTest {
             }
             h.serve("off") { error("never asked") }
             h.serve("adult") { error("never asked") }
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            h.content.set(ContentRules(ContentSettings(unrestrictedUnlocked = false)))
 
             val report = h.report()
 

@@ -15,8 +15,8 @@ class MintTintTest {
     }
 
     @Test
-    fun `an unknown or missing id is gold`() {
-        assertEquals(AccentPalettes.MINT_GOLD, AccentPalettes.mintTint(null))
-        assertEquals(AccentPalettes.MINT_GOLD, AccentPalettes.mintTint("boundless"))
+    fun `an unknown or missing id is the seal red`() {
+        assertEquals(AccentPalettes.MINT_SEAL, AccentPalettes.mintTint(null))
+        assertEquals(AccentPalettes.MINT_SEAL, AccentPalettes.mintTint("boundless"))
     }
 }

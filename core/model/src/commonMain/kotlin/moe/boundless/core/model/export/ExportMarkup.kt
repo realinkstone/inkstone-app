@@ -417,7 +417,7 @@ hr.orn { width: 3em; border: 0; border-top: 1px solid currentColor; opacity: 0.4
     /** The title page: the title, the author, the genres, the summary and where the book was made. */
     public fun titlePageXhtml(
         meta: ExportMetadata,
-        madeWith: String = "Exported from Boundless",
+        madeWith: String = "Exported from Inkstone",
     ): String {
         val body = StringBuilder("<section epub:type=\"titlepage\" class=\"front\">\n")
         body.append("<h1>${xmlEscape(meta.title)}</h1>\n<hr class=\"orn\"/>\n")
@@ -493,7 +493,7 @@ hr.orn { width: 3em; border: 0; border-top: 1px solid currentColor; opacity: 0.4
         meta: ExportMetadata,
         width: Int,
         height: Int,
-        madeWith: String = "Exported from Boundless",
+        madeWith: String = "Exported from Inkstone",
     ): String {
         val body = StringBuilder("<h1>${xmlEscape(meta.title)}</h1>\n<div class=\"rule\"></div>\n")
         meta.author

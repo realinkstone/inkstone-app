@@ -377,7 +377,7 @@ class BackupReaderTest {
                 },
             ).header().failureMessage()
 
-        val sentence = { shown: String -> "This backup is from a version of Boundless this build doesn't understand (version $shown)." }
+        val sentence = { shown: String -> "This backup is from a newer version than this build understands (version $shown)." }
         assertEquals(sentence("99"), refusal("99"))
         assertEquals(sentence("0"), refusal("0"))
         assertEquals(sentence("-1"), refusal("-1"))
@@ -406,7 +406,7 @@ class BackupReaderTest {
         for (text in listOf("[]", "[1, 2]", "\"text\"", "5", "null", "true")) {
             val failure = readerOf(text).inventory()
             assertIs<Outcome.Failure>(failure, text)
-            assertEquals(AppError.InvalidInput("That file is not a Boundless backup."), failure.error, text)
+            assertEquals(AppError.InvalidInput("That file is not a backup Inkstone reads."), failure.error, text)
         }
     }
 

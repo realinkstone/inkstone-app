@@ -2,6 +2,7 @@ package moe.boundless.feature.social
 
 import androidx.lifecycle.ViewModelStore
 import kotlinx.coroutines.test.advanceUntilIdle
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
 import moe.boundless.core.model.ContentSettings
@@ -35,6 +36,9 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
+
+// Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+private val HIDE_MATURE = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
 
 private val CLOCK =
     object : Clock {
@@ -269,7 +273,7 @@ class SharesTest {
             val shares = FakeShares()
             shares.inbox = listOf(titleShare("a", rating = ContentRating.Mature), titleShare("b"))
             shares.outbox = shares.inbox
-            val vm = inboxVm(store, shares, FakeContentAccess())
+            val vm = inboxVm(store, shares, FakeContentAccess(HIDE_MATURE))
             d.scheduler.advanceUntilIdle()
             assertEquals(
                 listOf("b"),
@@ -506,10 +510,7 @@ class SharesTest {
                 mature.vm.state.value.navRequest
                     ?.destination,
             )
-            mature.content.set(
-                moe.boundless.core.model
-                    .ContentRules(ContentSettings(), signedIn = false),
-            )
+            mature.content.set(HIDE_MATURE)
             d.scheduler.advanceUntilIdle()
             assertTrue(mature.vm.state.value.hidden)
             assertFalse(mature.vm.state.value.blurred)
@@ -657,7 +658,7 @@ class SharesTest {
                     titleShare("c", rating = ContentRating.Mature, opened = 5),
                 )
             shares.unopened = 2
-            val vm = inboxVm(store, shares)
+            val vm = inboxVm(store, shares, FakeContentAccess(HIDE_MATURE))
             d.scheduler.advanceUntilIdle()
             assertEquals(
                 listOf("b"),
@@ -695,7 +696,8 @@ class SharesTest {
     fun `a locked source is not available and its card opens nothing and shows no cover`() =
         runSocialTest { d ->
             val rig = CardRig(lockedSource = true)
-            rig.content.set(ContentRules())
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            rig.content.set(ContentRules(ContentSettings(unrestrictedUnlocked = false)))
             d.scheduler.advanceUntilIdle()
             assertFalse(rig.vm.state.value.sourceAvailable)
             assertTrue(rig.vm.state.value.canFind)

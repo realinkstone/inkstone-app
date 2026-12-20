@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.runTest
 import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.InstalledSource
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.library.LibraryContentSettings
@@ -42,10 +43,14 @@ class ShellGatesTest {
     fun `the gate follows the rules the actions and the installed sources`() =
         runTest {
             gates.flow.test {
-                assertEquals(ContentAction.Hide, awaitItem().actionOf(SRC, ContentRating.Mature))
-
-                content.set(ContentRules(signedIn = true))
                 assertEquals(ContentAction.Blur, awaitItem().actionOf(SRC, ContentRating.Mature))
+
+                actions.setAction(ContentRating.Restricted, ContentAction.Show)
+                assertEquals(ContentAction.Show, awaitItem().actionOf(SRC, ContentRating.Restricted))
+
+                // Inkstone opens restricted content by default, so the lock is built on purpose.
+                content.set(ContentRules(ContentSettings(unrestrictedUnlocked = false)))
+                assertEquals(ContentAction.Hide, awaitItem().actionOf(SRC, ContentRating.Restricted))
 
                 actions.setAction(ContentRating.Mature, ContentAction.Show)
                 assertEquals(ContentAction.Show, awaitItem().actionOf(SRC, ContentRating.Mature))

@@ -185,7 +185,8 @@ internal object AppInstaller {
 
     private fun readText(url: String): String = open(url).inputStream.use { it.readBytes().decodeToString() }
 
-    private fun install(
+    /** Hands a verified APK to the system installer, or opens the page where the person allows Inkstone to install apps. */
+    internal fun install(
         context: Context,
         file: File,
     ) {

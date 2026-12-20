@@ -162,22 +162,19 @@ class CatalogInstallFlowTest {
         }
 
     @Test
-    fun `a restricted listing stays out of the catalog and cannot be installed until restricted content is unlocked`() =
+    fun `a restricted listing stays out of the catalog until the reader chooses to show restricted sources`() =
         flowTest { graph ->
             val adult = flow.copy(id = "adult", name = "Adult Source", rating = "adult")
             graph.publish(flow)
             graph.publish(adult)
             val catalog = graph.repoCatalog()
 
-            val locked = catalog.await("the manifest") { it.phase == CatalogPhase.Ready }
-            assertEquals(listOf("flow"), locked.rows.map { it.id })
-            assertEquals(1, locked.hiddenRestricted)
-
-            val refused = graph.installer.install(REPO_URL, graph.listing("adult"))
-            assertIs<AppError.Blocked>(refused.error())
+            val hidden = catalog.await("the manifest") { it.phase == CatalogPhase.Ready }
+            assertEquals(listOf("flow"), hidden.rows.map { it.id })
+            assertEquals(1, hidden.hiddenRestricted)
             assertNull(graph.installed.get("adult"))
 
-            graph.contentPreferences.setUnrestrictedUnlocked(true)
+            // Inkstone has no unlock: the choice alone brings the listing in.
             graph.contentPreferences.setShowAdultSources(true)
             val open = catalog.await("the restricted listing to show") { state -> state.rows.any { it.id == "adult" } }
             assertEquals(listOf("adult", "flow"), open.rows.map { it.id }.sorted())

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="493" height="58" viewBox="0 0 493 58">
+  <!-- The strip at the top of the MSI's middle pages. WiX writes black text from the left, so it stays paper with the app icon at the right. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2520"/>
+      <stop offset="1" stop-color="#14110e"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#ece3d0"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#d9503f"/>
+      <stop offset="1" stop-color="#a92e22"/>
+    </radialGradient>
+  </defs>
+  <rect width="493" height="58" fill="#fbf6ea"/>
+  <g transform="translate(439 8) scale(0.05)">
+    <rect x="16" y="16" width="824" height="824" rx="185" fill="url(#plate)"/>
+    <path d="M 404 148 C 326 268 234 386 234 512 A 170 170 0 0 0 574 512 C 574 386 482 268 404 148 Z" fill="url(#drop)"/>
+    <circle cx="556" cy="606" r="112" fill="#14110e"/>
+    <circle cx="556" cy="606" r="96" fill="url(#seal)"/>
+  </g>
+</svg>

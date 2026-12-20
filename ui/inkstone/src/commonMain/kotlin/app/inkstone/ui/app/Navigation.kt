@@ -28,8 +28,10 @@ public enum class InkTab(
 
 /** A page pushed over a tab. */
 public sealed interface InkPage {
+    /** A source's own titles. [genre] is a genre tapped on a title page: the source opens filtered to it. */
     public data class Source(
         val sourceId: String,
+        val genre: String? = null,
     ) : InkPage
 
     public data class Series(

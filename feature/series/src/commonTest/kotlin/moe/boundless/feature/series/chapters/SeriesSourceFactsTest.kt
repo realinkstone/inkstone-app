@@ -14,6 +14,9 @@ import kotlin.test.assertTrue
 class SeriesSourceFactsTest {
     private val unlocked = ContentRules(ContentSettings(unrestrictedUnlocked = true))
 
+    // Inkstone opens restricted content by default, so the lock is only built on purpose here.
+    private val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
+
     private fun source(
         enabled: Boolean = true,
         rating: SourceContentRating = SourceContentRating.Safe,
@@ -39,13 +42,14 @@ class SeriesSourceFactsTest {
     fun `a restricted source is closed until restricted content is unlocked`() {
         val restricted = source(rating = SourceContentRating.Restricted)
 
-        assertFalse(isOpenable(restricted, ContentRules()))
+        assertFalse(isOpenable(restricted, locked))
         assertTrue(isOpenable(restricted, unlocked))
+        assertTrue(isOpenable(restricted, ContentRules()))
     }
 
     @Test
     fun `a source the reader raised to restricted is closed while locked`() {
-        assertFalse(isOpenable(source(override = SourceContentRating.Restricted), ContentRules()))
+        assertFalse(isOpenable(source(override = SourceContentRating.Restricted), locked))
     }
 
     @Test

@@ -19,6 +19,9 @@ import kotlin.test.assertNull
 class ShellContinueButtonTest {
     private fun ShellFixture.button(): ContinueButton? = state.continueButton
 
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = LibraryContentSettings(matureAction = ContentAction.Hide)
+
     @Test
     fun `the button offers the newest title and its chapter`() =
         runShellTest {
@@ -106,7 +109,7 @@ class ShellContinueButtonTest {
     @Test
     fun `no button when every title is hidden`() =
         runShellTest {
-            val shell = ShellFixture(withButton)
+            val shell = ShellFixture(withButton, libraryActions = hideMature)
             shell.read(record("a", at = 2_000, rating = ContentRating.Restricted), record("b", at = 1_000, rating = ContentRating.Mature))
             onPhone(shell)
 
@@ -128,25 +131,30 @@ class ShellContinueButtonTest {
         }
 
     @Test
-    fun `a mature title is hidden for a signed out reader and only blurred for a signed in one`() =
+    fun `a mature title that is only blurred is offered signed in or not`() =
         runShellTest {
             val shell = ShellFixture(withButton)
             shell.read(record("mature", at = 2_000, rating = ContentRating.Mature), record("plain", at = 1_000))
             onPhone(shell)
-            assertEquals("Title plain", shell.button()?.title)
+            // Blur is a cover treatment and the button has no cover: the title still shows, as in the Flutter pill.
+            assertEquals("Title mature", shell.button()?.title)
 
             shell.content.set(ContentRules(signedIn = true))
             advanceUntilIdle()
 
-            // Blur is a cover treatment and the button has no cover: the title still shows, as in the Flutter pill.
             assertEquals("Title mature", shell.button()?.title)
+
+            shell.libraryContent.setAction(ContentRating.Mature, ContentAction.Hide)
+            advanceUntilIdle()
+
+            assertEquals("Title plain", shell.button()?.title)
         }
 
     @Test
     fun `a source the reader raised to mature hides the titles it has no rating for`() =
         runShellTest {
             val raised = testInstalled(SRC, rating = SourceContentRating.Safe, ratingOverride = SourceContentRating.Mature)
-            val shell = ShellFixture(withButton, sources = listOf(raised))
+            val shell = ShellFixture(withButton, libraryActions = hideMature, sources = listOf(raised))
             shell.read(record("a", at = 2_000), record("b", at = 1_000, source = "gone"))
             onPhone(shell)
 
@@ -157,7 +165,7 @@ class ShellContinueButtonTest {
     @Test
     fun `a title of a source that is gone is judged by its own rating`() =
         runShellTest {
-            val shell = ShellFixture(withButton, sources = emptyList())
+            val shell = ShellFixture(withButton, libraryActions = hideMature, sources = emptyList())
             shell.read(
                 record("mature", at = 2_000, source = "gone", rating = ContentRating.Mature),
                 record("plain", at = 1_000, source = "gone"),

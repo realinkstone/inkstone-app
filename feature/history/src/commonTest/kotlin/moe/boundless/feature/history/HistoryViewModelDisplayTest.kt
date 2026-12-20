@@ -1,11 +1,13 @@
 package moe.boundless.feature.history
 
 import kotlinx.coroutines.flow.first
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
 import moe.boundless.core.model.library.HistoryClearRange
 import moe.boundless.core.model.library.HistoryLibraryScope
 import moe.boundless.core.model.library.HistorySortOrder
+import moe.boundless.core.model.library.LibraryContentSettings
 import moe.boundless.feature.history.grouping.HistoryFixture
 import moe.boundless.feature.history.grouping.at
 import moe.boundless.feature.history.grouping.hoursAgo
@@ -97,7 +99,8 @@ class HistoryViewModelDisplayTest {
     @Test
     fun `a title the rules hide leaves the list only`() =
         runHistoryTest { dispatcher ->
-            val f = HistoryFixture(dispatcher, rules = ContentRules(signedIn = false))
+            val hideMature = LibraryContentSettings(matureAction = ContentAction.Hide)
+            val f = HistoryFixture(dispatcher, rules = ContentRules(signedIn = false), libraryActions = hideMature)
             f.read(rec("Alpha", at(2026, 6, 17, 0, 0), rating = ContentRating.Mature), rec("Bravo", at(2026, 6, 16, 12)))
             f.settle()
 

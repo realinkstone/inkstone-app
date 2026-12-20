@@ -19,7 +19,7 @@ public object ErrorReport {
             appendLine("Current time: ${stamp(nowEpochMillis)}")
             appendLine()
             if (entries.any { it.source != null }) {
-                appendLine("Entries marked [source] came from an installed source, not from Boundless.")
+                appendLine("Entries marked [source] came from an installed source, not from Inkstone.")
                 appendLine()
             }
             appendLine("--------- beginning of log (${entries.size} ${if (entries.size == 1) "entry" else "entries"}, newest first)")

@@ -1,9 +1,10 @@
-// Boundless web setup: the engine. Everything that finds, downloads, checks and installs Boundless lives here; the window
-// (Ui.cs) and the command line (Program.cs) only drive it and show what it reports. Port of the tested PowerShell installer.
+// Inkstone Setup: the engine. Everything that finds, downloads, checks and installs Inkstone lives here; the window (Ui.cs) and
+// the command line (Program.cs) only drive it and show what it reports.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Management;
 using System.Net;
@@ -18,7 +19,7 @@ using System.Web.Script.Serialization;
 using System.Xml.Linq;
 using Microsoft.Win32;
 
-namespace Boundless.Setup
+namespace Inkstone.Setup
 {
     internal enum StageState { Pending, Active, Done, Error }
 
@@ -28,11 +29,12 @@ namespace Boundless.Setup
 
     internal static class Const
     {
-        // The repo as GitHub names it now. It was BoundlessReader/Boundless until 2026-11-12; GitHub answers to the old name too, but the
-        // addresses it sends for the files carry the new one.
-        public const string Repo = "BoundlessReader/BoundlessReader";
-        public const string OldRepo = "BoundlessReader/Boundless";
-        public const string Discord = "https://discord.gg/BDbk4AYV72";
+        public const string Repo = "realinkstone/inkstone-app";
+        public const string Discord = "https://discord.gg/6pX2XgFYcs";
+        public const string AppName = "Inkstone";
+        public const string AppExe = "Inkstone.exe";
+        // The Windows installer on the release page, for example inkstone-v0.1.0-windows-x64.msi.
+        public const string MsiPattern = @"^inkstone-v.*-windows-x64\.msi$";
         public static readonly string Version = ReadVersion();
 
         private static string ReadVersion()
@@ -43,16 +45,16 @@ namespace Boundless.Setup
                 if (a != null) return a.InformationalVersion;
             }
             catch { }
-            return "3.4.0";
+            return "0.1.0";
         }
     }
 
     internal sealed class Options
     {
-        public bool Silent, Demo, DemoFail, Check, Reinstall, Uninstall, NoLaunch, Auto, NoApi, VcForce, VcDryRun, Help, NoMotion, VerifyOnly;
+        public bool Silent, Demo, DemoFail, Check, Reinstall, Uninstall, NoLaunch, Auto, NoApi, VcForce, VcDryRun, Help, NoMotion, VerifyOnly, Licenses;
         public string DemoScenario = "update";
         public double DemoSpeed = 1.0;
-        public string Dir, Msi, LogPath, Fit, Proxy;
+        public string Dir, Msi, LogPath, Fit, Proxy, SelfTest;
         public List<string> Unknown = new List<string>();
 
         public static Options Parse(string[] args)
@@ -85,6 +87,8 @@ namespace Boundless.Setup
                     case "--no-api": o.NoApi = true; break;
                     case "--no-motion": o.NoMotion = true; break;
                     case "--verify-only": o.VerifyOnly = true; break;
+                    case "--licenses": o.Licenses = true; break;
+                    case "--selftest": o.SelfTest = next() ?? "."; break;
                     case "--proxy": o.Proxy = next(); break;
                     case "--vc-force": o.VcForce = true; break;
                     case "--vc-dryrun": o.VcDryRun = true; break;
@@ -180,6 +184,29 @@ namespace Boundless.Setup
         }
     }
 
+    internal static class Dirs
+    {
+        public static string Full(string p)
+        {
+            try { return Path.GetFullPath(p).TrimEnd('\\') + "\\"; }
+            catch { return (p ?? "").TrimEnd('\\') + "\\"; }
+        }
+
+        // True when the two folders are the same, or one holds the other.
+        public static bool Overlap(string a, string b)
+        {
+            if (string.IsNullOrWhiteSpace(a) || string.IsNullOrWhiteSpace(b)) return false;
+            string x = Full(a), y = Full(b);
+            return x.StartsWith(y, StringComparison.OrdinalIgnoreCase) || y.StartsWith(x, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool Same(string a, string b)
+        {
+            if (string.IsNullOrWhiteSpace(a) || string.IsNullOrWhiteSpace(b)) return false;
+            return string.Equals(Full(a), Full(b), StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
     internal static class Net
     {
         public static void Init()
@@ -198,7 +225,7 @@ namespace Boundless.Setup
         public static HttpWebRequest Open(string url, int timeoutMs)
         {
             var rq = (HttpWebRequest)WebRequest.Create(url);
-            rq.UserAgent = "boundless-websetup/" + Const.Version;
+            rq.UserAgent = "inkstone-setup/" + Const.Version;
             rq.Timeout = timeoutMs;
             rq.ReadWriteTimeout = timeoutMs;
             rq.AutomaticDecompression = DecompressionMethods.None;
@@ -263,13 +290,14 @@ namespace Boundless.Setup
 
     internal sealed class Installed
     {
-        public bool Found, Legacy;
-        public string Version, Code, Dir, Exe;
+        public bool Found;
+        // Version is the MSI's product version (major.minor.build), AppVersion the version the app itself reports (the release tag).
+        public string Version, AppVersion, Code, Dir, Exe;
         public int Build;
 
-        public static Installed Detect(string defaultDir)
+        public static Installed Detect(params string[] guesses)
         {
-            var r = new Installed { Dir = defaultDir, Exe = Path.Combine(defaultDir, "Reader.exe") };
+            var r = new Installed { Dir = guesses[0], Exe = Path.Combine(guesses[0], Const.AppExe) };
             var views = new[]
             {
                 new KeyValuePair<RegistryHive, RegistryView>(RegistryHive.CurrentUser, RegistryView.Registry64),
@@ -278,6 +306,7 @@ namespace Boundless.Setup
             };
             foreach (var v in views)
             {
+                if (r.Found) break;
                 try
                 {
                     using (var bk = RegistryKey.OpenBaseKey(v.Key, v.Value))
@@ -291,44 +320,76 @@ namespace Boundless.Setup
                                 if (sk == null) continue;
                                 string dn = sk.GetValue("DisplayName") as string;
                                 string us = sk.GetValue("UninstallString") as string;
-                                if (dn == null || !(dn.Equals("Reader", StringComparison.OrdinalIgnoreCase) || dn.Equals("Boundless", StringComparison.OrdinalIgnoreCase))) continue;
+                                if (dn == null || !dn.Equals(Const.AppName, StringComparison.OrdinalIgnoreCase)) continue;
                                 if (us == null || us.IndexOf("MsiExec", StringComparison.OrdinalIgnoreCase) < 0) continue;
                                 r.Found = true;
                                 r.Version = Convert.ToString(sk.GetValue("DisplayVersion"));
                                 var m = Regex.Match(us, @"(\{[0-9A-Fa-f-]{36}\})");
                                 if (m.Success) r.Code = m.Groups[1].Value;
                                 string loc = sk.GetValue("InstallLocation") as string;
-                                string icon = sk.GetValue("DisplayIcon") as string;
                                 if (!string.IsNullOrWhiteSpace(loc)) r.Dir = loc.TrimEnd('\\');
-                                else if (!string.IsNullOrWhiteSpace(icon))
-                                {
-                                    string ip = icon.Split(',')[0].Trim('"');
-                                    if ((ip.EndsWith("Reader.exe", StringComparison.OrdinalIgnoreCase) || ip.EndsWith("Boundless.exe", StringComparison.OrdinalIgnoreCase)) && File.Exists(ip)) r.Dir = Path.GetDirectoryName(ip);
-                                }
+                                break;
                             }
                         }
                     }
                 }
                 catch (Exception e) { Log.Write("registry scan: " + e.Message); }
             }
-            // Reader.exe since the rename; an install from before still has Boundless.exe until the new MSI replaces it.
-            r.Exe = Path.Combine(r.Dir, "Reader.exe");
-            if (!File.Exists(r.Exe) && File.Exists(Path.Combine(r.Dir, "Boundless.exe"))) r.Exe = Path.Combine(r.Dir, "Boundless.exe");
-            if (!r.Found && File.Exists(r.Exe))
+            if (!r.Found || !File.Exists(Path.Combine(r.Dir, Const.AppExe)))
             {
-                r.Found = true;
-                r.Version = FileVersionInfo.GetVersionInfo(r.Exe).ProductVersion;
+                // No uninstall entry, or one without the folder: look for the program in the usual folders.
+                foreach (string g in guesses)
+                {
+                    if (File.Exists(Path.Combine(g, Const.AppExe))) { r.Dir = g; r.Found = true; break; }
+                }
             }
-            string legacyExe = Path.Combine(defaultDir, "boundless.exe");
-            if (File.Exists(Path.Combine(defaultDir, "flutter_windows.dll")))
-            {
-                r.Found = true;
-                r.Legacy = true;
-                if (File.Exists(legacyExe)) r.Version = FileVersionInfo.GetVersionInfo(legacyExe).ProductVersion;
-            }
+            r.Exe = Path.Combine(r.Dir, Const.AppExe);
+            if (r.Found && string.IsNullOrEmpty(r.Version) && File.Exists(r.Exe)) r.Version = FileVersionInfo.GetVersionInfo(r.Exe).ProductVersion;
             var bm = Regex.Match(r.Version ?? "", @"^(\d+)\.(\d+)\.(\d+)");
-            if (bm.Success && !r.Legacy) r.Build = int.Parse(bm.Groups[3].Value);
+            if (bm.Success) r.Build = int.Parse(bm.Groups[3].Value);
+            if (r.Found) r.AppVersion = ReadAppVersion(r.Dir);
             return r;
+        }
+
+        // The version the app reports, from build-info.properties in its main jar. The MSI's own version carries the build number in its
+        // third part (0.1.193 for 0.1.0 build 193), so this is what matches a release tag.
+        internal static string ReadAppVersion(string dir)
+        {
+            try
+            {
+                string app = Path.Combine(dir, "app");
+                if (!Directory.Exists(app)) return null;
+                string jar = null;
+                string cfg = Path.Combine(app, Const.AppName + ".cfg");
+                if (File.Exists(cfg))
+                {
+                    foreach (string line in File.ReadAllLines(cfg))
+                    {
+                        if (!line.StartsWith("app.classpath=", StringComparison.Ordinal)) continue;
+                        string value = line.Substring("app.classpath=".Length).Trim();
+                        string name = value.Substring(value.LastIndexOfAny(new[] { '/', '\\' }) + 1);
+                        if (name.Length > 0 && File.Exists(Path.Combine(app, name))) jar = Path.Combine(app, name);
+                        break;
+                    }
+                }
+                if (jar == null) jar = Directory.GetFiles(app, "desktopApp*.jar").FirstOrDefault();
+                if (jar == null) return null;
+                using (var zip = ZipFile.OpenRead(jar))
+                {
+                    var entry = zip.GetEntry("build-info.properties");
+                    if (entry == null) return null;
+                    using (var sr = new StreamReader(entry.Open(), Encoding.UTF8))
+                    {
+                        string line;
+                        while ((line = sr.ReadLine()) != null)
+                        {
+                            if (line.StartsWith("version=", StringComparison.Ordinal)) return line.Substring(8).Trim();
+                        }
+                    }
+                }
+            }
+            catch (Exception e) { Log.Write("app version not read: " + e.Message); }
+            return null;
         }
     }
 
@@ -372,7 +433,7 @@ namespace Boundless.Setup
                         string d = "";
                         try { if (g["DriverDate"] != null) d = ManagementDateTimeConverter.ToDateTime(Convert.ToString(g["DriverDate"])).ToString("yyyy-MM-dd"); } catch { }
                         r.Gpu.Add(name + " (driver " + Convert.ToString(g["DriverVersion"]) + " " + d + ")");
-                        if (Regex.IsMatch(name ?? "", "Basic Display|Basic Render")) r.GpuNote = "No graphics driver is installed. Update it from Windows Update or NVIDIA, AMD or Intel.";
+                        if (Regex.IsMatch(name ?? "", "Basic Display|Basic Render")) r.GpuNote = "No graphics driver is installed. Update it from Windows Update or from NVIDIA, AMD or Intel.";
                     }
                 }
             }
@@ -478,15 +539,94 @@ namespace Boundless.Setup
         }
     }
 
+    // The MSI removes its whole install folder when an older copy is removed (an update does that too). A copy installed straight from
+    // the MSI sits in %LOCALAPPDATA%\Inkstone, the folder that also holds the library, so before msiexec runs everything in the data folder
+    // that is not part of the program is moved aside, and it is moved back when msiexec is done.
+    internal sealed class Shelter
+    {
+        public readonly string DataDir, KeepDir;
+        private readonly List<string> moved = new List<string>();
+
+        public Shelter(string dataDir)
+        {
+            DataDir = dataDir.TrimEnd('\\');
+            KeepDir = DataDir + " setup keep";
+        }
+
+        public bool Pending { get { return Directory.Exists(KeepDir); } }
+
+        // The program's own files at the top of the install folder: the launcher, its icon, the jars and the runtime.
+        private static bool IsProgram(string name)
+        {
+            string n = name.ToLowerInvariant();
+            return n == "app" || n == "runtime" || n.EndsWith(".exe") || n.EndsWith(".ico") || n.EndsWith(".dll");
+        }
+
+        public void MoveAside()
+        {
+            if (!Directory.Exists(DataDir)) return;
+            if (Pending) Restore();
+            Directory.CreateDirectory(KeepDir);
+            foreach (string entry in Directory.GetFileSystemEntries(DataDir))
+            {
+                string name = Path.GetFileName(entry);
+                if (IsProgram(name)) continue;
+                string to = Path.Combine(KeepDir, name);
+                try
+                {
+                    if (Directory.Exists(entry)) Directory.Move(entry, to);
+                    else File.Move(entry, to);
+                    moved.Add(name);
+                }
+                catch (Exception e)
+                {
+                    Log.Write("could not move " + entry + " aside: " + e.Message);
+                    Restore();
+                    throw new SetupException(4, "A file in the Inkstone folder is in use.", 1, name + " could not be moved, so nothing was changed.", "Close Inkstone and try again.");
+                }
+            }
+            Log.Write("moved " + moved.Count + " item(s) of the data folder to " + KeepDir);
+        }
+
+        // Moves everything back. Anything whose place is taken stays in the keep folder, and the log says so.
+        public List<string> Restore()
+        {
+            var left = new List<string>();
+            if (!Directory.Exists(KeepDir)) return left;
+            try { Directory.CreateDirectory(DataDir); } catch (Exception e) { Log.Write("could not recreate " + DataDir + ": " + e.Message); }
+            foreach (string entry in Directory.GetFileSystemEntries(KeepDir))
+            {
+                string name = Path.GetFileName(entry);
+                string to = Path.Combine(DataDir, name);
+                try
+                {
+                    if (Directory.Exists(to) || File.Exists(to)) { left.Add(name); continue; }
+                    if (Directory.Exists(entry)) Directory.Move(entry, to);
+                    else File.Move(entry, to);
+                }
+                catch (Exception e)
+                {
+                    Log.Write("could not move " + name + " back: " + e.Message);
+                    left.Add(name);
+                }
+            }
+            if (left.Count == 0) { try { Directory.Delete(KeepDir, false); } catch { } }
+            else Log.Write("left in " + KeepDir + ": " + string.Join(", ", left));
+            moved.Clear();
+            Log.Write("data folder restored from " + KeepDir);
+            return left;
+        }
+    }
+
     internal sealed class Engine
     {
-        public static readonly string[] StageNames = { "Check for updates", "Download", "Verify checksum", "Close and back up", "Install", "All set" };
+        public static readonly string[] StageNames = { "Check", "Download", "Verify", "Prepare", "Install", "Done" };
 
         public readonly Options Opt;
         public readonly IReporter R;
         public volatile bool Cancel;
         public volatile bool Installing;
-        public string InstallDir, DataDir, Stamp, DefaultDir;
+        public string InstallDir, DataDir, Stamp, DefaultDir, MsiDefaultDir;
         public Installed Inst = new Installed();
         public Release Latest;
         public Relation Rel;
@@ -494,7 +634,7 @@ namespace Boundless.Setup
         public string Note0 = "";
         public string InstLabel;
         public string LocalMsi;
-        public bool UsedLocal;
+        public bool UsedLocal, AppOpen;
         public int CurStage;
         public readonly Dictionary<int, string> BuildToTag = new Dictionary<int, string>();
         private int keep = 5;
@@ -506,12 +646,13 @@ namespace Boundless.Setup
             R = r;
             Stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
             string local = Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), @"AppData\Local");
-            DefaultDir = Path.Combine(local, @"Programs\Reader");
-            InstallDir = (string.IsNullOrWhiteSpace(o.Dir) ? DefaultDir : o.Dir).TrimEnd('\\');
-            string dd = Environment.GetEnvironmentVariable("BOUNDLESS_DATA_DIR");
-            DataDir = string.IsNullOrWhiteSpace(dd) ? Path.Combine(local, "Boundless") : dd;
+            // Setup installs into Programs\Inkstone, apart from the library. The MSI on its own picks %LOCALAPPDATA%\Inkstone.
+            DefaultDir = Path.Combine(local, @"Programs\" + Const.AppName);
+            MsiDefaultDir = Path.Combine(local, Const.AppName);
+            DataDir = Path.Combine(local, Const.AppName);
+            InstallDir = (string.IsNullOrWhiteSpace(o.Dir) ? DefaultDir : Path.GetFullPath(o.Dir)).TrimEnd('\\');
             int k;
-            if (int.TryParse(Environment.GetEnvironmentVariable("BOUNDLESS_BACKUPS"), out k) && k >= 0) keep = k;
+            if (int.TryParse(Environment.GetEnvironmentVariable("INKSTONE_SETUP_BACKUPS"), out k) && k >= 0) keep = k;
         }
 
         // ---- small helpers -------------------------------------------------------------------------
@@ -569,13 +710,28 @@ namespace Boundless.Setup
             return Regex.Replace(tag ?? "", "^(release-)?v", "");
         }
 
+        // Compares two dotted versions such as 0.1.0 and 0.1.2. False when either is not one.
+        internal static bool TryCompare(string a, string b, out int result)
+        {
+            result = 0;
+            Version x, y;
+            if (!Version.TryParse(Regex.Replace(a ?? "", "[-+ ].*$", ""), out x)) return false;
+            if (!Version.TryParse(Regex.Replace(b ?? "", "[-+ ].*$", ""), out y)) return false;
+            result = x.CompareTo(y);
+            return true;
+        }
+
+        public static bool AppRunning()
+        {
+            return Running().Length > 0;
+        }
+
         // ---- 1. check -------------------------------------------------------------------------------
         public void Check()
         {
-            Log.Write("Boundless Setup " + Const.Version + " on " + Environment.OSVersion.VersionString + ", demo " + Opt.Demo);
-            Log.Write("install dir " + InstallDir + ", data dir " + DataDir);
-            if (Environment.OSVersion.Version.Major < 10) throw new SetupException(0, "Reader needs Windows 10 or later.", 1, "Update Windows, then run setup again.");
-            if (!Environment.Is64BitOperatingSystem) throw new SetupException(0, "Reader for Windows needs a 64-bit PC.", 1);
+            Log.Write("Inkstone Setup " + Const.Version + " on " + Environment.OSVersion.VersionString + ", demo " + Opt.Demo);
+            if (Environment.OSVersion.Version.Major < 10) throw new SetupException(0, "Inkstone needs Windows 10 or later.", 1, "Update Windows, then run setup again.");
+            if (!Environment.Is64BitOperatingSystem) throw new SetupException(0, "Inkstone for Windows needs a 64-bit PC.", 1);
 
             if (Opt.Demo)
             {
@@ -583,8 +739,15 @@ namespace Boundless.Setup
                 return;
             }
 
-            Inst = Installed.Detect(DefaultDir);
-            if (Inst.Found && string.IsNullOrWhiteSpace(Opt.Dir) && !string.IsNullOrEmpty(Inst.Dir) && Directory.Exists(Inst.Dir)) InstallDir = Inst.Dir;
+            Inst = Installed.Detect(DefaultDir, MsiDefaultDir);
+            if (Inst.Found && string.IsNullOrWhiteSpace(Opt.Dir) && !string.IsNullOrEmpty(Inst.Dir) && Directory.Exists(Inst.Dir))
+            {
+                // A copy that shares the library's folder moves to Programs\Inkstone with this install; any other copy stays where it is.
+                InstallDir = Dirs.Overlap(Inst.Dir, DataDir) ? DefaultDir : Inst.Dir.TrimEnd('\\');
+            }
+            if (Dirs.Overlap(InstallDir, DataDir))
+                throw new SetupException(0, "That folder holds your library.", 1, Fmt.ShortPath(InstallDir) + " is where Inkstone keeps your library, so the program cannot go there.", "Pick another folder with --dir, or leave it out.");
+            Log.Write("install dir " + InstallDir + ", data dir " + DataDir);
 
             LocalMsi = FindLocalMsi();
             if (LocalMsi != null) LocalCheck();
@@ -592,11 +755,12 @@ namespace Boundless.Setup
 
             Req = Requirements.Test(InstallDir);
             Log.Write("requirements: " + Req.Summary());
-            if (Req.WinBuild < 17763) throw new SetupException(0, "Reader needs Windows 10 version 1809 or later.", 1, "Update Windows, then run setup again.");
-            if (Req.FreeGb >= 0 && Req.FreeGb < 1.5) throw new SetupException(0, "There is not enough free disk space.", 1, Req.FreeGb.ToString("0.0") + " GB is free on the install drive and 1.5 GB is needed.");
+            if (Req.WinBuild < 17763) throw new SetupException(0, "Inkstone needs Windows 10 version 1809 or later.", 1, "Update Windows, then run setup again.");
+            if (Req.FreeGb >= 0 && Req.FreeGb < 1.0) throw new SetupException(0, "There is not enough free disk space.", 1, Req.FreeGb.ToString("0.0") + " GB is free on the install drive and 1 GB is needed.");
             Note0 = "";
             if (!string.IsNullOrEmpty(Req.GpuNote)) Note0 = Req.GpuNote;
-            else if (!Req.Browser) Note0 = "Microsoft Edge or Chrome was not found. It is only needed for the human check some sources ask for.";
+            else if (!Req.Browser) Note0 = "Microsoft Edge or Chrome was not found. Inkstone fetches its own browser the first time a site needs one.";
+            AppOpen = AppRunning();
             ComputeRelation();
         }
 
@@ -605,25 +769,21 @@ namespace Boundless.Setup
             InstLabel = null;
             if (Inst.Found)
             {
-                if (Inst.Legacy) InstLabel = Inst.Version + " (older app)";
+                if (!string.IsNullOrEmpty(Inst.AppVersion)) InstLabel = Inst.AppVersion;
                 else if (Inst.Build > 0 && BuildToTag.ContainsKey(Inst.Build)) InstLabel = BuildToTag[Inst.Build];
                 else InstLabel = Inst.Version;
             }
-            Log.Write("installed: " + (Inst.Found ? InstLabel + " (product " + Inst.Version + ", code " + Inst.Code + ", legacy " + Inst.Legacy + ")" : "none"));
+            Log.Write("installed: " + (Inst.Found ? InstLabel + " (product " + Inst.Version + ", app " + Inst.AppVersion + ", code " + Inst.Code + ", in " + Inst.Dir + ")" : "none"));
             Log.Write("latest: " + Latest.Version + " (build " + Latest.Build + ", source " + Latest.Source + ")");
             Rel = Relation.Fresh;
-            if (Inst.Found)
-            {
-                if (Inst.Legacy) Rel = Relation.Update;
-                else if (Latest.Build > 0 && Inst.Build > 0)
-                {
-                    if (Inst.Build == Latest.Build) Rel = Relation.Same;
-                    else if (Inst.Build > Latest.Build) Rel = Relation.Newer;
-                    else Rel = Relation.Update;
-                }
-                else if (InstLabel == Latest.Version) Rel = Relation.Same;
-                else Rel = Relation.Update;
-            }
+            if (!Inst.Found) return;
+            int cmp;
+            bool local = Latest.Source == "local";
+            if (local && Latest.Build > 0 && Inst.Build > 0) cmp = Inst.Build.CompareTo(Latest.Build);
+            else if (!local && !string.IsNullOrEmpty(Inst.AppVersion) && TryCompare(Inst.AppVersion, Latest.Version, out cmp)) { }
+            else if (Latest.Build > 0 && Inst.Build > 0) cmp = Inst.Build.CompareTo(Latest.Build);
+            else cmp = InstLabel == Latest.Version ? 0 : -1;
+            Rel = cmp == 0 ? Relation.Same : cmp > 0 ? Relation.Newer : Relation.Update;
         }
 
         private string FindLocalMsi()
@@ -636,11 +796,38 @@ namespace Boundless.Setup
             }
             try
             {
+                // An installer next to setup is used only when a SHA256SUMS.txt beside it vouches for it.
                 string dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-                var found = Directory.GetFiles(dir, "boundless*.msi").OrderByDescending(f => new FileInfo(f).LastWriteTimeUtc).FirstOrDefault();
-                if (found != null) { Log.Write("found an installer next to setup: " + found); return found; }
+                var found = Directory.GetFiles(dir, "inkstone*.msi").OrderByDescending(f => new FileInfo(f).LastWriteTimeUtc).FirstOrDefault();
+                if (found != null)
+                {
+                    if (LocalSum(found) != null) { Log.Write("found an installer next to setup: " + found); return found; }
+                    Log.Write("ignored " + found + ": no SHA256SUMS.txt beside it lists it");
+                }
             }
             catch { }
+            return null;
+        }
+
+        // The SHA-256 that a SHA256SUMS.txt in the same folder gives for the file, or null.
+        private static string LocalSum(string file)
+        {
+            try
+            {
+                string sums = Path.Combine(Path.GetDirectoryName(file), "SHA256SUMS.txt");
+                if (!File.Exists(sums)) return null;
+                return SumFor(File.ReadAllText(sums), Path.GetFileName(file));
+            }
+            catch { return null; }
+        }
+
+        private static string SumFor(string text, string name)
+        {
+            foreach (string line in text.Split('\n'))
+            {
+                var parts = line.Trim().Split(new[] { ' ', '\t', '*' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 2 && parts[parts.Length - 1] == name && Regex.IsMatch(parts[0], "^[0-9A-Fa-f]{64}$")) return parts[0].ToLowerInvariant();
+            }
             return null;
         }
 
@@ -653,9 +840,8 @@ namespace Boundless.Setup
             Latest = new Release
             {
                 Tag = "local", Version = pv ?? "local", AssetName = Path.GetFileName(LocalMsi), Size = new FileInfo(LocalMsi).Length,
-                Build = m.Success ? int.Parse(m.Groups[3].Value) : 0, Source = "local",
+                Build = m.Success ? int.Parse(m.Groups[3].Value) : 0, Source = "local", Digest = LocalSum(LocalMsi),
             };
-            if (Inst.Found && Inst.Build > 0 && Latest.Build > 0 && Inst.Build == Latest.Build) BuildToTag[Inst.Build] = Latest.Version;
         }
 
         private void OnlineCheck()
@@ -693,11 +879,10 @@ namespace Boundless.Setup
             Latest = rel;
         }
 
-        // A file of this project's releases, under the repo's name now or the one it had before the rename.
+        // A file of this project's releases.
         internal static bool IsReleaseUrl(string url)
         {
-            return url.StartsWith("https://github.com/" + Const.Repo + "/releases/download/", StringComparison.Ordinal)
-                || url.StartsWith("https://github.com/" + Const.OldRepo + "/releases/download/", StringComparison.Ordinal);
+            return url.StartsWith("https://github.com/" + Const.Repo + "/releases/download/", StringComparison.Ordinal);
         }
 
         private Release FromApi()
@@ -714,7 +899,7 @@ namespace Boundless.Setup
                 object assets = Obj(rel, "assets");
                 var arr = assets as object[];
                 if (arr == null) continue;
-                object msi = arr.FirstOrDefault(a => Regex.IsMatch(Str(a, "name") ?? "", @"^boundless-v.*-windows-x64\.msi$", RegexOptions.IgnoreCase));
+                object msi = arr.FirstOrDefault(a => Regex.IsMatch(Str(a, "name") ?? "", Const.MsiPattern, RegexOptions.IgnoreCase));
                 if (msi == null) continue;
                 int code = VersionCode(Str(rel, "body"));
                 string tag = Str(rel, "tag_name");
@@ -729,13 +914,15 @@ namespace Boundless.Setup
                 var dm = Regex.Match(digest ?? "", "^sha256:([0-9a-f]{64})$");
                 long size;
                 long.TryParse(Str(msi, "size"), out size);
+                string sumsUrl = sums == null ? null : Str(sums, "browser_download_url");
+                if (sumsUrl != null && !IsReleaseUrl(sumsUrl)) sumsUrl = null;
                 first = new Release
                 {
                     Tag = tag, Version = TagToVersion(tag), AssetName = Str(msi, "name"), AssetUrl = url, Size = size, Build = code,
-                    SumsUrl = sums == null ? null : Str(sums, "browser_download_url"), Digest = dm.Success ? dm.Groups[1].Value : null, Source = "api",
+                    SumsUrl = sumsUrl, Digest = dm.Success ? dm.Groups[1].Value : null, Source = "api",
                 };
             }
-            if (first == null) throw new SetupException(0, "This release has no Windows download yet.", 1, "Try again later, or ask in the Discord.");
+            if (first == null) throw new SetupException(0, "This release has no Windows download yet.", 1, "Try again later, or ask on the Discord.");
             return first;
         }
 
@@ -756,7 +943,7 @@ namespace Boundless.Setup
                 string ver = TagToVersion(tag);
                 if (code > 0) BuildToTag[code] = ver;
                 if (first != null) continue;
-                foreach (string name in new[] { "boundless-" + tag + "-windows-x64.msi", "boundless-v" + ver + "-windows-x64.msi" }.Distinct())
+                foreach (string name in new[] { "inkstone-" + tag + "-windows-x64.msi", "inkstone-v" + ver + "-windows-x64.msi" }.Distinct())
                 {
                     string url = "https://github.com/" + Const.Repo + "/releases/download/" + tag + "/" + name;
                     long size = Net.Probe(url);
@@ -769,7 +956,7 @@ namespace Boundless.Setup
                     break;
                 }
             }
-            if (first == null) throw new SetupException(0, "This release has no Windows download yet.", 1, "Try again later, or ask in the Discord.");
+            if (first == null) throw new SetupException(0, "This release has no Windows download yet.", 1, "Try again later, or ask on the Discord.");
             Log.Write("release from the feed: " + first.Tag + ", " + first.AssetName + ", " + first.Size + " bytes");
             return first;
         }
@@ -778,12 +965,12 @@ namespace Boundless.Setup
         {
             Nap(1400);
             string sc = Opt.DemoScenario;
-            Inst = new Installed { Found = sc != "fresh", Version = "3.4.171", Build = 171, Dir = InstallDir, Exe = Path.Combine(InstallDir, "Reader.exe") };
-            BuildToTag[171] = "3.4.2";
+            Inst = new Installed { Found = sc != "fresh", Version = "0.1.193", AppVersion = "0.1.0", Build = 193, Dir = InstallDir, Exe = Path.Combine(InstallDir, Const.AppExe) };
             Latest = sc == "same"
-                ? new Release { Tag = "v3.4.2", Version = "3.4.2", Build = 171, AssetName = "boundless-v3.4.2-windows-x64.msi", Size = 304149171, Source = "demo" }
-                : new Release { Tag = "v3.5.0", Version = "3.5.0", Build = 180, AssetName = "boundless-v3.5.0-windows-x64.msi", Size = 304149171, Source = "demo" };
+                ? new Release { Tag = "v0.1.0", Version = "0.1.0", Build = 193, AssetName = "inkstone-v0.1.0-windows-x64.msi", Size = 116091188, Source = "demo" }
+                : new Release { Tag = "v0.1.1", Version = "0.1.1", Build = 201, AssetName = "inkstone-v0.1.1-windows-x64.msi", Size = 116091188, Source = "demo" };
             Req = new Requirements { WinBuild = Environment.OSVersion.Version.Build, VcOk = true, VcVersion = "14.44.35211.0", Browser = true, FreeGb = 100 };
+            AppOpen = false;
             ComputeRelation();
         }
 
@@ -795,21 +982,21 @@ namespace Boundless.Setup
             {
                 Status("Checking this PC", "", StatusKind.Text);
                 R.Progress(-1);
-                Stage(0, StageState.Active, "checking this PC");
+                Stage(0, StageState.Active, "Checking this PC");
                 if (Opt.Demo) Nap(900);
                 else PrepareRuntime();
                 ThrowIfCancelled();
-                string label = Rel == Relation.Update ? InstLabel + "  to  " + Latest.Version : "Reader " + Latest.Version;
+                string label = Rel == Relation.Update ? InstLabel + " to " + Latest.Version : "Inkstone " + Latest.Version;
                 Stage(0, StageState.Done, label);
 
-                tmp = Path.Combine(Path.GetTempPath(), "boundless-" + Guid.NewGuid().ToString("N"));
+                tmp = Path.Combine(Path.GetTempPath(), "inkstone-" + Guid.NewGuid().ToString("N"));
                 if (!Opt.Demo) Directory.CreateDirectory(tmp);
-                string msi = Path.Combine(tmp, "Boundless.msi");
+                string msi = Path.Combine(tmp, "Inkstone.msi");
                 double total = Latest.Size;
 
                 // 2. download
-                Stage(1, StageState.Active, "starting");
-                Status("Downloading Reader " + Latest.Version, "0%", StatusKind.Text);
+                Stage(1, StageState.Active, "Starting the download");
+                Status("Downloading Inkstone " + Latest.Version, "0%", StatusKind.Text);
                 R.Progress(0);
                 if (Opt.Demo) DemoDownload(total);
                 else if (UsedLocal)
@@ -821,13 +1008,12 @@ namespace Boundless.Setup
                 Stage(1, StageState.Done, UsedLocal ? "Local file, " + Fmt.Size(total) : Fmt.Size(total));
                 R.Progress(1);
 
-                // 3. verify
+                // 3. verify. Nothing runs that does not match its published SHA-256.
                 ThrowIfCancelled();
-                Stage(2, StageState.Active, "SHA-256");
-                Status("Verifying the download", "", StatusKind.Text);
+                Stage(2, StageState.Active, "Checking the SHA-256");
+                Status("Checking the download", "", StatusKind.Text);
                 R.Progress(-1);
                 if (Opt.Demo) { Nap(1500); Stage(2, StageState.Done, "Checksum matches"); }
-                else if (UsedLocal) Stage(2, StageState.Done, "Local file, not checked");
                 else VerifyMsi(msi);
 
                 if (Opt.VerifyOnly)
@@ -835,14 +1021,15 @@ namespace Boundless.Setup
                     Log.Write("verify-only: stopping before the install");
                     R.Progress(1);
                     Status("Downloaded and checked, nothing was installed", "", StatusKind.Ok);
-                    R.Note("The installer for " + Latest.Version + " was downloaded, its SHA-256 was checked, and it was thrown away.");
+                    R.Note("The installer for " + Latest.Version + " was downloaded, its SHA-256 matched, and it was thrown away.");
                     return;
                 }
 
                 // 4. close and back up
                 ThrowIfCancelled();
-                Stage(3, StageState.Active, "checking");
-                Status("Closing Reader and saving your library", "", StatusKind.Text);
+                bool open = !Opt.Demo && AppRunning();
+                Stage(3, StageState.Active, open ? "Closing Inkstone" : "Saving your library");
+                Status(open ? "Closing Inkstone and saving your library" : "Saving your library", "", StatusKind.Text);
                 R.Progress(-1);
                 string detail;
                 if (Opt.Demo) { Nap(1700); detail = "Library saved, 2.0 MB"; }
@@ -852,23 +1039,23 @@ namespace Boundless.Setup
                     long bytes = -1;
                     try { bytes = BackupLibrary(string.IsNullOrEmpty(InstLabel) ? "first" : InstLabel); }
                     catch (Exception e) { Log.Write("backup failed: " + e.Message); }
-                    if (bytes >= 0) detail = "Library saved, " + Fmt.Size(bytes);
-                    else if (File.Exists(Path.Combine(DataDir, "boundless.db"))) detail = "Backup skipped, see the log";
-                    else detail = "No library to save yet";
-                    if (closed) detail = "Closed the app. " + detail;
+                    if (bytes > 0) detail = "Library saved, " + Fmt.Size(bytes);
+                    else if (bytes == 0) detail = "No library to save yet";
+                    else detail = "Backup skipped, see the log";
+                    if (closed) detail = "Closed Inkstone. " + detail;
                 }
                 Stage(3, StageState.Done, detail);
 
                 // 5. install
                 ThrowIfCancelled();
                 Installing = true;
-                Stage(4, StageState.Active, "starting");
-                Status("Installing Reader " + Latest.Version, "", StatusKind.Text);
+                Stage(4, StageState.Active, Fmt.ShortPath(InstallDir));
+                Status((reinstall ? "Reinstalling" : "Installing") + " Inkstone " + Latest.Version, "", StatusKind.Text);
                 R.Progress(-1);
                 if (Opt.Demo)
                 {
                     Nap(3200);
-                    if (Opt.DemoFail) throw new SetupException(4, "The installer could not finish.", 1, "Windows Installer hit a fatal error (1603).", "Close Reader and the setup window, then retry.");
+                    if (Opt.DemoFail) throw new SetupException(4, "The installer could not finish.", 1, "Windows Installer hit a fatal error (1603).", "Close Inkstone and this window, then try again.");
                 }
                 else InstallMsi(msi, reinstall);
                 Installing = false;
@@ -898,12 +1085,12 @@ namespace Boundless.Setup
                 if (tmp != null) { try { Directory.Delete(tmp, true); } catch { } }
             }
 
-            Stage(5, StageState.Done, "Ready to read");
+            Stage(5, StageState.Done, "Ready");
             R.Progress(1);
             if (Opt.Demo) Status("Demo complete, nothing was installed", "", StatusKind.Ok);
-            else if (Rel == Relation.Update) Status("Updated to Reader " + Latest.Version, "", StatusKind.Ok);
-            else Status("Reader " + Latest.Version + " is installed", "", StatusKind.Ok);
-            R.Note(string.IsNullOrEmpty(Note0) ? "Your library and settings live in %LOCALAPPDATA%\\Boundless." : Note0);
+            else if (Rel == Relation.Update) Status("Updated to Inkstone " + Latest.Version, "", StatusKind.Ok);
+            else Status("Inkstone " + Latest.Version + " is installed", "", StatusKind.Ok);
+            R.Note(string.IsNullOrEmpty(Note0) ? "Your library and settings live in " + Fmt.ShortPath(DataDir) + "." : Note0);
         }
 
         private void DemoDownload(double total)
@@ -913,7 +1100,7 @@ namespace Boundless.Setup
             {
                 double f = i / (double)steps;
                 R.Progress(f);
-                R.Status("Downloading Reader " + Latest.Version, (f * 100).ToString("N0") + "%   " + Fmt.Size(6.2 * 1048576) + "/s   " + Fmt.Eta((1 - f) * total / (6.2 * 1048576)), StatusKind.Text);
+                R.Status("Downloading Inkstone " + Latest.Version, (f * 100).ToString("N0") + "%   " + Fmt.Size(6.2 * 1048576) + "/s   " + Fmt.Eta((1 - f) * total / (6.2 * 1048576)), StatusKind.Text);
                 R.Stage(1, StageState.Active, Fmt.Size(total * f) + " of " + Fmt.Size(total));
                 Nap(110);
             }
@@ -924,9 +1111,9 @@ namespace Boundless.Setup
             if (Req == null) return;
             if (Opt.VcForce) Req.VcOk = false;
             if (Req.VcOk) return;
-            Status("Installing the Visual C++ runtime that Reader needs", "", StatusKind.Text);
+            Status("Installing the Visual C++ runtime", "", StatusKind.Text);
             R.Stage(0, StageState.Active, "Microsoft Visual C++ runtime");
-            string dir = Path.Combine(Path.GetTempPath(), "boundless-vc-" + Guid.NewGuid().ToString("N"));
+            string dir = Path.Combine(Path.GetTempPath(), "inkstone-vc-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(dir);
             string problem;
             try { problem = InstallVcRuntime(dir); }
@@ -1004,7 +1191,7 @@ namespace Boundless.Setup
                     double f = Math.Min(1.0, have / t);
                     string eta = speed > 1 ? Fmt.Eta((t - have) / speed) : "--:--";
                     R.Progress(f);
-                    R.Status("Downloading Reader " + Latest.Version, (f * 100).ToString("N0") + "%   " + Fmt.Size(speed) + "/s   " + eta, StatusKind.Text);
+                    R.Status("Downloading Inkstone " + Latest.Version, (f * 100).ToString("N0") + "%   " + Fmt.Size(speed) + "/s   " + eta, StatusKind.Text);
                     R.Stage(1, StageState.Active, Fmt.Size(have) + " of " + Fmt.Size(t));
                 });
             }
@@ -1092,38 +1279,45 @@ namespace Boundless.Setup
             R.Progress(-1);
             Log.Write("sha256 " + hash);
             string want = Latest.Digest;
-            if (string.IsNullOrEmpty(want) && !string.IsNullOrEmpty(Latest.SumsUrl))
+            if (string.IsNullOrEmpty(want) && !UsedLocal && !string.IsNullOrEmpty(Latest.SumsUrl))
             {
-                try
-                {
-                    string text = Net.GetText(Latest.SumsUrl, null);
-                    foreach (string line in text.Split('\n'))
-                    {
-                        var parts = line.Trim().Split(new[] { ' ', '\t', '*' }, StringSplitOptions.RemoveEmptyEntries);
-                        if (parts.Length >= 2 && parts[parts.Length - 1] == Latest.AssetName) { want = parts[0].ToLowerInvariant(); break; }
-                    }
-                }
-                catch (Exception e) { throw new SetupException(2, "Could not check the download.", 1, e.Message); }
+                try { want = SumFor(Net.GetText(Latest.SumsUrl, null), Latest.AssetName); }
+                catch (Exception e) { throw new SetupException(2, "Could not fetch the checksum.", 3, "Check your connection and run setup again.", e.Message); }
             }
             if (!string.IsNullOrEmpty(want))
             {
-                if (want != hash) throw new SetupException(2, "The download does not match its published checksum.", 1, "Nothing was installed. Run setup again.");
+                if (!string.Equals(want, hash, StringComparison.OrdinalIgnoreCase))
+                    throw new SetupException(2, "The download does not match its published checksum.", 1, "Nothing was installed. Run setup again.");
+                Log.Write("sha256 matches " + (UsedLocal ? "SHA256SUMS.txt beside the file" : Latest.Digest != null ? "the release's digest" : "SHA256SUMS.txt"));
                 Stage(2, StageState.Done, "Checksum matches");
+                return;
             }
-            else Stage(2, StageState.Done, "No checksum published");
+            // A file named with --msi is the user's own choice; anything else without a published checksum is never run.
+            if (UsedLocal && !string.IsNullOrWhiteSpace(Opt.Msi))
+            {
+                Log.Write("local file named with --msi, no SHA256SUMS.txt beside it: installing it as asked");
+                Stage(2, StageState.Done, "Your own file, no checksum to compare");
+                return;
+            }
+            throw new SetupException(2, "This release publishes no checksum for the installer.", 1, "Nothing was installed. Try again later, or ask on the Discord.");
         }
 
         // ---- close and back up --------------------------------------------------------------------
         private static Process[] Running()
         {
-            try { return Process.GetProcessesByName("Reader").Concat(Process.GetProcessesByName("Boundless")).ToArray(); } catch { return new Process[0]; }
+            try
+            {
+                int self = Process.GetCurrentProcess().Id;
+                return Process.GetProcessesByName(Const.AppName).Where(p => p.Id != self).ToArray();
+            }
+            catch { return new Process[0]; }
         }
 
         public bool CloseApp()
         {
             var running = Running();
             if (running.Length == 0) return false;
-            Log.Write("closing " + running.Length + " Boundless process(es)");
+            Log.Write("closing " + running.Length + " Inkstone process(es)");
             foreach (var p in running) { try { p.CloseMainWindow(); } catch { } }
             var until = DateTime.UtcNow.AddSeconds(10);
             while (DateTime.UtcNow < until && Running().Length > 0) Thread.Sleep(150);
@@ -1133,18 +1327,24 @@ namespace Boundless.Setup
             return true;
         }
 
+        // Copies the database, the window state, the preferences and the sealed secrets into setup-backups\<time>-<version>, and keeps the
+        // newest five of those. Returns the bytes copied, 0 when there is no library yet.
         private long BackupLibrary(string label)
         {
-            string db = Path.Combine(DataDir, "boundless.db");
-            if (!File.Exists(db)) return -1;
+            if (!Directory.Exists(DataDir)) return 0;
+            var files = new List<string>();
+            foreach (string pattern in new[] { "*.db", "*.db-wal", "*.db-shm", "window.properties" })
+                files.AddRange(Directory.GetFiles(DataDir, pattern));
+            if (!files.Any(f => f.EndsWith(".db", StringComparison.OrdinalIgnoreCase))) return 0;
             string safe = Regex.Replace(label, "[^0-9A-Za-z._-]", "_");
-            string dest = Path.Combine(DataDir, "backups", Stamp + "-" + safe);
+            string root = Path.Combine(DataDir, "setup-backups");
+            string dest = Path.Combine(root, Stamp + "-" + safe);
             Directory.CreateDirectory(dest);
             long bytes = 0;
-            foreach (string n in new[] { "boundless.db", "boundless.db-wal", "boundless.db-shm", "window.properties" })
+            foreach (string f in files.Distinct())
             {
-                string f = Path.Combine(DataDir, n);
-                if (File.Exists(f)) { File.Copy(f, Path.Combine(dest, n), true); bytes += new FileInfo(f).Length; }
+                File.Copy(f, Path.Combine(dest, Path.GetFileName(f)), true);
+                bytes += new FileInfo(f).Length;
             }
             foreach (string d in new[] { "preferences", "secrets" })
             {
@@ -1154,7 +1354,6 @@ namespace Boundless.Setup
             }
             try
             {
-                string root = Path.Combine(DataDir, "backups");
                 foreach (var old in Directory.GetDirectories(root).Select(x => new DirectoryInfo(x)).OrderByDescending(x => x.Name).Skip(keep))
                 {
                     try { old.Delete(true); } catch { }
@@ -1178,7 +1377,8 @@ namespace Boundless.Setup
         }
 
         // ---- msiexec ------------------------------------------------------------------------------
-        private int RunMsiexec(string args, string detailWhileRunning)
+        // msiexec runs with /qn: no Windows Installer window at all, this window shows the progress.
+        private int RunMsiexec(string args)
         {
             Log.Write("msiexec " + args);
             var psi = new ProcessStartInfo("msiexec.exe", args) { UseShellExecute = false, CreateNoWindow = true };
@@ -1234,85 +1434,116 @@ namespace Boundless.Setup
                 case 1620: return "The installer file is damaged (1620).";
                 case 1622: return "The installer log could not be written (1622).";
                 case 1625: return "This computer blocks the install by policy (1625).";
-                case 1638: return "Another version of Reader is installed (1638).";
+                case 1638: return "Another version of Inkstone is installed (1638).";
                 case 1925: return "This needs administrator rights (1925).";
                 default: return "Windows Installer stopped with code " + code + ".";
+            }
+        }
+
+        // Runs msiexec with the library out of harm's way when an install shares its folder (see Shelter).
+        private int Sheltered(Func<int> run)
+        {
+            var shelter = new Shelter(DataDir);
+            bool needed = (Inst.Found && Dirs.Overlap(Inst.Dir, DataDir)) || Dirs.Overlap(InstallDir, DataDir) || shelter.Pending;
+            if (!needed) return run();
+            Log.Write("the program shares the data folder, moving the library aside while msiexec runs");
+            shelter.MoveAside();
+            try { return run(); }
+            finally
+            {
+                var left = shelter.Restore();
+                if (left.Count > 0) Note0 = "Some of your files were kept in " + Fmt.ShortPath(shelter.KeepDir) + ": " + string.Join(", ", left.Take(4)) + ".";
+            }
+        }
+
+        // Removes the program's own files from a folder (never the folder itself, in case anything else lives there).
+        private static void RemoveProgramFiles(string dir)
+        {
+            foreach (string name in new[] { "app", "runtime" })
+            {
+                string d = Path.Combine(dir, name);
+                if (Directory.Exists(d)) { try { Directory.Delete(d, true); } catch (Exception e) { Log.Write("could not remove " + d + ": " + e.Message); } }
+            }
+            foreach (string f in new[] { Const.AppExe, Const.AppName + ".ico" })
+            {
+                string p = Path.Combine(dir, f);
+                if (File.Exists(p)) { try { File.Delete(p); } catch (Exception e) { Log.Write("could not remove " + p + ": " + e.Message); } }
             }
         }
 
         private void InstallMsi(string msi, bool reinstall)
         {
             string tp = Path.GetTempPath();
-            string msiLog = Path.Combine(tp, "Boundless-msi-" + Stamp + ".log");
+            string msiLog = Path.Combine(tp, "Inkstone-msi-" + Stamp + ".log");
             string installArgs = "/i \"" + msi + "\" /qn /norestart INSTALLDIR=\"" + InstallDir + "\" /l*v \"" + msiLog + "\"";
-            string uninstallArgs = string.IsNullOrEmpty(Inst.Code) ? null : "/x " + Inst.Code + " /qn /norestart /l*v \"" + Path.Combine(tp, "Boundless-msi-remove-" + Stamp + ".log") + "\"";
-            R.Stage(4, StageState.Active, Fmt.ShortPath(InstallDir));
-            int code;
-            if (reinstall && uninstallArgs != null)
+            string uninstallArgs = string.IsNullOrEmpty(Inst.Code) ? null : "/x " + Inst.Code + " /qn /norestart /l*v \"" + Path.Combine(tp, "Inkstone-msi-remove-" + Stamp + ".log") + "\"";
+            int code = Sheltered(() =>
             {
-                R.Stage(4, StageState.Active, "removing the old copy");
-                RunMsiexec(uninstallArgs, null);
-                R.Stage(4, StageState.Active, Fmt.ShortPath(InstallDir));
-            }
-            int busy = 0;
-            while (true)
-            {
-                code = RunMsiexec(installArgs, null);
-                if (code == 1618 && busy < 3)
+                int c;
+                if (reinstall && uninstallArgs != null)
                 {
-                    busy++;
-                    R.Stage(4, StageState.Active, "waiting for another install");
-                    for (int i = 0; i < 150; i++) Thread.Sleep(100);
-                    continue;
+                    R.Stage(4, StageState.Active, "Removing the old copy");
+                    RunMsiexec(uninstallArgs);
+                    R.Stage(4, StageState.Active, Fmt.ShortPath(InstallDir));
                 }
-                break;
-            }
+                int busy = 0;
+                while (true)
+                {
+                    c = RunMsiexec(installArgs);
+                    if (c == 1618 && busy < 3)
+                    {
+                        busy++;
+                        R.Stage(4, StageState.Active, "Waiting for another install");
+                        for (int i = 0; i < 150; i++) Thread.Sleep(100);
+                        continue;
+                    }
+                    break;
+                }
+                if (Good(c)) return c;
+                Log.Write("first attempt failed with " + c + ", cleaning up and trying again");
+                MsiProblem(msiLog);
+                R.Stage(4, StageState.Active, "Cleaning up and trying again");
+                CloseApp();
+                if (uninstallArgs != null) RunMsiexec(uninstallArgs);
+                if (!Dirs.Overlap(InstallDir, DataDir)) RemoveProgramFiles(InstallDir);
+                R.Stage(4, StageState.Active, Fmt.ShortPath(InstallDir));
+                msiLog = Path.Combine(tp, "Inkstone-msi-retry-" + Stamp + ".log");
+                return RunMsiexec("/i \"" + msi + "\" /qn /norestart INSTALLDIR=\"" + InstallDir + "\" /l*v \"" + msiLog + "\"");
+            });
             if (!Good(code))
             {
-                Log.Write("first attempt failed with " + code + ", cleaning up and trying again");
-                MsiProblem(msiLog);
-                R.Stage(4, StageState.Active, "cleaning up and trying again");
-                CloseApp();
-                if (uninstallArgs != null) RunMsiexec(uninstallArgs, null);
-                if (Directory.Exists(InstallDir) && (File.Exists(Path.Combine(InstallDir, "Reader.exe")) || File.Exists(Path.Combine(InstallDir, "Boundless.exe")) || File.Exists(Path.Combine(InstallDir, "boundless.exe")) || File.Exists(Path.Combine(InstallDir, "flutter_windows.dll"))))
-                {
-                    try { Directory.Delete(InstallDir, true); } catch (Exception e) { Log.Write("could not remove " + InstallDir + ": " + e.Message); }
-                }
-                R.Stage(4, StageState.Active, Fmt.ShortPath(InstallDir));
-                string msiLog2 = Path.Combine(tp, "Boundless-msi-retry-" + Stamp + ".log");
-                code = RunMsiexec("/i \"" + msi + "\" /qn /norestart INSTALLDIR=\"" + InstallDir + "\" /l*v \"" + msiLog2 + "\"", null);
-                if (!Good(code))
-                {
-                    var why = MsiProblem(msiLog2);
-                    var lines = new List<string> { Explain(code) };
-                    lines.AddRange(why);
-                    if (code == 1603 || code == 1925) lines.Add("Close Reader and the setup window, then retry.");
-                    throw new SetupException(4, "The installer could not finish.", 1, lines.Take(2).ToArray());
-                }
+                var why = MsiProblem(msiLog);
+                var lines = new List<string> { Explain(code) };
+                lines.AddRange(why);
+                if (code == 1603 || code == 1925) lines.Add("Close Inkstone and this window, then try again.");
+                throw new SetupException(4, "The installer could not finish.", 1, lines.Take(2).ToArray());
             }
-            string newExe = Path.Combine(InstallDir, "Reader.exe");
-            if (!File.Exists(newExe)) throw new SetupException(4, "The install finished but Reader.exe is missing.", 1, "See the log: " + Log.Path);
-            Log.Write("installed " + FileVersionInfo.GetVersionInfo(newExe).ProductVersion);
+            string newExe = Path.Combine(InstallDir, Const.AppExe);
+            if (!File.Exists(newExe)) throw new SetupException(4, "The install finished but Inkstone.exe is missing.", 1, "See the log: " + Log.Path);
+            Log.Write("installed " + FileVersionInfo.GetVersionInfo(newExe).ProductVersion + " in " + InstallDir);
         }
 
         // ---- remove ---------------------------------------------------------------------------------
         public int Uninstall()
         {
-            Inst = Installed.Detect(DefaultDir);
+            Inst = Installed.Detect(DefaultDir, MsiDefaultDir);
+            var shelter = new Shelter(DataDir);
+            if (shelter.Pending) shelter.Restore();
             if (!Inst.Found || string.IsNullOrEmpty(Inst.Code))
             {
                 Log.Write("uninstall: nothing to remove");
                 return 2;
             }
             CloseApp();
-            int code = RunMsiexec("/x " + Inst.Code + " /qn /norestart /l*v \"" + Path.Combine(Path.GetTempPath(), "Boundless-msi-remove-" + Stamp + ".log") + "\"", null);
+            InstallDir = Inst.Dir;
+            int code = Sheltered(() => RunMsiexec("/x " + Inst.Code + " /qn /norestart /l*v \"" + Path.Combine(Path.GetTempPath(), "Inkstone-msi-remove-" + Stamp + ".log") + "\""));
             Log.Write("uninstall exit " + code);
             return Good(code) || code == 1605 ? 0 : 1;
         }
 
         public void Launch()
         {
-            string exe = Path.Combine(InstallDir, "Reader.exe");
+            string exe = Path.Combine(InstallDir, Const.AppExe);
             try { Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = InstallDir, UseShellExecute = true }); Log.Write("launched " + exe); }
             catch (Exception e) { Log.Write("could not launch " + exe + ": " + e.Message); }
         }
@@ -1320,11 +1551,12 @@ namespace Boundless.Setup
         public string Describe()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("Boundless Setup " + Const.Version);
-            sb.AppendLine("installed: " + (Inst.Found ? InstLabel + " (product " + Inst.Version + (Inst.Code != null ? ", code " + Inst.Code : "") + (Inst.Legacy ? ", older Flutter app" : "") + ")" : "not installed"));
+            sb.AppendLine("Inkstone Setup " + Const.Version);
+            sb.AppendLine("installed: " + (Inst.Found ? InstLabel + " (product " + Inst.Version + (Inst.Code != null ? ", code " + Inst.Code : "") + ", in " + Inst.Dir + ")" : "not installed"));
             sb.AppendLine("install folder: " + InstallDir);
-            sb.AppendLine("latest: " + Latest.Version + " (build " + Latest.Build + ", " + Latest.AssetName + ", " + Fmt.Size(Latest.Size) + ", from " + Latest.Source + ")");
-            sb.AppendLine("relation: " + Rel.ToString().ToLowerInvariant() + " (" + (Rel == Relation.Fresh ? "fresh install" : Rel == Relation.Update ? "update available" : Rel == Relation.Same ? "up to date" : "installed build is newer than the release") + ")");
+            sb.AppendLine("data folder: " + DataDir);
+            sb.AppendLine("latest: " + Latest.Version + " (" + Latest.AssetName + ", " + Fmt.Size(Latest.Size) + ", from " + Latest.Source + (Latest.Digest != null ? ", sha256 " + Latest.Digest : "") + ")");
+            sb.AppendLine("relation: " + Rel.ToString().ToLowerInvariant() + " (" + (Rel == Relation.Fresh ? "fresh install" : Rel == Relation.Update ? "update available" : Rel == Relation.Same ? "up to date" : "installed version is newer than the release") + ")");
             sb.AppendLine("this PC: " + Req.Summary());
             if (!string.IsNullOrEmpty(Note0)) sb.AppendLine("note: " + Note0);
             sb.AppendLine("log: " + Log.Path);

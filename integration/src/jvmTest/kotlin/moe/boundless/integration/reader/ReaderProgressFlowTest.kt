@@ -3,6 +3,7 @@ package moe.boundless.integration.reader
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.library.HistoryRecord
@@ -305,7 +306,7 @@ class ReaderProgressFlowTest {
     }
 
     @Test
-    fun `the Library hides a mature title in History too once the reader is signed out`() =
+    fun `the Library hides a mature title in History too once the reader hides mature titles`() =
         readerTest(signedIn = true) { graph ->
             graph.install(SiteTitle("adult", "Adult One", chaptersOf(2), age = 16))
             val adult = SeriesRef(ReaderSource.ID, "adult")
@@ -335,7 +336,7 @@ class ReaderProgressFlowTest {
             assertEquals(libraryKey(adult), shown.rows.single().key)
             assertTrue(shown.rows.single().coverBlurred)
 
-            graph.base.account.set(false)
+            graph.base.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
             history.await("the row to go") { it.rows.isEmpty() }
             library.await("the card to go") { it.cards.isEmpty() }
 

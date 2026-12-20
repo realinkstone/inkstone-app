@@ -29,7 +29,8 @@ class ContentGatingTest {
         ratingOverride = override,
     )
 
-    private val signedOutLocked = ContentRules()
+    // Inkstone opens restricted content by default, so the lock is only built on purpose here.
+    private val signedOutLocked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
     private val signedInUnlocked = ContentRules(ContentSettings(unrestrictedUnlocked = true), signedIn = true)
 
     @Test
@@ -62,11 +63,19 @@ class ContentGatingTest {
     }
 
     @Test
-    fun `mature stays hidden until the reader signs in whatever is saved`() {
+    fun `restricted content is open by default`() {
+        assertTrue(ContentSettings().unrestrictedUnlocked)
+        assertEquals(ContentAction.Hide, ContentRules().actionForRating(ContentRating.Restricted))
+        assertFalse(ContentRules().isSourceLocked(source(rating = SourceContentRating.Restricted)))
+    }
+
+    @Test
+    fun `mature follows the saved action signed in or not`() {
         val showAll = ContentSettings(matureAction = ContentAction.Show)
 
-        assertEquals(ContentAction.Hide, ContentRules(showAll, signedIn = false).actionForRating(ContentRating.Mature))
+        assertEquals(ContentAction.Show, ContentRules(showAll, signedIn = false).actionForRating(ContentRating.Mature))
         assertEquals(ContentAction.Show, ContentRules(showAll, signedIn = true).actionForRating(ContentRating.Mature))
+        assertEquals(ContentAction.Blur, ContentRules(signedIn = false).actionForRating(ContentRating.Mature))
     }
 
     @Test
@@ -128,7 +137,10 @@ class ContentGatingTest {
     fun `a source override gates its unrated titles`() {
         val mature = source(override = SourceContentRating.Mature)
 
-        assertEquals(ContentAction.Hide, signedOutLocked.actionFor(mature, declared = null))
+        val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
+
+        assertEquals(ContentAction.Hide, hideMature.actionFor(mature, declared = null))
+        assertEquals(ContentAction.Blur, signedOutLocked.actionFor(mature, declared = null))
         assertEquals(ContentAction.Blur, signedInUnlocked.actionFor(mature, declared = null))
     }
 

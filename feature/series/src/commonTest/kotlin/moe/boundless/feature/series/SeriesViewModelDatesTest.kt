@@ -4,8 +4,10 @@ import kotlinx.coroutines.CompletableDeferred
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterDates
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.preferences.ChapterListSettings
 import moe.boundless.data.testing.testChapter
 import moe.boundless.data.testing.testManga
@@ -18,6 +20,9 @@ import kotlin.test.assertTrue
 /** Release dates a source sends after the list, a round at a time (design section 5.6). */
 class SeriesViewModelDatesTest {
     private val oldestFirst = ChapterListSettings(newestFirst = false)
+
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
 
     private fun SeriesFixture.times(): List<Long?> = state.chapters.rows.map { it.timeEpochMillis }
 
@@ -216,6 +221,7 @@ class SeriesViewModelDatesTest {
         lateinit var client: DatesGateClient
         runSeriesTest(
             details = testManga(mangaId = MANGA_ID, contentRating = ContentRating.Mature),
+            rules = hideMature,
             wrap = { DatesGateClient(it) { Outcome.Success(null) }.also { made -> client = made } },
         ) {
             assertEquals(0, client.dateCalls)
@@ -227,6 +233,7 @@ class SeriesViewModelDatesTest {
         lateinit var client: DatesGateClient
         runSeriesTest(
             details = testManga(mangaId = MANGA_ID, contentRating = ContentRating.Mature),
+            rules = hideMature,
             chapters = chaptersOf(2),
             settings = oldestFirst,
             wrap = { DatesGateClient(it) { Outcome.Success(ChapterDates(mapOf("c1" to 5L), done = true)) }.also { made -> client = made } },

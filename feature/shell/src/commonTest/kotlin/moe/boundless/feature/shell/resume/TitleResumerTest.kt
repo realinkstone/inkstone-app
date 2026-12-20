@@ -4,8 +4,10 @@ import kotlinx.coroutines.test.runTest
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.InstalledSource
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceChapter
@@ -126,7 +128,9 @@ class TitleResumerTest {
         runTest {
             val restricted = testInstalled(SRC, rating = SourceContentRating.Restricted)
 
-            assertEquals(page, resume(source = restricted))
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
+            assertEquals(page, resume(source = restricted, rules = locked))
             assertEquals(emptyList(), runtime.requested)
 
             val unlocked = ContentRules(settings = ContentRules().settings.copy(unrestrictedUnlocked = true), signedIn = true)
@@ -145,7 +149,7 @@ class TitleResumerTest {
         runTest {
             client.detailsHandler = { Outcome.Success(testManga(it, contentRating = ContentRating.Mature)) }
 
-            assertEquals(page, resume())
+            assertEquals(page, resume(rules = ContentRules(ContentSettings(matureAction = ContentAction.Hide))))
         }
 
     @Test
@@ -153,6 +157,7 @@ class TitleResumerTest {
         runTest {
             client.detailsHandler = { Outcome.Success(testManga(it, contentRating = ContentRating.Mature)) }
 
+            assertEquals(ResumeOutcome.Chapter(ChapterRef(series, "c2")), resume())
             assertEquals(ResumeOutcome.Chapter(ChapterRef(series, "c2")), resume(rules = ContentRules(signedIn = true)))
         }
 

@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -36,7 +37,12 @@ import androidx.compose.ui.unit.sp
 import app.inkstone.ui.app.DownloadPlace
 import app.inkstone.ui.app.InkstoneApp
 import app.inkstone.ui.app.InkstoneHost
+import app.inkstone.ui.app.LocalCaptionLift
 import app.inkstone.ui.app.watch.InkVideo
+import app.web.inkstone.desktop.video.LibMpv
+import app.web.inkstone.desktop.video.MpvInkVideo
+import app.web.inkstone.desktop.video.VideoFrames
+import kotlinx.coroutines.CoroutineScope
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ChapterRef
 import moe.boundless.desktop.platform.DesktopPaths
@@ -146,12 +152,24 @@ internal class DesktopInkstoneHost(
 
     @Composable
     override fun rememberVideo(): InkVideo? {
-        // AVPlayer plays here on a Mac; every desktop can also send the video to a TV on the network.
-        val av = AvBridge.instance
+        // AVPlayer plays here on a Mac and libmpv on Windows and Linux; every desktop can also send the video to a TV on the network.
         val scope = rememberCoroutineScope()
-        val video = remember(av) { CastingInkVideo(av?.let { DesktopInkVideo(it, scope) }, scope) }
+        val video =
+            remember {
+                val local = localPlayer(scope)
+                CastingInkVideo(local, scope, if (local == null) LibMpv.missing else null)
+            }
         DisposableEffect(video) { onDispose { video.close() } }
         return video
+    }
+
+    // A Mac uses AVPlayer unless INKSTONE_VIDEO=mpv asks for libmpv, and falls back to libmpv when AVPlayer is missing.
+    private fun localPlayer(scope: CoroutineScope): InkVideo? {
+        val av = AvBridge.instance
+        if (av != null && !LibMpv.preferredOnMac) return DesktopInkVideo(av, scope)
+        LibMpv.instance?.let { return MpvInkVideo(it) }
+        LibMpv.loadError?.let { System.err.println("No video player here: $it") }
+        return av?.let { DesktopInkVideo(it, scope) }
     }
 
     @Composable
@@ -159,7 +177,7 @@ internal class DesktopInkstoneHost(
         video: InkVideo,
         modifier: Modifier,
     ) {
-        val player = (video as? CastingInkVideo)?.local as? DesktopInkVideo ?: video as? DesktopInkVideo ?: return
+        val player = (video as? CastingInkVideo)?.local as? VideoFrames ?: video as? VideoFrames ?: return
         // A new frame is asked for once per display frame; drawing reads the counter so only the canvas redraws.
         var tick by remember { mutableLongStateOf(0L) }
         var picture by remember { mutableStateOf<ImageBitmap?>(null) }
@@ -170,7 +188,7 @@ internal class DesktopInkstoneHost(
             }
         }
         val cue by player.cue.collectAsState()
-        Box(modifier.background(Color.Black)) {
+        Box(modifier.background(Color.Black).onSizeChanged { player.viewWidth(it.width) }) {
             Canvas(Modifier.fillMaxSize()) {
                 @Suppress("UNUSED_EXPRESSION")
                 tick
@@ -191,7 +209,7 @@ internal class DesktopInkstoneHost(
                     modifier =
                         Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = 64.dp, start = 48.dp, end = 48.dp)
+                            .padding(bottom = 64.dp + LocalCaptionLift.current, start = 48.dp, end = 48.dp)
                             .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     style = TextStyle(color = Color.White, fontSize = 22.sp, textAlign = TextAlign.Center, lineHeight = 28.sp),
@@ -231,4 +249,9 @@ internal class DesktopInkstoneHost(
 
     override fun downloadPlaces(): List<DownloadPlace> =
         listOf(DownloadPlace(paths.downloadsDirectory.toString(), "Inkstone folder", "In the app's own data folder"))
+
+    // Inkstone's own updates, started with the window (see DesktopAppUpdates).
+    override fun appVersion(): String = moe.boundless.desktop.app.DesktopBuild.VERSION
+
+    override fun appUpdates(): app.inkstone.ui.app.update.AppUpdates? = moe.boundless.desktop.update.DesktopAppUpdates.current
 }

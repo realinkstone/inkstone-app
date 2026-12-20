@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="493" height="312" viewBox="0 0 493 312">
+  <!-- The art of the MSI's first and last pages. WiX writes its text on the paper at the right, so the dark plate stays in the left 164 px. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#2a2520"/>
+      <stop offset="1" stop-color="#14110e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="1" r="0.75">
+      <stop offset="0" stop-color="#c8402f" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#c8402f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#ece3d0"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#d9503f"/>
+      <stop offset="1" stop-color="#a92e22"/>
+    </radialGradient>
+  </defs>
+  <rect width="493" height="312" fill="#fbf6ea"/>
+  <rect width="164" height="312" fill="url(#plate)"/>
+  <rect width="164" height="312" fill="url(#glow)"/>
+  <rect x="163" width="1" height="312" fill="#c8402f" fill-opacity="0.55"/>
+  <g transform="translate(54 62) scale(0.13)">
+    <path d="M 170 0 C 92 120 0 238 0 364 A 170 170 0 0 0 340 364 C 340 238 248 120 170 0 Z" fill="url(#drop)"/>
+    <circle cx="322" cy="458" r="112" fill="#1f1b17"/>
+    <circle cx="322" cy="458" r="96" fill="url(#seal)"/>
+  </g>
+  <text x="82" y="176" text-anchor="middle" font-family="Instrument Serif" font-size="30" fill="#fbf6ea">Inkstone</text>
+  <rect x="70" y="194" width="24" height="2" rx="1" fill="#c8402f"/>
+</svg>

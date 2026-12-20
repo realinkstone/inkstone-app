@@ -3,7 +3,7 @@ package moe.boundless.data.backup.format
 /** The sentences a reader sees for a file that is not a backup, the Flutter ones where Flutter had them. */
 internal object BackupMessages {
     const val NOT_VALID_JSON: String = "That file is not valid JSON."
-    const val NOT_A_BACKUP: String = "That file is not a Boundless backup."
+    const val NOT_A_BACKUP: String = "That file is not a backup Inkstone reads."
     const val LIMIT: String = "That backup holds more than this app can read."
     const val NO_CIPHER: String = "This device cannot encrypt backups."
     const val CLOSED: String = "The backup file is already finished."
@@ -12,5 +12,5 @@ internal object BackupMessages {
 
     /** Dart prints a missing version as `null`. */
     fun unsupportedVersion(shown: String): String =
-        "This backup is from a version of Boundless this build doesn't understand (version $shown)."
+        "This backup is from a newer version than this build understands (version $shown)."
 }

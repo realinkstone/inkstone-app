@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceContentRating
@@ -27,9 +28,9 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * The content rules over the real library: a signed out reader does not see a mature title in the Library or in History and
- * does once signed in, a library that starts with thousands of hidden titles still fills its first screen without a blank
- * state, and a library that is hidden altogether says so.
+ * The content rules over the real library: a reader who hides mature titles does not see one in the Library or in History and
+ * does once they show them again, a library that starts with thousands of hidden titles still fills its first screen without a
+ * blank state, and a library that is hidden altogether says so. Signing in changes none of it in Inkstone.
  */
 class ContentRulesFlowTest {
     private val HistoryUiState.rows: List<HistoryRow> get() = sections.flatMap { it.rows }
@@ -52,8 +53,9 @@ class ContentRulesFlowTest {
     }
 
     @Test
-    fun `thousands of hidden titles at the start of a signed out library still give cards from the first load and never a blank`() =
+    fun `thousands of hidden titles at the start of a library still give cards from the first load and never a blank`() =
         flowTest { graph ->
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
             graph.sql.seedLibrary(LibrarySeed(titles = 3_000, sources = 1, rating = ContentRating.Mature, scatterTitles = false))
             val safeTitles = (1..10).map { testNewEntry(mangaId = "z$it", sourceId = "ext", title = "Zebra %02d".format(it)) }
             safeTitles.forEach { graph.library.add(it).ok() }
@@ -71,16 +73,17 @@ class ContentRulesFlowTest {
             assertTrue(watched.states.none { it.cards.isEmpty() && it.error != null })
             watched.stop()
 
-            graph.account.set(true)
-            val signedIn = library.await("the mature titles") { state -> state.cards.size >= 60 }
-            assertEquals(3_010, signedIn.totalTitles)
-            // Mature titles are blurred by default for a signed in reader, and a title the reader sees is a title.
-            assertTrue(signedIn.cards.first { it.rating == ContentRating.Mature }.coverBlurred)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Blur)
+            val blurred = library.await("the mature titles") { state -> state.cards.size >= 60 }
+            assertEquals(3_010, blurred.totalTitles)
+            // A blurred title is still a title the reader sees.
+            assertTrue(blurred.cards.first { it.rating == ContentRating.Mature }.coverBlurred)
         }
 
     @Test
-    fun `a library whose every title the rules hide ends in all hidden and shows the titles once the reader signs in`() =
+    fun `a library whose every title the rules hide ends in all hidden and shows the titles once they are shown again`() =
         flowTest { graph ->
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
             graph.sql.seedLibrary(LibrarySeed(titles = 3_000, sources = 1, rating = ContentRating.Mature, scatterTitles = false))
             val library = graph.libraryScreen()
             val watched = watch(library)
@@ -95,7 +98,7 @@ class ContentRulesFlowTest {
             assertTrue(watched.states.filter { it.cards.isEmpty() && it.emptyReason == null }.all { it.phase == LibraryPhase.Loading })
             watched.stop()
 
-            graph.account.set(true)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Blur)
             val shown = library.await("the mature titles") { it.cards.isNotEmpty() }
             assertNull(shown.emptyReason)
             assertEquals(60, shown.cards.size)
@@ -128,8 +131,9 @@ class ContentRulesFlowTest {
         }
 
     @Test
-    fun `a mature title is hidden in the Library and in History for a signed out reader and shown once signed in`() =
+    fun `a mature title the reader hides leaves the Library and History and comes back blurred`() =
         flowTest { graph ->
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
             graph.library.add(testNewEntry(mangaId = mature.mangaId, title = "Mature One", rating = ContentRating.Mature)).ok()
             graph.library.add(testNewEntry(mangaId = safe.mangaId, title = "Safe One")).ok()
             graph.recorder.record(session(mature, "c1", 1.0, contentRating = ContentRating.Mature)).ok()
@@ -149,7 +153,7 @@ class ContentRulesFlowTest {
                     .let { 1 },
             )
 
-            graph.account.set(true)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Blur)
             val libraryIn = library.await("both titles") { it.cards.size == 2 }
             val historyIn = history.await("both rows") { it.rows.size == 2 }
             assertTrue(libraryIn.cards.single { it.key == libraryKey(mature) }.coverBlurred)
@@ -174,6 +178,7 @@ class ContentRulesFlowTest {
     @Test
     fun `History hides a title that was read and never saved when it is mature and a row with no rating from a mature source`() =
         flowTest { graph ->
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
             graph.installFlowSource()
             val readNotSaved = SeriesRef(FlowSource.ID, "oldboy")
             graph.recorder.record(session(readNotSaved, "c1", 1.0, title = "Oldboy", contentRating = ContentRating.Mature)).ok()
@@ -192,10 +197,10 @@ class ContentRulesFlowTest {
             assertEquals(1, floored.titleCount)
             assertEquals(1, floored.sourcePills.sumOf { it.titleCount })
 
-            graph.account.set(true)
-            val signedIn = history.await("all three rows") { it.rows.size == 3 }
-            assertEquals(setOf("oldboy", "imported", "plain"), signedIn.rows.map { it.series.mangaId }.toSet())
-            assertNull(signedIn.emptyReason)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Blur)
+            val shown = history.await("all three rows") { it.rows.size == 3 }
+            assertEquals(setOf("oldboy", "imported", "plain"), shown.rows.map { it.series.mangaId }.toSet())
+            assertNull(shown.emptyReason)
         }
 
     @Test

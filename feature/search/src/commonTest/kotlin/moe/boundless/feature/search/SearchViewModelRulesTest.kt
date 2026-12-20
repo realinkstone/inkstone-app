@@ -120,7 +120,7 @@ class SearchViewModelRulesTest {
             submit("ode")
             assertEquals(listOf("a", "b"), sectionIds)
 
-            content.set(ContentRules(ContentSettings(), signedIn = false))
+            content.set(ContentRules(ContentSettings(matureAction = ContentAction.Hide), signedIn = true))
             settle()
             assertEquals(listOf("a"), sectionIds)
             assertEquals(listOf("Ode Plain"), cards("a"))

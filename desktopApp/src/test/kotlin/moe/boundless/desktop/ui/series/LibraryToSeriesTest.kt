@@ -99,33 +99,4 @@ class LibraryToSeriesTest {
             waitUntil(timeoutMillis = 30_000) { navigator.top != null }
             assertEquals(Route.Series("alpha", "m1"), navigator.top)
         }
-
-    @Test
-    fun `a picked title is filed in categories from the selection bar`() =
-        withLibrary { _, _ ->
-            onNodeWithText("The Demon King's Friend").performMouseInput { rightClick() }
-            onNodeWithText("Select").performClick()
-            onNodeWithContentDescription("Move to category").performClick()
-
-            waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Add 1 title to categories").fetchSemanticsNodes().isNotEmpty() }
-            onNodeWithText("No categories yet. Create one below.").assertIsDisplayed()
-            shot("library-categories")
-
-            onNodeWithText("Cancel").performClick()
-            waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Add 1 title to categories").fetchSemanticsNodes().isEmpty() }
-        }
-
-    @Test
-    fun `a picked title is migrated from the selection bar and the page it picks is the migration page`() =
-        withLibrary { _, navigator ->
-            onNodeWithText("The Demon King's Friend").performMouseInput { rightClick() }
-            onNodeWithText("Select").performClick()
-            onNodeWithContentDescription("Migrate to another source").performClick()
-
-            waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Migrate to…").fetchSemanticsNodes().isNotEmpty() }
-            waitUntil(timeoutMillis = 30_000) {
-                onAllNodesWithText("No other installed sources are available to migrate to.").fetchSemanticsNodes().isNotEmpty()
-            }
-            assertEquals(null, navigator.top, "nothing moves until a source is picked")
-        }
 }

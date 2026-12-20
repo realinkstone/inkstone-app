@@ -65,7 +65,7 @@ public object NovelDocuments {
         val direction = if (rightToLeft) " dir=\"rtl\"" else ""
         out.append("<!DOCTYPE html>\n<html lang=\"${ExportMarkup.xmlEscape(language)}\"$direction>\n<head>\n")
         out.append("<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n")
-        out.append("<meta name=\"generator\" content=\"Boundless\">\n")
+        out.append("<meta name=\"generator\" content=\"Inkstone\">\n")
         name?.let { out.append("<meta name=\"author\" content=\"${ExportMarkup.xmlEscape(it)}\">\n") }
         about?.let { out.append("<meta name=\"description\" content=\"${ExportMarkup.xmlEscape(it)}\">\n") }
         out.append("<title>${ExportMarkup.xmlEscape(title)}</title>\n<style>\n$HTML_CSS</style>\n</head>\n<body>\n")
@@ -79,7 +79,7 @@ public object NovelDocuments {
         val tags = genres.map { it.trim() }.filter { it.isNotEmpty() }
         if (tags.isNotEmpty()) out.append("<p class=\"genres\">${ExportMarkup.xmlEscape(tags.joinToString("  \u00B7  "))}</p>\n")
         about?.let { out.append("<p class=\"summary\">${ExportMarkup.xmlEscape(it)}</p>\n") }
-        out.append("<p class=\"made\">Exported from Boundless</p>\n</header>\n")
+        out.append("<p class=\"made\">Exported from Inkstone</p>\n</header>\n")
         if (chapterLabels.size > 1) {
             out.append("<nav class=\"toc\" id=\"toc\">\n<h2>Contents</h2>\n<hr class=\"orn\">\n<ol>\n")
             for ((i, label) in chapterLabels.withIndex()) {

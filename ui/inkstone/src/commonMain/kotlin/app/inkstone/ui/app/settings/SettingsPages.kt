@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.InkSettings
 import app.inkstone.ui.app.LocalInkstoneHost
+import app.inkstone.ui.app.pages.PageNote
+import app.inkstone.ui.app.readableEnd
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
@@ -52,6 +55,7 @@ import app.inkstone.ui.ink.InkHeadline
 import app.inkstone.ui.ink.InkIconButton
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
+import app.inkstone.ui.ink.InkLoading
 import app.inkstone.ui.ink.InkPalette
 import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkRow
@@ -61,6 +65,7 @@ import app.inkstone.ui.ink.InkSwitch
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkClickable
 import app.inkstone.ui.ink.inkPressScale
+import moe.boundless.core.common.UserMessage
 import moe.boundless.core.model.design.AppearanceMode
 import moe.boundless.core.model.downloads.AutoDownloadScope
 import moe.boundless.core.model.downloads.ComicExportFormat
@@ -104,25 +109,36 @@ internal fun SettingsPage(
 
 // ---- The frame every settings page shares ----
 
+/** The back button, the page's head, then [content]. [message] is the page's notice, shown at its foot until [onShown]. */
 @Composable
 private fun SettingsFrame(
     section: InkSettings,
     nav: InkNavigator,
+    message: UserMessage? = null,
+    onShown: (Long) -> Unit = {},
     content: LazyListScope.() -> Unit,
 ) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp)) {
-        item {
-            Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
-            Column(Modifier.padding(horizontal = InkSpace.Gutter).padding(bottom = 12.dp)) {
-                InkKicker("Settings")
-                Spacer(Modifier.height(8.dp))
-                InkHeadline(section.title, "", size = 36)
-                Spacer(Modifier.height(6.dp))
-                BasicText(section.note, style = InkText.small())
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(end = readableEnd(), bottom = 48.dp)) {
+            item {
+                Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
+                Column(Modifier.padding(horizontal = InkSpace.Gutter).padding(bottom = 12.dp)) {
+                    InkKicker("Settings")
+                    Spacer(Modifier.height(8.dp))
+                    InkHeadline(section.title, "", size = 36)
+                    Spacer(Modifier.height(6.dp))
+                    BasicText(section.note, style = InkText.small())
+                }
             }
+            content()
         }
-        content()
+        PageNote(message, Modifier.align(Alignment.BottomCenter), onShown)
     }
+}
+
+/** Space above a page's first block when it is not a group, so it sits where a group's label would. */
+private fun LazyListScope.lead() {
+    item { Spacer(Modifier.height(14.dp)) }
 }
 
 private fun LazyListScope.group(title: String) {
@@ -199,16 +215,26 @@ private fun StepButton(
 ) {
     val c = Ink.colors
     val press = remember { MutableInteractionSource() }
+    // A 44 point target around the 36 point ring.
     Box(
         Modifier
-            .inkPressScale(press, 0.86f)
-            .size(36.dp)
+            .size(44.dp)
             .clip(CircleShape)
-            .border(1.dp, c.hairline, CircleShape)
-            .clickable(press, LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
-            .alpha(if (enabled) 1f else 0.3f),
+            .clickable(press, null, enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { BasicText(word, style = InkText.title()) }
+    ) {
+        Box(
+            Modifier
+                .inkPressScale(press, 0.86f)
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(c.tile)
+                .border(1.dp, c.hairline, CircleShape)
+                .indication(press, LocalIndication.current)
+                .alpha(if (enabled) 1f else 0.3f),
+            contentAlignment = Alignment.Center,
+        ) { BasicText(word, style = InkText.title()) }
+    }
 }
 
 @Composable
@@ -321,7 +347,7 @@ private fun AppearancePage(nav: InkNavigator) {
             Triple(AppearanceMode.Dark, "Dark", InkPalette.Dark),
             Triple(AppearanceMode.Amoled, "Black", InkPalette.Black),
         )
-    SettingsFrame(InkSettings.Appearance, nav) {
+    SettingsFrame(InkSettings.Appearance, nav, state.message, { vm.onEvent(AppearanceEvent.MessageShown(it)) }) {
         group("Theme")
         item {
             Row(Modifier.padding(horizontal = InkSpace.Gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -428,7 +454,7 @@ private fun ReadingPage(
             )
         })
     val state by vm.state.collectAsState()
-    SettingsFrame(section, nav) {
+    SettingsFrame(section, nav, state.message, { vm.onEvent(ReadingSettingsEvent.MessageShown(it)) }) {
         state.sections.forEach { s ->
             val rows =
                 s.rows.filter {
@@ -504,17 +530,27 @@ private fun DownloadsPage(nav: InkNavigator) {
     val places = remember(host) { host.downloadPlaces() }
     val s = state.settings
     val on: (DownloadsEvent) -> Unit = vm::onEvent
-    SettingsFrame(InkSettings.Downloads, nav) {
+    // The folder move speaks through the same note as the rest of the page.
+    val note = folder.message ?: state.message
+    val noteShown: (Long) -> Unit = {
+        if (folder.message != null && folder.message === note) {
+            folderVm.onEvent(DownloadsFolderEvent.DismissMessage)
+        } else {
+            on(DownloadsEvent.MessageShown(it))
+        }
+    }
+    SettingsFrame(InkSettings.Downloads, nav, note, noteShown) {
+        lead()
         item {
             InkCard(Modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         BasicText(bytesText(state.totalBytes), style = InkText.figure(28))
-                        BasicText("${state.titles.size} titles downloaded · ${state.queueCount} waiting", style = InkText.small())
+                        Spacer(Modifier.height(4.dp))
+                        val titles = if (state.titles.size == 1) "1 title downloaded" else "${state.titles.size} titles downloaded"
+                        BasicText("$titles · ${state.queueCount} waiting", style = InkText.small())
                     }
-                    if (state.failedCount >
-                        0
-                    ) {
+                    if (state.failedCount > 0) {
                         BasicText("${state.failedCount} failed", style = InkText.small().copy(color = Ink.colors.danger))
                     }
                 }
@@ -541,11 +577,9 @@ private fun DownloadsPage(nav: InkNavigator) {
         }
         folder.moving?.let { f ->
             item {
-                BasicText(
-                    "Moving downloads… ${(f * 100).roundToInt()}%",
-                    Modifier.padding(horizontal = InkSpace.Gutter, vertical = 6.dp),
-                    style = InkText.small(),
-                )
+                Column(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 10.dp)) {
+                    Progress("Moving downloads · ${(f * 100).roundToInt()}%", (f * 100).roundToInt(), 100)
+                }
             }
         }
         group("Automatic")
@@ -666,7 +700,8 @@ private fun BackupPage(nav: InkNavigator) {
         vm.onEvent(BackupEvent.RequestHandled(r.requestId))
     }
     val sched = state.schedule
-    SettingsFrame(InkSettings.Backup, nav) {
+    SettingsFrame(InkSettings.Backup, nav, state.message, { vm.onEvent(BackupEvent.MessageShown(it)) }) {
+        lead()
         item {
             Row(Modifier.padding(horizontal = InkSpace.Gutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 InkButton("Back up now", { vm.onEvent(BackupEvent.StartExport) }, icon = InkIcons.Download, modifier = Modifier.weight(1f))
@@ -792,7 +827,7 @@ private fun FlowCard(
                 }
 
                 BackupFlow.Opening -> {
-                    BasicText("Reading the file…", style = InkText.title())
+                    InkLoading("Reading the file")
                 }
 
                 is BackupFlow.AskingPassword -> {
@@ -899,7 +934,7 @@ private fun RunLine(
         BasicText(label, Modifier.weight(1f), style = InkText.body())
         BasicText(
             when (phase) {
-                RunPhase.Running -> if (total > 0) "$done / $total" else "…"
+                RunPhase.Running -> if (total > 0) "$done / $total" else "WORKING"
                 else -> phase.name.uppercase()
             },
             style = InkText.kicker().copy(color = if (phase == RunPhase.Failed) c.danger else c.muted),

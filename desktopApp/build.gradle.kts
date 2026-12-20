@@ -3,10 +3,10 @@ import moe.boundless.buildlogic.SlimTarget
 import moe.boundless.buildlogic.VerifyIcons
 import org.gradle.api.artifacts.type.ArtifactTypeDefinition
 import org.gradle.internal.os.OperatingSystem
+import org.gradle.process.ExecOperations
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import java.io.File
+import org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask
 import java.security.MessageDigest
-import java.util.zip.ZipFile
 
 plugins {
     id("boundless.desktop.app")
@@ -14,14 +14,14 @@ plugins {
 
 // The version of the installer is the app's version with the build number as its third part, because an MSI upgrades only
 // when the first three parts grow, and the build number is what grows with every release.
-val appVersion = "0.1.0"
-val appBuild = 193
+val appVersion = "0.1.1"
+val appBuild = 194
 val installerVersion = appVersion.split(".").take(2).joinToString(".") + ".$appBuild"
 
 // The Mac app is the successor of the SwiftUI Mac app (same bundle id, same appcast), and Sparkle compares CFBundleVersion, so this
 // number must stay above the last SwiftUI Mac build (lastSwiftUiMacBuild, 3.7.0 build 187). verifyMacBuild fails the
 // check when it does not, and a Mac release after this one raises it by one, as the Windows build number grows.
-val macBuild = 193
+val macBuild = 194
 // macOS refuses a bundle version that starts with 0, so a 0.x build is 1.0.0 to the system; the app's own About keeps appVersion.
 val macBundleVersion = if (appVersion.startsWith("0.")) "1.0.0" else appVersion
 
@@ -358,47 +358,56 @@ tasks.matching { it.name == "createRuntimeImage" }.configureEach {
     }
 }
 
-// The cabinet inside the MSI is compressed with LZX at its highest level instead of the MSZIP jpackage asks for. jpackage reads a
-// main.wxs from its resource folder in place of its own template, so the JDK's template is taken from the JDK that runs jpackage and its
-// Media element gets the compression level. A JDK whose template reads differently is left as it is.
-// The same edit adds the Mint dialog and banner bitmaps (scripts/make-msi-bitmaps.py draws them) as WiX variables with absolute paths.
-val wixResources = layout.buildDirectory.dir("compose/tmp/resources")
-val wixBanner = layout.projectDirectory.file("wix/mint-banner.bmp").asFile
-val wixDialog = layout.projectDirectory.file("wix/mint-dialog.bmp").asFile
+// The MSI's own pages, for anyone who opens the MSI itself instead of Inkstone Setup, carry the Inkstone art of desktopApp/windows:
+// msi-dialog.bmp on the first and last page and msi-banner.bmp along the top of the others (render-msi-bitmaps.sh draws them).
+// jpackage would read them from a main.wxs in its resource folder, but the Compose task empties that folder right before jpackage runs,
+// and a second --resource-dir in freeArgs loses to the Compose one, which comes later on the command line. So the finished MSI is
+// changed instead: WiX keeps the two pictures in the MSI's Binary table, and brand-msi.ps1 swaps those two streams and reads them
+// back. Only a Windows host makes an MSI, so only there. The EXE of packageExe wraps an MSI of its own and keeps the plain pictures.
+interface InjectedExec {
+    @get:Inject
+    val exec: ExecOperations
+}
 
-tasks.matching { it.name == "packageMsi" }.configureEach {
-    val resources = wixResources
-    val banner = wixBanner
-    val dialog = wixDialog
-    doFirst {
-        val home = File(System.getProperty("java.home"))
-        val jmod = home.resolve("jmods/jdk.jpackage.jmod")
-        if (!jmod.isFile) return@doFirst
-        val template =
-            ZipFile(jmod).use { zip ->
-                val entry = zip.getEntry("classes/jdk/jpackage/internal/resources/main.wxs") ?: return@doFirst
-                zip.getInputStream(entry).readBytes().toString(Charsets.UTF_8)
+if (OperatingSystem.current().isWindows) {
+    val brandScript = layout.projectDirectory.file("windows/brand-msi.ps1")
+    val brandBanner = layout.projectDirectory.file("windows/msi-banner.bmp")
+    val brandDialog = layout.projectDirectory.file("windows/msi-dialog.bmp")
+    val injected = objects.newInstance<InjectedExec>()
+    tasks.withType<AbstractJPackageTask>().matching { it.name in setOf("packageMsi", "packageReleaseMsi") }.configureEach {
+        inputs.files(brandScript, brandBanner, brandDialog).withPathSensitivity(PathSensitivity.NONE).withPropertyName("msiBranding")
+        val out = destinationDir
+        val script = brandScript.asFile
+        val banner = brandBanner.asFile
+        val dialog = brandDialog.asFile
+        doLast {
+            val msis =
+                out
+                    .get()
+                    .asFile
+                    .listFiles { f -> f.name.endsWith(".msi") }
+                    .orEmpty()
+            check(msis.isNotEmpty()) { "no MSI to brand in " + out.get().asFile }
+            for (msi in msis) {
+                injected.exec.exec {
+                    commandLine(
+                        "powershell.exe",
+                        "-NoProfile",
+                        "-NonInteractive",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-File",
+                        script.absolutePath,
+                        "-Msi",
+                        msi.absolutePath,
+                        "-Banner",
+                        banner.absolutePath,
+                        "-Dialog",
+                        dialog.absolutePath,
+                    )
+                }
             }
-        val media = """<Media Id="1" Cabinet="Data.cab" EmbedCab="yes" />"""
-        if (media !in template) return@doFirst
-
-        fun xml(path: File) =
-            path.absolutePath
-                .replace("&", "&amp;")
-                .replace("\"", "&quot;")
-                .replace("<", "&lt;")
-        val bitmaps =
-            if (banner.isFile && dialog.isFile) {
-                """<WixVariable Id="WixUIBannerBmp" Value="${xml(banner)}" /><WixVariable Id="WixUIDialogBmp" Value="${xml(dialog)}" />"""
-            } else {
-                ""
-            }
-        val target = resources.get().asFile
-        target.mkdirs()
-        target
-            .resolve(
-                "main.wxs",
-            ).writeText(template.replace(media, """<Media Id="1" Cabinet="Data.cab" EmbedCab="yes" CompressionLevel="high" />""" + bitmaps))
+        }
     }
 }
 
@@ -445,6 +454,9 @@ compose.desktop {
         nativeDistributions {
             // jpackage makes the installer of the machine it runs on: the MSI and EXE on Windows, the DMG on a Mac, the DEB on Linux.
             targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Deb)
+            // Files that ship beside the app, read at run time from compose.application.resources.dir. The Windows build puts
+            // libmpv-2.dll in build/appResources/windows (see .github/workflows/builds.yml); Linux uses the system's libmpv.
+            appResourcesRootDir.set(layout.buildDirectory.dir("appResources"))
             packageName = packagedName
             packageVersion = installerVersion
             description = "Comics, novels and anime from the Inkstone extension registry."
@@ -476,6 +488,8 @@ compose.desktop {
                 console = false
                 // A per user install needs no administrator, and the app updates itself into the user's folder.
                 perUserInstall = true
+                // Under %LOCALAPPDATA%\Programs, apart from the library in %LOCALAPPDATA%\Inkstone, as Inkstone Setup installs it.
+                installationPath = "Programs\\Inkstone"
                 dirChooser = true
                 // Never change: it is what makes a newer installer replace an older one instead of installing beside it.
                 upgradeUuid = "70f9d809-84c6-45aa-917c-3a6d71089c5b"
@@ -500,6 +514,8 @@ compose.desktop {
                 infoPlist {
                     extraKeysRawXml =
                         """
+                        <key>NSLocalNetworkUsageDescription</key>
+                        <string>Inkstone looks for TVs and media players on your network to play video on them.</string>
                         <key>CFBundleURLTypes</key>
                         <array>
                             <dict>

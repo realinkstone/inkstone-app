@@ -5,10 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import moe.boundless.core.model.reader.ComicReadingMode
 import moe.boundless.core.model.reader.NovelReadingMode
@@ -23,11 +21,11 @@ import moe.boundless.feature.reader.ReaderUiState
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-/** The real desktop reader with the Mint controls over it: a strip, a paged chapter and a novel, and a tool that sends its event. */
+/** The real desktop reader with Inkstone's controls over it: a strip, a paged chapter and a novel, and tools that send their events. */
 @OptIn(ExperimentalTestApi::class)
 class MintReaderContentTest {
     @Test
-    fun `the mint controls over the desktop reader`() =
+    fun `Inkstone controls over the desktop reader`() =
         runComposeUiTest {
             val world = ComicWorld(pages = 0)
             val events = mutableListOf<ReaderEvent>()
@@ -45,11 +43,6 @@ class MintReaderContentTest {
             }
             waitForIdle()
             shot("mint-reader-desktop-strip")
-            onNodeWithText("AUTO", ignoreCase = true).performTouchInput { longClick() }
-            waitForIdle()
-            shot("mint-reader-desktop-speed")
-            onNodeWithText("FAST", ignoreCase = true).performClick()
-            assertTrue(events.any { it is ReaderEvent.SetAutoPlaySpeed })
             onNodeWithText("CHAPTERS", ignoreCase = true).performClick()
             assertTrue(ReaderEvent.OpenChapterSheet in events)
             onNodeWithText("FULL SCREEN", ignoreCase = true).performClick()

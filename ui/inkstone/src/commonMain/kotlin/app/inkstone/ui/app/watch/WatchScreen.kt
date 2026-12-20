@@ -3,6 +3,7 @@ package app.inkstone.ui.app.watch
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -26,14 +27,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -44,6 +52,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -74,6 +83,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -81,12 +91,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.inkstone.ui.app.LocalCaptionLift
 import app.inkstone.ui.app.LocalInkstoneHost
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkIcon
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkMotion
+import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkPressScale
 import kotlinx.coroutines.delay
@@ -99,7 +111,7 @@ import moe.boundless.data.sources.state.InstalledSourceRepository
 import org.koin.compose.koinInject
 
 /** The panels that slide over the video. */
-private enum class WatchPanel { Episodes, Servers, Subtitles, Speed, Screens }
+internal enum class WatchPanel { Episodes, Servers, Subtitles, Speed, Screens }
 
 private val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 private const val STEP_MS = 10_000L
@@ -153,6 +165,8 @@ private fun Player(
     var controls by remember { mutableStateOf(true) }
     var touched by remember { mutableIntStateOf(0) }
     var panel by remember { mutableStateOf<WatchPanel?>(null) }
+    // The speed to go back to while a press holds the video at double speed, or null when no press holds it.
+    var held by remember { mutableStateOf<Float?>(null) }
     var jump by remember { mutableStateOf<Pair<Boolean, Int>?>(null) }
     var upNext by remember { mutableStateOf<Int?>(null) }
     val latest by rememberUpdatedState(vs)
@@ -255,6 +269,8 @@ private fun Player(
         }
     }
 
+    // The picture runs edge to edge; the controls keep clear of the notch, the rounded corners and the home bar.
+    val safe = WindowInsets.safeDrawing.asPaddingValues()
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -287,11 +303,13 @@ private fun Player(
             },
     ) {
         val half = constraints.maxWidth / 2f
-        host.VideoSurface(video, Modifier.fillMaxSize())
+        // Subtitles rise above the scrubber and buttons while they show, and settle back when they hide.
+        val lift by animateDpAsState(if (controls && panel == null) CAPTION_LIFT else 0.dp, InkMotion.standard(), label = "captions")
+        CompositionLocalProvider(LocalCaptionLift provides lift) { host.VideoSurface(video, Modifier.fillMaxSize()) }
         if (vs.elsewhere) {
             Elsewhere(ui.title, vs.elsewhereName)
         } else if (vs.needsScreen) {
-            NeedsScreen { panel = WatchPanel.Screens }
+            NeedsScreen(vs.missingPlayer) { panel = WatchPanel.Screens }
         }
         Box(
             Modifier
@@ -308,10 +326,26 @@ private fun Player(
                             runCatching { focus.requestFocus() }
                         },
                         onDoubleTap = { at -> nudge(if (at.x < half) -STEP_MS else STEP_MS) },
+                        // Press and hold plays at double speed until the finger lifts, as on most phone players.
+                        onLongPress = {
+                            if (panel == null && latest.playing && held == null) {
+                                held = latest.speed
+                                video.setSpeed(maxOf(HOLD_SPEED, latest.speed))
+                                controls = false
+                            }
+                        },
+                        onPress = {
+                            tryAwaitRelease()
+                            held?.let {
+                                video.setSpeed(it)
+                                held = null
+                            }
+                        },
                     )
                 },
         )
         JumpMark(jump)
+        HoldMark(held != null, maxOf(HOLD_SPEED, held ?: 0f), safe)
 
         val waiting = ui.phase is WatchPhase.Loading || (ui.phase == WatchPhase.Ready && vs.buffering && !vs.ended)
         if (waiting) {
@@ -339,16 +373,27 @@ private fun Player(
                     poke()
                 },
                 video = video,
-                model = model,
                 poke = ::poke,
                 fullscreen = fullscreen,
                 onToggle = ::toggle,
                 onVolume = ::loudness,
                 unmuted = unmuted,
+                onNext = model::next,
+                onPrevious = model::previous,
+                safe = safe,
             )
         }
 
-        SkipPill(ui, vs, video, model, Modifier.align(Alignment.BottomEnd).padding(end = 24.dp, bottom = if (controls) 132.dp else 32.dp))
+        SkipPill(
+            ui,
+            vs,
+            video,
+            model::next,
+            Modifier
+                .align(Alignment.BottomEnd)
+                .padding(safe)
+                .padding(end = 24.dp, bottom = if (controls) 124.dp else 24.dp),
+        )
 
         upNext?.let { left ->
             UpNextCard(
@@ -362,7 +407,7 @@ private fun Player(
                     upNext = null
                     model.next()
                 },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(safe).padding(24.dp),
             )
         }
 
@@ -373,28 +418,30 @@ private fun Player(
                 onRetry = model::retry,
                 onServers = { panel = WatchPanel.Servers },
                 onClose = onClose,
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier.align(Alignment.Center).padding(safe),
             )
         }
 
-        Panels(panel, ui, vs, video, model, onDismiss = { panel = null })
+        Panels(panel, ui, vs, video, model::chooseEpisode, model::chooseStream, safe, onDismiss = { panel = null })
     }
 }
 
 @Composable
-private fun Controls(
+internal fun Controls(
     ui: WatchUi,
     vs: InkVideoState,
     waiting: Boolean,
     onClose: () -> Unit,
     onPanel: (WatchPanel) -> Unit,
     video: InkVideo,
-    model: WatchModel,
     poke: () -> Unit,
     fullscreen: Pair<Boolean, () -> Unit>?,
     onToggle: () -> Unit,
     onVolume: (Float) -> Unit,
     unmuted: Float,
+    onNext: () -> Unit,
+    onPrevious: () -> Unit,
+    safe: PaddingValues,
 ) {
     var remaining by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
@@ -414,7 +461,7 @@ private fun Controls(
         )
 
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+            Modifier.fillMaxWidth().padding(safe.only(top = true)).padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Disc(InkIcons.Back, "Back", onClose)
@@ -440,18 +487,16 @@ private fun Controls(
                 Spacer(Modifier.width(10.dp))
             }
             Disc(InkIcons.Servers, "Servers", { onPanel(WatchPanel.Servers) })
+            // The cast button: the app's own list of TVs where it has one, else the system's AirPlay picker.
             if (video.canSendElsewhere) {
                 Spacer(Modifier.width(10.dp))
-                val cast = if (video.screens != null) "Play on a TV" else "AirPlay"
-                Disc(InkIcons.AirPlay, cast, {
-                    if (video.screens !=
-                        null
-                    ) {
-                        onPanel(WatchPanel.Screens)
-                    } else {
-                        video.pickScreen()
-                    }
-                }, on = vs.elsewhere)
+                val tvs = video.screens != null
+                Disc(
+                    if (tvs) InkIcons.Cast else InkIcons.AirPlay,
+                    if (tvs) "Play on a TV" else "AirPlay",
+                    { if (tvs) onPanel(WatchPanel.Screens) else video.pickScreen() },
+                    on = vs.elsewhere,
+                )
             }
         }
 
@@ -475,51 +520,67 @@ private fun Controls(
             }, size = 52.dp)
         }
 
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                BasicText(clock(vs.positionMs), style = InkText.kicker().copy(color = Chalk))
-                Spacer(Modifier.weight(1f))
-                // A click on the length shows the time left instead, and back.
-                BasicText(
-                    when {
-                        vs.durationMs <= 0 -> "--:--"
-                        remaining -> "-" + clock(vs.durationMs - vs.positionMs)
-                        else -> clock(vs.durationMs)
-                    },
-                    Modifier
-                        .clip(
-                            CircleShape,
-                        ).clickable(role = Role.Button) { remaining = !remaining }
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                    style = InkText.kicker().copy(color = Ash),
-                )
-            }
-            Spacer(Modifier.height(4.dp))
-            Scrubber(vs, onScrub = { fraction ->
-                if (vs.durationMs > 0) video.seekTo((vs.durationMs * fraction).toLong())
-                poke()
-            })
-            Spacer(Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Pill(speedWord(vs.speed)) { onPanel(WatchPanel.Speed) }
-                if (ui.episodes.size > 1) Pill("Episodes") { onPanel(WatchPanel.Episodes) }
-                if (video.hasVolume) {
-                    Disc(
-                        if (vs.volume > 0f) InkIcons.Volume else InkIcons.Muted,
-                        if (vs.volume > 0f) "Mute" else "Sound on",
-                        { onVolume(if (vs.volume > 0f) 0f else unmuted) },
-                        size = 36.dp,
+        BoxWithConstraints(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(safe.only(top = false))
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+        ) {
+            // A narrow window keeps Previous in the episode list, so the row never runs off the side.
+            val roomy = maxWidth >= ROOMY
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BasicText(clock(vs.positionMs), style = InkText.kicker().copy(color = Chalk))
+                    Spacer(Modifier.weight(1f))
+                    // A click on the length shows the time left instead, and back.
+                    BasicText(
+                        when {
+                            vs.durationMs <= 0 -> "--:--"
+                            remaining -> "-" + clock(vs.durationMs - vs.positionMs)
+                            else -> clock(vs.durationMs)
+                        },
+                        Modifier
+                            .clip(CircleShape)
+                            .clickable(role = Role.Button, onClickLabel = "Show time left") { remaining = !remaining }
+                            .padding(start = 12.dp, top = 6.dp, bottom = 6.dp),
+                        style = InkText.kicker().copy(color = Ash),
                     )
-                    VolumeBar(vs.volume, onVolume)
                 }
-                Spacer(Modifier.weight(1f))
-                if (ui.hasPrevious) Pill("Previous") { model.previous() }
-                if (ui.hasNext) {
-                    val next = ui.episodes.getOrNull(ui.current + 1)?.label
-                    Pill(if (next != null) "Next · $next" else "Next", seal = true) { model.next() }
-                }
-                fullscreen?.let { (on, flip) ->
-                    Disc(if (on) InkIcons.Shrink else InkIcons.Expand, if (on) "Leave full screen" else "Full screen", flip, size = 36.dp)
+                Spacer(Modifier.height(2.dp))
+                Scrubber(vs, onScrub = { fraction ->
+                    if (vs.durationMs > 0) video.seekTo((vs.durationMs * fraction).toLong())
+                    poke()
+                })
+                Spacer(Modifier.height(4.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill(speedWord(vs.speed)) { onPanel(WatchPanel.Speed) }
+                    if (ui.episodes.size > 1) Pill("Episodes") { onPanel(WatchPanel.Episodes) }
+                    if (video.hasVolume) {
+                        Disc(
+                            if (vs.volume > 0f) InkIcons.Volume else InkIcons.Muted,
+                            if (vs.volume > 0f) "Mute" else "Sound on",
+                            { onVolume(if (vs.volume > 0f) 0f else unmuted) },
+                            size = 44.dp,
+                            glyph = 18.dp,
+                        )
+                        VolumeBar(vs.volume, onVolume)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    if (ui.hasPrevious && roomy) Pill("Previous", onClick = onPrevious)
+                    if (ui.hasNext) {
+                        val next = ui.episodes.getOrNull(ui.current + 1)?.label
+                        Pill(if (next != null && roomy) "Next · $next" else "Next", seal = true, onClick = onNext)
+                    }
+                    fullscreen?.let { (on, flip) ->
+                        Disc(
+                            if (on) InkIcons.Shrink else InkIcons.Expand,
+                            if (on) "Leave full screen" else "Full screen",
+                            flip,
+                            size = 44.dp,
+                            glyph = 18.dp,
+                        )
+                    }
                 }
             }
         }
@@ -675,7 +736,7 @@ private fun Elsewhere(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        InkIcon(InkIcons.AirPlay, tint = Ink.colors.seal, size = 56.dp)
+        InkIcon(if (screen != null) InkIcons.Cast else InkIcons.AirPlay, tint = Ink.colors.seal, size = 56.dp)
         Spacer(Modifier.height(14.dp))
         BasicText("Playing on ${screen ?: "AirPlay"}", style = InkText.heading(24).copy(color = Chalk))
         Spacer(Modifier.height(6.dp))
@@ -683,24 +744,37 @@ private fun Elsewhere(
     }
 }
 
-/** This computer has no player of its own, so the episode waits for a TV to play on. */
+/**
+ * This computer has no player of its own, so the episode waits for a TV to play on. [missing] says what would bring the player
+ * (a library to install), when the platform knows.
+ */
 @Composable
-private fun NeedsScreen(onFind: () -> Unit) {
+private fun NeedsScreen(
+    missing: String?,
+    onFind: () -> Unit,
+) {
+    val centered = InkText.small().copy(color = Ash, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     Column(
         Modifier.fillMaxSize().background(Night).padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        InkIcon(InkIcons.AirPlay, tint = Ink.colors.seal, size = 56.dp)
+        InkIcon(InkIcons.Cast, tint = Ink.colors.seal, size = 56.dp)
         Spacer(Modifier.height(14.dp))
-        BasicText("Play it on a TV", style = InkText.heading(24).copy(color = Chalk))
-        Spacer(Modifier.height(6.dp))
         BasicText(
-            "On this computer Inkstone sends video to a TV or a media player on your network.",
-            style = InkText.small().copy(color = Ash, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+            if (missing != null) "Video cannot play here yet" else "Play it on a TV",
+            style = InkText.heading(24).copy(color = Chalk),
         )
+        Spacer(Modifier.height(6.dp))
+        if (missing != null) {
+            BasicText(missing, style = centered.copy(color = Chalk))
+            Spacer(Modifier.height(6.dp))
+            BasicText("Or send it to a TV or a media player on your network.", style = centered)
+        } else {
+            BasicText("On this computer Inkstone sends video to a TV or a media player on your network.", style = centered)
+        }
         Spacer(Modifier.height(18.dp))
-        InkButton("Find TVs", onFind, icon = InkIcons.AirPlay)
+        InkButton("Find TVs", onFind, icon = InkIcons.Cast)
     }
 }
 
@@ -730,6 +804,7 @@ private fun Disc(
     onClick: () -> Unit,
     on: Boolean = false,
     size: Dp = 44.dp,
+    glyph: Dp = size * 0.45f,
 ) {
     val press = remember { MutableInteractionSource() }
     Box(
@@ -742,7 +817,7 @@ private fun Disc(
             .clickable(press, LocalIndication.current, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
-    ) { InkIcon(icon, tint = if (on) Ink.colors.seal else Color.White, size = size * 0.45f) }
+    ) { InkIcon(icon, tint = if (on) Ink.colors.seal else Color.White, size = glyph) }
 }
 
 @Composable
@@ -752,17 +827,27 @@ private fun Pill(
     onClick: () -> Unit,
 ) {
     val press = remember { MutableInteractionSource() }
-    BasicText(
-        word.uppercase(),
+    // The press takes a 44 point band; the pill drawn inside it is smaller and quieter.
+    Box(
         Modifier
+            .heightIn(min = 44.dp)
             .inkPressScale(press, 0.92f)
-            .clip(CircleShape)
-            .background(if (seal) Ink.colors.seal else Color.Black.copy(alpha = 0.42f))
-            .border(1.dp, if (seal) Color.Transparent else Color.White.copy(alpha = 0.18f), CircleShape)
-            .clickable(press, LocalIndication.current, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        style = InkText.kicker().copy(color = Color.White),
-    )
+            .clickable(press, null, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(
+            word.uppercase(),
+            Modifier
+                .widthIn(max = 260.dp)
+                .clip(CircleShape)
+                .background(if (seal) Ink.colors.seal else Color.Black.copy(alpha = 0.42f))
+                .border(1.dp, if (seal) Color.Transparent else Color.White.copy(alpha = 0.18f), CircleShape)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            style = InkText.kicker().copy(color = Color.White),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /** "+20" or "-10" on the half the viewer double tapped, fading as it goes. */
@@ -791,13 +876,58 @@ private fun JumpMark(jump: Pair<Boolean, Int>?) {
     }
 }
 
+// A small pill at the top while a press holds the video at double speed.
+@Composable
+internal fun HoldMark(
+    shown: Boolean,
+    speed: Float,
+    safe: PaddingValues,
+) {
+    Box(Modifier.fillMaxSize().padding(safe).padding(top = 20.dp), contentAlignment = Alignment.TopCenter) {
+        AnimatedVisibility(shown, enter = fadeIn(InkMotion.standard()), exit = fadeOut(InkMotion.standard())) {
+            Row(
+                Modifier
+                    .clip(InkShapes.Pill)
+                    .background(Color.Black.copy(alpha = 0.6f))
+                    .border(1.dp, Color.White.copy(alpha = 0.14f), InkShapes.Pill)
+                    .padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FastForward(Ink.colors.seal)
+                Spacer(Modifier.width(8.dp))
+                BasicText("${speedWord(speed)} speed".uppercase(), style = InkText.kicker().copy(color = Chalk))
+            }
+        }
+    }
+}
+
+// Two triangles, the mark every player uses for playing fast.
+@Composable
+private fun FastForward(tint: Color) {
+    Canvas(Modifier.size(width = 16.dp, height = 12.dp)) {
+        val w = size.width / 2
+        for (i in 0..1) {
+            val x = i * w
+            drawPath(
+                androidx.compose.ui.graphics.Path().apply {
+                    moveTo(x, 0f)
+                    lineTo(x + w, size.height / 2)
+                    lineTo(x, size.height)
+                    close()
+                },
+                tint,
+            )
+        }
+    }
+}
+
 /** "Skip intro" or "Skip ending" while the source's span plays. */
 @Composable
-private fun SkipPill(
+internal fun SkipPill(
     ui: WatchUi,
     vs: InkVideoState,
     video: InkVideo,
-    model: WatchModel,
+    onNext: () -> Unit,
     modifier: Modifier,
 ) {
     val stream = ui.stream
@@ -821,7 +951,7 @@ private fun SkipPill(
         Pill(word, seal = true) {
             when {
                 intro != null -> video.seekTo((intro.end * 1000).toLong())
-                ui.hasNext -> model.next()
+                ui.hasNext -> onNext()
                 outro != null -> video.seekTo((outro.end * 1000).toLong())
             }
         }
@@ -829,7 +959,7 @@ private fun SkipPill(
 }
 
 @Composable
-private fun UpNextCard(
+internal fun UpNextCard(
     label: String,
     secondsLeft: Int,
     onPlay: () -> Unit,
@@ -852,7 +982,7 @@ private fun UpNextCard(
 }
 
 @Composable
-private fun FailedCard(
+internal fun FailedCard(
     words: String,
     canSwitch: Boolean,
     onRetry: () -> Unit,
@@ -882,14 +1012,17 @@ private fun FailedCard(
 }
 
 @Composable
-private fun Panels(
+internal fun Panels(
     panel: WatchPanel?,
     ui: WatchUi,
     vs: InkVideoState,
     video: InkVideo,
-    model: WatchModel,
+    onEpisode: (Int) -> Unit,
+    onStream: (Int) -> Unit,
+    safe: PaddingValues,
     onDismiss: () -> Unit,
 ) {
+    val dir = LocalLayoutDirection.current
     var shown by remember { mutableStateOf(panel) }
     if (panel != null) shown = panel
     AnimatedVisibility(
@@ -901,7 +1034,9 @@ private fun Panels(
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)).pointerInput(Unit) { detectTapGestures { onDismiss() } })
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val width = if (maxWidth > 600.dp) 380.dp else maxWidth * 0.86f
+        // The sheet runs to the screen's edge; its words keep clear of the notch and the bars.
+        val end = safe.calculateEndPadding(dir)
+        val width = (if (maxWidth > 600.dp) 380.dp else maxWidth * 0.86f) + end
         AnimatedVisibility(
             visible = panel != null,
             modifier = Modifier.align(Alignment.CenterEnd),
@@ -914,26 +1049,30 @@ private fun Panels(
                     .fillMaxHeight()
                     .background(Color(0xF2121113))
                     .pointerInput(Unit) { detectTapGestures { } }
-                    .padding(vertical = 18.dp),
+                    .padding(top = safe.calculateTopPadding() + 14.dp, bottom = safe.calculateBottomPadding() + 8.dp, end = end),
             ) {
                 val which = shown ?: return@Column
-                BasicText(
-                    when (which) {
-                        WatchPanel.Episodes -> "Episodes"
-                        WatchPanel.Servers -> "Servers"
-                        WatchPanel.Subtitles -> "Subtitles"
-                        WatchPanel.Speed -> "Speed"
-                        WatchPanel.Screens -> "Play on a TV"
-                    },
-                    Modifier.padding(horizontal = 22.dp),
-                    style = InkText.heading(24).copy(color = Chalk),
-                )
-                Spacer(Modifier.height(12.dp))
+                Row(Modifier.padding(start = 22.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    BasicText(
+                        when (which) {
+                            WatchPanel.Episodes -> "Episodes"
+                            WatchPanel.Servers -> "Servers"
+                            WatchPanel.Subtitles -> "Subtitles"
+                            WatchPanel.Speed -> "Speed"
+                            WatchPanel.Screens -> "Play on a TV"
+                        },
+                        Modifier.weight(1f),
+                        style = InkText.heading(24).copy(color = Chalk),
+                        maxLines = 1,
+                    )
+                    Disc(InkIcons.Close, "Close", onDismiss, size = 40.dp, glyph = 18.dp)
+                }
+                Spacer(Modifier.height(8.dp))
                 when (which) {
                     WatchPanel.Episodes -> {
                         EpisodeList(ui) { index ->
                             onDismiss()
-                            model.chooseEpisode(index)
+                            onEpisode(index)
                         }
                     }
 
@@ -941,7 +1080,7 @@ private fun Panels(
                         val rows = ui.streams.mapIndexed { i, s -> WatchModel.serverName(s, i) to s.label.takeIf { l -> l != s.server } }
                         Choices(rows, ui.streamIndex) { index ->
                             onDismiss()
-                            model.chooseStream(index)
+                            onStream(index)
                         }
                     }
 
@@ -1128,6 +1267,29 @@ internal fun InkLoader(size: Dp) {
             size = Size(this.size.width - stroke, this.size.height - stroke),
             style = Stroke(stroke, cap = StrokeCap.Round),
         )
+    }
+}
+
+private const val HOLD_SPEED = 2f
+private val CAPTION_LIFT = 112.dp
+
+// Below this the bottom row drops Previous and the next episode's name.
+private val ROOMY = 560.dp
+
+// The top edge of [this] with its sides, or the bottom edge with its sides.
+@Composable
+private fun PaddingValues.only(top: Boolean): PaddingValues {
+    val dir = LocalLayoutDirection.current
+    val start = calculateStartPadding(dir)
+    val end = calculateEndPadding(dir)
+    return if (top) {
+        PaddingValues(
+            start = start,
+            top = calculateTopPadding(),
+            end = end,
+        )
+    } else {
+        PaddingValues(start, 0.dp, end, calculateBottomPadding())
     }
 }
 

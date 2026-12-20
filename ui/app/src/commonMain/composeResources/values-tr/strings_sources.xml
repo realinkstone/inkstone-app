@@ -51,6 +51,7 @@
     <string name="srcs_override_unrestricted">Kısıtlanmamış</string>
     <string name="srcs_medium_comic">Çizgi roman</string>
     <string name="srcs_medium_novel">Roman</string>
+    <string name="srcs_medium_video">Video</string>
     <string name="srcs_medium_both">Çizgi roman ve roman</string>
     <string name="srcs_filter_all">Tümü</string>
     <string name="srcs_filter_comics">Çizgi romanlar</string>

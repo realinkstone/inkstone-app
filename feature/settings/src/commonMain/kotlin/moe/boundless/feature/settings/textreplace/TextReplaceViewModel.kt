@@ -26,7 +26,7 @@ import kotlin.time.Clock
 private const val PREVIEW_DELAY_MS = 300L
 private const val EXPORT_NAME = "boundless-text-replace-rules.json"
 private const val NOTHING_TO_EXPORT = "There are no rules to export."
-private const val NOT_A_RULES_FILE = "That file is not a Boundless text replacement rules file."
+private const val NOT_A_RULES_FILE = "That file is not a text replacement rules file."
 private const val TOO_LARGE = "That file is too large to be a rules file."
 private const val UNREADABLE = "Could not read that file."
 private const val EXPORT_FAILED = "Could not export the rules."

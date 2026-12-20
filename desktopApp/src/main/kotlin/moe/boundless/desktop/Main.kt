@@ -325,7 +325,7 @@ fun main(args: Array<String>) {
     }
 }
 
-// The tray needs an icon, and a build that lost icon.png would lose the tray with it: a bone R on the page colour stands in.
+// The tray needs an icon, and a build that lost icon.png would lose the tray with it: a bone I on the ink plate stands in.
 private fun fallbackIcon(): BitmapPainter {
     val size = 64
     val image = java.awt.image.BufferedImage(size, size, java.awt.image.BufferedImage.TYPE_INT_ARGB)
@@ -341,13 +341,14 @@ private fun fallbackIcon(): BitmapPainter {
     return BitmapPainter(image.toComposeImageBitmap())
 }
 
-private fun loadWindowIcon(): BitmapPainter? =
-    Thread
-        .currentThread()
-        .contextClassLoader
-        ?.getResourceAsStream("icon.png")
+// Windows and Linux draw the taskbar icon edge to edge, so they get the plate without the Mac's margin.
+private fun loadWindowIcon(): BitmapPainter? {
+    val name = if (HostOs.current == HostOs.MacOs) "icon.png" else "icon-windows.png"
+    val loader = Thread.currentThread().contextClassLoader ?: return null
+    return (loader.getResourceAsStream(name) ?: loader.getResourceAsStream("icon.png"))
         ?.use { ImageIO.read(it) }
         ?.let { BitmapPainter(it.toComposeImageBitmap()) }
+}
 
 /** `--smoke`: the checks of [Smoke] with no window. The report is printed and kept in the data folder. */
 private fun runSmoke(paths: DesktopPaths): Int {

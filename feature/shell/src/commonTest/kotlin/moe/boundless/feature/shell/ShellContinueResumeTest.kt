@@ -8,6 +8,8 @@ import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterRef
 import moe.boundless.core.model.ContentRating
+import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.library.HistoryRecord
@@ -209,6 +211,8 @@ class ShellContinueResumeTest {
         runShellTest {
             val shell = ready(record("m1", at = 1_000))
             shell.installed.add(testInstalled(SRC, rating = SourceContentRating.Restricted))
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            shell.content.set(ContentRules(ContentSettings(unrestrictedUnlocked = false)))
             advanceUntilIdle()
 
             tap(shell)

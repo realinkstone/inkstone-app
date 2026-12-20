@@ -191,7 +191,7 @@ internal class NovelPdfComposer(
                 ?.let { y += text(it.uppercase(), styles.author, MARGIN_X, TEXT_WIDTH, y) + 10 }
             val genres = book.genres.map { it.trim() }.filter { it.isNotEmpty() }
             if (genres.isNotEmpty()) y += text(genres.joinToString("  ·  "), styles.small, MARGIN_X, TEXT_WIDTH, y) + 6
-            val colophon = typesetter.layout("Exported from Boundless  ·  ${book.exportedOn}", styles.small, TEXT_WIDTH)
+            val colophon = typesetter.layout("Exported from Inkstone  ·  ${book.exportedOn}", styles.small, TEXT_WIDTH)
             sink?.drawText(
                 colophon,
                 0,

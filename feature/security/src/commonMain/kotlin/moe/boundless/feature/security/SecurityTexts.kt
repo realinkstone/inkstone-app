@@ -21,7 +21,7 @@ public object SecurityTexts {
     public const val SAVE_FAILED: String = "Could not save the PIN. Try again."
 
     /** The prompt of the biometric sheet. */
-    public const val UNLOCK_REASON: String = "Unlock Reader"
+    public const val UNLOCK_REASON: String = "Unlock Inkstone"
 
     /**
      * The lockout notice for [remainingMillis] left: seconds below a minute, whole minutes rounded up above it, so the message never

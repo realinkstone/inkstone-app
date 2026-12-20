@@ -47,7 +47,7 @@ class ErrorReportTest {
         val entries = listOf(ErrorEntry(1, LogLevel.Warning, "Extension \"asura\" failed", at, at, source = "asura"))
         val text = ErrorReport.of(entries, listOf("app"), at)
         assertTrue(text.contains("2026-10-22 08:41:07 UTC WARNING [source asura]\nExtension"))
-        assertTrue(text.contains("Entries marked [source] came from an installed source, not from Boundless."))
+        assertTrue(text.contains("Entries marked [source] came from an installed source, not from Inkstone."))
     }
 
     @Test

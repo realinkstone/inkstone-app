@@ -1,6 +1,9 @@
 package app.inkstone.ui.app.pages
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -27,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
@@ -35,6 +39,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.NavEffect
+import app.inkstone.ui.app.readableEnd
 import app.inkstone.ui.ink.Ink
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
@@ -43,6 +48,8 @@ import app.inkstone.ui.ink.InkHeadline
 import app.inkstone.ui.ink.InkIconButton
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
+import app.inkstone.ui.ink.InkLoader
+import app.inkstone.ui.ink.InkLoading
 import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkRow
 import app.inkstone.ui.ink.InkShapes
@@ -78,43 +85,52 @@ internal fun SourceSettingsPage(
     }
     LaunchedEffect(state.phase) { if (state.phase == SettingsPhase.Removed) nav.back() }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp)) {
-        item {
-            Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
-            val header = state.header
-            Row(Modifier.padding(horizontal = InkSpace.Gutter).padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (header != null) {
-                    SourceIcon(header.icon, header.name, 52)
-                    Spacer(Modifier.width(14.dp))
-                }
-                Column(Modifier.weight(1f)) {
-                    InkKicker("Extension settings")
-                    Spacer(Modifier.height(6.dp))
-                    InkHeadline(header?.name ?: "Extension", "", size = 32)
-                    header?.let {
-                        BasicText(listOfNotNull(it.language?.uppercase(), "v${it.version}").joinToString(" · "), style = InkText.small())
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(end = readableEnd(), bottom = 48.dp)) {
+            item {
+                Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
+                val header = state.header
+                Row(
+                    Modifier.padding(horizontal = InkSpace.Gutter).padding(bottom = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (header != null) {
+                        SourceIcon(header.icon, header.name, 52)
+                        Spacer(Modifier.width(14.dp))
+                    }
+                    Column(Modifier.weight(1f)) {
+                        InkKicker("Extension settings")
+                        Spacer(Modifier.height(6.dp))
+                        InkHeadline(header?.name ?: "Extension", "", size = 32)
+                        header?.let {
+                            BasicText(
+                                listOfNotNull(it.language?.uppercase(), "v${it.version}").joinToString(" · "),
+                                style = InkText.small(),
+                            )
+                        }
                     }
                 }
             }
-        }
-        if (state.phase == SettingsPhase.Loading) {
-            item { BasicText("Reading its settings…", style = InkText.small(), modifier = Modifier.padding(InkSpace.Gutter)) }
-            return@LazyColumn
-        }
-        state.groups.forEachIndexed { index, group ->
-            group(group.title ?: if (index == 0) "Its own options" else null)
-            group.fields.forEach { field -> item(key = "f:${field.key}") { Field(field, send) } }
-        }
-        if (state.groups.isEmpty()) {
-            item {
-                BasicText(
-                    "This extension has no options of its own.",
-                    style = InkText.small(),
-                    modifier = Modifier.padding(InkSpace.Gutter),
-                )
+            if (state.phase == SettingsPhase.Loading) {
+                item { InkLoading("Reading its settings", Modifier.padding(InkSpace.Gutter)) }
+                return@LazyColumn
             }
+            state.groups.forEachIndexed { index, group ->
+                group(group.title ?: if (index == 0) "Its own options" else null)
+                group.fields.forEach { field -> item(key = "f:${field.key}") { Field(field, send) } }
+            }
+            if (state.groups.isEmpty()) {
+                item {
+                    BasicText(
+                        "This extension has no options of its own.",
+                        style = InkText.small(),
+                        modifier = Modifier.padding(InkSpace.Gutter),
+                    )
+                }
+            }
+            inkstoneChoices(state, send)
         }
-        inkstoneChoices(state, send)
+        PageNote(state.message, Modifier.align(Alignment.BottomCenter)) { send(SourceSettingsEvent.MessageShown(it)) }
     }
 }
 
@@ -164,7 +180,7 @@ private fun LazyListScope.inkstoneChoices(
                 trailing = {
                     when {
                         account.busy -> {
-                            BasicText("Working…", style = InkText.small())
+                            InkLoader(Modifier.padding(end = 8.dp))
                         }
 
                         account.loggedIn -> {
@@ -186,7 +202,7 @@ private fun LazyListScope.inkstoneChoices(
         Row(Modifier.padding(horizontal = InkSpace.Gutter).padding(top = 28.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
                 state.isRemoving -> {
-                    BasicText("Removing…", style = InkText.small())
+                    InkLoading("Removing")
                 }
 
                 asking -> {
@@ -277,8 +293,10 @@ private fun TextField(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .border(1.dp, c.hairline, InkShapes.Card)
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
+                    .clip(InkShapes.Pill)
+                    .background(c.tile)
+                    .border(1.dp, c.hairline, InkShapes.Pill)
+                    .padding(horizontal = 16.dp, vertical = 13.dp)
                     .onFocusChanged { if (!it.isFocused) commit() },
             decorationBox = { inner ->
                 if (typed.isEmpty()) {

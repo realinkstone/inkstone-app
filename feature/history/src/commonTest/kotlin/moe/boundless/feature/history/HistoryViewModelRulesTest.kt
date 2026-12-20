@@ -22,18 +22,26 @@ import kotlin.test.assertTrue
 class HistoryViewModelRulesTest {
     private val signedIn = ContentRules(signedIn = true)
 
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = LibraryContentSettings(matureAction = ContentAction.Hide)
+
     @Test
-    fun `a mature title that was read and never saved is hidden for a signed out reader and shown once signed in`() =
+    fun `a mature title that was read and never saved follows the library action signed in or not`() =
         runHistoryTest { dispatcher ->
             val f = HistoryFixture(dispatcher, rules = ContentRules(signedIn = false))
             f.read(rec("Plain", hoursAgo(1)), rec("Mature", hoursAgo(2), rating = ContentRating.Mature))
+            f.settle()
+            assertEquals(listOf("Plain", "Mature"), f.titles)
+            assertEquals(listOf(false, true), f.rows.map { it.coverBlurred })
+
+            f.libraryContent.setAction(ContentRating.Mature, ContentAction.Hide)
             f.settle()
             assertEquals(listOf("Plain"), f.titles)
 
             f.content.set(signedIn)
             f.settle()
 
-            assertEquals(listOf("Plain", "Mature"), f.titles)
+            assertEquals(listOf("Plain"), f.titles)
         }
 
     @Test
@@ -77,7 +85,7 @@ class HistoryViewModelRulesTest {
                     testInstalled("asura", ratingOverride = SourceContentRating.Mature),
                     testInstalled(SRC, rating = SourceContentRating.Safe),
                 )
-            val f = HistoryFixture(dispatcher, sources = sources)
+            val f = HistoryFixture(dispatcher, libraryActions = hideMature, sources = sources)
             f.read(rec("Floored", hoursAgo(1), source = "asura"), rec("Safe", hoursAgo(2)))
             f.settle()
 
@@ -87,7 +95,7 @@ class HistoryViewModelRulesTest {
     @Test
     fun `a change of the rating floor of a source applies at once`() =
         runHistoryTest { dispatcher ->
-            val f = HistoryFixture(dispatcher)
+            val f = HistoryFixture(dispatcher, libraryActions = hideMature)
             f.read(rec("Title", hoursAgo(1)))
             f.settle()
             assertEquals(listOf("Title"), f.titles)
@@ -149,7 +157,7 @@ class HistoryViewModelRulesTest {
     @Test
     fun `a hidden title is dropped from the list the pills and the counts and never deleted`() =
         runHistoryTest { dispatcher ->
-            val f = HistoryFixture(dispatcher)
+            val f = HistoryFixture(dispatcher, libraryActions = hideMature)
             f.read(
                 rec("Plain", hoursAgo(1)),
                 rec("Secret", hoursAgo(2), source = "asura", rating = ContentRating.Mature),
@@ -175,7 +183,7 @@ class HistoryViewModelRulesTest {
     @Test
     fun `a title the rules hide cannot be found by a search`() =
         runHistoryTest { dispatcher ->
-            val f = HistoryFixture(dispatcher)
+            val f = HistoryFixture(dispatcher, libraryActions = hideMature)
             f.read(rec("Secret", hoursAgo(1), rating = ContentRating.Mature), rec("Plain", hoursAgo(2)))
             f.settle()
 
@@ -188,7 +196,11 @@ class HistoryViewModelRulesTest {
     fun `a restricted title stays hidden until restricted content is unlocked`() =
         runHistoryTest { dispatcher ->
             val f =
-                HistoryFixture(dispatcher, rules = signedIn, libraryActions = LibraryContentSettings(restrictedAction = ContentAction.Show))
+                HistoryFixture(
+                    dispatcher,
+                    rules = ContentRules(ContentSettings(unrestrictedUnlocked = false), signedIn = true),
+                    libraryActions = LibraryContentSettings(restrictedAction = ContentAction.Show),
+                )
             f.read(rec("Restricted", hoursAgo(1), rating = ContentRating.Restricted))
             f.settle()
             assertTrue(f.rows.isEmpty())
@@ -202,7 +214,7 @@ class HistoryViewModelRulesTest {
     @Test
     fun `a title of a source that is not installed is judged by its own rating`() =
         runHistoryTest { dispatcher ->
-            val f = HistoryFixture(dispatcher, rules = ContentRules(signedIn = false))
+            val f = HistoryFixture(dispatcher, rules = ContentRules(signedIn = false), libraryActions = hideMature)
             f.read(
                 rec("Gone", hoursAgo(1), source = "removed"),
                 rec("GoneMature", hoursAgo(2), source = "removed", rating = ContentRating.Mature),

@@ -19,11 +19,20 @@ kotlin {
             api(projects.feature.backup)
             api(projects.feature.downloads)
             api(projects.feature.shell)
+            api(projects.feature.security)
             api(projects.data.sources)
             api(projects.core.images)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.koin.core)
             implementation(libs.koin.compose.viewmodel)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        // The lock screen drawn offscreen and driven by tag.
+        jvmTest.dependencies {
+            implementation(compose.desktop.uiTestJUnit4)
+            implementation(compose.desktop.currentOs)
         }
     }
 }

@@ -49,7 +49,7 @@ class LibraryGateTest {
 
     @Test
     fun `the gate is the all visible rule only when nothing can be hidden`() {
-        val hiding = gate(rules = ContentRules())
+        val hiding = gate(rules = ContentRules(), actions = LibraryContentSettings(matureAction = ContentAction.Hide))
         assertTrue(hiding.hidesAnything)
         assertFalse(hiding.visibility === LibraryVisibility.All)
         assertFalse(hiding.visibility.isVisible(testLibraryRow(rating = ContentRating.Mature)))
@@ -73,6 +73,10 @@ class LibraryGateTest {
 
         assertNotEquals(a, gate(sources = listOf(testInstalled("one", ratingOverride = SourceContentRating.Mature))))
         assertNotEquals(a, gate(actions = LibraryContentSettings(matureAction = ContentAction.Hide)))
-        assertNotEquals(a, gate(rules = ContentRules()))
+        // Signing out decides nothing differently in Inkstone, the restricted lock still does.
+        assertEquals(a, gate(rules = ContentRules()))
+        val showRestricted = LibraryContentSettings(restrictedAction = ContentAction.Show)
+        val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false), signedIn = true)
+        assertNotEquals(gate(actions = showRestricted), gate(rules = locked, actions = showRestricted))
     }
 }

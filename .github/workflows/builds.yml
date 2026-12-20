@@ -21,14 +21,60 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      # The video engine: libmpv-2.dll from the newest mpv-dev build of shinchiro/mpv-winbuild-cmake, put where Compose packs
+      # the app's resources (appResourcesRootDir in desktopApp/build.gradle.kts). Its checksums go to the log.
+      - name: Fetch libmpv
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p mpv desktopApp/build/appResources/windows
+          gh release download --repo shinchiro/mpv-winbuild-cmake --pattern 'mpv-dev-x86_64-20*.7z' --dir mpv
+          archive=$(ls mpv/*.7z | head -1)
+          echo "libmpv from $(basename "$archive")"
+          7z e -y -ompv/out "$archive" libmpv-2.dll -r > /dev/null
+          cp mpv/out/libmpv-2.dll desktopApp/build/appResources/windows/
+          sha256sum "$archive" desktopApp/build/appResources/windows/libmpv-2.dll
       # Compose fetches WiX by itself for the MSI.
-      - run: ./gradlew :desktopApp:packageMsi :desktopApp:packageExe --console=plain
+      - run: ./gradlew :desktopApp:createDistributable :desktopApp:packageMsi --console=plain
+      # The packaged app loads its libmpv and plays a clip mpv makes itself; the build fails when no frame comes out.
+      - name: Play video in the packaged app
+        shell: pwsh
+        run: |
+          $app = "desktopApp/build/compose/binaries/main/app/Inkstone"
+          Get-ChildItem -Recurse -Path $app -Filter libmpv-2.dll | ForEach-Object { $_.FullName }
+          $report = Join-Path $env:RUNNER_TEMP "video-smoke.txt"
+          $run = Start-Process -FilePath "$app/Inkstone.exe" -ArgumentList "--video-smoke", "--report", "`"$report`"" -Wait -PassThru
+          if (Test-Path $report) { Get-Content $report } else { Write-Host "The check wrote no report." }
+          if ($run.ExitCode -ne 0) { Write-Host "Exit code $($run.ExitCode)"; exit 1 }
+      # Inkstone Setup, the small setup program the release page offers beside the MSI. A compile error fails the build; the self test
+      # loads its window and saves a picture of every screen, --check reads the real release, and --verify-only downloads the
+      # published MSI and checks its SHA-256. The last two need GitHub, so only a network failure (exit 3) is let through.
+      - name: Build Inkstone Setup
+        shell: pwsh
+        run: |
+          ./scripts/build-websetup.ps1 -Out build/websetup-out/Inkstone-Setup.exe
+          $exe = "build/websetup-out/Inkstone-Setup.exe"
+          $shots = Join-Path $env:RUNNER_TEMP "setup-screens"
+          & $exe --selftest $shots | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "selftest failed with $LASTEXITCODE" }
+          if ((Get-ChildItem $shots -Filter *.png).Count -lt 8) { throw "selftest saved too few screens" }
+          & $exe --check | Out-Host
+          if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3) { throw "--check failed with $LASTEXITCODE" }
+          & $exe /S --verify-only --log (Join-Path $env:RUNNER_TEMP "setup-verify.log") | Out-Host
+          $code = $LASTEXITCODE
+          Get-Content (Join-Path $env:RUNNER_TEMP "setup-verify.log") -ErrorAction SilentlyContinue
+          if ($code -ne 0 -and $code -ne 3) { throw "--verify-only failed with $code" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inkstone-setup-screens
+          path: ${{ runner.temp }}/setup-screens/
+          retention-days: 14
       - name: Name the files and write SHA256SUMS.txt
         run: |
           version=$(sed -n 's/^val appVersion = "\(.*\)"/\1/p' desktopApp/build.gradle.kts)
           mkdir dist
           cp desktopApp/build/compose/binaries/main/msi/*.msi "dist/inkstone-v$version-windows-x64.msi"
-          cp desktopApp/build/compose/binaries/main/exe/*.exe "dist/inkstone-v$version-windows-x64-setup.exe"
+          cp build/websetup-out/Inkstone-Setup.exe "dist/inkstone-v$version-windows-x64-setup.exe"
           cd dist && sha256sum *.msi *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -67,7 +113,12 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :desktopApp:packageDeb --console=plain
+      - run: ./gradlew :desktopApp:createDistributable :desktopApp:packageDeb --console=plain
+      # Linux plays through the system's libmpv, as a user who installed libmpv2 would.
+      - name: Play video in the packaged app
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libmpv2
+          desktopApp/build/compose/binaries/main/app/Inkstone/bin/Inkstone --video-smoke
       - run: |
           version=$(sed -n 's/^val appVersion = "\(.*\)"/\1/p' desktopApp/build.gradle.kts)
           mkdir dist

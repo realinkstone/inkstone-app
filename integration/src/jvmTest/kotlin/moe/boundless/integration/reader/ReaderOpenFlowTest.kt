@@ -2,6 +2,8 @@ package moe.boundless.integration.reader
 
 import kotlinx.coroutines.delay
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentAction
+import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.tracing.TraceNames
 import moe.boundless.feature.reader.ReaderBody
@@ -132,14 +134,15 @@ class ReaderOpenFlowTest {
         }
 
     @Test
-    fun `a title the content rules hide cannot be opened by a link when signed out and opens once signed in`() =
+    fun `a title the content rules hide cannot be opened by a link and opens once it is shown again`() =
         readerTest { graph ->
             graph.install(SiteTitle("hidden", "Hidden One", chaptersOf(2), age = 16))
+            graph.base.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
 
             val closed = graph.reader("hidden", "c1").await("the blocked reader") { it.phase == ReaderPhase.Blocked }
             assertEquals(ReaderPhase.Blocked, closed.phase)
 
-            graph.base.account.set(true)
+            graph.base.contentPreferences.setAction(ContentRating.Mature, ContentAction.Blur)
             val open = graph.reader("hidden", "c1").awaitComic()
             assertEquals("hidden", open.title?.series?.mangaId)
         }

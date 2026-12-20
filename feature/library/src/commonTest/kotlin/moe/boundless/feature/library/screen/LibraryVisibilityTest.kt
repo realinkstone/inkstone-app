@@ -19,7 +19,7 @@ class LibraryVisibilityTest {
     @Test
     fun `a title the rules hide is not listed but is still counted as saved`() =
         runScreenTest { dispatcher ->
-            val f = LibraryFixture(dispatcher)
+            val f = LibraryFixture(dispatcher, libraryActions = LibraryContentSettings(matureAction = ContentAction.Hide))
             f.library.seed(entry("a"))
             f.library.seed(entry("b", rating = ContentRating.Mature))
             f.library.seed(entry("c", rating = ContentRating.Restricted))
@@ -107,22 +107,36 @@ class LibraryVisibilityTest {
         }
 
     @Test
-    fun `signing in refreshes the cards so a mature title appears`() =
+    fun `a mature title is listed blurred whether or not the reader is signed in`() =
         runScreenTest { dispatcher ->
             val f = LibraryFixture(dispatcher)
             f.library.seed(entry("a", rating = ContentRating.Mature))
             f.settle()
-            assertTrue(f.state.cards.isEmpty())
+            assertEquals(listOf(true), f.state.cards.map { it.coverBlurred })
 
             f.content.set(ContentRules(ContentSettings(), signedIn = true))
             f.settle()
 
-            assertEquals(1, f.state.cards.size)
-            assertTrue(
-                f.state.cards
-                    .single()
-                    .coverBlurred,
-            )
+            assertEquals(listOf(true), f.state.cards.map { it.coverBlurred })
+        }
+
+    @Test
+    fun `a rules change refreshes the cards so a hidden title appears`() =
+        runScreenTest { dispatcher ->
+            val f =
+                LibraryFixture(
+                    dispatcher,
+                    rules = ContentRules(ContentSettings(unrestrictedUnlocked = false)),
+                    libraryActions = LibraryContentSettings(restrictedAction = ContentAction.Show),
+                )
+            f.library.seed(entry("a", rating = ContentRating.Restricted))
+            f.settle()
+            assertTrue(f.state.cards.isEmpty())
+
+            f.content.set(ContentRules())
+            f.settle()
+
+            assertEquals(listOf("a"), f.state.cards.map { it.series.mangaId })
         }
 
     @Test

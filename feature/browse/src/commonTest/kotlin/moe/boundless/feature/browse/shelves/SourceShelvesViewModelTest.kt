@@ -17,6 +17,7 @@ import moe.boundless.core.common.DispatcherProvider
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.InstalledSource
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.SourceFeed
@@ -178,7 +179,11 @@ class SourceShelvesViewModelTest {
 
     @Test
     fun `a restricted source is locked and never asked while restricted content is locked`() =
-        runShelves(sources = listOf(testInstalled("r", rating = SourceContentRating.Restricted))) {
+        runShelves(
+            sources = listOf(testInstalled("r", rating = SourceContentRating.Restricted)),
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            rules = ContentRules(ContentSettings(unrestrictedUnlocked = false)),
+        ) {
             val client = serve("r", titles = listOf(testManga("t1")))
 
             send(SourceShelvesEvent.Show("r"))

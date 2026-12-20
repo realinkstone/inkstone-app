@@ -14,6 +14,17 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SourceBrowseAvailabilityTest {
+    // Inkstone opens restricted content by default, so the lock is only built on purpose here.
+    private val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
+
+    @Test
+    fun `a restricted source is ready by default`() =
+        runBrowseTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted))) {
+            assertEquals(BrowseAvailability.Ready, state.availability)
+            assertEquals(false, state.source?.locked)
+            assertEquals(1, client.searches.size)
+        }
+
     @Test
     fun `the screen waits in loading until the installed list is read`() =
         runBrowseTest(settle = false) {
@@ -80,7 +91,7 @@ class SourceBrowseAvailabilityTest {
 
     @Test
     fun `a restricted source is locked and sends no request`() =
-        runBrowseTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted))) {
+        runBrowseTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted)), rules = locked) {
             assertEquals(BrowseAvailability.Locked, state.availability)
             assertEquals(true, state.source?.locked)
             assertTrue(client.searches.isEmpty())
@@ -91,6 +102,7 @@ class SourceBrowseAvailabilityTest {
     fun `a source the reader raised to restricted is locked`() =
         runBrowseTest(
             sources = listOf(testInstalled(id = SOURCE_ID, ratingOverride = SourceContentRating.Restricted)),
+            rules = locked,
         ) {
             assertEquals(BrowseAvailability.Locked, state.availability)
             assertTrue(client.searches.isEmpty())
@@ -103,6 +115,7 @@ class SourceBrowseAvailabilityTest {
                 listOf(
                     testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted, ratingOverride = SourceContentRating.Safe),
                 ),
+            rules = locked,
         ) {
             assertEquals(BrowseAvailability.Locked, state.availability)
             assertTrue(client.searches.isEmpty())
@@ -110,7 +123,7 @@ class SourceBrowseAvailabilityTest {
 
     @Test
     fun `a restricted source opens once restricted content is unlocked`() =
-        runBrowseTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted))) {
+        runBrowseTest(sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted)), rules = locked) {
             assertEquals(BrowseAvailability.Locked, state.availability)
 
             content.unlockEverything()
@@ -136,7 +149,7 @@ class SourceBrowseAvailabilityTest {
                 listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted)),
             )
         for (sources in unavailable) {
-            runBrowseTest(sources = sources, feeds = emptyList()) {
+            runBrowseTest(sources = sources, feeds = emptyList(), rules = locked) {
                 val events =
                     listOf(
                         SourceBrowseEvent.Search("one piece"),
@@ -226,18 +239,12 @@ class SourceBrowseAvailabilityTest {
     fun `a rule that locks the source closes the screen and unlocking starts at the first page`() =
         runBrowseTest(
             sources = listOf(testInstalled(id = SOURCE_ID, rating = SourceContentRating.Restricted)),
-            rules =
-                ContentRules(
-                    settings =
-                        moe.boundless.core.model
-                            .ContentSettings(unrestrictedUnlocked = true),
-                    signedIn = true,
-                ),
+            rules = ContentRules(settings = ContentSettings(unrestrictedUnlocked = true), signedIn = true),
         ) {
             assertEquals(BrowseAvailability.Ready, state.availability)
             val searchesBefore = client.searches.size
 
-            content.set(ContentRules())
+            content.set(locked)
             settle()
 
             assertEquals(BrowseAvailability.Locked, state.availability)

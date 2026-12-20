@@ -1,23 +1,8 @@
 package moe.boundless.desktop.ui.security
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Fingerprint
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -28,45 +13,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import app.inkstone.ui.app.security.InkLockCover
+import app.inkstone.ui.app.security.InkLockLayer
+import app.inkstone.ui.app.security.rememberInkShade
 import kotlinx.coroutines.delay
-import moe.boundless.core.model.design.StatusTones
-import moe.boundless.core.model.design.TextRole
 import moe.boundless.core.model.security.AppLockSettings
 import moe.boundless.core.preferences.AppLockPreferences
+import moe.boundless.core.preferences.AppearancePreferences
 import moe.boundless.desktop.ui.LocalKoin
-import moe.boundless.desktop.ui.MintHost
-import moe.boundless.desktop.ui.TextAction
 import moe.boundless.desktop.ui.WindowKeys
-import moe.boundless.desktop.ui.common.dangerInk
 import moe.boundless.desktop.ui.shell.LocalReduceMotion
 import moe.boundless.desktop.webview.BrowserLock
 import moe.boundless.feature.security.lock.AppLockGate
 import moe.boundless.feature.security.lock.LockEvent
 import moe.boundless.feature.security.lock.LockPhase
 import moe.boundless.feature.security.lock.LockUiState
-import moe.boundless.kmp.ui.panel.BrandMark
 import moe.boundless.kmp.ui.panel.LocalAppLocked
-import moe.boundless.kmp.ui.theme.Dimens
-import moe.boundless.kmp.ui.theme.panel
-import moe.boundless.ui.app.security.MintLockLayer
-import moe.boundless.ui.mint.MintColors
 
 private const val IDLE_POLL_MILLIS = 5_000L
 private const val IDLE_SETTLE_MILLIS = 5_000L
@@ -162,43 +132,33 @@ internal fun LockGuarded(
     }
 }
 
-/** The lock screen, or the plain cover, over everything the window shows. Drawn last, above notices and questions. */
+/** The lock screen, or the plain cover, over everything the window shows, in Inkstone's ink. Drawn last, above notices and questions. */
 @Composable
 internal fun LockCover(keys: WindowKeys) {
     val koin = LocalKoin.current
     val gate = remember(koin) { koin.get<AppLockGate>() }
     val state by gate.state.collectAsState()
+    val appearance = remember(koin) { koin.get<AppearancePreferences>() }
+    val shade = rememberInkShade(appearance, isSystemInDarkTheme())
     val focused = LocalWindowInfo.current.isWindowFocused
+    val animate = !LocalReduceMotion.current
     val typing = !state.keypadLocked && state.phase in setOf(LockPhase.Pin, LockPhase.ChoosingNewPin, LockPhase.ChoosingNewPinAgain)
     when {
         state.blocksApp -> {
-            MintHost {
-                Box(
-                    Modifier.fillMaxSize().pinTyping(typing, { gate.onEvent(LockEvent.Digit(it)) }, { gate.onEvent(LockEvent.Backspace) }),
-                ) {
-                    MintLockLayer(state, gate::onEvent, animate = !LocalReduceMotion.current)
-                }
+            Box(
+                Modifier.fillMaxSize().pinTyping(typing, { gate.onEvent(LockEvent.Digit(it)) }, { gate.onEvent(LockEvent.Backspace) }),
+            ) {
+                InkLockLayer(state, gate::onEvent, dark = shade.dark, black = shade.black, animate = animate)
             }
         }
 
+        // A window nobody has touched for the Lock After time: the plain cover, which takes every touch.
         keys.idleHidden -> {
-            MintHost { PlainCover() }
+            InkLockCover(dark = shade.dark, black = shade.black)
         }
 
         state.coverShown && !focused -> {
-            MintHost { MintLockLayer(state, gate::onEvent, animate = !LocalReduceMotion.current) }
+            InkLockLayer(state, gate::onEvent, dark = shade.dark, black = shade.black, animate = animate)
         }
     }
-}
-
-/** The page colour over a window nobody has touched for the Lock After time, taking every touch. */
-@Composable
-private fun PlainCover() {
-    Box(
-        Modifier.fillMaxSize().background(MintColors.Page).pointerInput(Unit) {
-            awaitPointerEventScope {
-                while (true) awaitPointerEvent()
-            }
-        },
-    )
 }

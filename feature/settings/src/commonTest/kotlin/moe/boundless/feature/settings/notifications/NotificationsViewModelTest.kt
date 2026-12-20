@@ -227,7 +227,7 @@ class NotificationsViewModelTest {
             assertEquals(0, platform.refreshes)
             val message = assertNotNull(vm.state.value.message)
             assertTrue(message.isError)
-            assertEquals("Notifications are turned off for Boundless in system settings.", message.text)
+            assertEquals("Notifications are turned off for Inkstone in system settings.", message.text)
             vm.onEvent(NotificationsEvent.MessageShown(message.id))
             assertEquals(null, vm.state.value.message)
             store.clear()
@@ -370,7 +370,7 @@ class NotificationsViewModelTest {
             assertFalse(vm.state.value.pushEnabled)
             assertTrue(tokens.registered.isEmpty())
             assertEquals(
-                "Notifications are turned off for Boundless in system settings.",
+                "Notifications are turned off for Inkstone in system settings.",
                 vm.state.value.message
                     ?.text,
             )

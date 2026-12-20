@@ -1,5 +1,6 @@
 package app.inkstone.ui.app.pages
 
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,18 +12,24 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.inkstone.ui.app.InkLegal
 import app.inkstone.ui.app.InkLinks
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.LocalInkstoneHost
+import app.inkstone.ui.app.readableEnd
 import app.inkstone.ui.ink.InkButton
 import app.inkstone.ui.ink.InkButtonKind
 import app.inkstone.ui.ink.InkHeadline
 import app.inkstone.ui.ink.InkIconButton
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
+import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkSpace
 import app.inkstone.ui.ink.InkText
 
@@ -127,32 +134,38 @@ internal fun LegalPage(
     nav: InkNavigator,
 ) {
     val host = LocalInkstoneHost.current
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
-        item {
-            Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
-            Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
-                InkKicker("Legal · updated $UPDATED")
-                Spacer(Modifier.height(8.dp))
-                InkHeadline(doc.title, "")
-                Spacer(Modifier.height(8.dp))
-            }
-        }
-        items(sections(doc), key = { it.heading }) { s ->
-            Column(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 12.dp)) {
-                BasicText(s.heading, style = InkText.title())
-                Spacer(Modifier.height(6.dp))
-                BasicText(s.body, style = InkText.body())
-            }
-        }
-        if (doc == InkLegal.Copyright) {
+    // The four papers are one tap apart, whichever one was opened.
+    var shown by remember(doc) { mutableStateOf(doc) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(end = readableEnd(680.dp), bottom = 40.dp)) {
             item {
-                InkButton(
-                    "Copyright page on the website",
-                    { host.openUrl(InkLinks.COPYRIGHT) },
-                    Modifier.padding(InkSpace.Gutter),
-                    kind = InkButtonKind.Ghost,
-                    icon = InkIcons.Globe,
-                )
+                Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
+                Column(Modifier.padding(horizontal = InkSpace.Gutter)) {
+                    InkKicker("Legal · updated $UPDATED")
+                    Spacer(Modifier.height(8.dp))
+                    InkHeadline(shown.title, "")
+                    Spacer(Modifier.height(16.dp))
+                }
+                InkPillTabs(InkLegal.entries.map { it.title }, InkLegal.entries.indexOf(shown), { shown = InkLegal.entries[it] })
+                Spacer(Modifier.height(12.dp))
+            }
+            items(sections(shown), key = { it.heading }) { s ->
+                Column(Modifier.padding(horizontal = InkSpace.Gutter, vertical = 12.dp)) {
+                    BasicText(s.heading, style = InkText.title())
+                    Spacer(Modifier.height(6.dp))
+                    BasicText(s.body, style = InkText.body())
+                }
+            }
+            if (shown == InkLegal.Copyright) {
+                item {
+                    InkButton(
+                        "Copyright page on the website",
+                        { host.openUrl(InkLinks.COPYRIGHT) },
+                        Modifier.padding(InkSpace.Gutter),
+                        kind = InkButtonKind.Ghost,
+                        icon = InkIcons.Globe,
+                    )
+                }
             }
         }
     }

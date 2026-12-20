@@ -152,7 +152,8 @@ class ChromiumHostTest {
                 WindowBounds(x = 120, y = 150, width = 1000, height = 700),
             )
 
-        assertContains(command, "--app=about:blank")
+        // App mode on a tiny page of its own: Chrome ignores app mode for about:blank and opens a full window with tabs.
+        assertTrue(command.any { it.startsWith("--app=data:text/html,") }, "the window opens in app mode on its own page")
         assertContains(command, "--window-position=120,150")
         assertContains(command, "--window-size=1000,700")
         assertContains(command, "--remote-debugging-address=127.0.0.1")

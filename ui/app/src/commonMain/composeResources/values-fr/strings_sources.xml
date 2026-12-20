@@ -52,6 +52,7 @@
     <string name="srcs_override_unrestricted">Sans restriction</string>
     <string name="srcs_medium_comic">Bande dessinée</string>
     <string name="srcs_medium_novel">Roman</string>
+    <string name="srcs_medium_video">Vidéo</string>
     <string name="srcs_medium_both">Comic et roman</string>
     <string name="srcs_filter_all">Tout</string>
     <string name="srcs_filter_comics">Comics</string>

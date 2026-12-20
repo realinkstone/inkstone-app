@@ -11,10 +11,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Guards the novel faces of both apps against the fourteen `NovelFont` entries: the system face needs no file, and each of the
- * other thirteen has one font file in the Android resources (not counting the family XML that names it) and one in the Apple
- * folder. A face added to the enum without its files, or a file left behind by a face that was dropped, fails here and not as a
- * missing font on a device, where the reader would quietly fall back to the system face.
+ * Guards the novel faces against the fourteen `NovelFont` entries: the system face needs no file, and each of the other thirteen
+ * has one font file in the Android resources (not counting the family XML that names it). A face added to the enum without its
+ * file, or a file left behind by a face that was dropped, fails here and not as a missing font on a device, where the reader would
+ * quietly fall back to the system face. The SwiftUI app and its font folder are gone, so only Android is checked.
  */
 class NovelFontFilesTest {
     private val bundled = NovelFont.entries.filter { it.family != null }
@@ -53,21 +53,12 @@ class NovelFontFilesTest {
         assertTrue(families.none { it.extension in FONT_TYPES })
     }
 
-    @Test
-    fun `the Apple app bundles one font file for each bundled face`() {
-        val files = fontFiles(appleFonts()) { true }
-
-        assertEquals(bundled.size, files.size, "the novel font files of the Apple app: ${files.map { it.name }}")
-    }
-
     private fun fontFiles(
         folder: Path,
         keep: (Path) -> Boolean,
     ): List<Path> = Files.list(folder).use { list -> list.filter { it.extension in FONT_TYPES && keep(it) }.sorted().toList() }
 
     private fun androidFonts(): Path = existing(root().resolve("androidApp/src/main/res/font"))
-
-    private fun appleFonts(): Path = existing(root().resolve("apple/Shared/Sources/Features/Reader/Novel/Fonts"))
 
     private fun existing(folder: Path): Path {
         assertTrue(folder.exists(), "$folder is missing")

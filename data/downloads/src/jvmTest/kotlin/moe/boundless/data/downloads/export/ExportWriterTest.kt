@@ -253,7 +253,7 @@ class ExportWriterTest {
         val spine = Regex("idref=\"([^\"]+)\"").findAll(opf.substringAfter("<spine")).map { it.groupValues[1] }.toList()
         assertEquals(listOf("title-page", "contents-page", "ch0001", "ch0002"), spine)
         val title = text(files.single(), "OEBPS/text/title.xhtml")
-        assertTrue("Exported from Boundless" in title && "epub:type=\"titlepage\"" in title)
+        assertTrue("Exported from Inkstone" in title && "epub:type=\"titlepage\"" in title)
         val contents = text(files.single(), "OEBPS/text/contents.xhtml")
         assertTrue("href=\"ch0001.xhtml\"" in contents && "The Gate" in contents)
         val nav = text(files.single(), "OEBPS/nav.xhtml")

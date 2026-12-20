@@ -17,8 +17,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * The content rules over the real graph: a title is hidden or blurred by what the source declared, by the reader's
- * settings and by whether they are signed in, and a locked restricted source is not opened at all.
+ * The content rules over the real graph: a title is hidden or blurred by what the source declared and by the reader's
+ * settings. Signing in changes nothing and no source is locked in Inkstone.
  */
 class ContentGateFlowTest {
     // These flows are about the grid under the feed row, so they open the screen in the Top Bar layout.
@@ -34,23 +34,22 @@ class ContentGateFlowTest {
     private fun RealGraph.seriesRequests(): List<String> = network.requestsTo("$api/series?").map { it.url }
 
     @Test
-    fun `a mature title is hidden when signed out and blurred once signed in while a restricted one stays hidden`() =
+    fun `a mature title is blurred signed out and hidden once the reader hides mature while a restricted one stays hidden`() =
         flowTest { graph ->
             FlowSite(FlowTitles.gated, perPage = 10).serve(graph.network)
             graph.install(FlowSource.published)
             val browse = graph.topBarBrowse(FlowSource.ID)
 
             val signedOut = browse.await("the page") { it.paging.pagesLoaded == 1 && !it.paging.isLoading }
-            assertEquals(listOf("berserk", "vagabond", "monster"), signedOut.ids)
-            assertTrue(signedOut.items.none { it.coverBlurred })
-
-            graph.account.set(true)
-            val signedIn = browse.await("the mature title to show") { "oldboy" in it.ids }
-            assertEquals(listOf("berserk", "vagabond", "oldboy", "monster"), signedIn.ids)
-            val mature = signedIn.items.single { it.mangaId == "oldboy" }
+            assertEquals(listOf("berserk", "vagabond", "oldboy", "monster"), signedOut.ids)
+            val mature = signedOut.items.single { it.mangaId == "oldboy" }
             assertTrue(mature.coverBlurred)
             assertEquals(ContentRating.Mature, mature.rating)
-            assertFalse("gantz" in signedIn.ids)
+            assertFalse("gantz" in signedOut.ids)
+
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
+            val hidden = browse.await("the mature title to leave") { "oldboy" !in it.ids }
+            assertEquals(listOf("berserk", "vagabond", "monster"), hidden.ids)
             // The rules were applied to the titles already loaded: the source was not asked again.
             assertEquals(1, graph.seriesRequests().size)
         }
@@ -88,15 +87,14 @@ class ContentGateFlowTest {
         }
 
     @Test
-    fun `a locked restricted source sends no request and opens once restricted content is unlocked`() =
+    fun `a restricted source is never locked whatever the stored unlock flag says`() =
         flowTest { graph ->
             FlowSite(FlowTitles.standard).serve(graph.network)
-            graph.contentPreferences.setUnrestrictedUnlocked(true)
             graph.install(FlowSource.published.copy(id = "adult", rating = "adult"))
             graph.contentPreferences.setUnrestrictedUnlocked(false)
 
             val home = graph.browseHome()
-            assertTrue(
+            assertFalse(
                 home
                     .await("the source") { it.sources.isNotEmpty() }
                     .sources
@@ -105,22 +103,10 @@ class ContentGateFlowTest {
             )
 
             val browse = graph.topBarBrowse("adult")
-            val locked = browse.await("the lock") { it.availability == BrowseAvailability.Locked }
-            assertTrue(locked.items.isEmpty())
-            val series = graph.series(SeriesRef("adult", "berserk"))
-            series.await("the page to read unavailable") { it.phase == SeriesPhase.SourceUnavailable }
-            assertTrue(graph.network.requestsTo(api).isEmpty())
-
-            graph.contentPreferences.setUnrestrictedUnlocked(true)
             val open = browse.await("the page") { it.availability == BrowseAvailability.Ready && it.paging.pagesLoaded == 1 }
             assertEquals(listOf("berserk", "vagabond"), open.ids)
-            assertFalse(
-                home
-                    .await("the source to unlock") { state -> state.sources.none { it.locked } }
-                    .sources
-                    .single()
-                    .locked,
-            )
+            val series = graph.series(SeriesRef("adult", "berserk"))
+            series.await("the page to read") { it.phase == SeriesPhase.Ready }
         }
 
     @Test
@@ -128,12 +114,13 @@ class ContentGateFlowTest {
         flowTest { graph ->
             FlowSite(FlowTitles.gated, perPage = 10).serve(graph.network)
             graph.install(FlowSource.published)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Hide)
 
             val hiddenForNow = graph.series(SeriesRef(FlowSource.ID, "oldboy"))
             val blocked = hiddenForNow.await("the block") { it.phase == SeriesPhase.Blocked }
             assertNull(blocked.header)
 
-            graph.account.set(true)
+            graph.contentPreferences.setAction(ContentRating.Mature, ContentAction.Blur)
             val ready = hiddenForNow.await("the page") { it.phase == SeriesPhase.Ready }
             assertEquals("Oldboy", ready.header?.title)
             assertEquals(ContentRating.Mature, ready.header?.rating)

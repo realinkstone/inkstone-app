@@ -2,7 +2,10 @@ package moe.boundless.feature.series.library
 
 import kotlinx.coroutines.CompletableDeferred
 import moe.boundless.core.common.AppError
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
+import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.data.library.ReadOrigin
@@ -412,7 +415,10 @@ class ReadMarkEventsTest {
 
     @Test
     fun `a title the rules hide takes no marks`() =
-        runSeriesTest(details = testManga(mangaId = MANGA_ID, contentRating = ContentRating.Mature)) {
+        runSeriesTest(
+            details = testManga(mangaId = MANGA_ID, contentRating = ContentRating.Mature),
+            rules = ContentRules(ContentSettings(matureAction = ContentAction.Hide)),
+        ) {
             assertEquals(SeriesPhase.Blocked, state.phase)
 
             send(SeriesEvent.SetChapterRead("c1", read = true))

@@ -39,6 +39,7 @@ import app.inkstone.ui.ink.inkClickable
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.MangaStatus
+import moe.boundless.core.model.SeriesRef
 
 /** A picture from the platform's loader, on a tile while it loads. */
 @Composable
@@ -71,14 +72,21 @@ internal fun CoverCard(
     rating: ContentRating? = null,
     status: MangaStatus? = null,
     saved: Boolean = false,
+    series: SeriesRef? = null,
 ) {
     val c = Ink.colors
     val statusWord = status?.let(::statusWord)
-    Column(modifier.inkClickable(role = Role.Button, scale = 0.95f, onClick = onClick)) {
+    val open = {
+        // The title's page opens on what this card shows while its source answers.
+        if (series != null && !blurred) SeriesPeeks.put(series, SeriesPeek(title, cover))
+        onClick()
+    }
+    Column(modifier.inkClickable(role = Role.Button, scale = 0.95f, onClick = open)) {
         Box(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(2f / 3f)
+                .sharedCover(series.takeIf { !blurred })
                 .clip(InkShapes.Cover)
                 .border(1.dp, c.hairline, InkShapes.Cover),
         ) {
@@ -229,3 +237,10 @@ internal fun countCaption(
     val noun = if (video) "episode" else "chapter"
     return if (count == 1) "1 $noun" else "$count ${noun}s"
 }
+
+/** The widest a page of settings or reading runs. */
+internal val ReadableWidth = 760.dp
+
+/** On a wide window a page of settings keeps to [width]: the space past it becomes padding at the list's end, so it still scrolls. */
+internal fun androidx.compose.foundation.layout.BoxWithConstraintsScope.readableEnd(width: androidx.compose.ui.unit.Dp = ReadableWidth) =
+    (maxWidth - width).coerceAtLeast(0.dp)

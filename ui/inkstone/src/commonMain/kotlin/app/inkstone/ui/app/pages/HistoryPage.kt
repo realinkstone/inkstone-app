@@ -1,6 +1,7 @@
 package app.inkstone.ui.app.pages
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
@@ -55,50 +57,87 @@ internal fun HistoryPage(
             is HistoryDestination.OpenChapter -> nav.push(InkPage.Reader(d.chapter))
         }
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
-        item {
-            if (asTab) {
-                Spacer(Modifier.height(16.dp))
-            } else {
-                Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
-            }
-            InkPageHead(
-                kicker = "${state.titleCount} titles",
-                lead = "Where you",
-                seal = "left off.",
-                modifier = Modifier.padding(bottom = 12.dp),
-            )
-        }
-        if (state.phase == HistoryPhase.Ready && state.sections.isEmpty()) {
-            item { InkEmpty("Nothing read yet", "Chapters you open show up here.", Modifier.padding(top = 32.dp)) }
-        }
-        state.sections.forEach { section ->
-            section.bucket?.let { bucket ->
-                item { InkKicker(bucketName(bucket), Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 4.dp)) }
-            }
-            items(section.rows, key = { it.key }) { row ->
-                InkRow(
-                    title = row.title,
-                    subtitle = "${row.chapterLabel} · ${row.sourceLabel}",
-                    onClick = { vm.onEvent(HistoryEvent.Resume(row.key)) },
-                    leading = {
-                        InkImage(
-                            row.cover,
-                            Modifier.size(44.dp, 64.dp).clip(InkShapes.Tile).border(1.dp, Ink.colors.hairline, InkShapes.Tile),
-                            row.coverBlurred,
-                        )
-                    },
-                    trailing = {
-                        InkIconButton(
-                            InkIcons.Close,
-                            "Remove from history",
-                            { vm.onEvent(HistoryEvent.RemoveTitle(row.key)) },
-                            tint = Ink.colors.muted,
-                        )
-                    },
+    val shimmer = rememberShimmer()
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+            item {
+                if (asTab) {
+                    Spacer(Modifier.height(20.dp))
+                } else {
+                    Row(Modifier.padding(start = 8.dp, top = 8.dp)) { InkIconButton(InkIcons.Back, "Back", { nav.back() }) }
+                }
+                InkPageHead(
+                    kicker = if (state.titleCount == 1) "1 title" else "${state.titleCount} titles",
+                    lead = "Where you",
+                    seal = "left off.",
+                    modifier = Modifier.padding(bottom = 12.dp),
                 )
             }
+            if (state.phase == HistoryPhase.Loading && state.sections.isEmpty()) {
+                items(6, key = { "wait-$it" }) { ListRowSkeleton(shimmer) }
+            }
+            if (state.phase == HistoryPhase.Failed && state.sections.isEmpty()) {
+                item {
+                    InkEmpty(
+                        "History did not open",
+                        state.error
+                            ?.message
+                            .orEmpty()
+                            .ifBlank { "Something went wrong while reading what you opened." },
+                        Modifier.padding(top = 32.dp),
+                        action = "Try again",
+                        onAction = { vm.onEvent(HistoryEvent.Retry) },
+                    )
+                }
+            }
+            if (state.phase == HistoryPhase.Ready && state.sections.isEmpty()) {
+                item { InkEmpty("Nothing read yet", "Chapters you open show up here.", Modifier.padding(top = 32.dp)) }
+            }
+            state.sections.forEach { section ->
+                section.bucket?.let { bucket ->
+                    item { InkKicker(bucketName(bucket), Modifier.padding(start = InkSpace.Gutter, top = 18.dp, bottom = 4.dp)) }
+                }
+                items(section.rows, key = { it.key }) { row ->
+                    InkRow(
+                        title = row.title,
+                        subtitle = "${row.chapterLabel} · ${row.sourceLabel}",
+                        onClick = { vm.onEvent(HistoryEvent.Resume(row.key)) },
+                        leading = {
+                            InkImage(
+                                row.cover,
+                                Modifier.size(44.dp, 64.dp).clip(InkShapes.Tile).border(1.dp, Ink.colors.hairline, InkShapes.Tile),
+                                row.coverBlurred,
+                            )
+                        },
+                        trailing = {
+                            InkIconButton(
+                                InkIcons.Close,
+                                "Remove from history",
+                                { vm.onEvent(HistoryEvent.RemoveTitle(row.key)) },
+                                tint = Ink.colors.muted,
+                            )
+                        },
+                    )
+                }
+            }
         }
+        val undo = state.undo
+        UndoNote(
+            undo?.id,
+            if (undo?.removedRows == 1) "Removed from history" else "${undo?.removedRows ?: 0} removed from history",
+            { vm.onEvent(HistoryEvent.UndoRemoval(it)) },
+            { vm.onEvent(HistoryEvent.UndoDismissed(it)) },
+            Modifier.align(Alignment.BottomCenter),
+        )
+        // A note waits while the Undo is up, so the two never sit on each other.
+        PageNote(state.message.takeIf { undo == null }, Modifier.align(Alignment.BottomCenter)) {
+            vm.onEvent(HistoryEvent.MessageShown(it))
+        }
+        ChapterQuestion(
+            state.chapterChoices,
+            { vm.onEvent(HistoryEvent.ChooseChapter(it)) },
+            { vm.onEvent(HistoryEvent.DismissChapterChoices) },
+        )
     }
 }
 

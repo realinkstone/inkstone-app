@@ -29,3 +29,32 @@ jobs:
           path: "**/build/test-results/**/*.xml"
           retention-days: 7
 
+  apple:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: brew install xcodegen
+      # Kotlin/Native links inside the Gradle daemon. With nothing cached the three largest test programs linked at once and ran
+      # the daemon out of its 3 GB (2026-11-18), so the runner links two at a time and the daemon gets more room.
+      - run: ./gradlew --continue --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8" iosSimulatorArm64Test macosArm64Test
+        env:
+          BOUNDLESS_PERF_SLACK: 6
+          # The simulator hands a test only the variables that carry this prefix.
+          SIMCTL_CHILD_BOUNDLESS_PERF_SLACK: 6
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apple-test-results
+          path: "**/build/test-results/**/*.xml"
+          retention-days: 7
+      # Xcode Cloud opens the committed ios/Boundless.xcodeproj, which lists every source file, so it must be regenerated and committed
+      # whenever a file is added or a setting changes.
+      - run: ./scripts/check-ios-project.sh
+      # The iPhone app links the speech frameworks, fetched as Xcode Cloud's own script does and not committed (about 75 MB).
+      - run: sh scripts/fetch-sherpa-ios.sh
+      - run: cd apple && xcodegen && xcodebuild -scheme BoundlessiOS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

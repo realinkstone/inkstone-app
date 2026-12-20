@@ -263,12 +263,17 @@ class HistoryListingTest {
     private val signedOut = ContentRules(signedIn = false)
     private val signedIn = ContentRules(signedIn = true)
 
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = LibraryContentSettings(matureAction = ContentAction.Hide)
+
     @Test
-    fun `a mature title that was read and never saved is hidden for a signed out reader and shown once signed in`() {
+    fun `a mature title that was read and never saved follows the library action signed in or not`() {
         val records = listOf(rec("mature", rating = ContentRating.Mature), rec("plain"))
 
-        assertEquals(listOf("plain"), buildHistory(historyInputs(records, rules = signedOut)).titles())
+        assertEquals(setOf("mature", "plain"), buildHistory(historyInputs(records, rules = signedOut)).titles().toSet())
         assertEquals(setOf("mature", "plain"), buildHistory(historyInputs(records, rules = signedIn)).titles().toSet())
+        assertEquals(listOf("plain"), buildHistory(historyInputs(records, rules = signedOut, actions = hideMature)).titles())
+        assertEquals(listOf("plain"), buildHistory(historyInputs(records, rules = signedIn, actions = hideMature)).titles())
     }
 
     @Test
@@ -311,7 +316,9 @@ class HistoryListingTest {
         val unlocked = ContentRules(ContentSettings(unrestrictedUnlocked = true), signedIn = true)
         val show = LibraryContentSettings(restrictedAction = ContentAction.Show)
 
-        assertTrue(buildHistory(historyInputs(records, rules = signedIn, actions = show)).rows().isEmpty())
+        val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false), signedIn = true)
+
+        assertTrue(buildHistory(historyInputs(records, rules = locked, actions = show)).rows().isEmpty())
         assertEquals(1, buildHistory(historyInputs(records, rules = unlocked, actions = show)).rows().size)
     }
 
@@ -324,7 +331,10 @@ class HistoryListingTest {
                 testInstalled("toonily", rating = SourceContentRating.Safe),
             )
 
-        assertEquals(listOf("safe"), buildHistory(historyInputs(records, rules = signedOut, installed = installed)).titles())
+        assertEquals(
+            listOf("safe"),
+            buildHistory(historyInputs(records, rules = signedOut, actions = hideMature, installed = installed)).titles(),
+        )
         assertEquals(2, buildHistory(historyInputs(records, rules = signedIn, installed = installed)).rows().size)
     }
 
@@ -333,14 +343,14 @@ class HistoryListingTest {
         val records = listOf(rec("unknownRated", source = "asura", rating = ContentRating.Unknown))
         val installed = listOf(testInstalled("asura", ratingOverride = SourceContentRating.Mature))
 
-        assertTrue(buildHistory(historyInputs(records, rules = signedOut, installed = installed)).rows().isEmpty())
+        assertTrue(buildHistory(historyInputs(records, rules = signedOut, actions = hideMature, installed = installed)).rows().isEmpty())
     }
 
     @Test
     fun `a title of a source that is not installed is judged by its own rating alone`() {
         val records = listOf(rec("gone", source = "removed"), rec("goneMature", source = "removed", rating = ContentRating.Mature))
 
-        assertEquals(listOf("gone"), buildHistory(historyInputs(records, rules = signedOut)).titles())
+        assertEquals(listOf("gone"), buildHistory(historyInputs(records, rules = signedOut, actions = hideMature)).titles())
     }
 
     @Test
@@ -353,7 +363,7 @@ class HistoryListingTest {
             )
         val saved = setOf("asura:hidden", "gutenberg:hiddenBook", "toonily:shown")
 
-        val listing = buildHistory(historyInputs(records, saved = saved, rules = signedOut))
+        val listing = buildHistory(historyInputs(records, saved = saved, rules = signedOut, actions = hideMature))
 
         assertEquals(listOf("toonily"), listing.sourcePills.map { it.sourceId })
         assertEquals(1, listing.facetCounts.inLibrary)
@@ -367,7 +377,7 @@ class HistoryListingTest {
     fun `everything hidden reads as nothing read`() {
         val records = listOf(rec("hidden", rating = ContentRating.Mature))
 
-        val listing = buildHistory(historyInputs(records, rules = signedOut))
+        val listing = buildHistory(historyInputs(records, rules = signedOut, actions = hideMature))
 
         assertEquals(HistoryEmptyReason.NoHistory, listing.emptyReason)
     }
@@ -379,7 +389,10 @@ class HistoryListingTest {
         val ratedFurthest = rec("Other", hoursAgo(1), number = 9.0, rating = ContentRating.Mature)
         val unratedOlder = rec("Other", hoursAgo(9), number = 1.0, rating = null)
 
-        val titles = buildHistory(historyInputs(listOf(unrated, rated, ratedFurthest, unratedOlder), rules = signedOut)).titles()
+        val titles =
+            buildHistory(
+                historyInputs(listOf(unrated, rated, ratedFurthest, unratedOlder), rules = signedOut, actions = hideMature),
+            ).titles()
 
         assertEquals(listOf("Solo"), titles)
     }
@@ -388,7 +401,7 @@ class HistoryListingTest {
     fun `a title the rules hide is hidden whatever the search or a facet shows`() {
         val records = listOf(rec("secret", rating = ContentRating.Mature), rec("plain"))
 
-        val listing = buildHistory(historyInputs(records, rules = signedOut, search = "secret"))
+        val listing = buildHistory(historyInputs(records, rules = signedOut, actions = hideMature, search = "secret"))
 
         assertEquals(HistoryEmptyReason.NoMatches, listing.emptyReason)
     }

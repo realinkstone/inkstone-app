@@ -1,7 +1,9 @@
 package moe.boundless.feature.browse
 
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.SourceFeed
 import moe.boundless.data.testing.testInstalled
@@ -128,7 +130,7 @@ class SourceBrowseReemissionTest {
 
     @Test
     fun `a rating floor that hides every title goes on loading`() =
-        runBrowseTest(pages = pagesOf(10)) {
+        runBrowseTest(pages = pagesOf(10), rules = ContentRules(ContentSettings(matureAction = ContentAction.Hide))) {
             assertEquals(20, state.items.size)
             val searchesBefore = client.searches.size
 

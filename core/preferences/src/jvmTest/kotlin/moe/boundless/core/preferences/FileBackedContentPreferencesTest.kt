@@ -70,14 +70,13 @@ class FileBackedContentPreferencesTest {
         }
 
     @Test
-    fun `the unlock can be taken back and stays taken back after a restart`() =
+    fun `restricted content still reads as unlocked after a restart whatever was stored`() =
         runTest {
             val first = DataStoreContentPreferences(openStore())
-            first.setUnrestrictedUnlocked(true)
             first.setUnrestrictedUnlocked(false)
             close()
 
-            assertEquals(false, DataStoreContentPreferences(openStore()).settings.first().unrestrictedUnlocked)
+            assertEquals(true, DataStoreContentPreferences(openStore()).settings.first().unrestrictedUnlocked)
         }
 
     @Test

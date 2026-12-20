@@ -52,6 +52,7 @@
     <string name="srcs_override_unrestricted">Sem restrição</string>
     <string name="srcs_medium_comic">Quadrinho</string>
     <string name="srcs_medium_novel">Romance</string>
+    <string name="srcs_medium_video">Vídeo</string>
     <string name="srcs_medium_both">Quadrinhos e novels</string>
     <string name="srcs_filter_all">Tudo</string>
     <string name="srcs_filter_comics">Quadrinhos</string>

@@ -50,6 +50,7 @@
     <string name="srcs_override_unrestricted">Tanpa Batasan</string>
     <string name="srcs_medium_comic">Komik</string>
     <string name="srcs_medium_novel">Novel</string>
+    <string name="srcs_medium_video">Video</string>
     <string name="srcs_medium_both">Komik &amp; Novel</string>
     <string name="srcs_filter_all">Semua</string>
     <string name="srcs_filter_comics">Komik</string>

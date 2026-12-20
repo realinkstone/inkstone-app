@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.InstalledSource
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.SourceMedium
@@ -64,6 +65,9 @@ private fun runHomeTest(
         fixture.leave()
     }
 }
+
+// Inkstone opens restricted content by default, so the lock is only built on purpose here.
+private val locked = ContentRules(ContentSettings(unrestrictedUnlocked = false))
 
 class BrowseHomeViewModelTest {
     @Test
@@ -143,14 +147,21 @@ class BrowseHomeViewModelTest {
                     testInstalled("raised", ratingOverride = SourceContentRating.Restricted),
                     testInstalled("lowered", rating = SourceContentRating.Restricted, ratingOverride = SourceContentRating.Safe),
                 ),
+            rules = locked,
         ) {
             assertEquals(listOf(false, true, true, true), state.sources.map { it.locked })
             assertEquals(listOf("safe", "restricted", "raised", "lowered"), listedIds)
         }
 
     @Test
-    fun `unlocking restricted content opens the locked sources`() =
+    fun `a restricted source is open by default`() =
         runHomeTest(sources = listOf(testInstalled("restricted", rating = SourceContentRating.Restricted))) {
+            assertFalse(state.sources.single().locked)
+        }
+
+    @Test
+    fun `unlocking restricted content opens the locked sources`() =
+        runHomeTest(sources = listOf(testInstalled("restricted", rating = SourceContentRating.Restricted)), rules = locked) {
             assertTrue(state.sources.single().locked)
 
             content.unlockEverything()
@@ -228,7 +239,7 @@ class BrowseHomeViewModelTest {
 
     @Test
     fun `a locked source can be opened to explain itself`() =
-        runHomeTest(sources = listOf(testInstalled("r", rating = SourceContentRating.Restricted))) {
+        runHomeTest(sources = listOf(testInstalled("r", rating = SourceContentRating.Restricted)), rules = locked) {
             send(BrowseHomeEvent.OpenSource("r"))
 
             assertEquals(BrowseHomeDestination.OpenSource("r"), state.navRequest?.destination)

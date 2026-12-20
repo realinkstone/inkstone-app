@@ -1,12 +1,13 @@
-// Boundless web setup: entry point and the command line modes (--check, --uninstall, /S). The window is in Ui.cs.
+// Inkstone Setup: entry point and the command line modes (--check, --uninstall, /S). The window is in Ui.cs.
 using System;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
 using Microsoft.Win32.SafeHandles;
 
-namespace Boundless.Setup
+namespace Inkstone.Setup
 {
     internal static class ConsoleOut
     {
@@ -46,19 +47,21 @@ namespace Boundless.Setup
     internal static class Program
     {
         private const string Usage =
-            "Reader Setup\r\n\r\n" +
-            "  Boundless-Setup.exe [options]\r\n\r\n" +
+            "Inkstone Setup\r\n\r\n" +
+            "  Inkstone-Setup.exe [options]\r\n\r\n" +
             "  /S, --silent      no window; exit code 0 done, 1 failed, 2 up to date and nothing done, 3 no network\r\n" +
             "  --auto            start at once, without the first screen\r\n" +
             "  --check           print what is installed, the latest release and this PC, change nothing\r\n" +
             "  --reinstall       repair: remove and install the same version again (the library is kept)\r\n" +
-            "  --uninstall       remove Reader (the library is kept)\r\n" +
-            "  --dir <path>      install folder (default: the existing install, else %LOCALAPPDATA%\\Programs\\Reader)\r\n" +
-            "  --msi <path>      install this file and skip the download (a boundless*.msi next to setup is used the same way)\r\n" +
-            "  --log <path>      log file (default: %TEMP%\\Boundless-setup-<time>.log)\r\n" +
-            "  --no-launch       do not start Reader at the end\r\n" +
+            "  --uninstall       remove Inkstone (the library is kept)\r\n" +
+            "  --dir <path>      install folder (default: the existing install, else %LOCALAPPDATA%\\Programs\\Inkstone)\r\n" +
+            "  --msi <path>      install this file and skip the download (checked against a SHA256SUMS.txt beside it when there is one)\r\n" +
+            "  --log <path>      log file (default: %TEMP%\\Inkstone-setup-<time>.log)\r\n" +
+            "  --no-launch       do not start Inkstone at the end\r\n" +
+            "  --verify-only     download the installer and check its SHA-256, then stop\r\n" +
             "  --demo            the whole window with made up steps, nothing is downloaded or changed\r\n" +
-            "                    (--demo-fresh, --demo-same, --demo-fail, --demo-speed <factor> pick the scene)\r\n";
+            "                    (--demo-fresh, --demo-same, --demo-fail, --demo-speed <factor> pick the scene)\r\n" +
+            "  --licenses        print the licences of the fonts this program carries (Instrument Serif and Inter, SIL OFL 1.1)\r\n";
 
         [STAThread]
         private static int Main(string[] args)
@@ -67,18 +70,20 @@ namespace Boundless.Setup
             Net.Init();
             Net.ProxyUrl = o.Proxy;
             string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-            Log.Init(string.IsNullOrWhiteSpace(o.LogPath) ? Path.Combine(Path.GetTempPath(), "Boundless-setup-" + stamp + ".log") : o.LogPath);
-            Log.Write("Boundless Setup " + Const.Version + ", command line: " + string.Join(" ", args));
+            Log.Init(string.IsNullOrWhiteSpace(o.LogPath) ? Path.Combine(Path.GetTempPath(), "Inkstone-setup-" + stamp + ".log") : o.LogPath);
+            Log.Write("Inkstone Setup " + Const.Version + ", command line: " + string.Join(" ", args));
             foreach (string u in o.Unknown) Log.Write("ignored argument: " + u);
             AppDomain.CurrentDomain.UnhandledException += (s, e) => Log.Write("UNHANDLED: " + e.ExceptionObject);
             try
             {
                 if (o.Help) { ConsoleOut.Write(Usage); return 0; }
+                if (o.Licenses) { ConsoleOut.Write(Licenses()); return 0; }
+                if (o.SelfTest != null) return SetupWindow.SelfTest(o);
                 if (o.Check) return RunCheck(o);
                 if (o.Uninstall) return RunUninstall(o);
                 if (o.Silent) return RunSilent(o);
                 bool created;
-                using (var one = new System.Threading.Mutex(true, @"Local\BoundlessWebSetup", out created))
+                using (var one = new System.Threading.Mutex(true, @"Local\InkstoneSetup", out created))
                 {
                     if (!created && !o.Demo) { Log.Write("another setup window is already open"); return 0; }
                     return SetupWindow.Run(o);
@@ -87,9 +92,24 @@ namespace Boundless.Setup
             catch (Exception e)
             {
                 Log.Write("FATAL: " + e);
-                if (!o.Silent) { try { MessageBox.Show("Reader Setup could not start.\n\n" + e.Message + "\n\nLog: " + Log.Path, "Reader Setup", MessageBoxButton.OK, MessageBoxImage.Error); } catch { } }
+                if (o.SelfTest != null) { ConsoleOut.Write("selftest failed: " + e + "\r\n"); return 1; }
+                if (!o.Silent) { try { MessageBox.Show("Inkstone Setup could not start.\n\n" + e.Message + "\n\nLog: " + Log.Path, "Inkstone Setup", MessageBoxButton.OK, MessageBoxImage.Error); } catch { } }
                 return 1;
             }
+        }
+
+        private static string Licenses()
+        {
+            var sb = new StringBuilder();
+            foreach (string name in new[] { "InstrumentSerif-OFL.txt", "Inter-OFL.txt" })
+            {
+                using (var rs = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
+                {
+                    if (rs == null) continue;
+                    using (var sr = new StreamReader(rs, Encoding.UTF8)) sb.Append("== " + name + "\r\n\r\n" + sr.ReadToEnd() + "\r\n\r\n");
+                }
+            }
+            return sb.ToString();
         }
 
         private static int RunCheck(Options o)
@@ -118,7 +138,7 @@ namespace Boundless.Setup
             {
                 eng.Check();
                 bool again = eng.Rel == Relation.Same || eng.Rel == Relation.Newer;
-                if (again && !o.Reinstall)
+                if (again && !o.Reinstall && !o.VerifyOnly)
                 {
                     Log.Write("already up to date, nothing to do");
                     return 2;
@@ -131,6 +151,7 @@ namespace Boundless.Setup
             catch (SetupException e)
             {
                 Log.Write("FAILED: " + e.Headline + " " + string.Join(" | ", e.Lines));
+                ConsoleOut.Write("error: " + e.Headline + "\r\n" + string.Join("\r\n", e.Lines) + "\r\n");
                 return e.ExitCode;
             }
             catch (OperationCanceledException) { return 1; }
@@ -146,7 +167,7 @@ namespace Boundless.Setup
             var eng = new Engine(o, new LogReporter());
             if (!o.Silent)
             {
-                var ask = MessageBox.Show("Remove Reader from this PC?\n\nYour library and settings stay in " + Fmt.ShortPath(eng.DataDir) + ".", "Reader Setup",
+                var ask = MessageBox.Show("Remove Inkstone from this PC?\n\nYour library and settings stay in " + Fmt.ShortPath(eng.DataDir) + ".", "Inkstone Setup",
                     MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (ask != MessageBoxResult.Yes) return 0;
             }
@@ -155,10 +176,10 @@ namespace Boundless.Setup
             catch (Exception e) { Log.Write("UNEXPECTED: " + e); code = 1; }
             if (!o.Silent)
             {
-                string msg = code == 0 ? "Reader was removed. Your library and settings were kept."
-                    : code == 2 ? "Reader is not installed on this PC."
-                    : "Reader could not be removed.\n\nLog: " + Log.Path;
-                MessageBox.Show(msg, "Reader Setup", MessageBoxButton.OK, code == 1 ? MessageBoxImage.Error : MessageBoxImage.Information);
+                string msg = code == 0 ? "Inkstone was removed. Your library and settings were kept."
+                    : code == 2 ? "Inkstone is not installed on this PC."
+                    : "Inkstone could not be removed.\n\nLog: " + Log.Path;
+                MessageBox.Show(msg, "Inkstone Setup", MessageBoxButton.OK, code == 1 ? MessageBoxImage.Error : MessageBoxImage.Information);
             }
             return code;
         }

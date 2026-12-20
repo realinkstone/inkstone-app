@@ -28,7 +28,7 @@ import kotlin.time.Clock
 private const val ACCOUNTS = "$SUPABASE_URL/rest/v1/tracking_accounts"
 private const val LINKS = "$SUPABASE_URL/rest/v1/tracking_links"
 private const val FUNCTIONS = "$SUPABASE_URL/functions/v1"
-private const val SIGN_IN_FIRST = "Sign in to your Boundless account to use trackers."
+private const val SIGN_IN_FIRST = "Sign in to use trackers."
 private const val PAGE = 1_000
 
 /** The PostgREST and edge function calls of tracking, as the Flutter `TrackingStore` makes them. */

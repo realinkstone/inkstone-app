@@ -86,9 +86,9 @@ class BackupRecordsTest {
     }
 
     @Test
-    fun `the origins are the six formats`() {
+    fun `the origins are the eight formats`() {
         assertEquals(
-            listOf("Boundless", "BoundlessKmp", "LegacyJson", "Boundless2", "Mihon", "Paperback"),
+            listOf("Boundless", "BoundlessKmp", "LegacyJson", "Boundless2", "Mihon", "Paperback", "Sumizuri", "Mangayomi"),
             BackupOrigin.entries.map { it.name },
         )
     }

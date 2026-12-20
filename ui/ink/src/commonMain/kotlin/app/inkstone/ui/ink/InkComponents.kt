@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,10 +31,12 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +53,9 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -65,6 +72,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.first
 
 /** Shapes and spacing: pills for actions, 18 for cards, 12 for covers, a 4 point grid. */
 public object InkShapes {
@@ -80,29 +88,22 @@ public object InkSpace {
     public val Section: Dp = 36.dp
 }
 
-/** The Inkstone mark: the ink drop in paper cream, the vermilion seal on it. Drawn to the height of its box. */
+/**
+ * The Inkstone mark: the ink drop and the vermilion seal on it, drawn to the height of its box. The drop takes the page's ink,
+ * as on the website: sumi on paper, paper cream on the dark. Pass [drop] when the mark sits on a tile of the other colour.
+ */
 @Composable
 public fun InkMark(
     modifier: Modifier = Modifier,
     size: Dp = 28.dp,
+    drop: Color = if (Ink.colors.isDark) Ink.colors.drop else Ink.colors.ink,
 ) {
-    val drop = remember { PathParser().parsePathString(INK_DROP).toPath() }
-    val c = Ink.colors
-    val edge = if (c.isDark) Color.Transparent else c.ink.copy(alpha = 0.35f)
+    val path = remember { PathParser().parsePathString(INK_DROP).toPath() }
     Canvas(modifier.size(width = size * (36f / 46f), height = size)) {
         val k = this.size.height / 46f
         scale(k, k, Offset.Zero) {
             translate(-17f, -11f) {
-                if (edge != Color.Transparent) {
-                    drawPath(
-                        drop,
-                        edge,
-                        style =
-                            androidx.compose.ui.graphics.drawscope
-                                .Stroke(width = 0.8f),
-                    )
-                }
-                drawPath(drop, c.drop)
+                drawPath(path, drop)
                 drawCircle(InkPalette.Light.seal, radius = 9f, center = Offset(44f, 46f))
             }
         }
@@ -180,7 +181,7 @@ public fun InkButton(
     val pressed by source.collectIsPressedAsState()
     val (fill, words, edge) =
         when (kind) {
-            InkButtonKind.Seal -> Triple(c.seal, c.onSeal, Color.Transparent)
+            InkButtonKind.Seal -> if (enabled) Triple(c.seal, c.onSeal, Color.Transparent) else Triple(c.tileHover, c.ink, c.hairline)
             InkButtonKind.Ghost -> Triple(if (pressed) c.tileHover else c.tile, c.ink, c.hairline)
             InkButtonKind.Quiet -> Triple(if (pressed) c.tileHover else Color.Transparent, c.ink, Color.Transparent)
         }
@@ -217,7 +218,7 @@ public fun InkIconButton(
 ) {
     Box(
         modifier
-            .size(42.dp)
+            .size(44.dp)
             .clip(CircleShape)
             .inkClickable(role = Role.Button, scale = 0.88f, onClick = onClick)
             .semantics { contentDescription = description },
@@ -225,7 +226,10 @@ public fun InkIconButton(
     ) { InkIcon(icon, tint = tint, size = 22.dp) }
 }
 
-/** Pill tabs, like the website's: the chosen one is an ink pill, the others words on the page. Scrolls sideways when it must. */
+/**
+ * Pill tabs, like the website's: the chosen one is an ink pill, the others words on the page. Scrolls sideways when it must, and
+ * brings the chosen one into view when it sits past the edge.
+ */
 @Composable
 public fun InkPillTabs(
     items: List<String>,
@@ -235,8 +239,35 @@ public fun InkPillTabs(
     contentPadding: PaddingValues = PaddingValues(horizontal = InkSpace.Gutter),
 ) {
     val c = Ink.colors
+    val scroll = rememberScrollState()
+    val spans = remember { HashMap<Int, IntRange>() }
+    val edge = with(LocalDensity.current) { InkSpace.Gutter.roundToPx() }
+    var first by remember { mutableStateOf(true) }
+    LaunchedEffect(selected, items.size) {
+        val view = snapshotFlow { scroll.viewportSize }.first { it > 0 }
+        val span = spans[selected]
+        if (span != null) {
+            val target =
+                when {
+                    // Spans are measured inside the row's padding, so the gutter counts once on each side.
+                    span.last + 2 * edge > scroll.value + view -> span.last + 2 * edge - view
+
+                    span.first < scroll.value -> span.first
+
+                    else -> null
+                }?.coerceIn(0, scroll.maxValue)
+            if (target != null) {
+                if (first) {
+                    scroll.scrollTo(target)
+                } else {
+                    scroll.animateScrollTo(target, InkMotion.standard())
+                }
+            }
+        }
+        first = false
+    }
     Row(
-        modifier.horizontalScroll(rememberScrollState()).padding(contentPadding),
+        modifier.horizontalScroll(scroll).padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         items.forEachIndexed { index, label ->
@@ -255,12 +286,19 @@ public fun InkPillTabs(
             BasicText(
                 label,
                 Modifier
-                    .inkClickable(role = Role.Tab, scale = 0.94f) { onSelect(index) }
+                    .onPlaced {
+                        spans[index] =
+                            it
+                                .positionInParent()
+                                .x
+                                .toInt()
+                                .let { x -> x..(x + it.size.width) }
+                    }.inkClickable(role = Role.Tab, scale = 0.94f) { onSelect(index) }
                     .clip(InkShapes.Pill)
                     .background(fill)
                     .border(1.dp, edge, InkShapes.Pill)
                     .semantics { this.selected = on }
-                    .padding(horizontal = 16.dp, vertical = 9.dp),
+                    .padding(horizontal = 16.dp, vertical = 11.dp),
                 style = InkText.action().copy(color = words),
                 maxLines = 1,
             )
@@ -294,7 +332,7 @@ public fun InkRule(modifier: Modifier = Modifier) {
 }
 
 /**
- * A rounded search box. It keeps its own text, so a key typed while the screen catches up is never lost: an incoming [value]
+ * A rounded search box, also used for any one line of text with [icon] at its start. It keeps its own text, so a key typed while the screen catches up is never lost: an incoming [value]
  * that is one of the box's own recent texts is an echo and is ignored; any other value (a clear, a recent search, a filled-in
  * link) replaces the text. [onSearch] runs on Enter. [secure] hides the text, for a password, and drops the magnifier.
  */
@@ -307,6 +345,7 @@ public fun InkSearchField(
     trailing: @Composable (() -> Unit)? = null,
     onSearch: ((String) -> Unit)? = null,
     secure: Boolean = false,
+    icon: ImageVector? = InkIcons.Search,
 ) {
     val c = Ink.colors
     var field by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
@@ -337,8 +376,8 @@ public fun InkSearchField(
             .padding(start = 16.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!secure) {
-            InkIcon(InkIcons.Search, tint = c.muted, size = 18.dp)
+        if (!secure && icon != null) {
+            InkIcon(icon, tint = c.muted, size = 18.dp)
             Spacer(Modifier.width(10.dp))
         }
         Box(Modifier.weight(1f)) {
@@ -449,7 +488,10 @@ public fun InkStatStrip(
     }
 }
 
-/** A page head: kicker, serif headline with its seal word, an optional line under it and actions on the right. */
+/**
+ * A page head: kicker, serif headline with its seal word, an optional line under it and actions on the right. [gutter] is the
+ * side margin; pass zero when the list around it already has one.
+ */
 @Composable
 public fun InkPageHead(
     kicker: String,
@@ -457,14 +499,16 @@ public fun InkPageHead(
     seal: String,
     modifier: Modifier = Modifier,
     note: String? = null,
+    gutter: Dp = InkSpace.Gutter,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    Column(modifier.fillMaxWidth().padding(horizontal = InkSpace.Gutter)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    Column(modifier.fillMaxWidth().padding(horizontal = gutter)) {
+        // As tall as an icon button with or without actions, so every page's head sits at the same height.
+        Row(Modifier.heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
             InkKicker(kicker, Modifier.weight(1f))
             actions()
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         InkHeadline(lead, seal)
         if (note != null) {
             Spacer(Modifier.height(8.dp))
@@ -482,12 +526,30 @@ public fun InkEmpty(
     action: String? = null,
     onAction: () -> Unit = {},
 ) {
+    val c = Ink.colors
     Column(modifier.fillMaxWidth().padding(InkSpace.Gutter), horizontalAlignment = Alignment.CenterHorizontally) {
-        InkMark(size = 44.dp)
+        // On the light page the mark sits on an ink disc in paper cream, like the app icon.
+        Box(
+            Modifier
+                .size(76.dp)
+                .clip(CircleShape)
+                .background(if (c.isDark) c.tile else c.ink)
+                .border(1.dp, c.hairline, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { InkMark(size = 40.dp, drop = c.drop) }
         Spacer(Modifier.height(18.dp))
-        BasicText(title, style = InkText.heading(28), maxLines = 2)
+        BasicText(
+            title,
+            Modifier.widthIn(max = 440.dp),
+            style = InkText.heading(28).copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+            maxLines = 2,
+        )
         Spacer(Modifier.height(8.dp))
-        BasicText(body, style = InkText.body().copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+        BasicText(
+            body,
+            Modifier.widthIn(max = 440.dp),
+            style = InkText.body().copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+        )
         if (action != null) {
             Spacer(Modifier.height(20.dp))
             InkButton(action, onAction)

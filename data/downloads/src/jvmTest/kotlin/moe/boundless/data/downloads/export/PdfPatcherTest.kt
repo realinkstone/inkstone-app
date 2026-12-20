@@ -86,7 +86,7 @@ class PdfPatcherTest {
 
         // The details are the book's and the old ones that are not replaced stay.
         val info = assertNotNull(PdfPatcher.readDict(source, index, assertNotNull(index.trailer.ref("Info")).number))
-        assertEquals("(Boundless)", (info["Producer"] as PdfString).raw)
+        assertEquals("(Inkstone)", (info["Producer"] as PdfString).raw)
         assertTrue((info["Title"] as PdfString).raw.startsWith("<FEFF"), "a title with an accent is written as UTF-16")
         assertEquals("(Ann)", (info["Author"] as PdfString).raw)
 

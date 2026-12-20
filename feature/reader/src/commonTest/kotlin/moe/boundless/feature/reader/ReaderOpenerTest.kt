@@ -8,8 +8,10 @@ import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
 import moe.boundless.core.model.ChapterContent
 import moe.boundless.core.model.ChapterRef
+import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
 import moe.boundless.core.model.ContentRules
+import moe.boundless.core.model.ContentSettings
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceContentRating
 import moe.boundless.core.model.SourceMedium
@@ -32,6 +34,9 @@ import kotlin.test.assertTrue
 /** The one route into the reader: source, rules, title, chapter list and where to start. */
 class ReaderOpenerTest {
     private val options = ReaderChapterOptions()
+
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = ContentRules(ContentSettings(matureAction = ContentAction.Hide))
 
     private suspend fun ReaderFixture.open(
         id: String = "c2",
@@ -80,25 +85,39 @@ class ReaderOpenerTest {
 
     @Test
     fun `a restricted source is unavailable while restricted content is locked`() =
-        runReaderTest(source = testInstalled(SRC, rating = SourceContentRating.Restricted)) {
+        runReaderTest(
+            source = testInstalled(SRC, rating = SourceContentRating.Restricted),
+            // Inkstone opens restricted content by default, so the lock is built on purpose.
+            rules = ContentRules(ContentSettings(unrestrictedUnlocked = false)),
+        ) {
             assertEquals(OpenResult.SourceUnavailable, open())
         }
 
     @Test
+    fun `a restricted source opens by default`() =
+        runReaderTest(source = testInstalled(SRC, rating = SourceContentRating.Restricted)) {
+            assertIs<OpenResult.Ready>(open())
+        }
+
+    @Test
     fun `a title the rules hide is blocked and its chapters are never asked for`() =
-        runReaderTest(details = testManga(MANGA, contentRating = ContentRating.Mature)) {
+        runReaderTest(details = testManga(MANGA, contentRating = ContentRating.Mature), rules = hideMature) {
             assertEquals(OpenResult.Blocked, open())
             assertTrue(client.pagesCalls.isEmpty())
         }
 
     @Test
-    fun `a mature title opens once the reader is signed in`() =
+    fun `a mature title that is only blurred opens signed in or not`() {
+        runReaderTest(details = testManga(MANGA, contentRating = ContentRating.Mature)) {
+            assertIs<OpenResult.Ready>(open())
+        }
         runReaderTest(
             details = testManga(MANGA, contentRating = ContentRating.Mature),
             rules = ContentRules(signedIn = true),
         ) {
             assertIs<OpenResult.Ready>(open())
         }
+    }
 
     @Test
     fun `a chapter that is not listed is missing`() =
@@ -277,6 +296,7 @@ class ReaderOpenerTest {
     @Test
     fun `a saved chapter of a hidden library title is blocked when the source is down`() =
         runReaderTest(
+            rules = hideMature,
             configure = {
                 detailsHandler = { Outcome.Failure(AppError.Network("offline")) }
                 chaptersHandler = { Outcome.Failure(AppError.Network("offline")) }

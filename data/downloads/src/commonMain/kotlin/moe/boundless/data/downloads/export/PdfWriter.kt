@@ -91,7 +91,7 @@ internal class PdfWriter(
         emit("<< /Type /Catalog /Pages $PAGES_OBJECT 0 R$outlineEntries$direction >>\nendobj\n")
 
         begin(INFO_OBJECT)
-        val details = StringBuilder("<< /Title ${text(info.title)} /Producer (Boundless) /CreationDate (${date(info.createdAt)})")
+        val details = StringBuilder("<< /Title ${text(info.title)} /Producer (Inkstone) /CreationDate (${date(info.createdAt)})")
         info.author
             ?.trim()
             ?.takeIf { it.isNotEmpty() }

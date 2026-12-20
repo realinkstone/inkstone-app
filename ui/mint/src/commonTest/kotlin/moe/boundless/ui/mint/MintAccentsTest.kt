@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 
 class MintAccentsTest {
     @Test
-    fun `an unknown or missing id is gold`() {
+    fun `an unknown or missing id is the seal`() {
         assertEquals("boundless", MintAccents.byId(null).id)
         assertEquals("boundless", MintAccents.byId("materialYou").id)
     }
@@ -19,9 +19,9 @@ class MintAccentsTest {
     }
 
     @Test
-    fun `there are ten accents with distinct ids`() =
+    fun `there are eleven accents with distinct ids`() =
         assertEquals(
-            10,
+            11,
             MintAccents.all
                 .map { it.id }
                 .toSet()

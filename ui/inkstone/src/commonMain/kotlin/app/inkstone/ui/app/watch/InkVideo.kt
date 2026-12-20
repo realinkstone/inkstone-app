@@ -39,6 +39,8 @@ public data class InkVideoState(
     val elsewhereName: String? = null,
     /** This computer has no player of its own: the video plays once a TV is chosen. */
     val needsScreen: Boolean = false,
+    /** Why this computer has no player of its own, in plain words, when that is known (a library to install). */
+    val missingPlayer: String? = null,
 ) {
     /** How far along the episode is, 0 to 1, or 0 while the length is not known. */
     val fraction: Float get() = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f

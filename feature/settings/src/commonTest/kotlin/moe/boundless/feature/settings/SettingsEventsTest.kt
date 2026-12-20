@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.first
 import moe.boundless.core.common.AppError
 import moe.boundless.core.model.ContentAction
 import moe.boundless.core.model.ContentRating
+import moe.boundless.core.model.ContentSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -31,12 +32,12 @@ class SettingsEventsTest {
         }
 
     @Test
-    fun `a choice made under a floor is saved and the floor stays`() =
+    fun `a choice is saved and no floor shows signed out`() =
         runSettingsTest {
             send(SettingsEvent.SetRatingAction(ContentRating.Mature, ContentAction.Show))
 
             assertEquals(ContentAction.Show, state.content.matureAction)
-            assertTrue(state.content.matureLocked)
+            assertFalse(state.content.matureLocked)
         }
 
     @Test
@@ -54,12 +55,12 @@ class SettingsEventsTest {
         }
 
     @Test
-    fun `the adult sources switch never unlocks restricted content`() =
-        runSettingsTest {
+    fun `the adult sources switch leaves the unlock flag alone and shows no floor`() =
+        runSettingsTest(content = ContentSettings(unrestrictedUnlocked = false)) {
             send(SettingsEvent.SetShowAdultSources(true))
 
             assertFalse(content.settings.first().unrestrictedUnlocked)
-            assertTrue(state.content.restrictedLocked)
+            assertFalse(state.content.restrictedLocked)
         }
 
     @Test

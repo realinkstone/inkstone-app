@@ -152,11 +152,12 @@ public object AccentPalettes {
         listOf(boundless, nova, monochrome, reverse, blossom, ember, mint, royal, bonePalette)
 
     /**
-     * The Mint accent of a stored id as RGB, gold for the default or an unknown id: the one colour the Mint screens and the widgets
-     * draw. Kept equal to ui:mint MintAccents by a test in ui:app.
+     * The Mint accent of a stored id as RGB, the seal red for the default or an unknown id: the one colour the Mint screens and the
+     * widgets draw. Kept equal to ui:mint MintAccents by a test in ui:app.
      */
     public fun mintTint(id: String?): Int =
         when (canonicalId(id)) {
+            "gold" -> 0xD9B25A
             NOVA_ID -> 0xD58A5E
             "ember" -> 0xE5714A
             "blossom" -> 0xE88AA6
@@ -166,11 +167,11 @@ public object AccentPalettes {
             "mint" -> 0x5FC49A
             "mono", "monochrome" -> 0xC3C7CC
             BONE_ID -> 0xECE7DB
-            else -> MINT_GOLD
+            else -> MINT_SEAL
         }
 
-    /** The Mint default accent. */
-    public const val MINT_GOLD: Int = 0xD9B25A
+    /** The default accent, Inkstone's seal red. */
+    public const val MINT_SEAL: Int = 0xE0503F
 
     /** Accents only the Mint look draws (Sky); stored as they are, and the older looks fall back to the default for them. */
     public val MINT_ONLY_IDS: Set<String> = setOf("ink")

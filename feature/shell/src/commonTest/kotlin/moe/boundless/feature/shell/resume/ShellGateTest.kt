@@ -27,11 +27,15 @@ class ShellGateTest {
         sources: List<InstalledSource> = emptyList(),
     ): ShellGate = ShellGate.of(rules.forLibrary(actions), sources)
 
+    // Inkstone has no signed out floor, so a reader who hides mature titles is the strict case here.
+    private val hideMature = LibraryContentSettings(matureAction = ContentAction.Hide)
+
     @Test
-    fun `a signed out reader has mature and restricted titles hidden and the rest shown`() {
+    fun `a signed out reader has restricted titles hidden mature ones blurred and the rest shown`() {
         val gate = gate()
 
-        assertTrue(gate.hides(record("a", at = 1, rating = ContentRating.Mature)))
+        assertFalse(gate.hides(record("a", at = 1, rating = ContentRating.Mature)))
+        assertEquals(ContentAction.Blur, gate.actionOf(SRC, ContentRating.Mature))
         assertTrue(gate.hides(record("a", at = 1, rating = ContentRating.Restricted)))
         assertFalse(gate.hides(record("a", at = 1, rating = ContentRating.Unknown)))
         assertFalse(gate.hides(record("a", at = 1, rating = null)))
@@ -55,7 +59,7 @@ class ShellGateTest {
     @Test
     fun `the floor of an installed source raises the rating of its titles`() {
         val raised = testInstalled(SRC, rating = SourceContentRating.Safe, ratingOverride = SourceContentRating.Mature)
-        val gate = gate(sources = listOf(raised))
+        val gate = gate(actions = hideMature, sources = listOf(raised))
 
         assertTrue(gate.hides(record("a", at = 1, rating = null)))
         assertFalse(gate.hides(record("a", at = 1, rating = null, source = "other")))
@@ -78,7 +82,7 @@ class ShellGateTest {
 
     @Test
     fun `the page rule drops the rows the rules hide`() {
-        val visibility = gate().visibility
+        val visibility = gate(actions = hideMature).visibility
 
         assertFalse(visibility.isVisible(testLibraryRow("a", rating = ContentRating.Restricted)))
         assertFalse(visibility.isVisible(testLibraryRow("a", rating = ContentRating.Mature)))
@@ -88,7 +92,7 @@ class ShellGateTest {
     @Test
     fun `a floor makes the page rule hide titles with no rating`() {
         val raised = testInstalled(SRC, rating = SourceContentRating.Safe, ratingOverride = SourceContentRating.Mature)
-        val visibility = gate(sources = listOf(raised)).visibility
+        val visibility = gate(actions = hideMature, sources = listOf(raised)).visibility
 
         assertFalse(visibility.isVisible(testLibraryRow("a", sourceId = SRC, rating = null)))
         assertTrue(visibility.isVisible(testLibraryRow("a", sourceId = "other", rating = null)))
@@ -98,7 +102,7 @@ class ShellGateTest {
     fun `gates that decide alike are equal and gates that differ are not`() {
         val a = gate()
         val sameDecisions = gate(sources = listOf(testInstalled(SRC), testInstalled("other")))
-        val different = gate(ContentRules(signedIn = true))
+        val different = gate(actions = hideMature)
 
         assertEquals(a, sameDecisions)
         assertNotEquals(a, different)
