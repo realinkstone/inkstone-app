@@ -42,7 +42,7 @@ class CoverFitTest {
     }
 
     @Test
-    fun `a face is put in the clear band, not at the fixed height`() {
+    fun `a face is put in the clear band and not at the fixed height`() {
         val clear = 0.1f..0.5f
         val at = CoverFit.faceAt(boxH = 400f, clear = clear)
         assertEquals(400f * (0.1f + 0.4f * CoverFit.FACE_IN_BAND), at)

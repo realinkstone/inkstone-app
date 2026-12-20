@@ -11,7 +11,7 @@ class ReadingDaysHoursTest {
     private val day = 24 * hour
 
     @Test
-    fun `hours kept put the time on the day it was read, not the day of the last read`() {
+    fun `hours kept put the time on the day it was read and not the day of the last read`() {
         val hours = mapOf(10 * day / hour to 60_000L, 12 * day / hour to 90_000L)
 
         val perDay = ReadingDays.perDayWithHours(emptyList(), hours, utc)
