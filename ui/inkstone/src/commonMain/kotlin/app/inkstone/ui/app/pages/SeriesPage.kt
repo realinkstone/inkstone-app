@@ -276,6 +276,19 @@ private fun SeriesList(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     var picked by rememberSaveable(series) { mutableStateOf(SeriesTab.Chapters) }
+    // The season the episode list shows. Until one is picked it is the season being watched, else the first.
+    var seasonPicked by rememberSaveable(series) { mutableStateOf<String?>(null) }
+    val seasons = state.chapters.seasons
+    val season =
+        if (seasons.isEmpty()) {
+            null
+        } else {
+            seasonPicked?.takeIf { id -> seasons.any { it.id == id } }
+                ?: state.chapters.rows
+                    .firstOrNull { it.isResume }
+                    ?.season
+                ?: seasons.first().id
+        }
     val hasVolumes = state.volumes != null
     val tabs = listOfNotNull(SeriesTab.Chapters, SeriesTab.Volumes.takeIf { hasVolumes }, SeriesTab.About)
     val tab = picked.takeIf { it in tabs } ?: SeriesTab.Chapters
@@ -434,15 +447,21 @@ private fun SeriesList(
                         }
                     }
                 }
-                if (chapters.isLoading && chapters.rows.isEmpty()) {
+                if (seasons.isNotEmpty()) {
+                    item(key = "seasons") { Box(drifting) { SeasonChips(seasons, season) { seasonPicked = it } } }
+                }
+                val rows = if (season == null) chapters.rows else chapters.rows.filter { it.season == season }
+                if (chapters.isLoading && rows.isEmpty()) {
                     item(key = "chapters-wait") { ChapterSkeleton(drifting) }
-                } else if (chapters.rows.isEmpty() && filters.language != null && chapters.total > 0) {
+                } else if (rows.isEmpty() && filters.language != null && chapters.total > 0) {
                     item(key = "chapters-language") {
                         Quiet("None in ${languageName(filters.language!!)}.", action = "Show all", modifier = drifting) {
                             onEvent(SeriesEvent.SelectLanguage(null))
                         }
                     }
-                } else if (chapters.rows.isEmpty()) {
+                } else if (rows.isEmpty() && chapters.rows.isNotEmpty()) {
+                    item(key = "season-none") { Quiet("None in this season with these filters.", action = null, modifier = drifting) {} }
+                } else if (rows.isEmpty()) {
                     item(key = "chapters-none") {
                         Quiet(
                             when {
@@ -458,7 +477,7 @@ private fun SeriesList(
                 }
                 // The language goes on each row only while chapters of several languages are listed together.
                 val showLanguage = chapters.languages.size > 1 && filters.language == null
-                items(chapters.rows, key = { it.id }) { row ->
+                items(rows, key = { it.id }) { row ->
                     Box(Modifier.animateItem().then(drifting)) {
                         Chapter(row, video, showLanguage, now, series.sourceId, onEvent, canDownload = state.canDownload && !video)
                     }

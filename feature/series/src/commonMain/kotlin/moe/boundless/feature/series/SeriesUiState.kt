@@ -150,6 +150,18 @@ public data class ChapterRow(
     val language: String? = null,
     /** A picture of the chapter, such as a volume's cover, or null. */
     val thumbnail: String? = null,
+    /** The id of the episode's season in [ChapterListState.seasons], or null when the list has no seasons. */
+    val season: String? = null,
+)
+
+/** One season of a video title, or its specials, OVAs or movies, for the chips over the episode list. */
+public data class SeasonTab(
+    val id: String,
+    /** "Season 2", "Specials", or the source's own name for the season. */
+    val label: String,
+    /** Every episode the source listed in it, before the filters. */
+    val count: Int,
+    val watched: Int,
 )
 
 /** Which way the chapter list runs. */
@@ -236,6 +248,8 @@ public data class ChapterListState(
     val hasDuplicates: Boolean = false,
     /** False for a novel, whose chapters keep the order the source gave. */
     val canSort: Boolean = true,
+    /** The seasons of a video title in watching order. Empty when the episodes are one list. */
+    val seasons: List<SeasonTab> = emptyList(),
     val error: ScreenError? = null,
 )
 

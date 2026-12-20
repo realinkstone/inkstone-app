@@ -3,8 +3,11 @@ package moe.boundless.feature.series.chapters
 import moe.boundless.core.model.SourceChapter
 import moe.boundless.core.model.library.ReadingAnchor
 import moe.boundless.core.model.splitLockedChapterTitle
+import moe.boundless.core.model.video.SeasonSplitter
+import moe.boundless.core.model.video.WatchGroups
 import moe.boundless.feature.series.ChapterRow
 import moe.boundless.feature.series.ResumeAction
+import moe.boundless.feature.series.SeasonTab
 
 /** Everything the chapter list is built from. [chapters] are unique by id, in the order the source gave them. */
 internal class ChapterListInput(
@@ -21,6 +24,8 @@ internal class ChapterListInput(
     val query: String,
     val scanlator: String?,
     val language: String? = null,
+    /** A video title: its episodes are split into seasons when the source or the names say so. */
+    val isVideo: Boolean = false,
 )
 
 /** The chapter list as the state shows it, and the Continue button that goes with it. */
@@ -34,6 +39,7 @@ internal class BuiltChapters(
     val resume: ResumeAction?,
     /** Set when the Continue button cannot name one chapter: a tap asks "Which chapter?". */
     val undecided: UndecidedResume?,
+    val seasons: List<SeasonTab> = emptyList(),
 )
 
 /**
@@ -44,39 +50,69 @@ internal fun displayOrder(
     chapters: List<SourceChapter>,
     newestFirst: Boolean,
     isNovel: Boolean,
+    groups: WatchGroups = WatchGroups.Flat,
 ): List<Int> {
     if (isNovel) return chapters.indices.toList()
-    val ascending = readingOrder(chapters)
+    // Seasons count again from episode 1, so a split list runs season by season and by number inside each.
+    val ascending =
+        if (groups.isFlat) {
+            readingOrder(chapters)
+        } else {
+            chapters.indices.sortedWith(compareBy<Int>({ groups.groupIndexOf(it) }, { chapters[it].number }, { it }))
+        }
     return if (newestFirst) ascending.asReversed() else ascending
 }
 
 /** Builds the rows the filters leave, the group list, whether merging would change anything, and the resume action. */
 internal fun buildChapters(input: ChapterListInput): BuiltChapters {
     val chapters = input.chapters
+    val groups = if (input.isVideo && !input.isNovel) SeasonSplitter.detect(chapters) else WatchGroups.Flat
     val pick = resumePick(chapters, input.anchor) { it in input.readIds }
     val places = readingPlaces(chapters)
     val visible =
         filterChapterIndices(
             chapters = chapters,
-            order = displayOrder(chapters, input.newestFirst, input.isNovel),
+            order = displayOrder(chapters, input.newestFirst, input.isNovel, groups),
             isRead = { it.id in input.readIds },
             resumeIndex = pick?.index,
             hideRead = input.hideRead,
-            mergeDuplicates = input.mergeDuplicates,
+            // Merging goes by number alone, which would fold episode 1 of every season into one.
+            mergeDuplicates = input.mergeDuplicates && groups.isFlat,
             query = input.query,
             scanlator = input.scanlator,
             language = input.language,
         )
     return BuiltChapters(
-        rows = visible.map { chapterRow(chapters[it], places[it], input.readIds, input.inProgress, isResume = it == pick?.index) },
+        rows =
+            visible.map {
+                chapterRow(chapters[it], places[it], input.readIds, input.inProgress, isResume = it == pick?.index)
+                    .copy(season = groups.groupOf(it)?.id)
+            },
         total = chapters.size,
         scanlators = chapterScanlators(chapters),
         languages = chapterLanguages(chapters),
-        hasDuplicates = hasDuplicateChapters(chapters),
+        hasDuplicates = groups.isFlat && hasDuplicateChapters(chapters),
         canSort = !input.isNovel,
         resume = pick?.let { resumeAction(chapters[it.index], places[it.index], it) },
         undecided = pick?.undecided,
+        seasons = seasonTabs(chapters, groups, input.readIds),
     )
+}
+
+private fun seasonTabs(
+    chapters: List<SourceChapter>,
+    groups: WatchGroups,
+    readIds: Set<String>,
+): List<SeasonTab> {
+    if (groups.isFlat) return emptyList()
+    val count = IntArray(groups.groups.size)
+    val watched = IntArray(groups.groups.size)
+    chapters.forEachIndexed { i, chapter ->
+        val g = groups.groupIndexOf(i)
+        count[g]++
+        if (chapter.id in readIds) watched[g]++
+    }
+    return groups.groups.mapIndexed { g, group -> SeasonTab(group.id, group.label, count[g], watched[g]) }
 }
 
 /**

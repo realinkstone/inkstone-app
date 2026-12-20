@@ -47,6 +47,7 @@ import app.inkstone.ui.ink.inkClickable
 import moe.boundless.core.images.ImageRef
 import moe.boundless.feature.series.ChapterRow
 import moe.boundless.feature.series.ChapterSort
+import moe.boundless.feature.series.SeasonTab
 import moe.boundless.feature.series.SeriesEvent
 
 /**
@@ -130,6 +131,30 @@ internal fun ListTools(
                 InkChip("All", selected = false, onClick = { pick(SeriesEvent.DownloadAll) })
                 if (downloaded > 0) InkChip("Remove $downloaded", selected = false, onClick = { pick(SeriesEvent.DeleteAllDownloads) })
             }
+        }
+    }
+}
+
+/** The seasons of a video title, one chip each with its episode count. */
+@Composable
+internal fun SeasonChips(
+    seasons: List<SeasonTab>,
+    selected: String?,
+    onPick: (String) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(start = InkSpace.Gutter, end = InkSpace.Gutter, top = 4.dp, bottom = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        for (season in seasons) {
+            InkChip(
+                "${season.label} · ${season.count}",
+                selected = season.id == selected,
+                onClick = { onPick(season.id) },
+            )
         }
     }
 }

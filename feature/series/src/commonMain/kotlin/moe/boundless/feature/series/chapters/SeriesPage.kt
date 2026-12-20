@@ -95,6 +95,7 @@ internal class SeriesPage {
     private var built: BuiltChapters? = null
     private var builtValid = false
     private var builtNovel = false
+    private var builtMedium: SourceMedium? = null
     private var listCache: ChapterListState? = null
 
     /** Details are held, whatever the content rules let the page show of them. */
@@ -112,7 +113,9 @@ internal class SeriesPage {
     /** The Continue button, while the page shows its list. */
     val resume: ResumeAction? get() = if (isReady) built()?.resume else null
 
-    private val isNovel: Boolean get() = (details?.medium ?: source?.medium) == SourceMedium.Novel
+    private val medium: SourceMedium? get() = details?.medium ?: source?.medium
+
+    private val isNovel: Boolean get() = medium == SourceMedium.Novel
 
     private val coverBlurred: Boolean get() = !revealed && details?.let { action(it) } == ContentAction.Blur
 
@@ -512,6 +515,7 @@ internal class SeriesPage {
                     languages = list.languages,
                     hasDuplicates = list.hasDuplicates,
                     canSort = list.canSort,
+                    seasons = list.seasons,
                     error = chaptersError,
                 )
             }
@@ -521,7 +525,8 @@ internal class SeriesPage {
 
     private fun built(): BuiltChapters? {
         val novel = isNovel
-        if (builtValid && novel == builtNovel) return built
+        val kind = medium
+        if (builtValid && novel == builtNovel && kind == builtMedium) return built
         val list = chapters
         val saved = settings
         val read = readState
@@ -542,10 +547,12 @@ internal class SeriesPage {
                         query = query,
                         scanlator = scanlator,
                         language = language,
+                        isVideo = kind == SourceMedium.Video,
                     ),
                 )
             }
         builtNovel = novel
+        builtMedium = kind
         builtValid = true
         listCache = null
         return built
