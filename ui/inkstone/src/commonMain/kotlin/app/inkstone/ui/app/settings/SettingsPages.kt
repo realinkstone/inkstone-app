@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,7 +43,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import app.inkstone.ui.app.InkImage
 import app.inkstone.ui.app.InkNavigator
+import app.inkstone.ui.app.InkPage
 import app.inkstone.ui.app.InkSettings
 import app.inkstone.ui.app.LocalInkstoneHost
 import app.inkstone.ui.app.pages.PageNote
@@ -66,10 +69,13 @@ import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkClickable
 import app.inkstone.ui.ink.inkPressScale
 import moe.boundless.core.common.UserMessage
+import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.design.AppearanceMode
 import moe.boundless.core.model.downloads.AutoDownloadScope
 import moe.boundless.core.model.downloads.ComicExportFormat
+import moe.boundless.core.model.downloads.DownloadStatus
 import moe.boundless.core.model.downloads.MeteredPolicy
+import moe.boundless.data.downloads.DownloadedTitle
 import moe.boundless.feature.backup.screen.BackupEvent
 import moe.boundless.feature.backup.screen.BackupFlow
 import moe.boundless.feature.backup.screen.BackupRequest
@@ -78,9 +84,12 @@ import moe.boundless.feature.backup.screen.RestoreAvailability
 import moe.boundless.feature.backup.screen.RunPhase
 import moe.boundless.feature.downloads.folder.DownloadsFolderEvent
 import moe.boundless.feature.downloads.folder.DownloadsFolderViewModel
+import moe.boundless.feature.downloads.screen.DownloadQueueEvent
+import moe.boundless.feature.downloads.screen.DownloadQueueViewModel
 import moe.boundless.feature.downloads.screen.DownloadsEvent
 import moe.boundless.feature.downloads.screen.DownloadsPending
 import moe.boundless.feature.downloads.screen.DownloadsViewModel
+import moe.boundless.feature.downloads.screen.QueueRow
 import moe.boundless.feature.reader.settings.ReadingSettingsEvent
 import moe.boundless.feature.reader.settings.ReadingSettingsKind
 import moe.boundless.feature.reader.settings.ReadingSettingsViewModel
@@ -526,6 +535,8 @@ private fun DownloadsPage(nav: InkNavigator) {
     val state by vm.state.collectAsState()
     val folderVm = koinViewModel<DownloadsFolderViewModel>()
     val folder by folderVm.state.collectAsState()
+    val queueVm = koinViewModel<DownloadQueueViewModel>()
+    val queue by queueVm.state.collectAsState()
     val host = LocalInkstoneHost.current
     val places = remember(host) { host.downloadPlaces() }
     val s = state.settings
@@ -554,6 +565,50 @@ private fun DownloadsPage(nav: InkNavigator) {
                         BasicText("${state.failedCount} failed", style = InkText.small().copy(color = Ink.colors.danger))
                     }
                 }
+            }
+        }
+        if (queue.rows.isNotEmpty()) {
+            item {
+                Row(
+                    Modifier.padding(start = InkSpace.Gutter, end = InkSpace.Gutter, top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (queue.reorderable.isNotEmpty()) {
+                        InkButton(
+                            if (queue.isPaused) "Resume all" else "Pause all",
+                            { queueVm.onEvent(if (queue.isPaused) DownloadQueueEvent.ResumeAll else DownloadQueueEvent.PauseAll) },
+                            kind = InkButtonKind.Ghost,
+                        )
+                    }
+                    if (queue.failedCount > 0) {
+                        InkButton("Retry failed", { queueVm.onEvent(DownloadQueueEvent.RetryAllFailed) }, kind = InkButtonKind.Ghost)
+                    }
+                }
+            }
+        }
+        // Asked here, under the summary, so a delete tapped in the list below is answered in sight.
+        state.pending?.let { pending -> item(key = "pending") { PendingCard(pending, on) } }
+        if (queue.rows.isNotEmpty()) {
+            group("In progress")
+            items(queue.rows.take(QUEUE_SHOWN), key = { "q-" + it.key }) { row ->
+                QueueLine(
+                    row,
+                    onOpen = { nav.push(InkPage.Series(row.chapter.series)) },
+                    onCancel = { queueVm.onEvent(DownloadQueueEvent.Cancel(row.key)) },
+                    onRetry = { queueVm.onEvent(DownloadQueueEvent.Retry(row.key)) },
+                )
+            }
+            val more = queue.rows.size - QUEUE_SHOWN
+            if (more > 0) item { InkRow(if (more == 1) "1 more chapter" else "$more more chapters") }
+        }
+        if (state.titles.isNotEmpty()) {
+            group("Downloaded")
+            items(state.titles, key = { "t-${it.series.sourceId}/${it.series.mangaId}" }) { title ->
+                DownloadedLine(
+                    title,
+                    onOpen = { nav.push(InkPage.Series(title.series)) },
+                    onDelete = { on(DownloadsEvent.AskDeleteTitle(title.series)) },
+                )
             }
         }
         group("Folder")
@@ -652,29 +707,93 @@ private fun DownloadsPage(nav: InkNavigator) {
                 InkButton("Delete all", { on(DownloadsEvent.AskDeleteAll) }, kind = InkButtonKind.Quiet)
             }
         }
-        state.pending?.let { pending ->
-            item {
-                InkCard(Modifier.fillMaxWidth().padding(InkSpace.Gutter)) {
-                    Column {
-                        BasicText(
-                            when (pending) {
-                                is DownloadsPending.DeleteAll -> "Delete every download? This cannot be undone."
-                                is DownloadsPending.DeleteTitle -> "Delete ${pending.chapters} chapters of ${pending.title}?"
-                                is DownloadsPending.DownloadAllMissing -> "Download what is missing for ${pending.titles} titles?"
-                            },
-                            style = InkText.title(),
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            InkButton("Yes", { on(DownloadsEvent.ConfirmPending) })
-                            InkButton("Cancel", { on(DownloadsEvent.DismissPending) }, kind = InkButtonKind.Ghost)
-                        }
-                    }
-                }
+    }
+}
+
+// One downloaded title: its size, a tap to open it, and delete.
+@Composable
+internal fun DownloadedLine(
+    title: DownloadedTitle,
+    onOpen: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    InkRow(
+        title = title.title,
+        subtitle = (if (title.chapters == 1) "1 chapter" else "${title.chapters} chapters") + " · " + bytesText(title.bytes),
+        onClick = onOpen,
+        leading = { SmallCover(title.coverUrl, title.series.sourceId) },
+        trailing = { InkIconButton(InkIcons.Close, "Delete downloads of ${title.title}", onDelete, tint = Ink.colors.muted) },
+    )
+}
+
+// Asks before a delete or a large download, with the two answers.
+@Composable
+internal fun PendingCard(
+    pending: DownloadsPending,
+    on: (DownloadsEvent) -> Unit,
+) {
+    InkCard(Modifier.fillMaxWidth().padding(start = InkSpace.Gutter, end = InkSpace.Gutter, top = 12.dp)) {
+        Column {
+            BasicText(
+                when (pending) {
+                    is DownloadsPending.DeleteAll -> "Delete every download? This cannot be undone."
+                    is DownloadsPending.DeleteTitle -> "Delete ${pending.chapters} chapters of ${pending.title}?"
+                    is DownloadsPending.DownloadAllMissing -> "Download what is missing for ${pending.titles} titles?"
+                },
+                style = InkText.title(),
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                InkButton("Yes", { on(DownloadsEvent.ConfirmPending) })
+                InkButton("Cancel", { on(DownloadsEvent.DismissPending) }, kind = InkButtonKind.Ghost)
             }
         }
     }
 }
+
+// One chapter in the queue: where it stands, and cancel, or retry once it failed.
+@Composable
+internal fun QueueLine(
+    row: QueueRow,
+    onOpen: () -> Unit,
+    onCancel: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    val failed = row.status == DownloadStatus.Failed
+    val state =
+        when (row.status) {
+            DownloadStatus.Downloading -> row.progress?.let { "${(it * 100).roundToInt()}%" } ?: "Starting"
+            DownloadStatus.Paused -> "Paused"
+            DownloadStatus.Failed -> row.error?.takeIf { it.isNotBlank() }?.let { "Failed: $it" } ?: "Failed"
+            else -> "Waiting"
+        }
+    InkRow(
+        title = row.title,
+        subtitle = "${row.chapterLabel} · $state",
+        onClick = onOpen,
+        leading = { SmallCover(row.coverUrl, row.chapter.series.sourceId) },
+        trailing = {
+            if (failed) {
+                InkIconButton(InkIcons.Refresh, "Retry ${row.chapterLabel}", onRetry, tint = Ink.colors.danger)
+            } else {
+                InkIconButton(InkIcons.Close, "Cancel ${row.chapterLabel}", onCancel, tint = Ink.colors.muted)
+            }
+        },
+    )
+}
+
+@Composable
+private fun SmallCover(
+    url: String?,
+    sourceId: String,
+) {
+    InkImage(
+        url?.let { ImageRef(url = it, sourceId = sourceId) },
+        Modifier.width(36.dp).aspectRatio(2f / 3f).clip(InkShapes.Cover),
+    )
+}
+
+private const val QUEUE_SHOWN = 30
 
 private fun bytesText(bytes: Long): String =
     when {
