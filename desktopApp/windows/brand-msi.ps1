@@ -13,58 +13,100 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-# The Windows Installer object has no type library PowerShell can read, so every call goes through InvokeMember. The comma keeps
-# PowerShell from unrolling a returned object that happens to be enumerable.
-function Invoke-Com($target, [string]$name, [object[]]$arguments) {
-  $result = $target.GetType().InvokeMember($name, [Reflection.BindingFlags]::InvokeMethod, $null, $target, $arguments)
-  if ($null -eq $result) { return $null }
-  return , $result
+# msi.dll is called directly: the Windows Installer COM object hides the real error code behind a generic exception.
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+
+public static class MsiTable {
+    [DllImport("msi.dll", CharSet = CharSet.Unicode)] static extern uint MsiOpenDatabase(string path, IntPtr persist, out IntPtr db);
+    [DllImport("msi.dll", CharSet = CharSet.Unicode)] static extern uint MsiDatabaseOpenView(IntPtr db, string query, out IntPtr view);
+    [DllImport("msi.dll")] static extern uint MsiViewExecute(IntPtr view, IntPtr record);
+    [DllImport("msi.dll")] static extern uint MsiViewFetch(IntPtr view, out IntPtr record);
+    [DllImport("msi.dll")] static extern uint MsiViewModify(IntPtr view, int mode, IntPtr record);
+    [DllImport("msi.dll")] static extern uint MsiViewClose(IntPtr view);
+    [DllImport("msi.dll", CharSet = CharSet.Unicode)] static extern uint MsiRecordSetStream(IntPtr record, uint field, string path);
+    [DllImport("msi.dll")] static extern uint MsiRecordDataSize(IntPtr record, uint field);
+    [DllImport("msi.dll")] static extern uint MsiDatabaseCommit(IntPtr db);
+    [DllImport("msi.dll")] static extern uint MsiCloseHandle(IntPtr handle);
+
+    static void Ok(uint code, string what) {
+        if (code != 0) throw new Exception(what + " failed with Windows error " + code);
+    }
+
+    static IntPtr Open(string msi, bool write) {
+        IntPtr db;
+        // 1 opens for changes that Commit writes, 0 opens read only.
+        Ok(MsiOpenDatabase(msi, new IntPtr(write ? 1 : 0), out db), "opening " + msi);
+        return db;
+    }
+
+    static IntPtr Row(IntPtr db, string name, out IntPtr view) {
+        Ok(MsiDatabaseOpenView(db, "SELECT `Name`, `Data` FROM `Binary` WHERE `Name` = '" + name + "'", out view), "reading " + name);
+        Ok(MsiViewExecute(view, IntPtr.Zero), "reading " + name);
+        IntPtr record;
+        if (MsiViewFetch(view, out record) != 0) throw new Exception(name + " is not in the Binary table");
+        return record;
+    }
+
+    public static void Replace(string msi, string[] names, string[] files) {
+        IntPtr db = Open(msi, true);
+        try {
+            for (int i = 0; i < names.Length; i++) {
+                IntPtr view;
+                IntPtr record = Row(db, names[i], out view);
+                Ok(MsiRecordSetStream(record, 2, files[i]), "loading " + files[i]);
+                // 2 writes the fetched row back.
+                Ok(MsiViewModify(view, 2, record), "writing " + names[i]);
+                MsiCloseHandle(record);
+                MsiViewClose(view);
+                MsiCloseHandle(view);
+            }
+            Ok(MsiDatabaseCommit(db), "saving " + msi);
+        } finally {
+            MsiCloseHandle(db);
+        }
+    }
+
+    public static uint Size(string msi, string name) {
+        IntPtr db = Open(msi, false);
+        try {
+            IntPtr view;
+            IntPtr record = Row(db, name, out view);
+            uint size = MsiRecordDataSize(record, 2);
+            MsiCloseHandle(record);
+            MsiViewClose(view);
+            MsiCloseHandle(view);
+            return size;
+        } finally {
+            MsiCloseHandle(db);
+        }
+    }
 }
-function Get-ComProperty($target, [string]$name, [object[]]$arguments) {
-  $result = $target.GetType().InvokeMember($name, [Reflection.BindingFlags]::GetProperty, $null, $target, $arguments)
-  if ($null -eq $result) { return $null }
-  return , $result
-}
+'@
 
 $Msi = (Resolve-Path -LiteralPath $Msi).Path
-$pictures = [ordered]@{
-  'WixUI_Bmp_Banner' = (Resolve-Path -LiteralPath $Banner).Path
-  'WixUI_Bmp_Dialog' = (Resolve-Path -LiteralPath $Dialog).Path
-}
-$installer = New-Object -ComObject WindowsInstaller.Installer
+$names = @('WixUI_Bmp_Banner', 'WixUI_Bmp_Dialog')
+$files = @((Resolve-Path -LiteralPath $Banner).Path, (Resolve-Path -LiteralPath $Dialog).Path)
 
-# 1 opens the database for changes that Commit writes.
-$db = Invoke-Com $installer 'OpenDatabase' @($Msi, 1)
-foreach ($name in $pictures.Keys) {
-  $view = Invoke-Com $db 'OpenView' @("SELECT ``Name``, ``Data`` FROM ``Binary`` WHERE ``Name`` = '$name'")
-  [void](Invoke-Com $view 'Execute' @())
-  $record = Invoke-Com $view 'Fetch' @()
-  if ($null -eq $record) { throw "$name is not in the Binary table of $Msi" }
-  [void](Invoke-Com $record 'SetStream' @(2, $pictures[$name]))
-  # 2 is msiViewModifyUpdate: write the fetched row back.
-  [void](Invoke-Com $view 'Modify' @(2, $record))
-  [void](Invoke-Com $view 'Close' @())
+# A freshly written MSI can be read only, or briefly held by a virus scan, so clear the flag and try a few times.
+Set-ItemProperty -LiteralPath $Msi -Name IsReadOnly -Value $false
+for ($try = 1; ; $try++) {
+  try {
+    [MsiTable]::Replace($Msi, [string[]]$names, [string[]]$files)
+    break
+  } catch {
+    if ($try -ge 5) { throw }
+    Write-Host "try $try failed: $($_.Exception.Message)"
+    Start-Sleep -Seconds 3
+  }
 }
-[void](Invoke-Com $db 'Commit' @())
-[void][Runtime.InteropServices.Marshal]::ReleaseComObject($db)
-$db = $null
-[GC]::Collect()
-[GC]::WaitForPendingFinalizers()
 
 # Read them back: each stream must now be as long as its picture.
-$check = Invoke-Com $installer 'OpenDatabase' @($Msi, 0)
-foreach ($name in $pictures.Keys) {
-  $view = Invoke-Com $check 'OpenView' @("SELECT ``Name``, ``Data`` FROM ``Binary`` WHERE ``Name`` = '$name'")
-  [void](Invoke-Com $view 'Execute' @())
-  $record = Invoke-Com $view 'Fetch' @()
-  $size = Get-ComProperty $record 'DataSize' @(2)
-  $want = (Get-Item -LiteralPath $pictures[$name]).Length
-  [void](Invoke-Com $view 'Close' @())
-  if ($size -ne $want) { throw "$name holds $size bytes after the change, expected $want" }
-  Write-Host "$name <- $($pictures[$name]) ($want bytes)"
+for ($i = 0; $i -lt $names.Count; $i++) {
+  $size = [MsiTable]::Size($Msi, $names[$i])
+  $want = (Get-Item -LiteralPath $files[$i]).Length
+  if ($size -ne $want) { throw "$($names[$i]) holds $size bytes after the change, expected $want" }
+  Write-Host "$($names[$i]) <- $($files[$i]) ($want bytes)"
 }
-[void][Runtime.InteropServices.Marshal]::ReleaseComObject($check)
-$check = $null
-[GC]::Collect()
-[GC]::WaitForPendingFinalizers()
 Write-Host "branded $Msi"

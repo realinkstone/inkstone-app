@@ -11,6 +11,5 @@ internal object BackupMessages {
     const val NO_HEADER: String = "Write the backup header first."
 
     /** Dart prints a missing version as `null`. */
-    fun unsupportedVersion(shown: String): String =
-        "This backup is from a newer version than this build understands (version $shown)."
+    fun unsupportedVersion(shown: String): String = "This backup is from a newer version than this build understands (version $shown)."
 }

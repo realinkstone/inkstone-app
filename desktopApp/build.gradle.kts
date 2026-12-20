@@ -287,16 +287,17 @@ tasks.named("compileKotlin") { dependsOn(sharedKit) }
 tasks.matching { it.name.startsWith("spotless") || it.name.startsWith("runKtlint") }.configureEach { dependsOn(sharedKit) }
 
 // The launcher config the installed app runs from: a Java option that jpackage mangled would not fail the build by itself.
-// The Windows install says Reader; the Mac bundle stays Boundless.app (Sparkle and the bundle id depend on it) and so does the Linux deb.
-// jpackage packs for the machine it runs on, so the host decides the name.
+// The app is Inkstone on every system. jpackage packs for the machine it runs on, so the host decides the layout.
 val packagedName = "Inkstone"
-// The launcher config sits in the app folder on Windows and Linux, and inside the bundle on a Mac.
-val launcherConfig =
-    if (System.getProperty("os.name").startsWith("Mac")) {
-        layout.buildDirectory.file("compose/binaries/main/app/$packagedName.app/Contents/app/$packagedName.cfg")
-    } else {
-        layout.buildDirectory.file("compose/binaries/main/app/$packagedName/app/$packagedName.cfg")
+// Where jpackage puts the launcher config: inside the bundle on a Mac, under lib on Linux, in the app folder on Windows.
+val hostName = System.getProperty("os.name")
+val appFolder =
+    when {
+        hostName.startsWith("Mac") -> "$packagedName.app/Contents/app"
+        hostName.startsWith("Linux") -> "$packagedName/lib/app"
+        else -> "$packagedName/app"
     }
+val launcherConfig = layout.buildDirectory.file("compose/binaries/main/app/$appFolder/$packagedName.cfg")
 
 tasks.matching { it.name == "createDistributable" }.configureEach {
     // A local, so the action holds the file and not the script, which the configuration cache cannot store.
@@ -389,23 +390,27 @@ if (OperatingSystem.current().isWindows) {
                     .orEmpty()
             check(msis.isNotEmpty()) { "no MSI to brand in " + out.get().asFile }
             for (msi in msis) {
-                injected.exec.exec {
-                    commandLine(
-                        "powershell.exe",
-                        "-NoProfile",
-                        "-NonInteractive",
-                        "-ExecutionPolicy",
-                        "Bypass",
-                        "-File",
-                        script.absolutePath,
-                        "-Msi",
-                        msi.absolutePath,
-                        "-Banner",
-                        banner.absolutePath,
-                        "-Dialog",
-                        dialog.absolutePath,
-                    )
-                }
+                // The MSI installs the same without the art, so a failure here is a warning and not a failed release.
+                val result =
+                    injected.exec.exec {
+                        isIgnoreExitValue = true
+                        commandLine(
+                            "powershell.exe",
+                            "-NoProfile",
+                            "-NonInteractive",
+                            "-ExecutionPolicy",
+                            "Bypass",
+                            "-File",
+                            script.absolutePath,
+                            "-Msi",
+                            msi.absolutePath,
+                            "-Banner",
+                            banner.absolutePath,
+                            "-Dialog",
+                            dialog.absolutePath,
+                        )
+                    }
+                if (result.exitValue != 0) logger.warn("warning: ${msi.name} keeps the plain WiX pictures, brand-msi.ps1 failed")
             }
         }
     }
