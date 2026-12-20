@@ -20,6 +20,7 @@ internal class ChapterListInput(
     val newestFirst: Boolean,
     val query: String,
     val scanlator: String?,
+    val language: String? = null,
 )
 
 /** The chapter list as the state shows it, and the Continue button that goes with it. */
@@ -27,6 +28,7 @@ internal class BuiltChapters(
     val rows: List<ChapterRow>,
     val total: Int,
     val scanlators: List<String>,
+    val languages: List<String>,
     val hasDuplicates: Boolean,
     val canSort: Boolean,
     val resume: ResumeAction?,
@@ -63,11 +65,13 @@ internal fun buildChapters(input: ChapterListInput): BuiltChapters {
             mergeDuplicates = input.mergeDuplicates,
             query = input.query,
             scanlator = input.scanlator,
+            language = input.language,
         )
     return BuiltChapters(
         rows = visible.map { chapterRow(chapters[it], places[it], input.readIds, input.inProgress, isResume = it == pick?.index) },
         total = chapters.size,
         scanlators = chapterScanlators(chapters),
+        languages = chapterLanguages(chapters),
         hasDuplicates = hasDuplicateChapters(chapters),
         canSort = !input.isNovel,
         resume = pick?.let { resumeAction(chapters[it.index], places[it.index], it) },
@@ -128,5 +132,7 @@ private fun chapterRow(
         isResume = isResume,
         // A finished chapter shows no bar, whatever was saved when the reader left it.
         progressFraction = if (isRead) 0.0 else inProgress[chapter.id] ?: 0.0,
+        language = chapter.language,
+        thumbnail = chapter.thumbnail,
     )
 }

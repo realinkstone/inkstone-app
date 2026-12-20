@@ -307,6 +307,7 @@ public class SeriesViewModel internal constructor(
             is SeriesEvent.SearchChapters -> if (page.setQuery(event.text)) publish()
             SeriesEvent.ClearChapterFilters -> if (page.clearFilters()) publish()
             is SeriesEvent.SelectScanlator -> if (page.setScanlator(event.scanlator)) publish()
+            is SeriesEvent.SelectLanguage -> if (page.setLanguage(event.language)) publish()
             is SeriesEvent.SetHideRead -> write { chapterPreferences.setHideRead(event.enabled) }
             is SeriesEvent.SetChapterGrid -> write { chapterPreferences.setGrid(event.enabled) }
             is SeriesEvent.SetMergeDuplicates -> write { chapterPreferences.setMergeDuplicates(event.enabled) }

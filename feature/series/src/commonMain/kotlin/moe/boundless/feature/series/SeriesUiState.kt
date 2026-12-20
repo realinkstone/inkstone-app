@@ -112,6 +112,10 @@ public data class ChapterRow(
     val download: ChapterDownload? = null,
     /** The reader starred the chapter. */
     val isStarred: Boolean = false,
+    /** The chapter's language as the source names it (`en`, `pt-br`), or null. */
+    val language: String? = null,
+    /** A picture of the chapter, such as a volume's cover, or null. */
+    val thumbnail: String? = null,
 )
 
 /** Which way the chapter list runs. */
@@ -125,6 +129,8 @@ public data class ChapterFilters(
     val query: String = "",
     /** Only this scanlation group. Null for all of them. */
     val scanlator: String? = null,
+    /** Only chapters in this language. Null for all of them. */
+    val language: String? = null,
     val hideRead: Boolean = false,
     val mergeDuplicates: Boolean = false,
     val sort: ChapterSort = ChapterSort.NewestFirst,
@@ -132,7 +138,7 @@ public data class ChapterFilters(
     val grid: Boolean = false,
 ) {
     /** Whether anything other than the order narrows the list, so the filter button can show it is on. */
-    val isNarrowing: Boolean get() = query.isNotBlank() || scanlator != null || hideRead || mergeDuplicates
+    val isNarrowing: Boolean get() = query.isNotBlank() || scanlator != null || language != null || hideRead || mergeDuplicates
 }
 
 /** The Continue or Start button. */
@@ -190,6 +196,8 @@ public data class ChapterListState(
     val isFillingDates: Boolean = false,
     /** The groups that released chapters, most chapters first, for the group filter. */
     val scanlators: List<String> = emptyList(),
+    /** The languages the chapters are in, most chapters first, for the language filter. Empty when the source names none. */
+    val languages: List<String> = emptyList(),
     /** Whether merging would remove anything, so the switch can say so. */
     val hasDuplicates: Boolean = false,
     /** False for a novel, whose chapters keep the order the source gave. */
@@ -315,6 +323,11 @@ public sealed interface SeriesEvent {
     /** Null shows every group. */
     public data class SelectScanlator(
         val scanlator: String?,
+    ) : SeriesEvent
+
+    /** Shows only chapters in one language, or all of them for null. */
+    public data class SelectLanguage(
+        val language: String?,
     ) : SeriesEvent
 
     /** Hides the chapters read before the Continue chapter, and remembers the choice for every title. */

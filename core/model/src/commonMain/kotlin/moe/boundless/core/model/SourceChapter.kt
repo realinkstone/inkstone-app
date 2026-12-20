@@ -25,6 +25,8 @@ public data class SourceChapter(
     val summary: String? = null,
     /** The episode's own name, without an "Episode 5" prefix, when the source sends it apart from [name]. */
     val title: String? = null,
+    /** The language the chapter is written in, as the source names it (a code such as `en` or `pt-br`), or null. */
+    val language: String? = null,
 ) {
     /** The name, or "Chapter N" by reading order when a source leaves it blank. [index] counts from zero. */
     public fun labelAt(index: Int): String = if (name.isNotBlank()) name else "Chapter ${index + 1}"

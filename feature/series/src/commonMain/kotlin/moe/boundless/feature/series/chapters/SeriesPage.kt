@@ -88,6 +88,7 @@ internal class SeriesPage {
     private var readState: ReadState? = null
     private var query = ""
     private var scanlator: String? = null
+    private var language: String? = null
     private var revealed = false
 
     // The built list, kept until an input changes. [builtNovel] is what it was built for: the details can arrive after the list.
@@ -390,11 +391,20 @@ internal class SeriesPage {
         return true
     }
 
-    /** Empties the search and the group. The saved switches are not the page's to touch. False when both were empty. */
+    /** One language, or null for all of them. False when that is already the choice. */
+    fun setLanguage(next: String?): Boolean {
+        if (next == language) return false
+        language = next
+        invalidateRows()
+        return true
+    }
+
+    /** Empties the search, the group and the language. The saved switches are not the page's to touch. False when all were empty. */
     fun clearFilters(): Boolean {
-        if (query.isEmpty() && scanlator == null) return false
+        if (query.isEmpty() && scanlator == null && language == null) return false
         query = ""
         scanlator = null
+        language = null
         invalidateRows()
         return true
     }
@@ -477,6 +487,7 @@ internal class SeriesPage {
         return ChapterFilters(
             query = query,
             scanlator = scanlator,
+            language = language,
             hideRead = saved.hideRead,
             mergeDuplicates = saved.mergeDuplicates,
             sort = if (saved.newestFirst) ChapterSort.NewestFirst else ChapterSort.OldestFirst,
@@ -498,6 +509,7 @@ internal class SeriesPage {
                     isLoading = chaptersLoading,
                     isFillingDates = fillingDates,
                     scanlators = list.scanlators,
+                    languages = list.languages,
                     hasDuplicates = list.hasDuplicates,
                     canSort = list.canSort,
                     error = chaptersError,
@@ -529,6 +541,7 @@ internal class SeriesPage {
                         newestFirst = saved.newestFirst,
                         query = query,
                         scanlator = scanlator,
+                        language = language,
                     ),
                 )
             }

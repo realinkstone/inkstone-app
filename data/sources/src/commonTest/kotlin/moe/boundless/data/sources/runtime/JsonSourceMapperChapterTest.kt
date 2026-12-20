@@ -30,6 +30,26 @@ class JsonSourceMapperChapterTest {
     }
 
     @Test
+    fun `a chapter reads its language as a lowercase code`() {
+        assertEquals("pt-br", read("""{"id":"c1","name":"Chapter 1","number":1,"language":" PT-BR "}""").language)
+    }
+
+    @Test
+    fun `a chapter with no language or a blank one has none`() {
+        assertNull(read("""{"id":"c1","name":"Chapter 1","number":1}""").language)
+        assertNull(read("""{"id":"c1","name":"Chapter 1","number":1,"language":" "}""").language)
+        assertNull(read("""{"id":"c1","name":"Chapter 1","number":1,"language":3}""").language)
+    }
+
+    @Test
+    fun `a volume reads its cover from the thumbnail`() {
+        val volume = read("""{"id":"v7","chapterId":"v7","name":"Volume 7","number":7,"thumbnail":"https://s.example/v7.jpg"}""")
+
+        assertEquals("https://s.example/v7.jpg", volume.thumbnail)
+        assertEquals("Volume 7", volume.name)
+    }
+
+    @Test
     fun `a chapter reads every field a source can return`() {
         val chapter = read("""{"id":"c1","name":"Prologue","number":10.5,"time":1700000000000,"group":"Team","volume":"3"}""")
 

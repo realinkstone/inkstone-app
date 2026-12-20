@@ -76,6 +76,16 @@ internal fun chapterScanlators(chapters: List<SourceChapter>): List<String> {
     return counts.keys.sortedWith(compareByDescending<String> { counts.getValue(it) }.thenBy { it.lowercase() })
 }
 
+/** The distinct languages of [chapters], most chapters first, then by code. Chapters with no language are ignored. */
+internal fun chapterLanguages(chapters: List<SourceChapter>): List<String> {
+    val counts = LinkedHashMap<String, Int>()
+    for (chapter in chapters) {
+        val language = chapter.language ?: continue
+        counts[language] = (counts[language] ?: 0) + 1
+    }
+    return counts.keys.sortedWith(compareByDescending<String> { counts.getValue(it) }.thenBy { it })
+}
+
 /** A chapter number as a reader writes it: 12, 12.5. */
 internal fun chapterNumberText(number: Double): String =
     if (number.isFinite() && abs(number) < EXACT_WHOLE_LIMIT &&
@@ -93,7 +103,7 @@ internal fun chapterNumberText(number: Double): String =
  * [order] is the unfiltered display order. [resumeIndex] is the chapter the reader is on or will resume at: hide read keeps
  * it, every unread chapter and everything after it in reading order, and merging lets it represent its own group unless
  * [resumeWinsGroup] is false. With no [resumeIndex] every read chapter goes. [query] matches a chapter's name or its exact
- * number, [scanlator] limits the list to one group before duplicates are merged.
+ * number, [scanlator] limits the list to one group and [language] to one language, both before duplicates are merged.
  */
 internal fun filterChapterIndices(
     chapters: List<SourceChapter>,
@@ -106,6 +116,7 @@ internal fun filterChapterIndices(
     resumeWinsGroup: Boolean = true,
     query: String = "",
     scanlator: String? = null,
+    language: String? = null,
 ): List<Int> {
     val needle = query.trim().lowercase()
     val rank = IntArray(chapters.size)
@@ -117,6 +128,7 @@ internal fun filterChapterIndices(
     fun matches(i: Int): Boolean {
         val chapter = chapters[i]
         if (scanlator != null && chapter.scanlator?.trim() != scanlator) return false
+        if (language != null && chapter.language != language) return false
         if (needle.isNotEmpty() && !chapter.name.lowercase().contains(needle) && chapterNumberText(chapter.number) != needle) return false
         if (hideRead && i != resumeIndex && isRead(chapter) && (resumeRank == null || rank[i] < resumeRank)) return false
         return true

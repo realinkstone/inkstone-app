@@ -79,14 +79,16 @@ import app.inkstone.ui.ink.InkIconButton
 import app.inkstone.ui.ink.InkIcons
 import app.inkstone.ui.ink.InkKicker
 import app.inkstone.ui.ink.InkMotion
-import app.inkstone.ui.ink.InkPillTabs
 import app.inkstone.ui.ink.InkRule
 import app.inkstone.ui.ink.InkShapes
 import app.inkstone.ui.ink.InkSpace
+import app.inkstone.ui.ink.InkTabItem
+import app.inkstone.ui.ink.InkTabs
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkClickable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.SeriesRef
 import moe.boundless.core.model.SourceMedium
 import moe.boundless.feature.series.ChapterRow
@@ -103,6 +105,8 @@ import moe.boundless.feature.series.metadata.MetadataViewModel
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import kotlin.math.abs
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 @Composable
 internal fun SeriesPage(
@@ -127,11 +131,29 @@ internal fun SeriesPage(
             meta.onEvent(MetadataEvent.Load(listOf(title), novel = medium == SourceMedium.Novel))
         }
     }
-    SeriesBody(series, state, vm::onEvent, nav, about, meta::onEvent)
+    Box(Modifier.fillMaxSize()) {
+        SeriesBody(series, state, vm::onEvent, nav, about, meta::onEvent)
+        SeriesQuestions(state, vm::onEvent, Modifier.align(Alignment.BottomCenter))
+    }
 }
 
-// The two halves under the header. Swiping across the page moves between them.
-private enum class SeriesTab { Chapters, About }
+/**
+ * What the page asks or tells over itself: a notice at the foot ("Linked to MangaDex.", a refresh that failed), "Which chapter?"
+ * when Continue cannot name one, and "Already in your library" when Add finds the title saved from another source.
+ */
+@Composable
+internal fun SeriesQuestions(
+    state: SeriesUiState,
+    onEvent: (SeriesEvent) -> Unit,
+    noteModifier: Modifier = Modifier,
+) {
+    PageNote(state.message, noteModifier) { onEvent(SeriesEvent.MessageShown(it)) }
+    ChapterQuestion(state.chapterChoices, { onEvent(SeriesEvent.ChooseChapter(it)) }, { onEvent(SeriesEvent.DismissChapterChoices) })
+    DuplicateQuestion(state.duplicate) { onEvent(SeriesEvent.ResolveDuplicate(it)) }
+}
+
+// The parts under the header. Swiping across the page moves between them. Volumes is there only when the source lists them.
+private enum class SeriesTab { Chapters, Volumes, About }
 
 /** The title page drawn from its state. [top] is the status bar the page runs under. */
 @Suppress("DEPRECATION")
@@ -193,6 +215,7 @@ internal fun SeriesBody(
             top = top,
             side = side,
             wide = wide,
+            width = maxWidth - side * 2,
             peek = peek,
             copied = copied,
             about = about,
@@ -204,7 +227,7 @@ internal fun SeriesBody(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalTime::class)
 @Composable
 private fun SeriesList(
     series: SeriesRef,
@@ -215,6 +238,7 @@ private fun SeriesList(
     top: Dp,
     side: Dp,
     wide: Boolean,
+    width: Dp,
     peek: SeriesPeek?,
     copied: Boolean,
     about: MetadataUiState,
@@ -225,7 +249,14 @@ private fun SeriesList(
     val header = state.header
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
-    var tab by rememberSaveable(series) { mutableStateOf(SeriesTab.Chapters) }
+    var picked by rememberSaveable(series) { mutableStateOf(SeriesTab.Chapters) }
+    val hasVolumes = state.volumes != null
+    val tabs = listOfNotNull(SeriesTab.Chapters, SeriesTab.Volumes.takeIf { hasVolumes }, SeriesTab.About)
+    val tab = picked.takeIf { it in tabs } ?: SeriesTab.Chapters
+    val at = tabs.indexOf(tab)
+    // The volume list loads the first time its tab opens.
+    LaunchedEffect(tab, hasVolumes) { if (hasVolumes) onEvent(SeriesEvent.SetShowVolumes(tab == SeriesTab.Volumes)) }
+    val now = remember { Clock.System.now().toEpochMilliseconds() }
     val video = header?.medium == SourceMedium.Video
     // A video title with a single episode is a film: it gets one Watch button and no episode list, so no tabs either.
     val movie = video && !state.chapters.isLoading && state.chapters.total == 1
@@ -234,8 +265,8 @@ private fun SeriesList(
     val drift = remember { Animatable(0f) }
     val choose: (SeriesTab) -> Unit = { next ->
         if (next != tab && header != null) {
-            val from = if (next.ordinal > tab.ordinal) 1f else -1f
-            tab = next
+            val from = if (tabs.indexOf(next) > at) 1f else -1f
+            picked = next
             scope.launch {
                 if (list.firstVisibleItemIndex > TABS_AT) list.scrollToItem(TABS_AT)
                 drift.snapTo(from * with(density) { DRIFT_IN.toPx() })
@@ -254,7 +285,7 @@ private fun SeriesList(
         (topPx - natural).coerceIn(0f, topPx)
     }
     val swipe =
-        Modifier.pointerInput(tab, movie, header != null, top) {
+        Modifier.pointerInput(tab, tabs.size, movie, header != null, top) {
             if (movie || header == null) return@pointerInput
             var travelled = 0f
             var live = false
@@ -273,7 +304,7 @@ private fun SeriesList(
                     if (live) {
                         change.consume()
                         travelled += amount
-                        val open = (travelled < 0 && tab == SeriesTab.Chapters) || (travelled > 0 && tab == SeriesTab.About)
+                        val open = (travelled < 0 && at < tabs.lastIndex) || (travelled > 0 && at > 0)
                         scope.launch { drift.snapTo(travelled * if (open) FOLLOW else FOLLOW / 3) }
                     }
                 },
@@ -282,12 +313,12 @@ private fun SeriesList(
                     when {
                         !live -> {}
 
-                        travelled < -far && tab == SeriesTab.Chapters -> {
-                            choose(SeriesTab.About)
+                        travelled < -far && at < tabs.lastIndex -> {
+                            choose(tabs[at + 1])
                         }
 
-                        travelled > far && tab == SeriesTab.About -> {
-                            choose(SeriesTab.Chapters)
+                        travelled > far && at > 0 -> {
+                            choose(tabs[at - 1])
                         }
 
                         else -> {
@@ -337,11 +368,15 @@ private fun SeriesList(
         }
         stickyHeader(key = "tabs") {
             val episodes = if (video) "Episodes" else "Chapters"
-            val count =
-                state.chapters.total
-                    .takeIf { it > 0 }
-                    ?.let { " $it" }
-                    .orEmpty()
+
+            val items =
+                tabs.map {
+                    when (it) {
+                        SeriesTab.Chapters -> InkTabItem(episodes, state.chapters.total.takeIf { n -> n > 0 })
+                        SeriesTab.Volumes -> InkTabItem("Volumes", state.volumes?.total?.takeIf { n -> n > 0 })
+                        SeriesTab.About -> InkTabItem("About")
+                    }
+                }
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -351,20 +386,26 @@ private fun SeriesList(
                         drawRect(c.paper, topLeft = Offset(0f, -p), size = size.copy(height = size.height + p))
                     },
             ) {
-                InkPillTabs(
-                    listOf(episodes + count, "About"),
-                    tab.ordinal,
-                    { choose(SeriesTab.entries[it]) },
-                    Modifier.padding(vertical = TABS_PAD),
-                )
-                InkRule()
+                InkTabs(items, at, { choose(tabs[it]) }, Modifier.padding(top = 4.dp))
             }
         }
         when (tab) {
             SeriesTab.Chapters -> {
                 val chapters = state.chapters
+                val filters = state.filters
+                if (chapters.total > 0) {
+                    item(key = "chapter-tools") {
+                        Box(drifting) { ListTools(chapters.languages, filters.language, filters.sort, chapters.canSort, onEvent) }
+                    }
+                }
                 if (chapters.isLoading && chapters.rows.isEmpty()) {
                     item(key = "chapters-wait") { ChapterSkeleton(drifting) }
+                } else if (chapters.rows.isEmpty() && filters.language != null && chapters.total > 0) {
+                    item(key = "chapters-language") {
+                        Quiet("None in ${languageName(filters.language!!)}.", action = "Show all", modifier = drifting) {
+                            onEvent(SeriesEvent.SelectLanguage(null))
+                        }
+                    }
                 } else if (chapters.rows.isEmpty()) {
                     item(key = "chapters-none") {
                         Quiet(
@@ -379,7 +420,58 @@ private fun SeriesList(
                         ) { onEvent(SeriesEvent.Refresh) }
                     }
                 }
-                items(chapters.rows, key = { it.id }) { row -> Box(Modifier.animateItem().then(drifting)) { Chapter(row, video, onEvent) } }
+                // The language goes on each row only while chapters of several languages are listed together.
+                val showLanguage = chapters.languages.size > 1 && filters.language == null
+                items(chapters.rows, key = { it.id }) { row ->
+                    Box(Modifier.animateItem().then(drifting)) { Chapter(row, video, showLanguage, now, series.sourceId, onEvent) }
+                }
+            }
+
+            SeriesTab.Volumes -> {
+                val volumes = state.volumes
+                when {
+                    volumes == null || (volumes.isLoading && volumes.rows.isEmpty()) -> {
+                        item(key = "volumes-wait") { ChapterSkeleton(drifting) }
+                    }
+
+                    volumes.rows.isEmpty() -> {
+                        item(key = "volumes-none") {
+                            Quiet(
+                                if (volumes.failed) "The volumes did not load." else "No volumes listed.",
+                                action = if (volumes.failed) "Try again" else null,
+                                modifier = drifting,
+                            ) { onEvent(SeriesEvent.RetryVolumes) }
+                        }
+                    }
+
+                    else -> {
+                        item(key = "volume-tools") {
+                            Box(drifting) { ListTools(emptyList(), null, state.filters.sort, canSort = true, onEvent = onEvent) }
+                        }
+                        val columns = volumeColumns((width - InkSpace.Gutter * 2).value)
+                        val headers = header.cover?.headers
+                        items(volumes.rows.chunked(columns), key = { "volumes-" + it.first().id }) { line ->
+                            Row(
+                                Modifier
+                                    .animateItem()
+                                    .then(drifting)
+                                    .padding(start = InkSpace.Gutter, end = InkSpace.Gutter, top = 10.dp, bottom = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(VOLUME_GAP),
+                            ) {
+                                for (row in line) {
+                                    VolumeCard(
+                                        row,
+                                        series.sourceId,
+                                        headers,
+                                        { onEvent(SeriesEvent.OpenVolume(row.id)) },
+                                        Modifier.weight(1f),
+                                    )
+                                }
+                                repeat(columns - line.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
             }
 
             SeriesTab.About -> {
@@ -724,26 +816,22 @@ private fun ChipsSkeleton(
     }
 }
 
-// The tab pills while the source answers, the size of the real ones.
+// The tabs while the source answers: soft blocks where the names will be, on the same hairline, so nothing moves when they come.
 @Composable
 private fun TabsSkeleton() {
     val glow = rememberShimmer()
-    Column {
-        Row(
-            Modifier.padding(horizontal = InkSpace.Gutter, vertical = TABS_PAD),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            // Words in no colour give the pills the real ones' exact size.
-            listOf("Chapters 000", "About").forEach {
-                BasicText(
-                    it,
-                    Modifier.clip(InkShapes.Pill).inkShimmer(glow).padding(horizontal = 16.dp, vertical = 11.dp),
-                    style = InkText.action().copy(color = Color.Transparent),
-                    maxLines = 1,
-                )
-            }
-        }
-        InkRule()
+    val c = Ink.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .height(48.dp)
+            .drawBehind { drawRect(c.hairline, Offset(0f, size.height - 1.dp.toPx()), size.copy(height = 1.dp.toPx())) }
+            .padding(horizontal = InkSpace.Gutter),
+        horizontalArrangement = Arrangement.spacedBy(26.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        listOf(92, 52).forEach { Box(Modifier.size(width = it.dp, height = 12.dp).clip(InkShapes.Pill).inkShimmer(glow)) }
     }
 }
 
@@ -804,6 +892,9 @@ private fun Quiet(
 private fun Chapter(
     row: ChapterRow,
     video: Boolean,
+    showLanguage: Boolean,
+    now: Long,
+    sourceId: String,
     onEvent: (SeriesEvent) -> Unit,
 ) {
     val c = Ink.colors
@@ -819,6 +910,18 @@ private fun Chapter(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            val picture = row.thumbnail
+            if (picture != null) {
+                // An episode's still is wide; any other picture is a cover.
+                InkImage(
+                    ImageRef(url = picture, sourceId = sourceId),
+                    Modifier
+                        .width(if (video) 88.dp else 36.dp)
+                        .aspectRatio(if (video) 16f / 9f else 2f / 3f)
+                        .clip(InkShapes.Cover),
+                )
+                Spacer(Modifier.width(12.dp))
+            }
             Column(Modifier.weight(1f)) {
                 BasicText(
                     row.title,
@@ -826,7 +929,13 @@ private fun Chapter(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val sub = listOfNotNull(row.scanlator, row.lockedCountdown).joinToString(" · ")
+                val sub =
+                    listOfNotNull(
+                        row.language?.takeIf { showLanguage }?.let(::languageName),
+                        row.scanlator,
+                        row.timeEpochMillis?.takeIf { it in 1..now }?.let { chapterAge(it, now) },
+                        row.lockedCountdown,
+                    ).joinToString(" · ")
                 if (sub.isNotEmpty()) BasicText(sub, style = InkText.small(), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             InkIconButton(
@@ -863,7 +972,7 @@ private val LIBRARY_WIDTH = 128.dp
 private val RESUME_WIDE = 280.dp
 private val CHIP_HEIGHT = 32.dp
 private val CHIP_TOUCH = 44.dp
-private val TABS_PAD = 10.dp
 private val SWIPE = 72.dp
 private val EDGE = 24.dp
 private val DRIFT_IN = 28.dp
+private val VOLUME_GAP = 12.dp

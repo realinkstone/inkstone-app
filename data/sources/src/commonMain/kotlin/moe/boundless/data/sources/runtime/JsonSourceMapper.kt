@@ -101,6 +101,7 @@ internal object JsonSourceMapper {
             durationSeconds = durationSeconds(json["duration"]),
             summary = looseText(json["summary"]),
             title = looseText(json["title"]),
+            language = looseText(json["language"])?.trim()?.lowercase()?.ifEmpty { null },
         )
     }
 
