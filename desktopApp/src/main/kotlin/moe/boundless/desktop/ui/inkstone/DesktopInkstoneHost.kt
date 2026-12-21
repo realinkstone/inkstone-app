@@ -44,6 +44,8 @@ import app.web.inkstone.desktop.video.LibMpv
 import app.web.inkstone.desktop.video.MpvInkVideo
 import app.web.inkstone.desktop.video.VideoFrames
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ChapterRef
 import moe.boundless.desktop.platform.DesktopPaths
@@ -250,6 +252,16 @@ internal class DesktopInkstoneHost(
         name: String,
     ) {
         Path.of(path).parent?.let(ExternalLinks::open)
+    }
+
+    // Covers, reader pages and shared copies: they come back from the network or the downloads when needed.
+    private val cacheFolders get() = listOf("images", "reader_pages", "reader_share").map { paths.cacheDirectory.resolve(it).toFile() }
+
+    override suspend fun cacheBytes(): Long? =
+        withContext(Dispatchers.IO) { cacheFolders.sumOf { f -> f.walkBottomUp().filter { it.isFile }.sumOf { it.length() } } }
+
+    override suspend fun clearCache() {
+        withContext(Dispatchers.IO) { cacheFolders.forEach { f -> f.listFiles()?.forEach { it.deleteRecursively() } } }
     }
 
     override fun downloadPlaces(): List<DownloadPlace> =

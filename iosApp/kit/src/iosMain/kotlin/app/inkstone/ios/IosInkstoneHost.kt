@@ -1,5 +1,9 @@
 package app.inkstone.ios
 
+import okio.FileSystem
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.Dispatchers
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -171,6 +175,24 @@ internal class IosInkstoneHost(
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     style = TextStyle(color = Color.White, fontSize = 19.sp, textAlign = TextAlign.Center, lineHeight = 25.sp),
                 )
+            }
+        }
+    }
+
+    // Covers, reader pages and scratch files: all of it comes back from the network or the downloads when needed.
+    private val cacheFolders get() = listOf(IosPaths.images, IosPaths.readerPages, IosPaths.scratch)
+
+    override suspend fun cacheBytes(): Long? =
+        withContext(Dispatchers.IO) {
+            cacheFolders.sumOf { folder ->
+                FileSystem.SYSTEM.listRecursively(folder).sumOf { FileSystem.SYSTEM.metadataOrNull(it)?.size ?: 0L }
+            }
+        }
+
+    override suspend fun clearCache() {
+        withContext(Dispatchers.IO) {
+            cacheFolders.forEach { folder ->
+                FileSystem.SYSTEM.list(folder).forEach { runCatching { FileSystem.SYSTEM.deleteRecursively(it) } }
             }
         }
     }

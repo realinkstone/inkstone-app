@@ -307,6 +307,19 @@ internal class AndroidInkstoneHost(
         )
     }
 
+    // Everything in the app's cache folder can be thrown away: covers and pages come back from the network or the downloads.
+    override suspend fun cacheBytes(): Long? =
+        withContext(Dispatchers.IO) {
+            context.cacheDir
+                .walkBottomUp()
+                .filter { it.isFile }
+                .sumOf { it.length() }
+        }
+
+    override suspend fun clearCache() {
+        withContext(Dispatchers.IO) { context.cacheDir.listFiles()?.forEach { it.deleteRecursively() } }
+    }
+
     override fun downloadPlaces(): List<DownloadPlace> {
         val list =
             mutableListOf(

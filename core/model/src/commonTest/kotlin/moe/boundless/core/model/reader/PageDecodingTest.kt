@@ -3,6 +3,7 @@ package moe.boundless.core.model.reader
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 class PageDecodingTest {
     private val standard = ReaderBudgets.Standard
@@ -66,5 +67,22 @@ class PageDecodingTest {
         assertEquals(2, PageDecoding.sampleSize(2160, 1080))
         assertEquals(4, PageDecoding.sampleSize(4400, 1080))
         assertEquals(1, PageDecoding.sampleSize(500, 1080))
+    }
+
+    @Test
+    fun `a whole page is scaled to the width and never enlarged`() {
+        assertEquals(1200 to 1800, PageDecoding.wholeSize(2400, 3600, 1200, 64L * 1024 * 1024, 16384))
+        assertEquals(800 to 1200, PageDecoding.wholeSize(800, 1200, 1200, 64L * 1024 * 1024, 16384))
+    }
+
+    @Test
+    fun `a very tall page is held to the byte budget and the longest side`() {
+        val budget = 64L * 1024 * 1024
+        val (w, h) = PageDecoding.wholeSize(1200, 30000, 1200, budget, 16384)
+        assertTrue(w.toLong() * h * 4 <= budget)
+        assertTrue(h <= 16384)
+        assertEquals(30000.0 / 1200, h.toDouble() / w, 0.05)
+        val (nw, nh) = PageDecoding.wholeSize(400, 60000, 1200, budget, 16384)
+        assertTrue(nh <= 16384 && nw >= 1)
     }
 }

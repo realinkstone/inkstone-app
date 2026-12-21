@@ -34,6 +34,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +48,7 @@ import app.inkstone.ui.app.InkImage
 import app.inkstone.ui.app.InkNavigator
 import app.inkstone.ui.app.InkPage
 import app.inkstone.ui.app.InkSettings
+import app.inkstone.ui.app.InkstoneHost
 import app.inkstone.ui.app.LocalInkstoneHost
 import app.inkstone.ui.app.pages.PageNote
 import app.inkstone.ui.app.readableEnd
@@ -68,6 +70,7 @@ import app.inkstone.ui.ink.InkSwitch
 import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.inkClickable
 import app.inkstone.ui.ink.inkPressScale
+import kotlinx.coroutines.launch
 import moe.boundless.core.common.UserMessage
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.design.AppearanceMode
@@ -672,6 +675,7 @@ private fun DownloadsPage(nav: InkNavigator) {
                 on(DownloadsEvent.SetMeteredPolicy(METERED[it]))
             }
         }
+        cacheRow(host)
         group("Speed")
         item { StepperRow("Titles at once", null, s.maxActiveSeries, 1..5) { on(DownloadsEvent.SetMaxActiveSeries(it)) } }
         item {
@@ -794,6 +798,43 @@ private fun SmallCover(
 }
 
 private const val QUEUE_SHOWN = 30
+
+/** The cache line: how much the kept pictures and pages take, and a button that throws them away. Nothing where there is none. */
+private fun LazyListScope.cacheRow(host: InkstoneHost) {
+    group("Cache")
+    item(key = "cache") {
+        val scope = rememberCoroutineScope()
+        var bytes by remember { mutableStateOf<Long?>(null) }
+        var clearing by remember { mutableStateOf(false) }
+        LaunchedEffect(host) { bytes = host.cacheBytes() }
+        InkRow(
+            "Clear cache",
+            subtitle =
+                when {
+                    clearing -> "Clearing\u2026"
+                    bytes == null -> "Pictures and pages kept so they open faster. Downloads stay."
+                    else -> "${bytesText(bytes ?: 0L)} of pictures and pages kept so they open faster. Downloads stay."
+                },
+            trailing = {
+                InkButton(
+                    "Clear",
+                    {
+                        if (!clearing) {
+                            clearing = true
+                            scope.launch {
+                                host.clearCache()
+                                bytes = host.cacheBytes()
+                                clearing = false
+                            }
+                        }
+                    },
+                    kind = InkButtonKind.Ghost,
+                    enabled = !clearing && bytes != 0L,
+                )
+            },
+        )
+    }
+}
 
 private fun bytesText(bytes: Long): String =
     when {

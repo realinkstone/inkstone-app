@@ -3,6 +3,7 @@ package moe.boundless.core.model.reader
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 /** How the platform gets one page picture into memory (ADR 0016). */
 public sealed interface PageDecodePlan {
@@ -93,5 +94,28 @@ public object PageDecoding {
         val longest = max(width, height)
         val forWidth = (PLACEHOLDER_WIDTH.toDouble() * longest / min(width, height)).roundToInt()
         return min(longest, min(PLACEHOLDER_MAX_SIDE, max(PLACEHOLDER_SIDE, forWidth)))
+    }
+
+    /**
+     * The size a reader that draws a page as one picture decodes it at: [targetWidth] wide (never enlarged), then made smaller still
+     * when that would cost more than [maxBytes] or have a side over [maxSide], keeping its shape. A very tall strip page loses
+     * sharpness instead of taking the app's memory.
+     */
+    public fun wholeSize(
+        sourceWidth: Int,
+        sourceHeight: Int,
+        targetWidth: Int,
+        maxBytes: Long,
+        maxSide: Int,
+    ): Pair<Int, Int> {
+        val srcW = max(1, sourceWidth)
+        val srcH = max(1, sourceHeight)
+        var scale = min(1.0, max(1, targetWidth).toDouble() / srcW)
+        val pixels = srcW.toDouble() * srcH * scale * scale
+        val allowed = maxBytes.toDouble() / BYTES_PER_PIXEL
+        if (pixels > allowed) scale *= sqrt(allowed / pixels)
+        val side = max(srcW, srcH) * scale
+        if (side > maxSide) scale *= maxSide / side
+        return max(1, (srcW * scale).toInt()) to max(1, (srcH * scale).toInt())
     }
 }

@@ -71,6 +71,12 @@ public interface InkstoneHost {
     /** The places downloads may live on this device, as (path, label, note), the app's own storage first. */
     public fun downloadPlaces(): List<DownloadPlace> = emptyList()
 
+    /** Bytes of pictures and pages kept so they open faster, which can be thrown away. Null where there is no such cache. */
+    public suspend fun cacheBytes(): Long? = null
+
+    /** Throws that cache away. Downloads, the library and settings stay. */
+    public suspend fun clearCache() {}
+
     /** The platform's video player for the watch screen, kept for as long as the screen is, or null where video does not play yet. */
     @Composable
     public fun rememberVideo(): InkVideo? = null

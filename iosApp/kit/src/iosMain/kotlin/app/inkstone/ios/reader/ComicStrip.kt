@@ -198,8 +198,9 @@ internal fun ComicStrip(
                 val at = f * pages
                 val page = at.toInt().coerceAtMost(pages - 1)
                 val row = rows.indexOfFirst { it is StripRow.Page && it.chapterId == chapterId && it.page == page }
-                if (row >= 0) {
-                    scrollToOffset(g.tops[row] + (at - page) * (bottomOf(g, row) - g.tops[row]))
+                val top = g.tops.getOrNull(row)
+                if (top != null) {
+                    scrollToOffset(top + (at - page) * (bottomOf(g, row) - top))
                     return
                 }
             }
@@ -508,7 +509,7 @@ private fun pageFraction(
     val at = rowAt(g, offset)
     val row = rows.getOrNull(at) as? StripRow.Page
     if (row == null || row.chapterId != chapterId) return if (at > last) 1.0 else 0.0
-    val top = g.tops[at]
+    val top = g.tops.getOrNull(at) ?: return -1.0
     val height = (bottomOf(g, at) - top).coerceAtLeast(1)
     val within = ((offset - top) / height).coerceIn(0.0, 1.0)
     return ((row.page + within) / count).coerceIn(0.0, 1.0)

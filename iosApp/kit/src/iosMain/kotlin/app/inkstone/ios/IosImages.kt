@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -43,13 +43,17 @@ import okio.ByteString.Companion.encodeUtf8
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
+import moe.boundless.core.model.reader.PageDecoding
+import org.jetbrains.skia.Bitmap
+import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.FilterMipmap
 import org.jetbrains.skia.FilterMode
 import org.jetbrains.skia.MipmapMode
 import org.jetbrains.skia.Rect
-import org.jetbrains.skia.Surface
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
+import kotlin.native.runtime.GC
+import kotlin.native.runtime.NativeRuntimeApi
 import org.jetbrains.skia.Image as SkiaImage
 
 /**
@@ -68,6 +72,9 @@ internal class IosImageLoader(
     private val inFlight = HashMap<String, CompletableDeferred<ImageBitmap?>>()
     private val memory = LinkedHashMap<String, ImageBitmap>()
     private var memoryBytes = 0L
+
+    /** Bytes of pictures decoded since the collector was last asked to run. */
+    private var decodedSinceCollect = 0L
 
     /**
      * The picture at [ref], scaled down to the size bucket of [longestSidePx]. A reader page passes [pageWidth] instead: it is sized
@@ -126,6 +133,11 @@ internal class IosImageLoader(
         lock.withLock {
             inFlight.remove(key)
             if (result != null && !pageWidth) keep(key, result)
+            if (result != null) decodedSinceCollect += sizeOf(result)
+            if (decodedSinceCollect > COLLECT_AFTER_BYTES) {
+                decodedSinceCollect = 0
+                collectSoon()
+            }
         }
         pending.complete(result)
     }
@@ -175,6 +187,11 @@ internal class IosImageLoader(
 
     private fun fileName(key: String): String = key.encodeUtf8().sha256().hex()
 
+    // Pages the reader has scrolled past are only freed when Kotlin's collector runs, and it runs by Kotlin's own memory, which
+    // these pictures barely touch. Asking it after every few hundred MB of pictures keeps a long infinite scroll from piling up.
+    @OptIn(NativeRuntimeApi::class)
+    private fun collectSoon() = GC.schedule()
+
     private fun sizeOf(bitmap: ImageBitmap): Long = bitmap.width.toLong() * bitmap.height * BYTES_PER_PIXEL
 
     companion object {
@@ -182,6 +199,14 @@ internal class IosImageLoader(
         private const val PAGE_SUFFIX = "@page"
         private const val MEMORY_BYTES = 96L * 1024 * 1024
         private const val BYTES_PER_PIXEL = 4
+
+        /** The most one decoded reader page may take, about 1200 by 14000 pixels. */
+        private const val PAGE_BYTES = 64L * 1024 * 1024
+
+        /** The longest side Metal can draw as one picture. */
+        private const val MAX_TEXTURE_SIDE = 16384
+
+        private const val COLLECT_AFTER_BYTES = 192L * 1024 * 1024
 
         /**
          * Decodes [bytes] and scales them down to the size bucket of [sidePx], or keeps them whole when they are near it. [sidePx] is
@@ -198,22 +223,43 @@ internal class IosImageLoader(
                 } catch (e: IllegalArgumentException) {
                     return null
                 }
-            val bucket = ImageSizeBuckets.bucketFor(sidePx)
-            val longest = if (pageWidth) image.width else maxOf(image.width, image.height)
-            if (longest <= bucket + bucket / 2) return image.toComposeImageBitmap()
-            val scale = bucket.toDouble() / longest
-            val width = maxOf(1, (image.width * scale).roundToInt())
-            val height = maxOf(1, (image.height * scale).roundToInt())
-            val surface = Surface.makeRasterN32Premul(width, height)
-            surface.canvas.drawImageRect(
-                image,
-                Rect.makeWH(image.width.toFloat(), image.height.toFloat()),
-                Rect.makeWH(width.toFloat(), height.toFloat()),
-                FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR),
-                null,
-                true,
-            )
-            return surface.makeImageSnapshot().toComposeImageBitmap()
+            // Drawn straight into one bitmap, and the encoded picture let go at once: each copy of a tall page is tens of MB, and
+            // Kotlin's collector does not count Skia's memory, so copies left for it piled up and the reader ran out.
+            try {
+                val bucket = ImageSizeBuckets.bucketFor(sidePx)
+                val (width, height) =
+                    if (pageWidth) {
+                        val target = if (image.width <= bucket + bucket / 2) image.width else bucket
+                        PageDecoding.wholeSize(image.width, image.height, target, PAGE_BYTES, MAX_TEXTURE_SIDE)
+                    } else {
+                        val longest = maxOf(image.width, image.height)
+                        val scale = if (longest <= bucket + bucket / 2) 1.0 else bucket.toDouble() / longest
+                        maxOf(1, (image.width * scale).roundToInt()) to maxOf(1, (image.height * scale).roundToInt())
+                    }
+                val bitmap = Bitmap()
+                if (!bitmap.allocN32Pixels(width, height)) {
+                    bitmap.close()
+                    return null
+                }
+                val canvas = Canvas(bitmap)
+                try {
+                    val scaled = width != image.width || height != image.height
+                    canvas.drawImageRect(
+                        image,
+                        Rect.makeWH(image.width.toFloat(), image.height.toFloat()),
+                        Rect.makeWH(width.toFloat(), height.toFloat()),
+                        FilterMipmap(FilterMode.LINEAR, if (scaled) MipmapMode.LINEAR else MipmapMode.NONE),
+                        null,
+                        true,
+                    )
+                } finally {
+                    canvas.close()
+                }
+                bitmap.setImmutable()
+                return bitmap.asComposeImageBitmap()
+            } finally {
+                image.close()
+            }
         }
     }
 }
