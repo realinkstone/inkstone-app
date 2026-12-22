@@ -192,7 +192,8 @@ internal class PageStore(
         page: DecodedPage,
         widthPx: Int,
     ): Boolean {
-        val wanted = minOf(page.sourceWidth, PageDecoder.MAX_WIDTH, widthPx)
+        // By the decoder's own rule, so a page it holds down in size is not decoded again and again for being small.
+        val wanted = PageDecoder.sizeFor(page.sourceWidth, page.sourceHeight, widthPx).first
         return page.width < wanted * SHARP_ENOUGH
     }
 
@@ -219,6 +220,9 @@ internal class PageStore(
             if (slot.page == null) slot.phase = PagePhase.Failed(PageErrorKind.of(failure))
         } catch (failure: RuntimeException) {
             // A codec that fails in a way nobody planned still ends as a page with a Retry, never as a crash.
+            if (slot.page == null) slot.phase = PagePhase.Failed(PageErrorKind.Unknown)
+        } catch (outOfMemory: OutOfMemoryError) {
+            // One page too large for the memory left is that page's failure, not the reader's.
             if (slot.page == null) slot.phase = PagePhase.Failed(PageErrorKind.Unknown)
         }
     }

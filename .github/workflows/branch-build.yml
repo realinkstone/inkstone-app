@@ -1,0 +1,97 @@
+name: Branch build
+
+# Builds a branch on GitHub's machines, for a change that should be checked before it reaches main or without building it on a
+# developer's own computer. Push to a branch named build/<anything>, or start it by hand from the Actions tab.
+on:
+  push:
+    branches: ["build/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: branch-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The Android app, the desktop app's Kotlin, their tests and the readers' shared rules, then the iPhone code's formatting.
+  kotlin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      # The Android app links the speech library, which is fetched and not committed (about 37 MB).
+      - run: sh scripts/fetch-sherpa-android.sh
+      - run: >-
+          ./gradlew --continue --console=plain :androidApp:assembleDebug :desktopApp:compileKotlin
+          :core:model:jvmTest :androidApp:testDebugUnitTest :desktopApp:test
+        env:
+          BOUNDLESS_PERF_SLACK: 6
+      # Formatting of the iPhone code, which no other job reads. It runs after the build so a formatting fault does not hide a
+      # compile error.
+      - run: ./gradlew --console=plain :iosApp:kit:spotlessCheck
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inkstone-android-debug
+          path: androidApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+          retention-days: 7
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kotlin-test-results
+          path: "**/build/test-results/**/*.xml"
+          retention-days: 7
+
+  # The iPhone app, not signed: it proves the Kotlin and Swift halves compile and link. To put it on a phone it is signed afterwards
+  # on a Mac that holds the developer's certificate.
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: brew install xcodegen
+      # Xcode starts Gradle itself from a build phase, so the limits go where every Gradle run reads them. Kotlin/Native links in a
+      # process of its own; two workers keep the runner inside its memory.
+      - run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.workers.max=2" >> ~/.gradle/gradle.properties
+      - run: cd iosApp && xcodegen
+      # The whole log goes to a file, kept when the build fails. The page shows the compiler's own errors and the last lines.
+      - name: Build the app
+        run: |
+          cd iosApp
+          log="$RUNNER_TEMP/xcodebuild.log"
+          xcodebuild -project Inkstone.xcodeproj -scheme Inkstone -configuration Release \
+            -destination generic/platform=iOS -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > "$log" 2>&1 || {
+            grep -E "^(e|w): |error:|What went wrong" "$log" | head -200
+            tail -60 "$log"
+            exit 1
+          }
+          tail -5 "$log"
+      # A tar keeps the bundle's links and permissions, which the artifact upload would lose.
+      - run: |
+          app=iosApp/build/dd/Build/Products/Release-iphoneos/Inkstone.app
+          mkdir dist && tar -czf dist/Inkstone-unsigned.app.tar.gz -C "$(dirname "$app")" Inkstone.app
+          shasum -a 256 dist/Inkstone-unsigned.app.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inkstone-iphone-unsigned
+          path: dist/
+          retention-days: 7
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-build-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          retention-days: 7

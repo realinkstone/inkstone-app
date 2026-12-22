@@ -50,7 +50,7 @@ internal class IosPageWarmer(
         targetWidthPx: Int,
     ): Outcome<Unit> =
         try {
-            if (loader.bytes(ref) != null) Outcome.Success(Unit) else Outcome.Failure(AppError.Network("The page could not be fetched."))
+            if (loader.warm(ref)) Outcome.Success(Unit) else Outcome.Failure(AppError.Network("The page could not be fetched."))
         } catch (e: CancellationException) {
             throw e
         } catch (

@@ -381,6 +381,8 @@ private fun CellView(
     filter: ColorFilter?,
     ink: Color,
 ) {
+    // The cells are laid out a frame after the chapter changes, so one may still name a page the new chapter does not have.
+    if (cell.pages.isEmpty() || cell.pages.any { it !in chapter.pages.indices }) return
     if (cell.pages.size == 2) {
         val order = if (rtl) cell.pages.reversed() else cell.pages
         Row(Modifier.fillMaxSize()) {
@@ -402,7 +404,7 @@ private fun CellView(
         return
     }
     val page = cell.firstPage
-    val ref = chapter.pages[page]
+    val ref = chapter.pages.getOrNull(page) ?: return
     val onDecoded = { aspect: Double -> aspects.decoded(chapter.chapterId, page, aspect) }
     if (cell.half != PageHalf.Whole) {
         PagePicture(

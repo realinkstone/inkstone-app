@@ -179,7 +179,11 @@ internal object IosStartup {
                 scope.launch { backupIfDue(koin, koin.get()) }
             }
         }
-        on(UIApplicationDidReceiveMemoryWarningNotification) { trimMemory(koin) }
+        on(UIApplicationDidReceiveMemoryWarningNotification) {
+            IosMemory.note("Memory warning")
+            trimMemory(koin)
+        }
+        IosMemory.watch(scope) { trimMemory(koin) }
     }
 
     private fun on(
@@ -191,8 +195,10 @@ internal object IosStartup {
     }
 
     // The source engines nobody is using are let go and load again on use, as Android does when its screen is hidden.
+    // The covers kept in memory go as well: they are read again from the disk cache when next shown.
     private fun trimMemory(koin: Koin) {
         scope.launch { runDetached(onFailure = {}) { koin.get<SourceRuntime>().trimMemory() } }
+        scope.launch { runDetached(onFailure = {}) { koin.get<IosImageLoader>().trim() } }
     }
 
     // The library check a few seconds after launch when it is due, and the background check kept in step with the settings.

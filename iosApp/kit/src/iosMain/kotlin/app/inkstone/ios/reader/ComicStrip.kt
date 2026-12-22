@@ -3,7 +3,6 @@ package app.inkstone.ios.reader
 import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.animateDecay
 import androidx.compose.animation.core.exponentialDecay
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
@@ -69,38 +67,44 @@ private sealed interface StripRow {
         val page: Int,
         val count: Int,
         val ref: ImageRef,
+        val slot: String = chapterId,
     ) : StripRow {
-        override val key: String get() = "p:$chapterId:$page"
+        override val key: String get() = "p:$slot:$page"
     }
 
     // Between two stitched chapters.
     data class Divider(
         override val chapterId: String,
         val text: String,
+        val slot: String = chapterId,
     ) : StripRow {
-        override val key: String get() = "d:$chapterId"
+        override val key: String get() = "d:$slot"
     }
 
     // After the last chapter of the strip.
     data class End(
         override val chapterId: String,
+        val slot: String = chapterId,
     ) : StripRow {
-        override val key: String get() = "e:$chapterId"
+        override val key: String get() = "e:$slot"
     }
 }
 
 private fun rowsOf(book: ComicBook): List<StripRow> {
     val out = ArrayList<StripRow>()
+    val seen = HashSet<String>()
     book.chapters.forEachIndexed { index, chapter ->
-        chapter.pages.forEachIndexed { page, ref -> out += StripRow.Page(chapter.chapterId, page, chapter.pages.size, ref) }
+        // A list needs every key once. A chapter stitched in twice keeps its rows, under a key of its own.
+        val slot = if (seen.add(chapter.chapterId)) chapter.chapterId else "${chapter.chapterId}#$index"
+        chapter.pages.forEachIndexed { page, ref -> out += StripRow.Page(chapter.chapterId, page, chapter.pages.size, ref, slot) }
         val next = book.chapters.getOrNull(index + 1)
         out +=
             if (next ==
                 null
             ) {
-                StripRow.End(chapter.chapterId)
+                StripRow.End(chapter.chapterId, slot)
             } else {
-                StripRow.Divider(chapter.chapterId, StitchedStrip.dividerText(chapter.label, next.label))
+                StripRow.Divider(chapter.chapterId, StitchedStrip.dividerText(chapter.label, next.label), slot)
             }
     }
     return out
@@ -367,13 +371,20 @@ internal fun ComicStrip(
                                     .padding(horizontal = sideDp.toFloat().dp)
                                     .padding(bottom = (gapPx / density).dp),
                             ) {
-                                PagePicture(
+                                BandedPage(
                                     ref = row.ref,
                                     widthPx = columnPx,
                                     number = row.page + 1,
                                     onDecoded = { aspects.decoded(row.chapterId, row.page, it) },
+                                    // The picture starts at the top of its row, so the row's place on screen is the picture's.
+                                    visible = {
+                                        val info = list.layoutInfo
+                                        val view = info.viewportSize.height
+                                        info.visibleItemsInfo
+                                            .firstOrNull { it.key == row.key }
+                                            ?.let { item -> (-item.offset - view / 2)..(-item.offset + view + view / 2) }
+                                    },
                                     modifier = Modifier.fillMaxWidth().height(heightDp),
-                                    contentScale = ContentScale.FillWidth,
                                     filter = filter,
                                     ink = ink,
                                 )
@@ -439,7 +450,11 @@ private fun heightOf(
 ): Int =
     when (row) {
         is StripRow.Page -> {
-            val aspect = aspects.of(row.chapterId, row.page) ?: PLACEHOLDER_ASPECT
+            // A page not drawn yet takes the shape of the pages around it, never shorter than the placeholder.
+            val aspect =
+                aspects.of(row.chapterId, row.page)
+                    ?: aspects.typical(row.chapterId)?.coerceAtMost(PLACEHOLDER_ASPECT)
+                    ?: PLACEHOLDER_ASPECT
             (columnPx / aspect.coerceAtLeast(MIN_ASPECT)).roundToInt().coerceAtLeast(1) + gapPx
         }
 
@@ -469,7 +484,7 @@ private fun report(
     val inView = StitchedStrip.chapterInView(g.chapterTops, offset)
     val chapterId = book.chapters.getOrNull(inView)?.chapterId ?: rows.first().chapterId
     val middle = rowAt(g, offset + view / 2.0)
-    val row = rows.getOrNull(middle)?.takeIf { it.chapterId == chapterId } ?: rows[rowAt(g, offset)]
+    val row = rows.getOrNull(middle)?.takeIf { it.chapterId == chapterId } ?: rows.getOrNull(rowAt(g, offset)) ?: rows.first()
     val count =
         book.chapters
             .firstOrNull { it.chapterId == chapterId }

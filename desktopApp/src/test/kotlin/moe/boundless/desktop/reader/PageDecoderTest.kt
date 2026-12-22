@@ -83,4 +83,19 @@ class PageDecoderTest {
         assertTrue((pixel and 0xFF) > 0xA0, "blue channel of ${pixel.toString(16)}")
         page.close()
     }
+
+    @Test
+    fun `a page within the limit keeps the size asked for`() {
+        assertEquals(900 to 16000, PageDecoder.sizeFor(900, 16000, 900))
+        assertEquals(450 to 8000, PageDecoder.sizeFor(900, 16000, 450))
+        assertEquals(300 to 400, PageDecoder.sizeFor(300, 400, 2000))
+    }
+
+    @Test
+    fun `a page past the limit is held to it and keeps its shape`() {
+        val (width, height) = PageDecoder.sizeFor(4000, 100000, 4000)
+        assertTrue(width.toLong() * height * 4 <= PageDecoder.MAX_PAGE_BYTES, "$width by $height")
+        assertTrue(width in 1600..1640, "width $width")
+        assertEquals(25.0, height.toDouble() / width, 0.1)
+    }
 }

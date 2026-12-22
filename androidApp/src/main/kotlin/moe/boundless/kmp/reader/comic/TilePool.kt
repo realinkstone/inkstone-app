@@ -92,8 +92,74 @@ internal class TilePool(
         cache.evictAll()
     }
 
+    // The tall pages held decoded whole, least recently used first, and what each costs. Every row the list keeps bound holds one,
+    // and so does every page kept after it scrolled away, so a chapter of tall pages held a dozen at once with no limit.
+    private val wholes = LinkedHashMap<TilePage, WholeHold>(WHOLES_AT_FIRST, WHOLES_LOAD, true)
+    private val wholeLimit = maxBytes.coerceAtLeast(MIN_BYTES) * WHOLE_POOLS
+    private var wholeBytes = 0L
+
+    private class WholeHold(
+        val bytes: Long,
+    ) {
+        // False while the page is still being decoded. Such a page is not asked to let go: it would decode for nothing.
+        var settled = false
+    }
+
+    /**
+     * Makes room for [page] decoded whole at [bytes]: the pages used longest ago let their whole copies go, and cut their tiles
+     * from the file again if they are read again. False when the room is held by pages still being decoded.
+     */
+    internal fun reserveWhole(
+        page: TilePage,
+        bytes: Long,
+    ): Boolean {
+        val dropped = ArrayList<TilePage>()
+        val reserved =
+            synchronized(wholes) {
+                val held = wholes.entries.iterator()
+                while (wholeBytes + bytes > wholeLimit && held.hasNext()) {
+                    val oldest = held.next()
+                    if (oldest.key === page || !oldest.value.settled) continue
+                    wholeBytes -= oldest.value.bytes
+                    dropped += oldest.key
+                    held.remove()
+                }
+                // One page always fits, however large, when nothing else is held.
+                if (wholeBytes + bytes > wholeLimit && wholes.isNotEmpty()) {
+                    false
+                } else {
+                    wholes.put(page, WholeHold(bytes))?.let { wholeBytes -= it.bytes }
+                    wholeBytes += bytes
+                    true
+                }
+            }
+        for (other in dropped) other.dropWhole()
+        return reserved
+    }
+
+    /** Marks [page] as decoded, so its whole copy may be let go for another page from now on. */
+    internal fun settleWhole(page: TilePage) {
+        synchronized(wholes) { wholes[page]?.settled = true }
+    }
+
+    /** Counts [page] as just used, so the pages on screen are the last to lose their whole copies. */
+    internal fun touchWhole(page: TilePage) {
+        synchronized(wholes) { wholes[page] }
+    }
+
+    /** Gives back the room [page] held, when its decode failed or the page is released. */
+    internal fun returnWhole(page: TilePage) {
+        synchronized(wholes) { wholes.remove(page)?.let { wholeBytes -= it.bytes } }
+    }
+
     private companion object {
         const val MIN_BYTES = 1L shl 20
+
+        // Whole pages may take twice what the tiles take. Two of the largest pages fit even on the light tier, so the two decode
+        // threads never wait on each other.
+        const val WHOLE_POOLS = 2L
+        const val WHOLES_AT_FIRST = 16
+        const val WHOLES_LOAD = 0.75f
     }
 }
 
@@ -146,7 +212,7 @@ internal class TilePage(
         if (released) return
         pool.launchDecode({
             synchronized(lock) {
-                if (!released && !wholeFailed && whole == null) whole = decodeWhole()
+                if (!released && !wholeFailed && whole == null) decodeWhole()
             }
             null
         }) { if (!released) onReady() }
@@ -160,8 +226,21 @@ internal class TilePage(
         if (released || inFlight.containsKey(tile.key) || pool.get(id, tile) != null) return
         // A page decoded whole cuts its tile at once, on this thread: a copy of at most 512 pixels a side, so the sharp tile is there in
         // the frame that asks for it and nothing blurry is drawn in its place.
-        if (isDecoded) {
-            val cut = cutFromWhole(tile)
+        val decoded = whole
+        if (decoded != null) {
+            // Only ever from a page already decoded: this thread never decodes one. A cut that fails is left to the decode below.
+            val cut =
+                try {
+                    cut(tile, decoded)
+                } catch (
+                    @Suppress("TooGenericExceptionCaught", "SwallowedException") failure: RuntimeException,
+                ) {
+                    null
+                } catch (
+                    @Suppress("TooGenericExceptionCaught", "SwallowedException") outOfMemory: OutOfMemoryError,
+                ) {
+                    null
+                }
             if (cut != null) {
                 pool.put(id, tile, cut)
                 onReady()
@@ -208,6 +287,8 @@ internal class TilePage(
             if (released) return null
             var sample = 1
             while (maxOf(sourceWidth, sourceHeight) / (sample * 2) >= longSide) sample *= 2
+            // A narrow page asks for its own full size here, which for a tall one is a second copy as large as the page.
+            while ((sourceWidth / sample).toLong() * (sourceHeight / sample) * BYTES_PER_PIXEL > SMALL_MAX_BYTES) sample *= 2
             decoder.decodeRegion(Rect(0, 0, sourceWidth, sourceHeight), BitmapFactory.Options().apply { inSampleSize = sample })
         }
 
@@ -225,6 +306,8 @@ internal class TilePage(
                 whole = null
                 placeholder = null
             }
+            // After the lock, so a decode that was under way has made its claim before the claim is given back.
+            pool.returnWhole(this)
             onRelease()
         }
     }
@@ -247,22 +330,40 @@ internal class TilePage(
         val source =
             whole ?: synchronized(lock) {
                 if (released || wholeFailed) return null
-                whole ?: decodeWhole()?.also { whole = it }
+                whole ?: decodeWhole()
             } ?: return null
+        return cut(tile, source)
+    }
+
+    private fun cut(
+        tile: TileSpec,
+        source: Bitmap,
+    ): Bitmap {
+        pool.touchWhole(this)
         val width = tile.right - tile.left
         val height = tile.bottom - tile.top
         val cut = Bitmap.createBitmap(source, tile.left, tile.top, width, height)
         if (tile.level == 1) return cut
         val scaled = Bitmap.createScaledBitmap(cut, (width + tile.level - 1) / tile.level, (height + tile.level - 1) / tile.level, true)
-        if (scaled !== cut) cut.recycle()
+        // A tile that covers the whole page is the page itself, not a copy, and must outlive this cut.
+        if (scaled !== cut && cut !== source) cut.recycle()
         return scaled
     }
 
+    /** Lets the whole copy go for another page. Not recycled: a cut may be reading it on another thread, so the collector frees it. */
+    internal fun dropWhole() {
+        whole = null
+    }
+
+    // Called under [lock]. Keeps the page in [whole] itself, before the pool is told it may be let go again.
     private fun decodeWhole(): Bitmap? {
-        if (sourceWidth.toLong() * sourceHeight * BYTES_PER_PIXEL > WHOLE_MAX_BYTES) {
+        val cost = sourceWidth.toLong() * sourceHeight * BYTES_PER_PIXEL
+        if (cost > WHOLE_MAX_BYTES) {
             wholeFailed = true
             return null
         }
+        // No room for now: this tile is cut from the file, and a later one asks again.
+        if (!pool.reserveWhole(this, cost)) return null
         val bitmap =
             try {
                 decoder.decodeRegion(Rect(0, 0, sourceWidth, sourceHeight), BitmapFactory.Options())
@@ -275,13 +376,20 @@ internal class TilePage(
             ) {
                 null
             }
-        if (bitmap == null) wholeFailed = true
+        if (bitmap == null) {
+            wholeFailed = true
+            pool.returnWhole(this)
+        } else {
+            whole = bitmap
+            pool.settleWhole(this)
+        }
         return bitmap
     }
 
     private companion object {
         const val BYTES_PER_PIXEL = 4L
         const val WHOLE_MAX_BYTES = 112L shl 20
+        const val SMALL_MAX_BYTES = 16L shl 20
     }
 }
 

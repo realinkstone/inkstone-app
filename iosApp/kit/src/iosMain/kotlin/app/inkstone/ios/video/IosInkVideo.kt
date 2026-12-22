@@ -10,7 +10,9 @@ import app.inkstone.ui.app.watch.SubtitleCues
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.contentLength
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
 import kotlinx.cinterop.useContents
@@ -25,6 +27,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import moe.boundless.core.model.VideoStream
 import platform.AVFAudio.AVAudioSession
@@ -324,6 +328,8 @@ internal class IosInkVideo(
     private fun fetchSubtitles(stream: VideoStream) {
         subtitleJob?.cancel()
         if (stream.subtitles.isEmpty()) return
+        // A source may list dozens of files: a few at a time, and one far too large to be a subtitle is not read at all.
+        val turns = Semaphore(SUBTITLE_FETCHES)
         subtitleJob =
             scope.launch {
                 val loaded =
@@ -331,13 +337,24 @@ internal class IosInkVideo(
                         .map { sub ->
                             async {
                                 runCatching {
-                                    withTimeoutOrNull(FETCH_MS) {
-                                        val body =
-                                            client
-                                                .get(sub.url) {
-                                                    stream.headers.forEach { (k, v) -> runCatching { header(k, v) } }
-                                                }.bodyAsText()
-                                        sub.label.ifBlank { sub.language } to SubtitleCues.parse(body, sub.offsetMillis.toLong())
+                                    turns.withPermit {
+                                        withTimeoutOrNull(FETCH_MS) {
+                                            val body =
+                                                client
+                                                    .prepareGet(sub.url) {
+                                                        stream.headers.forEach { (k, v) -> runCatching { header(k, v) } }
+                                                    }.execute { response ->
+                                                        val size = response.contentLength()
+                                                        if (size != null && size > SUBTITLE_BYTES) "" else response.bodyAsText()
+                                                    }
+                                            val cues =
+                                                if (body.length > SUBTITLE_BYTES) {
+                                                    emptyList<SubtitleCue>()
+                                                } else {
+                                                    SubtitleCues.parse(body, sub.offsetMillis.toLong())
+                                                }
+                                            sub.label.ifBlank { sub.language } to cues
+                                        }
                                     }
                                 }.getOrNull()?.takeIf { it.second.isNotEmpty() }
                             }
@@ -366,6 +383,8 @@ internal class IosInkVideo(
         const val TICK_MS = 250L
         const val END_SLACK_MS = 500L
         const val FETCH_MS = 15_000L
+        const val SUBTITLE_FETCHES = 3
+        const val SUBTITLE_BYTES = 4L * 1024 * 1024
 
         // AVURLAsset's documented-in-practice key for request headers, honoured on every playlist, segment and key request.
         const val HEADER_FIELDS_KEY = "AVURLAssetHTTPHeaderFieldsKey"

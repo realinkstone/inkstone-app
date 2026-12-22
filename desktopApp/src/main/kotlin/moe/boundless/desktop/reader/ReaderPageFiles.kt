@@ -11,7 +11,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.future.await
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import moe.boundless.core.common.AppError
 import moe.boundless.core.common.Outcome
@@ -56,6 +58,10 @@ internal class ReaderPageFiles(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Mutex()
     private val inFlight = HashMap<String, Fetch>()
+
+    // A fetch goes on after its asker has left, so a quick scrub down a long chapter started one for every page passed, each with
+    // its whole body in memory. They take turns.
+    private val turns = Semaphore(FETCHES_AT_ONCE)
     private var writtenSinceTrim = 0L
 
     /**
@@ -125,7 +131,7 @@ internal class ReaderPageFiles(
         file: Path,
     ) {
         try {
-            val bytes = download(ref, fetch.progress)
+            val bytes = turns.withPermit { download(ref, fetch.progress) }
             writeDisk(file, bytes)
             fetch.result.complete(bytes)
         } catch (e: CancellationException) {
@@ -138,6 +144,8 @@ internal class ReaderPageFiles(
         } catch (e: Exception) {
             // Anything else still ends the fetch, so the page shows Retry and not a spinner that never stops.
             fetch.result.completeExceptionally(IOException(e.message ?: "The page could not be loaded.", e))
+        } catch (e: OutOfMemoryError) {
+            fetch.result.completeExceptionally(IOException("The page is too large for the memory left.", e))
         } finally {
             lock.withLock { inFlight.remove(key) }
         }
@@ -168,6 +176,7 @@ internal class ReaderPageFiles(
                         if (read < 0) break
                         out.write(chunk, 0, read)
                         loaded += read
+                        if (loaded > MAX_PAGE_FILE_BYTES) throw IOException("The page is larger than a page can be.")
                         if (loaded - reported >= REPORT_EVERY) {
                             reported = loaded
                             progress.value = PageFetchProgress(loaded, total)
@@ -251,6 +260,10 @@ internal class ReaderPageFiles(
         private const val MIN_BUFFER = 64 * 1024L
         private const val MAX_BUFFER = 32L * 1024 * 1024
         private const val TRIM_EVERY_DIVISOR = 8
+        private const val FETCHES_AT_ONCE = 8
+
+        /** The most one page's file may be. A body past this is not a page, and it would be held whole in memory. */
+        private const val MAX_PAGE_FILE_BYTES = 64L * 1024 * 1024
         private val SUCCESS = 200..299
         private val REQUEST_TIMEOUT: Duration = Duration.ofSeconds(30)
 

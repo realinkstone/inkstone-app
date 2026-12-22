@@ -1,6 +1,7 @@
 package moe.boundless.desktop.reader
 
 import moe.boundless.core.model.reader.ArrayPixelGrid
+import moe.boundless.core.model.reader.PageDecoding
 import moe.boundless.core.model.reader.PixelGrid
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.FilterMipmap
@@ -59,6 +60,25 @@ internal object PageDecoder {
     /** The widest a decoded page is made, whatever the window asks. */
     const val MAX_WIDTH: Int = 4096
 
+    /** The most one decoded page may take. A taller one is decoded smaller, keeping its shape, instead of taking the memory. */
+    const val MAX_PAGE_BYTES: Long = 256L shl 20
+
+    /**
+     * The size a picture [sourceWidth] by [sourceHeight] is decoded at for a column [targetWidth] wide: never wider than the picture
+     * or [MAX_WIDTH], and never more than [MAX_PAGE_BYTES] in all.
+     */
+    fun sizeFor(
+        sourceWidth: Int,
+        sourceHeight: Int,
+        targetWidth: Int,
+    ): Pair<Int, Int> {
+        val sw = max(1, sourceWidth)
+        val width = min(min(sw, MAX_WIDTH), max(1, targetWidth))
+        val height = max(1, (sourceHeight.toDouble() * width / sw).roundToInt())
+        if (width.toLong() * height * BYTES_PER_PIXEL <= MAX_PAGE_BYTES) return width to height
+        return PageDecoding.wholeSize(sw, sourceHeight, width, MAX_PAGE_BYTES, Int.MAX_VALUE)
+    }
+
     /** The size of the picture in [bytes], or null for bytes no codec reads. */
     fun dims(bytes: ByteArray): PageDims? =
         try {
@@ -85,8 +105,7 @@ internal object PageDecoder {
             val sw = source.width
             val sh = source.height
             if (sw <= 0 || sh <= 0) return null
-            val width = min(min(sw, MAX_WIDTH), max(1, targetWidth))
-            val height = max(1, (sh.toDouble() * width / sw).roundToInt())
+            val (width, height) = sizeFor(sw, sh, targetWidth)
             val bitmap = Bitmap()
             if (!bitmap.allocPixels(ImageInfo.makeN32Premul(width, height))) return null
             val filled =
@@ -162,4 +181,5 @@ internal object PageDecoder {
     }
 
     private const val RGB_MASK = 0xFFFFFF
+    private const val BYTES_PER_PIXEL = 4L
 }
