@@ -25,14 +25,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       # The Android app links the speech library, which is fetched and not committed (about 37 MB).
       - run: sh scripts/fetch-sherpa-android.sh
+      # The desktop app's window tests open real windows, so the run gets a display that draws to memory.
       - run: >-
-          ./gradlew --continue --console=plain :androidApp:assembleDebug :desktopApp:compileKotlin
+          xvfb-run -a ./gradlew --continue --console=plain :androidApp:assembleDebug :desktopApp:compileKotlin
           :core:model:jvmTest :androidApp:testDebugUnitTest :desktopApp:test
         env:
           BOUNDLESS_PERF_SLACK: 6
-      # Formatting of the iPhone code, which no other job reads. It runs after the build so a formatting fault does not hide a
-      # compile error.
-      - run: ./gradlew --console=plain :iosApp:kit:spotlessCheck
+      # Formatting of the iPhone code, which no other job reads. It runs whatever the build did, so one fault does not hide the other.
+      - if: always()
+        run: ./gradlew --console=plain :iosApp:kit:spotlessCheck
       - if: always()
         uses: actions/upload-artifact@v4
         with:
