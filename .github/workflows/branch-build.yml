@@ -25,10 +25,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       # The Android app links the speech library, which is fetched and not committed (about 37 MB).
       - run: sh scripts/fetch-sherpa-android.sh
-      # The desktop app's window tests open real windows, so the run gets a display that draws to memory.
+      # Of the desktop app's tests only the readers' run here: its window tests open real windows and need a video card.
       - run: >-
-          xvfb-run -a ./gradlew --continue --console=plain :androidApp:assembleDebug :desktopApp:compileKotlin
-          :core:model:jvmTest :androidApp:testDebugUnitTest :desktopApp:test
+          ./gradlew --continue --console=plain :androidApp:assembleDebug :desktopApp:compileKotlin
+          :core:model:jvmTest :androidApp:testDebugUnitTest
+          :desktopApp:test --tests "moe.boundless.desktop.reader.*" --tests "moe.boundless.desktop.ui.reader.*"
         env:
           BOUNDLESS_PERF_SLACK: 6
       # Formatting of the iPhone code, which no other job reads. It runs whatever the build did, so one fault does not hide the other.
@@ -51,7 +52,7 @@ jobs:
   # The iPhone app, not signed: it proves the Kotlin and Swift halves compile and link. To put it on a phone it is signed afterwards
   # on a Mac that holds the developer's certificate.
   iphone:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
