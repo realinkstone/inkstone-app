@@ -108,20 +108,21 @@ internal object IosMemory {
     /** What fills the app's addresses, in MB. [largest] names the biggest holders. */
     private class AddressSpace(
         val mappedMb: Long,
+        val freeMb: Long,
         val largestGapMb: Long,
-        val endMb: Long,
         val largest: List<Pair<String, Long>>,
     ) {
         override fun toString(): String =
-            "Addresses: $mappedMb MB used of $endMb, largest free $largestGapMb. " + largest.joinToString { (name, mb) -> "$name $mb" }
+            "Addresses: $mappedMb MB used, $freeMb free, $largestGapMb in one piece. " + largest.joinToString { (name, mb) -> "$name $mb" }
     }
 
     // Walks the list of everything mapped into the app. A few thousand short calls, so it stays off the main thread.
     private fun addressSpace(): AddressSpace? {
-        val end = minOf(taskInfo()?.addressEnd ?: return null, SYSTEM_START)
+        val end = taskInfo()?.addressEnd ?: return null
         val byName = HashMap<String, Long>()
         var mapped = 0L
         var largestGap = 0L
+        var free = 0L
         var last = FIRST_ADDRESS
         memScoped {
             val address = alloc<ULongVar>()
@@ -135,23 +136,32 @@ internal object IosMemory {
                 count.value = REGION_WORDS.toUInt()
                 val status = vm_region_recurse_64(mach_task_self_, address.ptr, size.ptr, depth.ptr, info, count.ptr)
                 if (status != 0 || address.value >= end || size.value == 0uL) break
-                if (address.value > last) largestGap = maxOf(largestGap, (address.value - last).toLong())
+                if (address.value > last) {
+                    val gap = (address.value - last).toLong()
+                    largestGap = maxOf(largestGap, gap)
+                    free += gap
+                }
                 val bytes = size.value.toLong()
-                mapped += bytes
-                // The system's own libraries sit in a map inside the map, the same for every app.
-                val name = if (info[SUBMAP_WORD] != 0) "system" else nameOf(info[TAG_WORD])
-                byName[name] = (byName[name] ?: 0L) + bytes
                 last = address.value + size.value
                 address.value = last
+                // The hundreds of GB set aside for the graphics chip and the system's libraries are the same for every app.
+                if (bytes >= SYSTEM_BYTES || info[SUBMAP_WORD] != 0) continue
+                mapped += bytes
+                val name = nameOf(info[TAG_WORD])
+                byName[name] = (byName[name] ?: 0L) + bytes
             }
         }
-        if (end > last) largestGap = maxOf(largestGap, (end - last).toLong())
+        if (end > last) {
+            val gap = (end - last).toLong()
+            largestGap = maxOf(largestGap, gap)
+            free += gap
+        }
         val largest =
             byName.entries
                 .sortedByDescending { it.value }
                 .take(LARGEST_SHOWN)
                 .map { it.key to it.value / BYTES_PER_MB }
-        return AddressSpace(mapped / BYTES_PER_MB, largestGap / BYTES_PER_MB, (end / BYTES_PER_MB.toULong()).toLong(), largest)
+        return AddressSpace(mapped / BYTES_PER_MB, free / BYTES_PER_MB, largestGap / BYTES_PER_MB, largest)
     }
 
     // Apple's numbers for who asked for a stretch of memory, from mach/vm_statistics.h.
@@ -186,6 +196,6 @@ internal object IosMemory {
     /** Apps are loaded above the first 4 GB. */
     private const val FIRST_ADDRESS = 0x100000000uL
 
-    /** From here up the addresses are set aside by the system, whatever the app may use. */
-    private const val SYSTEM_START = 0xfc0000000uL
+    /** A single region this large is the system's. */
+    private const val SYSTEM_BYTES = 32L * 1024 * BYTES_PER_MB
 }
