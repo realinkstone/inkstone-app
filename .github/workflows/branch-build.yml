@@ -28,13 +28,14 @@ jobs:
       # Of the desktop app's tests only the readers' run here: its window tests open real windows and need a video card.
       - run: >-
           ./gradlew --continue --console=plain :androidApp:assembleDebug :desktopApp:compileKotlin
-          :core:model:jvmTest :androidApp:testDebugUnitTest
+          :core:model:jvmTest :core:common:jvmTest :androidApp:testDebugUnitTest
+          :data:sources:jvmTest --tests "moe.boundless.data.sources.catalog.*"
           :desktopApp:test --tests "moe.boundless.desktop.reader.*" --tests "moe.boundless.desktop.ui.reader.*"
         env:
           BOUNDLESS_PERF_SLACK: 6
       # Formatting of the iPhone code, which no other job reads. It runs whatever the build did, so one fault does not hide the other.
       - if: always()
-        run: ./gradlew --console=plain :iosApp:kit:spotlessCheck
+        run: ./gradlew --continue --console=plain :iosApp:kit:spotlessCheck :core:common:spotlessCheck :data:sources:spotlessCheck :ui:inkstone:spotlessCheck
       - if: always()
         uses: actions/upload-artifact@v4
         with:

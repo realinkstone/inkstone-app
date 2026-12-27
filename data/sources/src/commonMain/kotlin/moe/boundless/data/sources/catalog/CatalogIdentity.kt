@@ -5,7 +5,6 @@ import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -71,7 +70,7 @@ internal class CatalogIdentityResolver(
     private val store: CatalogStore,
     private val lookup: CatalogNameLookup,
     private val enabled: Flow<Boolean>,
-    private val inFront: StateFlow<Boolean>,
+    private val inFront: Flow<Boolean>,
     private val clock: Clock,
     private val scope: CoroutineScope,
     private val gap: kotlin.time.Duration = 1.5.seconds,

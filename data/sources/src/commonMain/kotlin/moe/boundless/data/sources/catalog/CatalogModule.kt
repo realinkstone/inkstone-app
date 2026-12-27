@@ -2,7 +2,6 @@ package moe.boundless.data.sources.catalog
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -31,7 +30,7 @@ internal val catalogModule: Module =
                 rules = getOrNull<ContentAccess>()?.rules ?: flowOf(ContentRules()),
                 wholeCatalogue =
                     getOrNull<AppearancePreferences>()?.settings?.map { it.buildWholeCatalogue }?.distinctUntilChanged() ?: flowOf(true),
-                inFront = getOrNull<AppForeground>()?.isForeground ?: MutableStateFlow(true),
+                inFront = getOrNull<AppForeground>()?.isSpare ?: flowOf(true),
                 lanes = get(),
                 clock = get(),
                 errorLog = get(),
@@ -50,7 +49,7 @@ internal val catalogModule: Module =
                     enabled =
                         getOrNull<AppearancePreferences>()?.settings?.map { it.catalogue.matchAltTitles }?.distinctUntilChanged()
                             ?: flowOf(true),
-                    inFront = getOrNull<AppForeground>()?.isForeground ?: MutableStateFlow(true),
+                    inFront = getOrNull<AppForeground>()?.isSpare ?: flowOf(true),
                     clock = get(),
                     scope = CoroutineScope(SupervisorJob() + get<DispatcherProvider>().default.limitedParallelism(1)),
                 )

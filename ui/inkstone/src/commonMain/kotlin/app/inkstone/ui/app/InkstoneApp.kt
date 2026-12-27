@@ -51,6 +51,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -94,6 +95,7 @@ import app.inkstone.ui.ink.InkText
 import app.inkstone.ui.ink.InkTheme
 import app.inkstone.ui.ink.inkClickable
 import kotlinx.coroutines.flow.map
+import moe.boundless.core.common.AppForeground
 import moe.boundless.core.images.ImageRef
 import moe.boundless.core.model.ChapterRef
 import moe.boundless.core.model.ContentRating
@@ -643,6 +645,12 @@ private fun OpenChapter(
     onClose: () -> Unit,
 ) {
     val installed = koinInject<InstalledSourceRepository>()
+    // The catalogue's background crawl loads source after source, so it waits until the reader or the player closes.
+    val app = koinInject<AppForeground>()
+    DisposableEffect(app) {
+        app.absorbed()
+        onDispose { app.released() }
+    }
     val medium by produceState<SourceMedium?>(null, chapter.series.sourceId) {
         value = installed.get(chapter.series.sourceId)?.medium ?: SourceMedium.Comics
     }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
@@ -18,6 +19,7 @@ import org.koin.mp.KoinPlatform
 import platform.UIKit.UIViewController
 
 /** The one screen of the iPhone app: Inkstone's Compose UI, with the object graph started before it draws. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Suppress("FunctionName", "unused")
 public fun MainViewController(): UIViewController {
     IosGraph.start()
@@ -25,7 +27,9 @@ public fun MainViewController(): UIViewController {
     val back = IosBack()
     val host = IosInkstoneHost(back) { self }
     self =
-        ComposeUIViewController {
+        // Compose 1.12's separate render thread keeps its own pool of screen surfaces, and can hold the main thread for up to a second
+        // waiting for one (JetBrains CMP-11097). The system's own Metal layer does neither.
+        ComposeUIViewController(configure = { parallelRendering = false }) {
             Box(Modifier.fillMaxSize()) {
                 IosLockOverlay {
                     InkstoneApp(host = host, dark = isSystemInDarkTheme())

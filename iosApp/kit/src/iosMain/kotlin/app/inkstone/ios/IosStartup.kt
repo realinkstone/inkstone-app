@@ -184,6 +184,12 @@ internal object IosStartup {
             trimMemory(koin)
         }
         IosMemory.watch(scope) { trimMemory(koin) }
+        // A reader or a player opens: the source engines the browsing before it left behind make room.
+        scope.launch {
+            front.isSpare.collectLatest { spare ->
+                if (!spare) runDetached(onFailure = {}) { koin.get<SourceRuntime>().trimMemory() }
+            }
+        }
     }
 
     private fun on(

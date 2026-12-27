@@ -8,11 +8,10 @@ import app.inkstone.ui.app.watch.InkVideoTrack
 import app.inkstone.ui.app.watch.SubtitleCue
 import app.inkstone.ui.app.watch.SubtitleCues
 import io.ktor.client.HttpClient
-import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.prepareGet
-import io.ktor.client.statement.bodyAsText
-import io.ktor.http.contentLength
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.utils.io.readRemaining
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
 import kotlinx.cinterop.useContents
@@ -30,6 +29,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.io.readByteArray
 import moe.boundless.core.model.VideoStream
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryPlayback
@@ -173,12 +173,7 @@ internal class IosInkVideo(
             scope.launch {
                 val text =
                     runCatching {
-                        withTimeoutOrNull(FETCH_MS) {
-                            client
-                                .get(stream.url) {
-                                    stream.headers.forEach { (k, v) -> runCatching { header(k, v) } }
-                                }.bodyAsText()
-                        }
+                        withTimeoutOrNull(FETCH_MS) { readText(stream.url, stream.headers) }
                     }.getOrNull() ?: return@launch
                 if (player.currentItem !== item) return@launch
                 ladder = HlsLadder.parse(text)
@@ -339,20 +334,8 @@ internal class IosInkVideo(
                                 runCatching {
                                     turns.withPermit {
                                         withTimeoutOrNull(FETCH_MS) {
-                                            val body =
-                                                client
-                                                    .prepareGet(sub.url) {
-                                                        stream.headers.forEach { (k, v) -> runCatching { header(k, v) } }
-                                                    }.execute { response ->
-                                                        val size = response.contentLength()
-                                                        if (size != null && size > SUBTITLE_BYTES) "" else response.bodyAsText()
-                                                    }
-                                            val cues =
-                                                if (body.length > SUBTITLE_BYTES) {
-                                                    emptyList<SubtitleCue>()
-                                                } else {
-                                                    SubtitleCues.parse(body, sub.offsetMillis.toLong())
-                                                }
+                                            val body = readText(sub.url, stream.headers).orEmpty()
+                                            val cues = SubtitleCues.parse(body, sub.offsetMillis.toLong())
                                             sub.label.ifBlank { sub.language } to cues
                                         }
                                     }
@@ -367,6 +350,19 @@ internal class IosInkVideo(
                 }
             }
     }
+
+    // A playlist or a subtitle file as text, or null when it is past [TEXT_BYTES]. No more than that is ever read: some hosts answer
+    // with the video itself, which would all be held in memory.
+    private suspend fun readText(
+        url: String,
+        with: Map<String, String>,
+    ): String? =
+        client
+            .prepareGet(url) { with.forEach { (k, v) -> runCatching { header(k, v) } } }
+            .execute { response ->
+                val bytes = response.bodyAsChannel().readRemaining(TEXT_BYTES + 1).readByteArray()
+                if (bytes.size > TEXT_BYTES) null else bytes.decodeToString()
+            }
 
     // Playback sound follows the media volume and keeps going with the ring switch on silent, as video apps do.
     private fun activateAudio() {
@@ -384,7 +380,7 @@ internal class IosInkVideo(
         const val END_SLACK_MS = 500L
         const val FETCH_MS = 15_000L
         const val SUBTITLE_FETCHES = 3
-        const val SUBTITLE_BYTES = 4L * 1024 * 1024
+        const val TEXT_BYTES = 4L * 1024 * 1024
 
         // AVURLAsset's documented-in-practice key for request headers, honoured on every playlist, segment and key request.
         const val HEADER_FIELDS_KEY = "AVURLAssetHTTPHeaderFieldsKey"

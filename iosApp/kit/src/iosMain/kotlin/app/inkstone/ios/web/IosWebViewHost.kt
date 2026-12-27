@@ -23,6 +23,8 @@ import platform.WebKit.WKWebsiteDataStore
  * the page is shown to the reader.
  */
 internal class IosWebViewHost : WebViewHost {
+    private val scripts = WebTurns(SCRIPTS_AT_ONCE)
+
     init {
         WebAgent.prime()
     }
@@ -43,9 +45,21 @@ internal class IosWebViewHost : WebViewHost {
         challenges: ChallengeSolver,
         callback: ScriptCallback,
     ): Cancellable {
-        val run = ScriptRun(request, challenges, callback)
-        onMain { run.start() }
-        return Cancellable { onMain { run.cancel() } }
+        var turn: WebTurns.Turn? = null
+        val run =
+            ScriptRun(request, challenges) { result ->
+                turn?.end()
+                callback.onResult(result)
+            }
+        val own = scripts.Turn { run.start() }
+        turn = own
+        onMain { own.ask() }
+        return Cancellable {
+            onMain {
+                run.cancel()
+                own.end()
+            }
+        }
     }
 
     override fun showPage(
@@ -99,5 +113,9 @@ internal class IosWebViewHost : WebViewHost {
             used = true
             return true
         }
+    }
+
+    private companion object {
+        const val SCRIPTS_AT_ONCE = 4
     }
 }
