@@ -11,7 +11,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.header
 import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.bodyAsChannel
-import io.ktor.utils.io.readRemaining
+import io.ktor.utils.io.readBuffer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
 import kotlinx.cinterop.useContents
@@ -360,7 +360,7 @@ internal class IosInkVideo(
         client
             .prepareGet(url) { with.forEach { (k, v) -> runCatching { header(k, v) } } }
             .execute { response ->
-                val bytes = response.bodyAsChannel().readRemaining(TEXT_BYTES + 1).readByteArray()
+                val bytes = response.bodyAsChannel().readBuffer(TEXT_BYTES + 1).readByteArray()
                 if (bytes.size > TEXT_BYTES) null else bytes.decodeToString()
             }
 
